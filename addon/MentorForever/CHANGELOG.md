@@ -22,6 +22,21 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 0.3.1 (test build, 2026-12-01)
+
+### Changed
+
+- Hunters: nine more beasts to tame for pet ability ranks that had no beast yet (Charge 4, Sonic Blast 3, Pinch 4, Mine! 2 and 3, Dismember 4, Tendon Rip 4 and 5, Dust Cloud 4). The "Learn abilities" view and the world map now show them; only 4 ranks are left without a known beast.
+
+### Fixed
+
+- Hunters: Methuselah Crab is shown at its real spots in Swamp of Sorrows.
+
+### Deutsch
+
+- Jäger: neun weitere Tiere zum Zähmen für Ränge von Begleiter-Fähigkeiten, die noch kein Tier hatten (Charge 4, Sonic Blast 3, Pinch 4, Mine! 2 und 3, Dismember 4, Tendon Rip 4 und 5, Dust Cloud 4). Die Ansicht „Fähigkeiten lernen“ und die Weltkarte zeigen sie; nur noch 4 Ränge sind ohne bekanntes Tier.
+- Behoben: Methuselah Crab steht jetzt an seinen richtigen Orten in den Sümpfen des Elends.
+
 ## 0.3.0 (test build, 2026-12-01)
 
 ### New
@@ -82,7 +97,7 @@ Zweite Testversion mit den Befunden aus dem ersten Spieltest.
 - Trainer and taming data module (MentorForever_Data), loaded only when needed.
 - Hunters: taming spots on the world map. Hover a paw pin for beast, family, level and ability rank; click to set a waypoint (TomTom or the game's map pin).
 - Hunters: new "Taming" tab in the guide window with special beasts to tame (rare beasts, unusual looks, special abilities, new in Forever). Each entry shows level, family, zone, what makes it special and the ability ranks it teaches; hover for a turning 3D model of the beast, "Set waypoint" marks the nearest spot. Sorted into "tameable now" and "at a higher level". The beasts also appear as paw pins on the world map. Can be turned off in the settings; `/mentor tame` opens the tab.
-- Hunters: "Learn abilities" view in the Taming tab. For every pet ability learned by taming it shows the best rank for your level and the next rank, each with the recommended beast (tameable now, same continent, nearest spot) and a waypoint button. Ranks your pet already knows get a gold frame. Twelve more beasts for ranks that had none, so only 4 pet ability ranks are left without a known beast.
+- Hunters: "Learn abilities" view in the Taming tab. For every pet ability learned by taming it shows the best rank for your level and the next rank, each with the recommended beast (tameable now, same continent, nearest spot) and a waypoint button. Ranks your pet already knows get a gold frame. Three more beasts for missing ranks (Dust Cloud 2 and 3, Dismember 3).
 - Trainer advisor: the class trainer and pet trainer windows mark each spell by your guide (learn now, catch up, optional, skip, learned, not yet available), add the guide's note to the tooltip and offer a button to learn everything recommended you can afford.
 - Guides can mark trainer entries, macros, tips and notes for certain races (`races`). Mentor shows each player only what fits their race, so one guide per class covers all races.
 - Guide checklist for writing your own guides (`docs/writing-guides.md`).
@@ -112,7 +127,7 @@ Zweite Testversion mit den Befunden aus dem ersten Spieltest.
 - Datenmodul für Lehrer und Zähm-Orte (MentorForever_Data), wird nur bei Bedarf geladen.
 - Jäger: Zähm-Orte auf der Weltkarte. Tooltip der Pfote mit Tier, Familie, Stufe und Fähigkeitsrang; Klick setzt das Ziel (TomTom oder Kartenmarkierung des Spiels).
 - Jäger: neuer Reiter „Zähmen“ im Guide-Fenster mit besonderen Tieren zum Zähmen (seltene Tiere, besonderes Aussehen, besondere Fähigkeiten, neu in Forever). Jeder Eintrag zeigt Stufe, Familie, Zone, die Besonderheit und die Fähigkeitsränge, die das Tier beibringt; mit der Maus darüber dreht sich das Tier als 3D-Modell, „Ziel setzen“ markiert den nächsten Ort. Aufgeteilt in „Jetzt zähmbar“ und „Ab höherer Stufe“. Die Tiere stehen auch als Pfoten auf der Weltkarte. In den Einstellungen abschaltbar; `/mentor zaehmen` öffnet den Reiter.
-- Jäger: Ansicht „Fähigkeiten lernen“ im Reiter „Zähmen“. Für jede Begleiter-Fähigkeit, die man durch Zähmen lernt, stehen der beste Rang für deine Stufe und der nächste Rang, jeweils mit empfohlenem Tier (jetzt zähmbar, gleicher Kontinent, nächster Ort) und Knopf für das Ziel. Ränge, die der Begleiter schon kann, haben einen goldenen Rahmen. Zwölf weitere Tiere für Ränge, die noch keins hatten; nur noch 4 Ränge von Begleiter-Fähigkeiten sind ohne bekanntes Tier.
+- Jäger: Ansicht „Fähigkeiten lernen“ im Reiter „Zähmen“. Für jede Begleiter-Fähigkeit, die man durch Zähmen lernt, stehen der beste Rang für deine Stufe und der nächste Rang, jeweils mit empfohlenem Tier (jetzt zähmbar, gleicher Kontinent, nächster Ort) und Knopf für das Ziel. Ränge, die der Begleiter schon kann, haben einen goldenen Rahmen. Drei weitere Tiere für fehlende Ränge (Staubwolke 2 und 3, Zerfleischen 3).
 - Lehrer-Ratgeber: Im Fenster des Klassenlehrers und des Tierausbilders markiert Mentor jeden Zauber nach deinem Guide (jetzt erlernen, nachholen, optional, überspringen, erlernt, noch nicht verfügbar), ergänzt den Hinweis aus dem Guide im Tooltip und erlernt per Knopf alles Empfohlene, was dein Geld hergibt.
 - Guides können Lehrer-Einträge, Makros, Tipps und Notizen für bestimmte Völker markieren (`races`). Mentor zeigt jedem nur, was zu seinem Volk passt; ein Guide je Klasse reicht damit für alle Völker.
 - Checkliste zum Schreiben eigener Guides (`docs/writing-guides.md`).

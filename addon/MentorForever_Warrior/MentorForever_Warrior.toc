@@ -10,7 +10,7 @@
 ## Notes-deDE: Krieger-Guide für Mentor Forever. Wird bei Bedarf geladen.
 ## Author: DocCr0c
 ## X-License: GPL-3.0-only
-## Version: 0.3.0
+## Version: 0.3.1
 ## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
 ## Dependencies: MentorForever
 ## LoadOnDemand: 1
