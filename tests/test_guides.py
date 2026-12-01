@@ -45,7 +45,7 @@ def runtime():
             err = loader(p.read_text(encoding="utf-8"), f, "MentorForever")
             if err:
                 raise SystemExit("Kern lädt nicht: %s" % err)
-    lua.execute("Mentor = NS")
+    lua.execute("MentorForever = NS")
     return lua, loader
 
 
@@ -113,8 +113,8 @@ def main_part(check):
             mod = build_guides.load_source(src.stem)
             built, _ = build_guides.build(mod, game)
             text = (folder / "Guide.lua").read_text(encoding="utf-8")
-            body = text[text.index("Mentor.RegisterGuide("):]
-            check(body == "Mentor.RegisterGuide(" + build_guides.to_lua(built) + ")\n",
+            body = text[text.index("MentorForever.RegisterGuide("):]
+            check(body == "MentorForever.RegisterGuide(" + build_guides.to_lua(built) + ")\n",
                   "%s: Guide.lua ist aktuell (python3 tools/guides/build_guides.py)" % folder.name)
         print("  %s: %d Lehrerstufen, Import-Text %d Zeichen" % (folder.name, len(g["trainer"]), size))
 

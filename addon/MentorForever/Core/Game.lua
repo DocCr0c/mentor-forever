@@ -23,22 +23,24 @@ function Game.InCombat() return InCombatLockdown and InCombatLockdown() or false
 
 -- Zauber -----------------------------------------------------------------
 
+-- Kennt der Spieler (oder mit bank = Enum.SpellBookSpellBank.Pet der Begleiter) den Zauber?
+-- C_SpellBook.IsSpellKnown fragt, ob der Zauber gelernt ist, IsSpellInSpellBook, ob er im Zauberbuch steht
+-- (ohne Überschreibungen durch Talente). Beides zusammen deckt ab, was früher IsPlayerSpell und IsSpellKnown taten.
+local function spellBookKnows(id, bank)
+  if not (C_SpellBook and C_SpellBook.IsSpellKnown) then return nil end
+  local ok, r = pcall(C_SpellBook.IsSpellKnown, id, bank)
+  if ok and r then return true end
+  if C_SpellBook.IsSpellInSpellBook then
+    local ok2, r2 = pcall(C_SpellBook.IsSpellInSpellBook, id, bank, false)
+    if ok2 and r2 then return true end
+  end
+  return ok and false or nil
+end
+
 -- true/false, oder nil, wenn das Spiel keine Auskunft gibt.
 function Game.SpellKnown(id)
-  if C_SpellBook and C_SpellBook.IsSpellKnown then
-    local ok, r = pcall(C_SpellBook.IsSpellKnown, id)
-    if ok and r ~= nil then
-      if r then return true end
-    end
-  end
-  if IsPlayerSpell then local ok, r = pcall(IsPlayerSpell, id); if ok and r then return true end end
-  if IsSpellKnown then
-    local ok, r = pcall(IsSpellKnown, id)
-    if ok then return r and true or false end
-  end
-  if C_SpellBook and C_SpellBook.IsSpellKnown then return false end
-  if IsPlayerSpell then return false end
-  return nil
+  local bank = Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player
+  return spellBookKnows(id, bank)
 end
 
 function Game.SpellExists(id)
@@ -49,18 +51,26 @@ function Game.SpellExists(id)
   return nil
 end
 
+-- Zauberdaten, die Mentor beim Spiel angefordert hat: "waiting" bis SPELL_DATA_LOAD_RESULT kommt, dann "done".
 local requested = {}
 local function request(id)
   if requested[id] then return end
-  requested[id] = true
+  requested[id] = "waiting"
   if C_Spell and C_Spell.RequestLoadSpellData then pcall(C_Spell.RequestLoadSpellData, id) end
+end
+
+-- Für SPELL_DATA_LOAD_RESULT: true, wenn Mentor auf genau diesen Zauber gewartet hat. Daten, die andere Addons
+-- oder Tooltips anfordern, lösen so kein Neuzeichnen aus.
+function Game.SpellDataArrived(id)
+  if requested[id] ~= "waiting" then return false end
+  requested[id] = "done"
+  return true
 end
 
 -- Name des Zaubers in der Sprache des Clients, ohne Rang. nil, solange das Spiel ihn noch nicht geladen hat.
 function Game.SpellName(id)
   local name
-  if C_Spell and C_Spell.GetSpellName then name = Try(C_Spell.GetSpellName, id)
-  elseif GetSpellInfo then name = Try(GetSpellInfo, id) end
+  if C_Spell and C_Spell.GetSpellName then name = Try(C_Spell.GetSpellName, id) end
   if not name or name == "" then request(id); return nil end
   return name
 end
@@ -68,14 +78,12 @@ end
 -- Rang-Text, z. B. „Rang 3“, wie ihn das Spiel zeigt (kann leer sein).
 function Game.SpellRank(id)
   local sub
-  if C_Spell and C_Spell.GetSpellSubtext then sub = Try(C_Spell.GetSpellSubtext, id)
-  elseif GetSpellSubtext then sub = Try(GetSpellSubtext, id) end
+  if C_Spell and C_Spell.GetSpellSubtext then sub = Try(C_Spell.GetSpellSubtext, id) end
   return sub or ""
 end
 
 function Game.SpellIcon(id)
   if C_Spell and C_Spell.GetSpellTexture then return Try(C_Spell.GetSpellTexture, id) end
-  if GetSpellTexture then return Try(GetSpellTexture, id) end
   return nil
 end
 
@@ -314,10 +322,8 @@ function Game.PetAbilityKnown(id)
   local seen = MentorForeverCharDB and MentorForeverCharDB.petLearned
   if type(seen) == "table" and seen[id] then return true end
   if Game.SpellKnown(id) == true then return true end
-  if IsSpellKnown and Game.PetLevel() then
-    local ok, r = pcall(IsSpellKnown, id, true)
-    if ok and r then return true end
-  end
+  local pet = Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Pet
+  if pet and Game.PetLevel() and spellBookKnows(id, pet) then return true end
   return nil
 end
 

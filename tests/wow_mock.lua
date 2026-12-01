@@ -116,8 +116,15 @@ C_Spell = {
   DoesSpellExist = function(id) return id < 2000000 end,
   RequestLoadSpellData = function() end,
 }
-function IsSpellKnown(id, isPet) if isPet then return (MOCK.petKnown or {})[id] or false end return MOCK.known[id] or false end
-function IsPlayerSpell(id) return MOCK.known[id] or false end
+-- Zauberbuch wie in WoW Forever (12.x): nur C_SpellBook, die alten globalen IsSpellKnown/IsPlayerSpell gibt es hier bewusst nicht.
+Enum = Enum or {}
+Enum.SpellBookSpellBank = { Player = 0, Pet = 1 }
+local function bankOf(bank) return bank == Enum.SpellBookSpellBank.Pet and (MOCK.petKnown or {}) or MOCK.known end
+C_SpellBook = {
+  IsSpellKnown = function(id, bank) return bankOf(bank)[id] or false end,
+  IsSpellInSpellBook = function(id, bank, includeOverrides) return bankOf(bank)[id] or false end,
+}
+C_CurrencyInfo = { GetCoinTextureString = function(m) return tostring(m) .. "c" end }
 -- Karten: Weltposition = Kartenpunkt * 1000 Yards, Kontinent aus MOCK.continent (Standard 1)
 MOCK.continent = { [1411] = 2, [1412] = 2, [1413] = 2, [1438] = 2, [1454] = 2, [1456] = 2, [1457] = 2 }
 MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1429, 0.5, 0.4

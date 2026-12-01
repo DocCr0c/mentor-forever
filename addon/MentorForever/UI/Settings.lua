@@ -146,8 +146,6 @@ local function create()
   if Settings and Settings.RegisterCanvasLayoutCategory then
     category = Settings.RegisterCanvasLayoutCategory(panel, panel.name)
     Settings.RegisterAddOnCategory(category)
-  elseif InterfaceOptions_AddCategory then
-    InterfaceOptions_AddCategory(panel)
   end
 end
 
@@ -259,8 +257,5 @@ function Settings_.Open()
   if not panel then create() end
   if Settings and Settings.OpenToCategory and category then
     Settings.OpenToCategory(category.GetID and category:GetID() or category.ID)
-  elseif InterfaceOptionsFrame_OpenToCategory then
-    InterfaceOptionsFrame_OpenToCategory(panel)
-    InterfaceOptionsFrame_OpenToCategory(panel)
   end
 end

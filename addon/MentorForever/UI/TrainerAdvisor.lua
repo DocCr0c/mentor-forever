@@ -287,7 +287,7 @@ end
 
 local function formatCost(amount)
   if trainerType() == "pet" then return L.TRAINER_POINTS_AMOUNT:format(amount) end
-  if GetCoinTextureString then return GetCoinTextureString(amount) end
+  if C_CurrencyInfo and C_CurrencyInfo.GetCoinTextureString then return C_CurrencyInfo.GetCoinTextureString(amount) end
   return tostring(amount)
 end
 
@@ -467,9 +467,10 @@ end
 Advisor.Hook = hook
 
 local events = CreateFrame("Frame")
-events:SetScript("OnEvent", function(_, event, arg1)
+events:SetScript("OnEvent", function(self, event, arg1)
   if event == "ADDON_LOADED" then
     if arg1 == "Blizzard_TrainerUI" then hook() end
+    if hooked then self:UnregisterEvent("ADDON_LOADED") end
   elseif event == "PLAYER_LOGIN" then
     hook()
   elseif event == "TRAINER_SHOW" then

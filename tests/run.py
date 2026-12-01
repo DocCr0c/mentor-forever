@@ -163,7 +163,7 @@ def test_hunter(lua):
     if not hunter.exists():
         check(False, "Jäger-Modul fehlt")
         return
-    lua.execute("Mentor = MOCK_NS")
+    lua.execute("MentorForever = MOCK_NS")
     load(lua, hunter, addon="MentorForever_Hunter", ns_name="MOCK_NS")
     count = lua.eval("function() return MOCK_NS.Guides and #MOCK_NS.Guides.builtin or 0 end")()
     check(count == 1, "Jäger-Guide hat sich angemeldet")
@@ -248,6 +248,9 @@ def smoke():
     lua = LuaRuntime(unpack_returned_tuples=True)
     lua.execute((ROOT / "tests" / "wow_mock.lua").read_text(encoding="utf-8"))
     lua.execute("NS = {}")
+    # Ab hier merkt sich der Test jeden neuen globalen Namen, den das Addon anlegt (siehe check_globals).
+    lua.execute("""GLOBAL_WRITES = {}
+      setmetatable(_G, { __newindex = function(t, k, v) rawset(GLOBAL_WRITES, k, true); rawset(t, k, v) end })""")
     toc = (ADDON / "MentorForever.toc").read_text(encoding="utf-8")
     files = [l.strip().replace("\\", "/") for l in toc.splitlines() if l.strip() and not l.startswith("#")]
     loader = lua.eval("""function(code, name, addon, ns)
@@ -515,7 +518,7 @@ def smoke():
       step('Ziel auf Karte', function() assert(NS.Waypoint.Set(1429, 0.5, 0.4, 'Test') == 'map' and MOCK.waypoint and MOCK.superTrack) end)
       step('Ziel ungültig', function() local r, why = NS.Waypoint.Set(1429, 1.5, 0.4, 'Test'); assert(not r and why == 'place'); r, why = NS.Waypoint.Set(9999, 0.5, 0.5, 'Test'); assert(not r and why == 'map') end)
       step('Ziel mit TomTom', function()
-        TomTom = { AddWaypoint = function(self, m, x, y, o) MOCK.tomtom = { m, x, y, o.title }; return 'uid' end, RemoveWaypoint = function() end }
+        rawset(_G, 'TomTom', { AddWaypoint = function(self, m, x, y, o) MOCK.tomtom = { m, x, y, o.title }; return 'uid' end, RemoveWaypoint = function() end })
         local r = NS.Waypoint.Set(1429, 0.3, 0.2, 'Lehrer'); TomTom = nil
         assert(r == 'tomtom' and MOCK.tomtom[1] == 1429 and MOCK.tomtom[4] == 'Lehrer')
       end)
@@ -680,10 +683,64 @@ def smoke():
     example = lua.eval("function() local t = NS.Prompt.Text('de') return t:sub((t:find('!MENTOR1!', t:find('BEISPIEL'), true))) end")()
     errs, printed = steps(example)
     check(errs == "", "Rauchtest ohne Fehler:\n" + errs)
+    check_globals([str(k) for k in lua.globals().GLOBAL_WRITES.keys()])
     print("  %d Dateien geladen, %d Chatmeldungen" % (loaded, printed))
     if os.environ.get("MENTOR_CHAT"):
         for m in lua.globals().MOCK.printed.values():
             print("    | " + str(m))
+
+
+# Globale Namen, die das Spiel verlangt: gespeicherte Variablen (TOC), Slash-Befehle, die Tabelle für die
+# Klassenmodule, das Daten-Modul, das Mixin der Kartenpins (XML) und benannte Fenster. Alle mit Präfix.
+GLOBALS_ALLOWED = {"MentorForever", "MentorForeverDB", "MentorForeverCharDB", "MentorForever_Data",
+                   "SLASH_MENTORFOREVER1", "SLASH_MENTORFOREVER2", "MentorForeverTamingPinMixin"}
+
+
+def check_globals(written):
+    """Keine unnötigen globalen Variablen: alles, was das Addon im Rauchtest global anlegt, steht in
+    GLOBALS_ALLOWED oder ist ein benanntes Fenster mit Präfix MentorForever."""
+    print("Globale Namen")
+    extra = sorted(n for n in written if n not in GLOBALS_ALLOWED and not re.match(r"^MentorForever[A-Z]\w*$", n))
+    check(not extra, "unnötige globale Variablen: " + ", ".join(extra))
+    print("  %d globale Namen angelegt, alle erlaubt" % len(written) if not extra else "")
+
+
+# Veraltete oder entfernte Spielfunktionen. Quelle: Kethos WoW-API-Erweiterung (Annotationen, Blizzard_Deprecated)
+# und die Spieldokumentation des Forever-Clients (Blizzard_APIDocumentationGenerated, Zweig „forever“).
+# Ersatz: C_SpellBook.IsSpellKnown / IsSpellInSpellBook, C_Spell.*, C_AddOns.*, Settings.*,
+# C_CurrencyInfo.GetCoinTextureString, Frame:SetResizeBounds.
+DEPRECATED = ["IsSpellKnown", "IsPlayerSpell", "IsSpellKnownOrOverridesKnown", "GetSpellInfo", "GetSpellTexture",
+              "GetSpellSubtext", "GetSpellCooldown", "GetSpellCharges", "GetSpellLink", "IsAddOnLoaded", "LoadAddOn",
+              "GetAddOnMetadata", "GetAddOnInfo", "GetNumAddOns", "EnableAddOn", "DisableAddOn",
+              "InterfaceOptions_AddCategory", "InterfaceOptionsFrame_OpenToCategory", "GetCoinTextureString",
+              "GetCoinText", "GetItemInfo", "GetItemIcon", "GetItemCount", "UnitAura", "UnitBuff", "UnitDebuff",
+              "SetMinResize", "SetMaxResize", "SendChatMessage", "message", "getn", "foreach", "foreachi"]
+
+
+def strip_lua(code):
+    """Entfernt Kommentare und Zeichenketten grob, damit nur Code geprüft wird."""
+    code = re.sub(r"--\[(=*)\[.*?\]\1\]", " ", code, flags=re.S)
+    code = re.sub(r"\[(=*)\[.*?\]\1\]", '""', code, flags=re.S)
+    code = re.sub(r'"(?:\\.|[^"\\\n])*"', '""', code)
+    code = re.sub(r"'(?:\\.|[^'\\\n])*'", "''", code)
+    return re.sub(r"--[^\n]*", " ", code)
+
+
+def test_deprecated():
+    """Kein veralteter Code: keine der Funktionen aus DEPRECATED, weder global noch als Methode (a:SetMinResize).
+    Erlaubt ist der Ersatz in einer C_-Tabelle (C_AddOns.LoadAddOn)."""
+    print("Veraltete Spielfunktionen")
+    pat = re.compile(r"(?<![\w.])(?:(:)\s*)?\b(" + "|".join(DEPRECATED) + r")\b")
+    hits = []
+    for p in sorted((ROOT / "addon").rglob("*.lua")):
+        code = strip_lua(p.read_text(encoding="utf-8"))
+        for m in pat.finditer(code):
+            before = code[max(0, m.start() - 1):m.start()]
+            if before == "." and not m.group(1):
+                continue
+            line = code.count("\n", 0, m.start()) + 1
+            hits.append("%s:%d %s" % (p.relative_to(ROOT), line, m.group(2)))
+    check(not hits, "veraltete Spielfunktionen: " + "; ".join(hits))
 
 
 def test_pkgmeta():
@@ -710,6 +767,7 @@ def main():
     test_tasks(lua)
     test_prompt(lua)
     test_pkgmeta()
+    test_deprecated()
     smoke()
     import test_trainer  # Lehrer-Ratgeber (UI/TrainerAdvisor.lua)
     test_trainer.main_part(check)

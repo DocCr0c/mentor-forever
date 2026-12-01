@@ -12,9 +12,8 @@ Data.ADDON = "MentorForever_Data"
 function Data.Load()
   if type(MentorForever_Data) == "table" and MentorForever_Data.Trainers then return MentorForever_Data end
   if Game.InCombat() then return nil, "combat" end
-  local load = (C_AddOns and C_AddOns.LoadAddOn) or LoadAddOn
-  if not load then return nil, "missing" end
-  local ok, loaded, reason = pcall(load, Data.ADDON)
+  if not (C_AddOns and C_AddOns.LoadAddOn) then return nil, "missing" end
+  local ok, loaded, reason = pcall(C_AddOns.LoadAddOn, Data.ADDON)
   if not ok or (loaded == false or loaded == nil) and type(MentorForever_Data) ~= "table" then
     return nil, (reason == "DISABLED" and "disabled") or "missing"
   end

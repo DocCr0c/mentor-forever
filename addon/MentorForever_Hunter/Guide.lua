@@ -2,7 +2,7 @@
 -- Diese Datei ist die Quelle des Guides. Änderungen direkt hier; danach `python3 tests/run.py`.
 -- Zauber-IDs: talentsforever.com (CC BY 4.0). Begleiter-Fähigkeiten: Ränge und Stufen aus MentorForever_Data/PetAbilities.lua
 -- (talentsforever.com und Petopia Forever, siehe tools/data/build_pet_abilities.py).
-Mentor.RegisterGuide({
+MentorForever.RegisterGuide({
   format = "mentor-guide",
   version = 1,
   id = "hunter-bm-doccr0c",
