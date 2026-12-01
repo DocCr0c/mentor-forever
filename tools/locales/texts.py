@@ -787,6 +787,11 @@ T("MAP_PIN_TRAINER",
   de="Lehrer: %s", en="Trainer: %s", fr="Maître : %s", es="Instructor: %s",
   pt="Instrutor: %s", ru="Учитель: %s", uses=["TUTORIAL_TITLE14"])
 
+T("MAP_FILTER_TAMING",
+  de="Zähm-Orte", en="Taming spots", fr="Lieux de domptage", es="Lugares para domesticar",
+  pt="Locais para domar", ru="Места приручения",
+  uses=["TAMEABLE"], note="Eintrag im Filtermenü der Weltkarte (Lupe oben rechts), unter der Überschrift Mentor Forever.")
+
 T("MAP_PIN_CLICK",
   de="Klicken setzt das Ziel", en="Click to set as waypoint",
   fr="Cliquez pour en faire votre destination", es="Haz clic para marcarlo como destino",

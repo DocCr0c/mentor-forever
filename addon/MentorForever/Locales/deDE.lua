@@ -154,6 +154,7 @@ L.MAP_PIN_LEVEL = "Stufe %s"  -- Begriffe: UNIT_LEVEL_TEMPLATE
 L.MAP_PIN_TOO_HIGH = "Zähmbar ab Stufe %d"  -- Begriffe: NOT_TAMEABLE, UNIT_LEVEL_TEMPLATE
 L.MAP_PIN_WAYPOINT_FAILED = "Das Ziel ließ sich nicht setzen."  -- Begriffe: MAP_PIN
 L.MAP_PIN_TRAINER = "Lehrer: %s"  -- Begriffe: TUTORIAL_TITLE14
+L.MAP_FILTER_TAMING = "Zähm-Orte"  -- Begriffe: TAMEABLE
 L.MAP_PIN_CLICK = "Klicken setzt das Ziel"
 L.MAP_PIN_FAILED = "Auf dieser Karte lässt sich keine Kartenmarkierung setzen."  -- Begriffe: MAP_PIN
 

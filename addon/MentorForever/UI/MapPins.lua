@@ -12,7 +12,9 @@ local MapPins = {}
 ns.MapPins = MapPins
 
 MapPins.TEMPLATE = "MentorForeverTamingPinTemplate"
-local PIN_SIZE = 22
+local PIN_SIZE = 30
+-- Warmer Ton, hebt sich von der beigen Karte ab; zu hohe Tiere bleiben grau.
+local PIN_COLOR = { 1, 0.72, 0.2 }
 
 local index        -- [UiMapID] = { { entry, x, y }, … }
 local provider     -- Datenanbieter, sobald die Weltkarte da ist
@@ -236,10 +238,27 @@ function MapPins.NoteText(e)
   return text
 end
 
+-- Den Namen in der Spielsprache kennt der Client erst, wenn er das Wesen einmal geladen hat. Fehlt er, fragt
+-- Mentor kurz danach noch einmal nach und baut den Tooltip neu auf (höchstens dreimal).
+local function retryName(owner, e, tries)
+  if tries > 3 or not C_Timer then return end
+  C_Timer.After(0.4, function()
+    if not (GameTooltip:IsOwned(owner) and owner.spot and owner.spot.entry == e) then return end
+    if ns.Data.NpcName(e.npc) then MapPins.ShowTooltip(owner, e) else retryName(owner, e, tries + 1) end
+  end)
+end
+
 function MapPins.ShowTooltip(owner, e)
   local tip = GameTooltip
   tip:SetOwner(owner, "ANCHOR_RIGHT")
-  tip:SetText(MapPins.CreatureName(e), 1, 0.82, 0)
+  local localName = ns.Data.NpcName(e.npc)
+  if localName then
+    tip:SetText(localName, 1, 0.82, 0)
+  else
+    -- Ersatzname aus den Daten (Englisch), grau, bis das Spiel den eigenen Namen liefert
+    tip:SetText(MapPins.CreatureName(e), 0.75, 0.75, 0.75)
+    retryName(owner, e, 1)
+  end
   local family, icon = MapPins.FamilyName(e.family)
   if family then
     local label = L.MAP_PIN_TAMEABLE:format(family)
@@ -279,6 +298,12 @@ local Pin = MentorForeverTamingPinMixin
 
 function Pin:OnLoad()
   self:SetSize(PIN_SIZE, PIN_SIZE)
+  -- Dunkler Schatten unter der Markierung, damit sie auf heller Karte gut zu sehen ist.
+  self.Shadow = self:CreateTexture(nil, "BACKGROUND")
+  self.Shadow:SetSize(PIN_SIZE + 6, PIN_SIZE + 6)
+  self.Shadow:SetPoint("BOTTOM", self, "CENTER", 1, -3)
+  self.Shadow:SetVertexColor(0, 0, 0)
+  self.Shadow:SetAlpha(0.75)
   self.Texture = self:CreateTexture(nil, "ARTWORK")
   self.Texture:SetSize(PIN_SIZE, PIN_SIZE)
   self.Texture:ClearAllPoints()
@@ -298,9 +323,11 @@ function Pin:OnAcquired(spot, mapID)
   local path = ns.Media("icon", "pin-zaehm-ort")
   self.Texture:SetTexture(path)
   self.Highlight:SetTexture(path)
+  self.Shadow:SetTexture(path)
   local tooHigh = MapPins.TooHigh(spot.entry)
   self.Texture:SetDesaturated(tooHigh)
-  self.Texture:SetAlpha(tooHigh and 0.65 or 1)
+  if tooHigh then self.Texture:SetVertexColor(1, 1, 1) else self.Texture:SetVertexColor(PIN_COLOR[1], PIN_COLOR[2], PIN_COLOR[3]) end
+  self.Texture:SetAlpha(tooHigh and 0.7 or 1)
   self:SetPosition(spot.x, spot.y)
 end
 
@@ -361,6 +388,23 @@ function MapPins.Refresh()
   if provider and WorldMapFrame and WorldMapFrame:IsShown() then provider:RefreshAllData() end
 end
 
+-- Schalter im Filtermenü der Weltkarte (Lupe oben rechts). Gleiche Einstellung wie in den Optionen.
+local menuAdded
+function MapPins.AddMapFilter()
+  if menuAdded or not (Menu and Menu.ModifyMenu) then return menuAdded == true end
+  menuAdded = true
+  Menu.ModifyMenu("MENU_WORLD_MAP_TRACKING", function(_, root)
+    if Game.Class() ~= "HUNTER" or not root then return end
+    root:CreateDivider()
+    root:CreateTitle(L.ADDON_NAME)
+    root:CreateCheckbox(L.MAP_FILTER_TAMING, function() return MapPins.Enabled() end, function()
+      MapPins.SetEnabled(not MapPins.Enabled())
+      if ns.Settings then ns.Settings.Refresh() end
+    end)
+  end)
+  return true
+end
+
 -- Für /mentor debug und Tests
 function MapPins.Count()
   if not index then return 0 end
@@ -373,7 +417,7 @@ end
 local events = CreateFrame("Frame")
 events:SetScript("OnEvent", function(self, event, arg1)
   if event == "PLAYER_LOGIN" or (event == "ADDON_LOADED" and arg1 == "Blizzard_WorldMap") then
-    if Game.Class() == "HUNTER" then MapPins.Attach() end
+    if Game.Class() == "HUNTER" then MapPins.Attach(); MapPins.AddMapFilter() end
     -- Steht die Karte (oder ist der Spieler kein Jäger), braucht es ADDON_LOADED nicht mehr.
     if provider or Game.Class() ~= "HUNTER" then self:UnregisterEvent("ADDON_LOADED") end
   elseif event == "PLAYER_REGEN_ENABLED" then

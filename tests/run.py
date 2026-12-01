@@ -573,6 +573,12 @@ def smoke():
         assert(tip:find('Nightscreech', 1, true) and tip:find('Raubvogel', 1, true) and tip:find('Stufe 10', 1, true), 'Tooltip unvollständig: ' .. tip)
         assert(tip:find('Zauber1265054 (Rang 1)', 1, true), 'Fähigkeit mit Rang fehlt: ' .. tip)
         assert(tip:find('ab Stufe 10', 1, true), 'Hinweis „zu hoch“ fehlt: ' .. tip)
+        -- Name in Spielsprache: erst unbekannt (englischer Ersatz), kurz darauf vom Client geliefert
+        MOCK.npcNames[276101] = 'Nachtkreischer'
+        MOCK.runTimers()
+        tip = table.concat(MOCK.tooltip, '\n')
+        assert(tip:find('Nachtkreischer', 1, true), 'Tooltip nicht mit Namen in Spielsprache neu aufgebaut: ' .. tip)
+        MOCK.npcNames[276101] = nil
         low:OnMouseEnter()
         tip = table.concat(MOCK.tooltip, '\n')
         assert(tip:find('Stufe 5–6', 1, true) and not tip:find('ab Stufe', 1, true), 'Tooltip Nightsaber: ' .. tip)
@@ -580,6 +586,20 @@ def smoke():
         low:OnClick('LeftButton')
         assert(MOCK.waypoint and MOCK.waypoint.uiMapID == 1438 and MOCK.waypoint.position.x == low.spot.x, 'Ziel nicht gesetzt')
         assert(MOCK.printed[#MOCK.printed]:find('Nightsaber', 1, true), 'keine Bestätigung im Chat')
+        -- Schalter im Filtermenü der Weltkarte
+        local menu = MOCK.menus and MOCK.menus.MENU_WORLD_MAP_TRACKING
+        assert(menu, 'kein Eintrag im Filtermenü der Weltkarte')
+        local root = { items = {} }
+        function root:CreateDivider() end
+        function root:CreateTitle(t) self.title = t end
+        function root:CreateCheckbox(text, isChecked, toggle) self.items[#self.items + 1] = { text = text, isChecked = isChecked, toggle = toggle } end
+        menu(nil, root)
+        local cb = root.items[1]
+        assert(cb and cb.text == 'Zähm-Orte' and cb.isChecked() == true, 'Schalter im Filtermenü fehlt')
+        cb.toggle()
+        assert(#MOCK.pins[T] == 0 and cb.isChecked() == false, 'Schalter im Filtermenü blendet nicht aus')
+        cb.toggle()
+        assert(#MOCK.pins[T] == #pins, 'Schalter im Filtermenü blendet nicht ein')
         NS.MapPins.SetEnabled(false)
         assert(#MOCK.pins[T] == 0 and MentorForeverDB.mapTaming == false, 'Abschalten wirkt nicht')
         NS.Settings.Refresh()

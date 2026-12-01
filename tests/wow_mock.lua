@@ -206,3 +206,18 @@ function WorldMapFrame:RefreshAll() for _, p in ipairs(self.dataProviders) do p:
 MOCK.tooltip = {}
 GameTooltip.SetText = function(self, t) MOCK.tooltip = { t } end
 GameTooltip.AddLine = function(self, t) table.insert(MOCK.tooltip, t) end
+GameTooltip.SetOwner = function(self, o) self._owner = o end
+GameTooltip.IsOwned = function(self, o) return self._owner == o end
+-- Namen von Wesen in Spielsprache: MOCK.npcNames[npc]; fehlt einer, kennt der Client ihn noch nicht.
+MOCK.npcNames = {}
+C_TooltipInfo = C_TooltipInfo or {}
+C_TooltipInfo.GetHyperlink = function(link)
+  local npc = tonumber(link:match("Creature%-0%-0%-0%-0%-(%d+)"))
+  local name = npc and MOCK.npcNames[npc]
+  if name then return { lines = { { leftText = name } } } end
+  return { lines = {} }
+end
+
+-- Menüs (Blizzard_Menu): Menu.ModifyMenu merkt sich die Erweiterung je Menü-Tag
+MOCK.menus = {}
+Menu = { ModifyMenu = function(tag, f) MOCK.menus[tag] = f end }

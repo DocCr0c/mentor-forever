@@ -154,6 +154,7 @@ L.MAP_PIN_LEVEL = "Уровень %s"  -- Begriffe: UNIT_LEVEL_TEMPLATE
 L.MAP_PIN_TOO_HIGH = "Можно приручить с %d-го уровня"  -- Begriffe: NOT_TAMEABLE, UNIT_LEVEL_TEMPLATE
 L.MAP_PIN_WAYPOINT_FAILED = "Не удалось отметить цель."  -- Begriffe: MAP_PIN
 L.MAP_PIN_TRAINER = "Учитель: %s"  -- Begriffe: TUTORIAL_TITLE14
+L.MAP_FILTER_TAMING = "Места приручения"  -- Begriffe: TAMEABLE
 L.MAP_PIN_CLICK = "Щелкните, чтобы отметить как цель"
 L.MAP_PIN_FAILED = "На этой карте нельзя поставить точку."  -- Begriffe: MAP_PIN
 

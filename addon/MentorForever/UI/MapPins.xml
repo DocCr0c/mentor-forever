@@ -2,6 +2,6 @@
 	<!-- Mentor Forever: Vorlage für die Zähm-Ort-Markierungen auf der Weltkarte (UI/MapPins.lua).
 	     WorldMapFrame:AcquirePin braucht eine benannte Vorlage; Aussehen und Verhalten setzt die Mixin-Tabelle. -->
 	<Frame name="MentorForeverTamingPinTemplate" mixin="MentorForeverTamingPinMixin" enableMouse="true" virtual="true">
-		<Size x="22" y="22"/>
+		<Size x="30" y="30"/>
 	</Frame>
 </Ui>

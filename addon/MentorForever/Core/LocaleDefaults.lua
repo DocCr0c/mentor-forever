@@ -49,6 +49,7 @@ ns.LDefaults = {
   PET_NOT_FAMILIES = "Alle außer: %s",
   PET_CHECK = "Stufe zu prüfen: die Quellen weichen ab",
   TASK_MACRO = "Makro anlegen: %s",
+  MAP_FILTER_TAMING = "Zähm-Orte",
   TASK_MACRO_PLACE = "Makro auf die Leiste legen: %s",
   MACRO_PICKUP = "Auf Leiste ziehen",
   MACRO_PICKUP_HINT = "Klicken: Das Makro hängt am Mauszeiger. Leg es auf einen freien Platz deiner Aktionsleiste.",

@@ -154,6 +154,7 @@ L.MAP_PIN_LEVEL = "Level %s"  -- Begriffe: UNIT_LEVEL_TEMPLATE
 L.MAP_PIN_TOO_HIGH = "Can be tamed from level %d"  -- Begriffe: NOT_TAMEABLE, UNIT_LEVEL_TEMPLATE
 L.MAP_PIN_WAYPOINT_FAILED = "The waypoint could not be set."  -- Begriffe: MAP_PIN
 L.MAP_PIN_TRAINER = "Trainer: %s"  -- Begriffe: TUTORIAL_TITLE14
+L.MAP_FILTER_TAMING = "Taming spots"  -- Begriffe: TAMEABLE
 L.MAP_PIN_CLICK = "Click to set as waypoint"
 L.MAP_PIN_FAILED = "A map pin cannot be placed on this map."  -- Begriffe: MAP_PIN
 

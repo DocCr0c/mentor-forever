@@ -154,6 +154,7 @@ L.MAP_PIN_LEVEL = "Nivel %s"  -- Begriffe: UNIT_LEVEL_TEMPLATE
 L.MAP_PIN_TOO_HIGH = "Domesticable a partir del nivel %d"  -- Begriffe: NOT_TAMEABLE, UNIT_LEVEL_TEMPLATE
 L.MAP_PIN_WAYPOINT_FAILED = "No se pudo marcar el destino."  -- Begriffe: MAP_PIN
 L.MAP_PIN_TRAINER = "Instructor: %s"  -- Begriffe: TUTORIAL_TITLE14
+L.MAP_FILTER_TAMING = "Lugares para domesticar"  -- Begriffe: TAMEABLE
 L.MAP_PIN_CLICK = "Haz clic para marcarlo como destino"
 L.MAP_PIN_FAILED = "No se puede colocar un marcador de mapa en este mapa."  -- Begriffe: MAP_PIN
 
