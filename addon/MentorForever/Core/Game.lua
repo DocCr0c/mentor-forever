@@ -272,6 +272,31 @@ function Game.MacroExists(m)
   return true
 end
 
+-- Liegt das Makro auf einer Aktionsleiste? true/false, nil ohne Auskunft (Spiel bietet die Abfrage nicht).
+-- Aktionsplätze 1 bis 180 umfassen alle Leisten. Ergebnis wird bis zur nächsten Änderung gemerkt.
+Game.ACTION_SLOTS = 180
+local onBarCache
+function Game.InvalidateActionBars() onBarCache = nil end
+function Game.MacroOnBar(m)
+  if not (GetActionInfo and GetMacroIndexByName) then return nil end
+  local idx = Game.FindMacro(m)
+  if not idx then return false end
+  if not onBarCache then
+    onBarCache = { index = {}, name = {} }
+    for slot = 1, Game.ACTION_SLOTS do
+      local kind, id = GetActionInfo(slot)
+      if kind == "macro" then
+        if type(id) == "number" then onBarCache.index[id] = true end
+        local text = GetActionText and GetActionText(slot)
+        if type(text) == "string" and text ~= "" then onBarCache.name[text] = true end
+      end
+    end
+  end
+  if onBarCache.index[idx] then return true end
+  local name = GetMacroInfo and GetMacroInfo(idx)
+  return name ~= nil and onBarCache.name[name] == true
+end
+
 -- Legt das Makro an oder aktualisiert es. Ein Makro, das ein anderes ersetzt, übernimmt dessen Platz.
 -- Gibt (index) oder (nil, grund) zurück: combat, loading, toolong, full, api.
 function Game.EnsureMacro(m, guide)
@@ -347,5 +372,6 @@ function Game.State()
     petKnown = Game.PetAbilityKnown,
     talentRank = Game.TalentRank,
     macroExists = Game.MacroExists,
+    macroOnBar = Game.MacroOnBar,
   }
 end

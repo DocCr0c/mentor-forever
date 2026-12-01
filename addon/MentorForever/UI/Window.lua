@@ -152,11 +152,18 @@ local function taskEntry(t, g, frameSlug)
   elseif t.kind == "macro" then
     local m = t.macro
     e.icon = (type(m.icon) == "number" and m.icon) or firstSpellIcon(m.body) or ns.Media("icon", "makro")
-    e.title = L.TASK_MACRO:format(Game.MacroName(m))
     e.detail = Util.Text(m.note)
-    e.action = { L.MACRO_CREATE, macroAction(m, g) }
     e.drag = macroDrag(m, g)
-    e.tooltip = { Game.MacroName(m), L.MACRO_DRAG_HINT }
+    if Game.MacroExists(m) then
+      -- Angelegt, aber noch auf keiner Aktionsleiste: Aufgabe bleibt, Knopf hängt das Makro an den Mauszeiger.
+      e.title = L.TASK_MACRO_PLACE:format(Game.MacroName(m))
+      e.action = { L.MACRO_PICKUP, e.drag }
+      e.tooltip = { Game.MacroName(m), L.MACRO_PICKUP_HINT }
+    else
+      e.title = L.TASK_MACRO:format(Game.MacroName(m))
+      e.action = { L.MACRO_CREATE, macroAction(m, g) }
+      e.tooltip = { Game.MacroName(m), L.MACRO_DRAG_HINT }
+    end
   end
   if t.status == "unknown" then
     local hint = t.kind == "pet" and L.WINDOW_PET_UNKNOWN_HINT or L.WINDOW_UNKNOWN_HINT
@@ -264,9 +271,16 @@ function build.macros(g, out)
       for _, o in ipairs(g.macros) do if o.key == m.replaces then detail = detail .. " · " .. L.MACRO_REPLACES:format(Game.MacroName(o)) end end
     end
     if m.note then detail = detail .. "\n" .. Util.Text(m.note) end
-    out[#out + 1] = { icon = firstSpellIcon(m.body) or ns.Media("icon", "makro"), frame = exists and "gelernt" or "empfohlen",
-      title = Game.MacroName(m), detail = detail, action = { exists and L.MACRO_UPDATE or L.MACRO_CREATE, macroAction(m, g) },
-      drag = macroDrag(m, g), tooltip = { Game.MacroName(m), L.MACRO_DRAG_HINT } }
+    -- Angelegt und auf der Leiste: erledigt (Knopf aktualisiert). Angelegt, nicht auf der Leiste: Knopf „Auf Leiste ziehen“.
+    local placed = exists and Game.MacroOnBar(m) ~= false
+    local action
+    if exists and not placed then action = { L.MACRO_PICKUP, macroDrag(m, g) }
+    else action = { exists and L.MACRO_UPDATE or L.MACRO_CREATE, macroAction(m, g) } end
+    if exists and not placed then detail = detail .. "\n|cffff9020" .. L.MACRO_NOT_ON_BAR .. "|r" end
+    out[#out + 1] = { icon = (type(m.icon) == "number" and m.icon) or firstSpellIcon(m.body) or ns.Media("icon", "makro"),
+      frame = placed and "gelernt" or (exists and "nachholen" or "empfohlen"),
+      title = Game.MacroName(m), detail = detail, action = action,
+      drag = macroDrag(m, g), tooltip = { Game.MacroName(m), (exists and not placed) and L.MACRO_PICKUP_HINT or L.MACRO_DRAG_HINT } }
   end
   build.tools(out)
 end

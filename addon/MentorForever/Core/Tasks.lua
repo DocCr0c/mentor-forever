@@ -65,7 +65,9 @@ end
 
 -- Zustand einer Aufgabe: "done", "open" oder "unknown" (Spiel gibt keine Auskunft).
 -- state: { level, spellKnown(id) -> true/false/nil, petKnown(id) -> true/nil, talentRank(talent) -> Zahl/nil,
---          macroExists(macro) -> true/false/nil }
+--          macroExists(macro) -> true/false/nil, macroOnBar(macro) -> true/false/nil }
+-- Ein Makro ist erst erledigt, wenn es angelegt ist und auf einer Aktionsleiste liegt. Angelegt, aber nicht auf der
+-- Leiste, bleibt es offen (Fenster bietet dann „Auf Leiste ziehen“ an). Ohne Auskunft über die Leisten zählt „angelegt“.
 function Tasks.Status(t, state)
   if t.kind == "talent" then
     local r = state.talentRank and state.talentRank(t.talent)
@@ -85,7 +87,10 @@ function Tasks.Status(t, state)
   elseif t.kind == "macro" then
     local e = state.macroExists and state.macroExists(t.macro)
     if e == nil then return "unknown" end
-    return e and "done" or "open"
+    if not e then return "open" end
+    local bar = state.macroOnBar and state.macroOnBar(t.macro)
+    if bar == false then return "open" end
+    return "done"
   end
   return "unknown"
 end

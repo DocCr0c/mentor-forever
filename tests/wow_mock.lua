@@ -156,6 +156,10 @@ function GetNumMacros() return 0, #MOCK.macros end
 function CreateMacro(name, icon, body, perChar) table.insert(MOCK.macros, { name = name, icon = icon, body = body }); return #MOCK.macros end
 function EditMacro(i, name, icon, body) MOCK.macros[i] = { name = name, icon = icon, body = body }; return i end
 function PickupMacro(i) MOCK.picked = i end
+-- Aktionsleisten: MOCK.actions[slot] = Makro-Index
+MOCK.actions = {}
+function GetActionInfo(slot) local i = MOCK.actions[slot]; if i then return "macro", i end end
+function GetActionText(slot) local i = MOCK.actions[slot]; local m = i and MOCK.macros[i]; return m and m.name end
 Settings = { RegisterCanvasLayoutCategory = function(panel, name) return { GetID = function() return 1 end, panel = panel } end,
   RegisterAddOnCategory = function() end, OpenToCategory = function() MOCK.settingsOpened = true end }
 

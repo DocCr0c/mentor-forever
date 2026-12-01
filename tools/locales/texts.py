@@ -1145,6 +1145,36 @@ T("TASK_MACRO",
   es="Crear macro: %s", pt="Criar macro: %s", ru="Создать макрос: %s",
   uses=["MACRO"])
 
+T("TASK_MACRO_PLACE",
+  de="Makro auf die Leiste legen: %s", en="Place macro on your bar: %s",
+  fr="Placer la macro sur la barre : %s", es="Colocar la macro en la barra: %s",
+  pt="Colocar a macro na barra: %s", ru="Поместить макрос на панель: %s",
+  uses=["MACRO", "ACTIONBARS_LABEL"])
+
+T("MACRO_PICKUP",
+  de="Auf Leiste ziehen", en="Drag to bar", fr="Glisser sur la barre", es="Arrastrar a la barra",
+  pt="Arrastar para a barra", ru="На панель",
+  uses=["ACTIONBARS_LABEL"])
+
+T("MACRO_PICKUP_HINT",
+  de="Klicken: Das Makro hängt am Mauszeiger. Leg es auf einen freien Platz deiner Aktionsleiste.",
+  en="Click: the macro sticks to your cursor. Drop it on a free slot of your action bar.",
+  fr="Cliquez : la macro suit votre curseur. Déposez-la sur un emplacement libre de votre barre d’actions.",
+  es="Haz clic: la macro se queda en el cursor. Suéltala en un hueco libre de tu barra de acción.",
+  esMX="Haz clic: la macro se queda en el cursor. Suéltala en un espacio libre de tu barra de acción.",
+  pt="Clique: a macro fica presa ao cursor. Solte-a em um espaço livre da sua barra de ação.",
+  ru="Щелкните: макрос прикрепится к курсору. Поместите его в свободную ячейку панели команд.",
+  uses=["MACRO", "ACTIONBARS_LABEL"])
+
+T("MACRO_NOT_ON_BAR",
+  de="Angelegt, aber noch auf keiner Aktionsleiste.",
+  en="Created, but not on any action bar yet.",
+  fr="Créée, mais pas encore sur une barre d’actions.",
+  es="Creada, pero aún no está en ninguna barra de acción.",
+  pt="Criada, mas ainda não está em nenhuma barra de ação.",
+  ru="Создан, но еще не размещен на панели команд.",
+  uses=["MACRO", "ACTIONBARS_LABEL"])
+
 T("STATUS_LEARN", gs="LEARN", note="Offizielles Verb: im deutschen Client „Erlernen“.")
 
 T("STATUS_INFO",

@@ -177,6 +177,9 @@ events:SetScript("OnEvent", function(self, event, arg1)
     end)
   elseif event == "TRAINER_SHOW" then
     pcall(rememberTrainer)
+  elseif event == "ACTIONBAR_SLOT_CHANGED" or event == "UPDATE_MACROS" then
+    Game.InvalidateActionBars()
+    refreshSoon()
   elseif event == "SPELL_DATA_LOAD_RESULT" then
     if Game.SpellDataArrived(arg1) then refreshSoon() end
   else
@@ -194,5 +197,6 @@ on("TRAIT_CONFIG_UPDATED")
 on("TRAIT_NODE_CHANGED")
 on("PLAYER_TALENT_UPDATE")
 on("UPDATE_MACROS")
+on("ACTIONBAR_SLOT_CHANGED")
 on("SPELL_DATA_LOAD_RESULT")
 on("TRAINER_SHOW")

@@ -219,6 +219,14 @@ def test_tasks(lua):
     check(kind == "pet" and items == 4, "Stufe 10: 4 Begleiter-Fähigkeiten zum Erlernen (%s, %s)" % (kind, items))
     check(s1 == "unknown" and s2 == "done", "Begleiter-Aufgabe: ohne Auskunft offen, gemerkt erledigt (%s, %s)" % (s1, s2))
     check(book == 8, "Stufenbuch zeigt alle 8 Begleiter-Einträge auf Stufe 10 (%s)" % book)
+    mac = lua.eval("""function()
+      local g = MOCK_NS.Guides.builtin[1]
+      local t = { kind = 'macro', macro = g.macros[1] }
+      local function st(exists, bar) return MOCK_NS.Tasks.Status(t, { macroExists = function() return exists end, macroOnBar = function() return bar end }) end
+      return st(false, false), st(true, false), st(true, true), st(true, nil)
+    end""")
+    r = mac()
+    check(tuple(r) == ("open", "open", "done", "done"), "Makro erst erledigt, wenn es auf der Leiste liegt: %s" % (tuple(r),))
     n, open30 = f(30)
     check("m:M06" not in open30.split() and "m:M08" in open30.split(), "M06 entfällt, sobald M08 fällig ist")
 
@@ -295,6 +303,20 @@ def smoke():
           assert(type(NS.Game.MacroIcon(m)) == 'number', 'Makro ' .. m.key .. ': Symbol ist keine Datei-ID')
         end
         assert(type(NS.Game.MacroIcon({ icon = 'Ability_Hunter_BeastCall' })) == 'number', 'Symbolname ergibt keinen Pfad')
+      end)
+      step('Makro auf der Leiste', function()
+        local m = NS.activeGuide.macros[1]
+        NS.Game.InvalidateActionBars()
+        assert(NS.Game.MacroOnBar(m) == false, 'nicht angelegtes Makro gilt nicht als platziert')
+        local idx = NS.Game.EnsureMacro(m, NS.activeGuide)
+        NS.Game.InvalidateActionBars()
+        assert(idx and NS.Game.MacroOnBar(m) == false, 'angelegt, aber nicht auf der Leiste')
+        MOCK.actions[61] = idx
+        NS.Game.InvalidateActionBars()
+        assert(NS.Game.MacroOnBar(m) == true, 'auf der Leiste nicht erkannt')
+        MOCK.actions[61] = nil
+        table.remove(MOCK.macros, idx)
+        NS.Game.InvalidateActionBars()
       end)
       step('Volk', function() assert(NS.Game.Race() == 'DWARF', 'Volk nicht erkannt'); MOCK.race = 'Scourge'; local r = NS.Game.Race(); MOCK.race = nil; assert(r == 'UNDEAD', 'Untote nicht als UNDEAD'); MOCK.race = 'Skyborne'; r = NS.Game.Race(); MOCK.race = nil; assert(r == 'SKYBORNE' and NS.Format.RACES[r], 'Skyborne nicht erkannt') end)
       step('Fenster', function() SlashCmdList.MENTORFOREVER(''); MOCK.runTimers(); assert(NS.Window.IsShown(), 'Fenster nicht offen') end)
