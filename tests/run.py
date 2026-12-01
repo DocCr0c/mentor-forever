@@ -189,7 +189,7 @@ def talent_rows():
 
 
 def test_talent_positions(lua):
-    """Jäger-Guide gegen den Talentbaum aus dem Spiel (/mentor talente von Sean, Forever 1.60.1, 2026-12-01):
+    """Jäger-Guide gegen den Talentbaum aus dem Spiel (/mentor talente aus dem Spieltest, Forever 1.60.1, 2026-12-01):
     Zauber-ID, Maximalrang, Baum, Reihe und Spalte jedes Guide-Talents stimmen mit dem Knoten überein."""
     print("Talente gegen den Baum aus dem Spiel")
     rows = [r for r in talent_rows() if r["x"] < 20000 and r["y"] < 20000]

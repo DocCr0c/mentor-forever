@@ -1276,7 +1276,7 @@ MentorForever.RegisterGuide({
       level = 1,
       name = { de = "Autoschuss", en = "Auto Shot" },
       body = "#showtooltip\n/targetenemy [noexists][dead][help]\n/cast !{spell:75}",
-      note = { de = "Autoschuss. Nimmt den nächsten Gegner ins Ziel, falls keiner gewählt ist, und startet den Autoschuss, ohne ihn bei erneutem Drücken versehentlich abzuschalten. (Makro für Forever noch nicht im Spiel bestätigt.)" }
+      note = { de = "Autoschuss. Nimmt den nächsten Gegner ins Ziel, falls keiner gewählt ist, und startet den Autoschuss, ohne ihn bei erneutem Drücken versehentlich abzuschalten." }
     },
     {
       key = "M02",
@@ -1297,7 +1297,7 @@ MentorForever.RegisterGuide({
       level = 10,
       name = { de = "Tier", en = "Pet" },
       body = "/petattack [nomod]\n/petfollow [mod:shift]",
-      note = { de = "Tier angreifen / zurückrufen. Ein Knopf für das Tier: normal drücken schickt es auf das Ziel, mit gedrückter Umschalttaste kommt es zurück. (Makro für Forever noch nicht im Spiel bestätigt.)" },
+      note = { de = "Tier angreifen / zurückrufen. Ein Knopf für das Tier: normal drücken schickt es auf das Ziel, mit gedrückter Umschalttaste kommt es zurück." },
       icon = 132161 -- Symbol von „Tier rufen“ (FileDataID aus tools/guides/gamedata.json)
     },
     {
@@ -1305,28 +1305,32 @@ MentorForever.RegisterGuide({
       level = 20,
       name = { de = "Schuss", en = "Shot" },
       body = "#showtooltip\n/cast [mod:shift] {spell:2643}; {spell:19434}",
-      note = { de = "Schuss (Gezielter Schuss / Mehrfachschuss). Normal Gezielter Schuss gegen ein Ziel, mit Umschalttaste Mehrfachschuss gegen Gruppen. Passt, weil beide dieselbe Abklingzeit teilen. (Makro für Forever noch nicht im Spiel bestätigt.)" }
+      -- Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+      note = { de = "Schuss (Gezielter Schuss / Mehrfachschuss). Normal Gezielter Schuss gegen ein Ziel, mit Umschalttaste Mehrfachschuss gegen Gruppen. Passt, weil beide dieselbe Abklingzeit teilen." }
     },
     {
       key = "M06",
       level = 20,
       name = { de = "Fallen", en = "Traps" },
       body = "#showtooltip\n/cast [mod:shift] {spell:13795}; {spell:1499}",
-      note = { de = "Fallen. Normal Eiskältefalle zum Festsetzen, mit Umschalttaste Feuerbrandfalle für Schaden. Fallen gehen auch im Kampf. (Makro für Forever noch nicht im Spiel bestätigt.)" }
+      -- Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+      note = { de = "Fallen. Normal Eiskältefalle zum Festsetzen, mit Umschalttaste Feuerbrandfalle für Schaden. Fallen gehen auch im Kampf." }
     },
     {
       key = "M07",
       level = 20,
       name = { de = "Aspekte", en = "Aspects" },
       body = "#showtooltip\n/cast [combat] !{spell:13165}; !{spell:5118}",
-      note = { de = "Aspekte (Reisen / Kampf). Außerhalb des Kampfes Gepard zum schnellen Laufen, im Kampf Falke für Schaden. Wer mit aktivem Gepard getroffen wird, ist kurz benommen: beim Kampfbeginn einmal drücken. (Makro für Forever noch nicht im Spiel bestätigt.)" }
+      -- Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+      note = { de = "Aspekte (Reisen / Kampf). Außerhalb des Kampfes Gepard zum schnellen Laufen, im Kampf Falke für Schaden. Wer mit aktivem Gepard getroffen wird, ist kurz benommen: beim Kampfbeginn einmal drücken." }
     },
     {
       key = "M08",
       level = 28,
       name = { de = "Fallen", en = "Traps" },
       body = "#showtooltip\n/cast [mod:ctrl] {spell:13809}; [mod:shift] {spell:13795}; {spell:1499}",
-      note = { de = "Fallen-Makro erweitern. Ersetzt M06: das bestehende Fallen-Makro einfach durch diesen Text ersetzen. Zusätzlich mit Strg-Taste die Frostfalle zum Verlangsamen von Gruppen. Optional ab Stufe 34: Sprengfalle statt Feuerbrandfalle auf die Umschalttaste. (Makro für Forever noch nicht im Spiel bestätigt.)" },
+      -- Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+      note = { de = "Fallen-Makro erweitern. Ersetzt M06: das bestehende Fallen-Makro einfach durch diesen Text ersetzen. Zusätzlich mit Strg-Taste die Frostfalle zum Verlangsamen von Gruppen. Optional ab Stufe 34: Sprengfalle statt Feuerbrandfalle auf die Umschalttaste." },
       replaces = "M06"
     },
     {
@@ -1334,7 +1338,8 @@ MentorForever.RegisterGuide({
       level = 30,
       name = { de = "Totstellen", en = "Feign" },
       body = "#showtooltip {spell:5384}\n/petfollow [mod:ctrl]\n/cast {spell:5384}",
-      note = { de = "Totstellen. Wirft die Gegner ab; mit Strg-Taste wird das Tier zugleich zurückgerufen, damit es die Gegner nicht zurückholt. (Makro für Forever noch nicht im Spiel bestätigt.)" }
+      -- Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+      note = { de = "Totstellen. Wirft die Gegner ab; mit Strg-Taste wird das Tier zugleich zurückgerufen, damit es die Gegner nicht zurückholt." }
     }
   },
   tips = {
