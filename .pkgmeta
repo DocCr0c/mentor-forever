@@ -6,6 +6,10 @@ move-folders:
   MentorForever/addon/MentorForever: MentorForever
   MentorForever/addon/MentorForever_Hunter: MentorForever_Hunter
   MentorForever/addon/MentorForever_Data: MentorForever_Data
+  MentorForever/addon/MentorForever_Paladin: MentorForever_Paladin
+  MentorForever/addon/MentorForever_Priest: MentorForever_Priest
+  MentorForever/addon/MentorForever_Rogue: MentorForever_Rogue
+  MentorForever/addon/MentorForever_Warrior: MentorForever_Warrior
 
 ignore:
   - docs

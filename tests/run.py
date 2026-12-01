@@ -648,6 +648,21 @@ def smoke():
             print("    | " + str(m))
 
 
+def test_pkgmeta():
+    """Jeder Modulordner unter addon/ muss in .pkgmeta unter move-folders stehen, sonst liefert der
+    BigWigs-Packager ihn nicht als eigenen Addon-Ordner aus."""
+    text = (ROOT / ".pkgmeta").read_text(encoding="utf-8")
+    block = text.split("move-folders:", 1)[1] if "move-folders:" in text else ""
+    block = re.split(r"\n\S", block, maxsplit=1)[0]
+    moved = dict(re.findall(r"^\s+MentorForever/addon/(\S+):\s*(\S+)\s*$", block, flags=re.M))
+    folders = sorted(p.name for p in (ROOT / "addon").iterdir() if p.is_dir() and (p / (p.name + ".toc")).exists())
+    check(len(folders) >= 3, ".pkgmeta: keine Modulordner unter addon/ gefunden")
+    for name in folders:
+        check(moved.get(name) == name, ".pkgmeta: move-folders fehlt addon/%s" % name)
+    for name in moved:
+        check(name in folders, ".pkgmeta: move-folders nennt addon/%s, den Ordner gibt es nicht" % name)
+
+
 def main():
     lua = new_runtime()
     core(lua)
@@ -656,6 +671,7 @@ def main():
     test_hunter(lua)
     test_tasks(lua)
     test_prompt(lua)
+    test_pkgmeta()
     smoke()
     import test_trainer  # Lehrer-Ratgeber (UI/TrainerAdvisor.lua)
     test_trainer.main_part(check)
