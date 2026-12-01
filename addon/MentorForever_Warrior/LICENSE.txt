@@ -1,43 +1,44 @@
 Mentor Forever
 Copyright (C) 2026 DocCr0c
 
-Deutsch
-Mentor Forever ist freie Software: Du darfst es unter den Bedingungen der GNU General Public License,
-Version 3, wie von der Free Software Foundation veröffentlicht, weitergeben und ändern. Wer eine geänderte
-Fassung weitergibt, muss sie ebenfalls unter GPLv3 mit Quelltext weitergeben und diesen Hinweis behalten.
-Mentor Forever wird ohne jede Gewährleistung bereitgestellt. Den vollständigen Lizenztext findest du unten.
-
 English
 Mentor Forever is free software: you can redistribute it and/or modify it under the terms of the GNU
 General Public License, version 3, as published by the Free Software Foundation. It is distributed
 WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR
 PURPOSE. The full license text follows below.
 
-Fremde Bestandteile / Third-party parts (eigene Lizenzen, Nennung Pflicht / own licenses, attribution required)
-- Talentbäume (Lage, Ränge, Voraussetzungen), Zauber-IDs und Lernstufen der Klassen-Guides und der
-  Lehrerliste sowie Zauber-IDs, Lernstufen und Familien der Begleiter-Fähigkeiten: talentsforever.com
+Deutsch
+Mentor Forever ist freie Software: Du darfst es unter den Bedingungen der GNU General Public License,
+Version 3, wie von der Free Software Foundation veröffentlicht, weitergeben und ändern. Wer eine geänderte
+Fassung weitergibt, muss sie ebenfalls unter GPLv3 mit Quelltext weitergeben und diesen Hinweis behalten.
+Mentor Forever wird ohne jede Gewährleistung bereitgestellt. Den vollständigen Lizenztext findest du unten.
+
+Third-party parts / Fremde Bestandteile (own licenses, attribution required / eigene Lizenzen, Nennung Pflicht)
+- Talent trees (position, ranks, requirements), spell IDs and training levels of the class guides and the
+  trainer list, and spell IDs, training levels and families of pet abilities: talentsforever.com
   (https://talentsforever.com/data.json), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).
-  Talent trees (position, ranks, requirements), spell IDs and training levels of the class guides and the
-  trainer list, and spell IDs, training levels and families of pet abilities: talentsforever.com, CC BY 4.0.
-- Die Namen von Talenten, Zaubern, Klassen, Völkern und Volksfähigkeiten in den Klassen-Guides stammen aus
-  den Client-Tabellen von WoW Forever (abgerufen über wago.tools) und gehören Blizzard Entertainment.
-  Names of talents, spells, classes, races and racial abilities in the class guides come from the WoW Forever
+  Talentbäume (Lage, Ränge, Voraussetzungen), Zauber-IDs und Lernstufen der Klassen-Guides und der
+  Lehrerliste sowie Zauber-IDs, Lernstufen und Familien der Begleiter-Fähigkeiten: talentsforever.com, CC BY 4.0.
+- Names of talents, spells, classes, races and racial abilities in the class guides come from the WoW Forever
   client tables (retrieved via wago.tools) and belong to Blizzard Entertainment.
-- Teile der Symbole nach Vorlagen von game-icons.net (Lorc, Delapouite), CC BY 3.0
-  (https://creativecommons.org/licenses/by/3.0/); Zuordnung in MentorForever/Media/README.md.
-  Parts of the icons are based on game-icons.net (Lorc, Delapouite), CC BY 3.0.
-- Namen und Symbole von Zaubern, Talenten und Gegenständen liest das Addon zur Laufzeit aus dem Spiel;
-  sie gehören Blizzard Entertainment und sind nicht Teil dieses Pakets.
-  Names and icons of spells, talents and items are read from the game at runtime; they belong to
+  Die Namen von Talenten, Zaubern, Klassen, Völkern und Volksfähigkeiten in den Klassen-Guides stammen aus
+  den Client-Tabellen von WoW Forever (abgerufen über wago.tools) und gehören Blizzard Entertainment.
+- Parts of the icons are based on game-icons.net (Lorc, Delapouite), CC BY 3.0
+  (https://creativecommons.org/licenses/by/3.0/); attribution in MentorForever/Media/README.md.
+  Teile der Symbole nach Vorlagen von game-icons.net (Lorc, Delapouite), CC BY 3.0; Zuordnung in
+  MentorForever/Media/README.md.
+- Names and icons of spells, talents and items are read from the game at runtime; they belong to
   Blizzard Entertainment and are not part of this package.
-- Die englischen NPC-Namen in diesem Modul dienen nur als Anzeige, bis das Spiel den Namen liefert;
-  sie gehören Blizzard Entertainment.
-  The English NPC names in this module are only shown until the game provides the name; they belong
+  Namen und Symbole von Zaubern, Talenten und Gegenständen liest das Addon zur Laufzeit aus dem Spiel;
+  sie gehören Blizzard Entertainment und sind nicht Teil dieses Pakets.
+- The English NPC names in this module are only shown until the game provides the name; they belong
   to Blizzard Entertainment.
-- Namen und Symbol-IDs der Tierfamilien (Families.lua) stammen aus der Client-Tabelle CreatureFamily
-  von WoW Forever und gehören Blizzard Entertainment.
-  Pet family names and icon IDs (Families.lua) come from the WoW Forever client table CreatureFamily
+  Die englischen NPC-Namen in diesem Modul dienen nur als Anzeige, bis das Spiel den Namen liefert;
+  sie gehören Blizzard Entertainment.
+- Pet family names and icon IDs (Families.lua) come from the WoW Forever client table CreatureFamily
   and belong to Blizzard Entertainment.
+  Namen und Symbol-IDs der Tierfamilien (Families.lua) stammen aus der Client-Tabelle CreatureFamily
+  von WoW Forever und gehören Blizzard Entertainment.
 
 --------------------------------------------------------------------------------
 

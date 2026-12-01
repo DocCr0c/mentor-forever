@@ -1,4 +1,54 @@
-# Sprachen von Mentor Forever
+# Mentor Forever languages
+
+*Deutsche Fassung weiter unten: [Deutsch](#deutsch).*
+
+Mentor Forever shows its interface in seven languages: English (enUS), German (deDE), French (frFR), Spanish for Spain (esES), Spanish for Latin America (esMX), Brazilian Portuguese (ptBR) and Russian (ruRU).
+
+## How it fits together
+
+| File | Purpose |
+|---|---|
+| `tools/locales/texts.py` | **The only place for texts.** Every key with all seven languages, source and notes. |
+| `tools/locales/globalstrings.json` | Extract from Blizzard's GlobalStrings of the Forever client: only the game terms we use, in all languages. |
+| `tools/locales/fetch_globalstrings.py` | Fetches this extract again (after a Forever patch). |
+| `tools/locales/build_locales.py` | Generates `addon/MentorForever/Locales/<language>.lua` from it. |
+| `addon/MentorForever/Locales/Locales.lua` | In-game mechanics: language choice, switching, fallback. |
+| `tests/test_locales.py` | Checks keys, placeholders, game terms and fallback outside the game. |
+
+The `.lua` files per language are generated; do not edit them by hand.
+
+## Rules
+
+- **Do not translate literally.** Every language uses the terms its own client uses. Example: "Raid" is "Schlachtzug" in the German client, the trainer is "Instructor" in the Spanish one, the spellbook "Hechizos".
+- **Source of the game terms** is Blizzard's GlobalStrings from WoW Forever (build in `texts.py`), fetched via wago.tools. `gs="KEY"` copies the text verbatim, `uses=[...]` lists the terms a sentence of our own relies on.
+- **Anything you cannot verify** gets `check=[...]` and shows up as "zu prüfen" (to be checked) in the language file. Please read it off in the game and fill it in.
+- **No game names.** The core reads spells, talents, items, classes and zones from the game by their ID at runtime.
+- **No translations from other addons**, not even in part (license).
+- Placeholders `%s` and `%d` in the same order as in German, and never a single `|`.
+- Address the player as the client does: German "du" (the guide's style), French "vous", Spanish "tú", Portuguese "você", Russian "вы".
+
+## Fallback
+
+Active language, then English (except for German), then German, then the core's German default texts (`ns.LDefaults`), finally the key itself. So in the German client everything falls back silently to German, in all others to English. If someone picks a language we do not have (e.g. Italian), Mentor shows English.
+
+## Changing a text or adding a key
+
+1. Change or add the entry in `tools/locales/texts.py` (all seven languages).
+2. If a new game term is needed: `python3 tools/locales/fetch_globalstrings.py` (needs internet).
+3. `python3 tools/locales/build_locales.py`
+4. `pip install lupa` (once), then `python3 tests/test_locales.py`
+
+Same on Mac (Terminal) and Windows (PowerShell); on Windows the command may be `python` instead of `python3`, depending on the installation.
+
+New core keys first appear only in German in `addon/MentorForever/Core/LocaleDefaults.lua` and are then added here with all languages.
+
+Adding a new language: add its code to `LANGS` in `texts.py`, `NAMES` in `Locales.lua` and the file to `MentorForever.toc`, give every entry a text for it, then fetch, build and test as above.
+
+---
+
+<a id="deutsch"></a>
+
+# Sprachen von Mentor Forever (Deutsch)
 
 Mentor Forever zeigt seine Oberfläche in sieben Sprachen: Deutsch (deDE), Englisch (enUS), Französisch (frFR), Spanisch Spanien (esES), Spanisch Lateinamerika (esMX), Portugiesisch Brasilien (ptBR) und Russisch (ruRU).
 
@@ -40,16 +90,4 @@ Mac (Terminal) und Windows (PowerShell) gleich; unter Windows heißt der Befehl 
 
 Neue Schlüssel des Kerns stehen zuerst nur auf Deutsch in `addon/MentorForever/Core/LocaleDefaults.lua` und werden dann hier mit allen Sprachen übernommen.
 
----
-
-## For translators (English)
-
-All UI texts live in `tools/locales/texts.py`, one entry per key with all seven languages. Please do not edit the generated `addon/MentorForever/Locales/*.lua` files.
-
-- Use the terms your game client uses, not a literal translation. Official terms come from Blizzard's GlobalStrings of the WoW Forever client (`tools/locales/globalstrings.json`); `gs=` copies one verbatim, `uses=` lists the terms a sentence relies on.
-- Mark anything you cannot verify with `check=[...]`; it shows up as "zu prüfen" (to be checked).
-- Never copy translations from other addons.
-- Keep `%s`/`%d` placeholders in the same order as German, and never use a single `|`.
-- Run `python3 tools/locales/build_locales.py` and `python3 tests/test_locales.py` (needs `pip install lupa`) before opening a pull request.
-
-Adding a new language: add its code to `LANGS` in `texts.py`, `NAMES` in `Locales.lua` and the file to `MentorForever.toc`, give every entry a text for it, then fetch, build and test as above.
+Neue Sprache hinzufügen: Kürzel in `LANGS` in `texts.py` und in `NAMES` in `Locales.lua` eintragen, die Datei in `MentorForever.toc` aufnehmen, jedem Eintrag einen Text in der neuen Sprache geben, dann wie oben holen, bauen und prüfen.

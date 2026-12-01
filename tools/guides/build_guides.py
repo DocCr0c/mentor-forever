@@ -435,11 +435,11 @@ def write_module(g, cd, src):
     write_lua(os.path.join(path, "Guide.lua"), header, g)
     names = cd.c["name"]
     toc = ["## Interface: 16001",
-           "## Title: Mentor Forever – %s" % names["de"]]
-    for code, loc in (("en", "enUS"), ("fr", "frFR"), ("es", "esES"), ("es", "esMX"), ("pt", "ptBR"), ("ru", "ruRU")):
+           "## Title: Mentor Forever – %s" % names["en"]]
+    for code, loc in (("de", "deDE"), ("fr", "frFR"), ("es", "esES"), ("es", "esMX"), ("pt", "ptBR"), ("ru", "ruRU")):
         toc.append("## Title-%s: Mentor Forever – %s" % (loc, names[code]))
-    toc += ["## Notes: %s-Guide für Mentor Forever. Wird bei Bedarf geladen." % names["de"],
-            "## Notes-enUS: %s guide for Mentor Forever. Loaded when needed." % names["en"],
+    toc += ["## Notes: %s guide for Mentor Forever. Loaded when needed." % names["en"],
+            "## Notes-deDE: %s-Guide für Mentor Forever. Wird bei Bedarf geladen." % names["de"],
             "## Author: DocCr0c",
             "## X-License: GPL-3.0-only",
             "## Version: " + VERSION,
