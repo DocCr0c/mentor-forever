@@ -1,5 +1,5 @@
--- Mentor: Namensraum und globale Tabelle. Lädt direkt nach den Sprachdateien.
+-- Mentor Forever: Namensraum und einzige globale Tabelle (MentorForever). Lädt direkt nach den Sprachdateien.
 local ADDON, ns = ...
 ns.ADDON = ADDON
 ns.VERSION = "0.1.0"
-Mentor = ns
+MentorForever = ns

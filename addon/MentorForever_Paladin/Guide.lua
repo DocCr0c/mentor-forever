@@ -1,7 +1,7 @@
 -- Mentor Forever: Paladin: Vergeltung 1–60
 -- Erzeugt von tools/guides/build_guides.py aus tools/guides/classes/paladin.py, nicht von Hand ändern.
 -- Talente und Lehrerzauber: talentsforever.com (CC BY 4.0); Namen aus dem Client von WoW Forever.
-Mentor.RegisterGuide({
+MentorForever.RegisterGuide({
   format = "mentor-guide",
   version = 1,
   id = "paladin-ret-standard",

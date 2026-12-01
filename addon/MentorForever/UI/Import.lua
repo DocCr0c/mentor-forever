@@ -9,7 +9,7 @@ ns.Import = Import
 local frame, parsed
 
 -- Meldung aus dem Bericht in Text der aktiven Sprache
-local function message(e)
+local function messageText(e)
   local tmpl = L["IMPORT_ERR_" .. e.code]
   local args = {}
   for i, a in ipairs(e.args or {}) do args[i] = tostring(a) end
@@ -18,7 +18,7 @@ local function message(e)
   if e.line then return L.IMPORT_LINE:format(e.line, text) end
   return text
 end
-Import.Message = message
+Import.Message = messageText
 
 local function countOrder(g) return g.talentOrder and #g.talentOrder or 0 end
 
@@ -38,14 +38,14 @@ local function showResult(g, rep, extra)
     lines[#lines + 1] = "|cffff6060" .. L.IMPORT_ERRORS:format(#rep.errors) .. "|r"
     for i, e in ipairs(rep.errors) do
       if i > 30 then lines[#lines + 1] = "…"; break end
-      lines[#lines + 1] = "• " .. message(e)
+      lines[#lines + 1] = "• " .. messageText(e)
     end
   end
   if #rep.warnings > 0 then
     lines[#lines + 1] = "|cffffd100" .. L.IMPORT_WARNINGS:format(#rep.warnings) .. "|r"
     for i, e in ipairs(rep.warnings) do
       if i > 20 then lines[#lines + 1] = "…"; break end
-      lines[#lines + 1] = "• " .. message(e)
+      lines[#lines + 1] = "• " .. messageText(e)
     end
   end
   frame.result:SetText(table.concat(lines, "\n"))

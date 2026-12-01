@@ -371,9 +371,11 @@ end
 
 -- Ereignisse ---------------------------------------------------------------------
 local events = CreateFrame("Frame")
-events:SetScript("OnEvent", function(_, event, arg1)
+events:SetScript("OnEvent", function(self, event, arg1)
   if event == "PLAYER_LOGIN" or (event == "ADDON_LOADED" and arg1 == "Blizzard_WorldMap") then
     if Game.Class() == "HUNTER" then MapPins.Attach() end
+    -- Steht die Karte (oder ist der Spieler kein Jäger), braucht es ADDON_LOADED nicht mehr.
+    if provider or Game.Class() ~= "HUNTER" then self:UnregisterEvent("ADDON_LOADED") end
   elseif event == "PLAYER_REGEN_ENABLED" then
     if waitingForCombat then waitingForCombat = false; MapPins.Refresh() end
   elseif event == "PLAYER_LEVEL_UP" then

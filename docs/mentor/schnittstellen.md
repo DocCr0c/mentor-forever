@@ -1,6 +1,6 @@
 # Mentor Forever – Schnittstellen zwischen Kern und Modulen
 
-Anzeigename überall „Mentor Forever“ (TOC-Titel, Fenster, CurseForge), weil es „Mentor“ schon gibt. Befehle `/mentor` und `/mf`. Ordner und globale Tabelle bleiben `MentorForever` bzw. `Mentor`.
+Anzeigename überall „Mentor Forever“ (TOC-Titel, Fenster, CurseForge), weil es „Mentor“ schon gibt. Befehle `/mentor` und `/mf`. Ordner und globale Tabelle heißen `MentorForever`.
 
 Stand 01.12.2026. Verbindlich für alle Beiträge zu Mentor Forever. Änderungen an diesen Schnittstellen bitte in einem eigenen Pull Request, getrennt von anderen Änderungen.
 
@@ -20,13 +20,13 @@ Ein Pull Request sollte möglichst nur einen Bereich ändern.
 
 ## Globale Tabelle und Namensraum
 
-Alle Dateien im Ordner `MentorForever` teilen sich den Addon-Namensraum (`local _, ns = ...`). `Core/Init.lua` macht ihn zusätzlich als globale Tabelle `Mentor` verfügbar, damit die Module (eigene Addons) darauf zugreifen können.
+Alle Dateien im Ordner `MentorForever` teilen sich den Addon-Namensraum (`local _, ns = ...`). `Core/Init.lua` macht ihn zusätzlich als globale Tabelle `MentorForever` verfügbar, damit die Module (eigene Addons) darauf zugreifen können. Weitere globale Namen legt der Kern nur an, wo das Spiel sie verlangt: die gespeicherten Variablen, die Slash-Befehle, das Mixin der Kartenpins und benannte Fenster (alle mit Präfix `MentorForever`). `tests/run.py` prüft das.
 
 ```lua
-ns.VERSION / Mentor.VERSION      -- z. B. "0.1.0"
-ns.L / Mentor.L                  -- Texte, siehe „Sprachen“
-Mentor.RegisterGuide(guide)      -- nur aus Klassenmodulen, z. B. MentorForever_Hunter
-Mentor.Media(kind, slug)         -- Pfad zu einer eigenen Grafik
+ns.VERSION / MentorForever.VERSION      -- z. B. "0.1.0"
+ns.L / MentorForever.L                  -- Texte, siehe „Sprachen“
+MentorForever.RegisterGuide(guide)      -- nur aus Klassenmodulen, z. B. MentorForever_Hunter
+MentorForever.Media(kind, slug)         -- Pfad zu einer eigenen Grafik
 ```
 
 ## Sprachen

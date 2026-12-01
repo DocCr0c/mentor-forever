@@ -48,7 +48,7 @@ end
 function GetTrainerServiceCost(i) local s = MOCK.services[i]; return s and s.cost or 0, false end
 function BuyTrainerService(i) table.insert(MOCK.bought, i) end
 function GetMoney() return MOCK.money end
-function GetCoinTextureString(m) return m .. "c" end
+C_CurrencyInfo = { GetCoinTextureString = function(m) return m .. "c" end }
 function IsTradeskillTrainer() return MOCK.trainerType == 2 end
 C_TooltipInfo = { GetTrainerService = function(i)
   local s = MOCK.services[i]

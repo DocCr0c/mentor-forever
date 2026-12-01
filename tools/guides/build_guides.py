@@ -421,7 +421,7 @@ DEFAULT_SOURCE_TEXT = {
 def write_lua(path, header, value):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(header)
-        f.write("Mentor.RegisterGuide(" + to_lua(value) + ")\n")
+        f.write("MentorForever.RegisterGuide(" + to_lua(value) + ")\n")
 
 
 def write_module(g, cd, src):

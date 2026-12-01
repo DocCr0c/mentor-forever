@@ -37,6 +37,7 @@ Dieser Kommentar kann in der echten CHANGELOG.md stehen bleiben; CurseForge zeig
 
 - Guide window frames follow the guide colours everywhere: under "Next" only the first task is the pulsing next step, further tasks of your level are green instead of orange. In the level book, entries above your level are grey (not yet available), open entries below your level orange (catch up), your own level green.
 - The next step, recommended and catch-up frames are now animated in the guide window.
+- Code clean-up for current API rules: Mentor uses only the current game functions (C_SpellBook, C_Spell, C_AddOns, Settings, C_CurrencyInfo, SetResizeBounds) and no deprecated ones. The only global table is now `MentorForever` (was `Mentor`, which another addon could also use). Mentor no longer redraws when other addons load or request spell data.
 
 ### Fixed
 
@@ -62,6 +63,7 @@ Dieser Kommentar kann in der echten CHANGELOG.md stehen bleiben; CurseForge zeig
 - Mentor-Werkzeuge als Makro: Im Reiter Makros gibt es einen neuen Abschnitt, aus dem du Guide-Fenster, Lehrer finden und (Jäger) Tierausbilder finden und den Reiter Zähmen in die Aktionsleiste ziehst. Ein eigenes Makro mit gleichem Namen überschreibt Mentor nie.
 - Geändert: Die Rahmen im Guide-Fenster folgen überall den Guide-Farben. Unter „Als Nächstes“ pulsiert nur die erste Aufgabe als nächster Schritt, weitere Aufgaben deiner Stufe sind grün statt orange. Im Stufenbuch ist alles über deiner Stufe grau (noch nicht verfügbar), Offenes unter deiner Stufe orange (nachholen), deine Stufe grün.
 - Geändert: Die Rahmen für nächsten Schritt, Empfohlenes und Nachholen sind im Guide-Fenster jetzt bewegt.
+- Geändert: Code nach aktuellen API-Regeln aufgeräumt. Mentor nutzt nur noch die aktuellen Spielfunktionen (C_SpellBook, C_Spell, C_AddOns, Settings, C_CurrencyInfo, SetResizeBounds) und keine veralteten mehr. Die einzige globale Tabelle heißt jetzt `MentorForever` (vorher `Mentor`, das auch ein anderes Addon nutzen könnte). Mentor zeichnet nicht mehr neu, wenn andere Addons laden oder Zauberdaten anfordern.
 - Behoben: Knopftexte ragen nicht mehr über den Knopf hinaus. Knöpfe wachsen mit dem Text, nehmen bei Bedarf eine kleinere Schrift und kürzen erst zuletzt. Das betraf etwa die Sprachknöpfe in den Optionen und „Tierausbilder finden“ auf Französisch, Spanisch, Portugiesisch und Russisch.
 
 ## 0.1.0 (unreleased)

@@ -91,7 +91,7 @@ local function debugInfo()
     "Builtin: " .. tostring(#ns.Guides.builtin) .. ", Imported: " .. tostring((function() local n = 0 for _ in pairs(MentorForeverDB.guides or {}) do n = n + 1 end return n end)()),
     "Module problem: " .. tostring(ns.moduleProblem or "-"),
     "C_Traits: " .. tostring(C_Traits ~= nil) .. ", talents read: " .. tostring(Game.ReadTalents() and #Game.ReadTalents() or 0),
-    "Spell API: IsSpellKnown " .. tostring(IsSpellKnown ~= nil) .. ", C_SpellBook " .. tostring(C_SpellBook ~= nil) .. ", DoesSpellExist " .. tostring(C_Spell and C_Spell.DoesSpellExist ~= nil),
+    "Spell API: C_SpellBook.IsSpellKnown " .. tostring(C_SpellBook and C_SpellBook.IsSpellKnown ~= nil) .. ", IsSpellInSpellBook " .. tostring(C_SpellBook and C_SpellBook.IsSpellInSpellBook ~= nil) .. ", DoesSpellExist " .. tostring(C_Spell and C_Spell.DoesSpellExist ~= nil),
     "Media ready: " .. tostring(ns.MediaReady ~= nil),
   }
   if ns.GetMissingTexts then
@@ -146,8 +146,11 @@ local function refreshSoon()
   end)
 end
 
-events:SetScript("OnEvent", function(_, event, arg1)
-  if event == "ADDON_LOADED" and arg1 == ADDON then
+events:SetScript("OnEvent", function(self, event, arg1)
+  if event == "ADDON_LOADED" then
+    -- Nur das eigene Laden zählt; danach braucht Mentor das Ereignis nicht mehr.
+    if arg1 ~= ADDON then return end
+    self:UnregisterEvent("ADDON_LOADED")
     MentorForeverDB = Util.Defaults(type(MentorForeverDB) == "table" and MentorForeverDB or {}, DEFAULTS_DB)
     MentorForeverCharDB = Util.Defaults(type(MentorForeverCharDB) == "table" and MentorForeverCharDB or {}, DEFAULTS_CHAR)
     if ns.SetLanguage then pcall(ns.SetLanguage, MentorForeverDB.language or "auto") end
@@ -174,6 +177,8 @@ events:SetScript("OnEvent", function(_, event, arg1)
     end)
   elseif event == "TRAINER_SHOW" then
     pcall(rememberTrainer)
+  elseif event == "SPELL_DATA_LOAD_RESULT" then
+    if Game.SpellDataArrived(arg1) then refreshSoon() end
   else
     refreshSoon()
   end

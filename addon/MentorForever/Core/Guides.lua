@@ -43,12 +43,10 @@ local function db() return MentorForeverDB end
 function Guides.LoadClassModule(class)
   local name = Guides.MODULES[class]
   if not name then return false, "none" end
-  local isLoaded = (C_AddOns and C_AddOns.IsAddOnLoaded) or IsAddOnLoaded
-  if isLoaded and isLoaded(name) then return true end
+  if not (C_AddOns and C_AddOns.LoadAddOn) then return false, "api" end
+  if C_AddOns.IsAddOnLoaded(name) then return true end
   if InCombatLockdown and InCombatLockdown() then return false, "combat" end
-  local load = (C_AddOns and C_AddOns.LoadAddOn) or LoadAddOn
-  if not load then return false, "api" end
-  local ok, reason = load(name)
+  local ok, reason = C_AddOns.LoadAddOn(name)
   if ok then return true end
   return false, reason or "failed"
 end
