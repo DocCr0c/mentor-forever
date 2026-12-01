@@ -8,7 +8,7 @@ Thanks for wanting to help! Mentor Forever is a guide addon for **World of Warcr
 
 - **Idea:** open an issue with the "Idea" template. Describe what you want to achieve in the game, not only the solution.
 - **Your own guides:** everything a complete guide has to cover is in the [guide checklist](docs/writing-guides.md#english). A guide for another class is welcome as a pull request. The built-in class guides are generated: edit `tools/guides/classes/<class>.py`, not Guide.lua (see [`tools/guides/README.md`](tools/guides/README.md)).
-- **Bug:** open an issue with the "Bug" template. The most helpful things are the output of `/mentor debug`, your game language and what you did before. Please copy Lua errors in full (e.g. with BugSack).
+- **Bug:** open an issue with the "Bug" template. The most helpful things are the info block from `/mentor feedback`, the output of `/mentor debug` and what you did before. No GitHub account? Use the form linked in `/mentor feedback`. Please copy Lua errors in full (e.g. with BugSack).
 
 ## Pull requests
 
@@ -42,7 +42,7 @@ Danke, dass du helfen willst! Mentor Forever ist ein Guide-Addon für **World of
 
 - **Idee:** Lege ein Issue mit der Vorlage „Idee“ an. Beschreib, was du im Spiel erreichen willst, nicht nur die Lösung.
 - **Eigene Guides:** Alles, was ein vollständiger Guide abdecken muss, steht in der [Checkliste für Guides](docs/writing-guides.md#deutsch). Ein Guide für eine weitere Klasse ist als Pull Request willkommen. Die eingebauten Klassen-Guides werden erzeugt: ändere `tools/guides/classes/<klasse>.py`, nicht die Guide.lua (Anleitung in [`tools/guides/README.md`](tools/guides/README.md)).
-- **Fehler:** Lege ein Issue mit der Vorlage „Fehler“ an. Am meisten hilft die Ausgabe von `/mentor debug`, deine Spielsprache und was du vorher getan hast. Lua-Fehler bitte vollständig kopieren (z. B. mit BugSack).
+- **Fehler:** Lege ein Issue mit der Vorlage „Fehler“ an. Am meisten helfen der Infoblock aus `/mentor feedback`, die Ausgabe von `/mentor debug` und was du vorher getan hast. Ohne GitHub-Konto nimm das Formular, dessen Link `/mentor feedback` zeigt. Lua-Fehler bitte vollständig kopieren (z. B. mit BugSack).
 
 ## Pull Requests
 

@@ -215,7 +215,7 @@ L.COPY_TITLE = "Copier le texte"  -- Begriffe: MENU_EDIT_COPY
 L.COPY_HINT = "Le texte est sélectionné. Appuyez sur Ctrl+C pour le copier (Cmd+C sur Mac)."  -- Begriffe: MENU_EDIT_COPY
 L.DEBUG_TITLE = "Mentor Forever – Diagnostic"
 L.SPELL_LOADING = "Sort %d (chargement)"  -- Begriffe: SPELLS
-L.SLASH_HELP = "Commandes : /mentor (fenêtre), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Forme courte : /mf"  -- Begriffe: COMMAND
+L.SLASH_HELP = "Commandes : /mentor (fenêtre), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Forme courte : /mf"  -- Begriffe: COMMAND
 
 -- Kern: Stufe und Aufgaben
 L.LEVEL_HEADER = "Niveau %d"  -- GlobalStrings UNIT_LEVEL_TEMPLATE
@@ -373,3 +373,15 @@ L.IMPORT_ERR_link_data = "Les données de talents sont absentes. L’addon « Me
 L.IMPORT_ERR_link_noTalents = "Le module de données ne contient pas les arbres de talents de cette classe. Veuillez mettre Mentor Forever à jour."
 L.IMPORT_ERR_race = "%s : peuple inconnu « %s » (autorisés : HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE). L’entrée n’est affichée pour aucun peuple."
 L.IMPORT_ERR_wowhead = "« wowhead » n’est pas un lien Wowhead (ignoré)."
+
+-- Kern: Feedback (Core/Feedback.lua, UI/Feedback.lua)
+L.FEEDBACK_BUTTON = "Commentaires"  -- Begriffe: HELPFRAME_SUGGESTION_BUTTON_DESCRIPTION
+L.FEEDBACK_TITLE = "Mentor Forever – Commentaires"
+L.FEEDBACK_TOOLTIP = "Signaler un bug, envoyer une idée ou un compliment."  -- Begriffe: BUG_BUTTON, HELPFRAME_BUG_BUTTON_DESCRIPTION
+L.FEEDBACK_INTRO = "Le jeu ne peut pas ouvrir de liens. Sélectionnez un lien, copiez-le avec Ctrl+C (Cmd+C sur Mac) et collez-le dans votre navigateur."  -- Begriffe: MENU_EDIT_COPY
+L.FEEDBACK_FORM = "Formulaire (sans connexion)"
+L.FEEDBACK_FORM_MISSING = "Le formulaire n’est pas encore prêt. Utilisez GitHub en attendant."
+L.FEEDBACK_GITHUB = "GitHub (avec un compte GitHub)"
+L.FEEDBACK_INFO = "Bloc d’infos : version, classe, niveau, race, langue et guide, sans noms de personnage"  -- Begriffe: VERSION, CLASS, GUILD_RECRUITMENT_LEVEL, RACE, LANGUAGE
+L.FEEDBACK_INFO_PASTE = "Si vous signalez un bug, collez-le dans le formulaire ou le ticket. Cela nous aide à reproduire le bug."  -- Begriffe: BUG_BUTTON
+L.FEEDBACK_INFO_IN_LINK = "Le lien du formulaire le contient déjà. Pour GitHub, sélectionnez-le et copiez-le ici."  -- Begriffe: MENU_EDIT_COPY

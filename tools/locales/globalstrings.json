@@ -74,6 +74,15 @@
    "ptBR": "Pontos de talento",
    "ruRU": "Очки талантов"
   },
+  "BUG_BUTTON": {
+   "deDE": "Bugs und Vorschläge",
+   "enUS": "Bugs & Suggestions",
+   "esES": "Errores y sugerencias",
+   "esMX": "Errores y sugerencias",
+   "frFR": "Bugs & Suggestions",
+   "ptBR": "Erros e sugestões",
+   "ruRU": "Ошибки и предложения"
+  },
   "CANCEL": {
    "deDE": "Abbrechen",
    "enUS": "Cancel",
@@ -254,6 +263,15 @@
    "ptBR": "Nível",
    "ruRU": "Уровень"
   },
+  "HELPFRAME_BUG_BUTTON_DESCRIPTION": {
+   "deDE": "Einen Bug oder Fehler im Spiel melden.",
+   "enUS": "Report a bug or error in the game",
+   "esES": "Informar de un error del juego",
+   "esMX": "Informar de un error del juego",
+   "frFR": "Signaler un bug ou une erreur dans le jeu",
+   "ptBR": "Comunicar sobre um erro do jogo",
+   "ruRU": "Сообщить об ошибке в игре"
+  },
   "HELPFRAME_REPORT_PLAYER_RIGHT_CLICK": {
    "deDE": "Rechtsklick",
    "enUS": "Right-Click",
@@ -262,6 +280,15 @@
    "frFR": "Clic droit",
    "ptBR": "Clique (botão direito)",
    "ruRU": "Щелкните ПКМ"
+  },
+  "HELPFRAME_SUGGESTION_BUTTON_DESCRIPTION": {
+   "deDE": "Alle allgemeinen Vorschläge sowie Feedback zum Spiel",
+   "enUS": "All general suggestions and feedback about the game",
+   "esES": "Todas las sugerencias generales y la información sobre el juego",
+   "esMX": "Todas las sugerencias generales y la información sobre el juego",
+   "frFR": "Toutes les suggestions et commentaires que vous avez à formuler sur le jeu",
+   "ptBR": "Todas as sugestões e comentários gerais sobre o jogo",
+   "ruRU": "Все общие предложения и отзывы об игре"
   },
   "HUD_EDIT_MODE_IMPORT_LAYOUT": {
    "deDE": "Importieren",
@@ -523,6 +550,15 @@
    "frFR": "Prise de niveau",
    "ptBR": "Passar de nível",
    "ruRU": "Вы перешли на новый уровень"
+  },
+  "RACE": {
+   "deDE": "Volk",
+   "enUS": "Race",
+   "esES": "Raza",
+   "esMX": "Raza",
+   "frFR": "Race",
+   "ptBR": "Raça",
+   "ruRU": "Раса"
   },
   "RAID": {
    "deDE": "Schlachtzug",

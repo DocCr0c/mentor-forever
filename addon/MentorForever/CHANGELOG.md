@@ -38,6 +38,8 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 - The Hunter guide carries the spell ID of every talent, so talents are found on Latin American Spanish clients too.
 - Hunters: pet abilities in the guide (`petAbilities`). The built-in hunter guide now covers Growl, Great Stamina, Natural Armor and the resistances from the pet trainer, plus Bite and Claw as optional. The pet trainer window marks them like the class trainer, and the level book shows where each rank comes from: pet trainer or taming, with the beasts that teach it, pet level, training points and families.
 - Mentor tools as macros: the Macros tab has a new section to drag the guide window, Find trainer and (hunters) Find pet trainer and the Taming tab onto your action bar. Mentor never overwrites a macro of your own with the same name.
+- Feedback: a button in the guide window, in the settings and `/mentor feedback` open a small window with a link to a feedback form (no account or sign-in needed), a link to GitHub issues and an info block with addon version, class, level, race, language and active guide (no character names). The form link fills in the info block for you. The game cannot open links, so you copy them with Ctrl+C.
+- Find trainer now gives directions: if the best trainer is across the sea, Mentor lists the boat, zeppelin, portal or tram to take in the chat and moves the waypoint on to the next step after each ride. It also avoids trainers in zones far above your level (a level 11 Night Elf in Auberdine is sent to Darnassus, not to Felwood). Routes come only from documented connections; docks not yet confirmed in the game are marked.
 
 ### Changed
 
@@ -45,10 +47,19 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 - The next step, recommended and catch-up frames are now animated in the guide window.
 - Code clean-up for current API rules: Mentor uses only the current game functions (C_SpellBook, C_Spell, C_AddOns, Settings, C_CurrencyInfo, SetResizeBounds) and no deprecated ones. The only global table is now `MentorForever` (was `Mentor`, which another addon could also use). Mentor no longer redraws when other addons load or request spell data.
 - The addon list shows the English names and descriptions of the Mentor modules by default; German and the other languages appear in their own clients.
+- The guide window no longer opens on level up by default. You can turn it on in the settings; it never opens in combat.
+- Macro tasks stay open until the macro is on an action bar; the task then offers to pick it up and place it.
+- Trainer window: status word on every spell, brighter frames with a glow, and a clearer tooltip that says what to do and why (for example why a spell can be skipped).
+- Taming spots on the world map are larger, coloured paws with a shadow; a switch in the world map filter menu shows or hides them. Beast names appear in your game language.
+- The AI prompt in the settings is now available in all six languages (French, Spanish, Portuguese and Russian still to be checked by native speakers).
 
 ### Fixed
 
 - Button labels no longer spill over the button edges. Buttons grow with their text, switch to a smaller font if needed and shorten the text as a last resort. This fixes e.g. the language buttons in the options and "Find pet trainer" in French, Spanish, Portuguese and Russian.
+- Mentor modules in the addon list show the Mentor icon instead of a question mark.
+- Macros created by Mentor always get an icon; the Hunter pet macro uses the Call Pet icon.
+- Pet trainer NPC (e.g. Silvaria) is recognised: its window is marked like the Beast Training window, bought ranks are remembered, and the pet task moves on to "teach your pet".
+- Talents: orphaned talent nodes in the game data with impossible positions are ignored, so the hunter guide finds every talent in the Forever tree.
 
 ### Deutsch
 
@@ -68,11 +79,22 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 - Der Jäger-Guide trägt an jedem Talent die Zauber-ID; Talente werden so auch im lateinamerikanisch-spanischen Client gefunden.
 - Jäger: Begleiter-Fähigkeiten im Guide (`petAbilities`). Der eingebaute Jäger-Guide enthält jetzt Knurren, Große Ausdauer, Natürliche Rüstung und die Widerstände vom Tierausbilder, dazu Biss und Klaue als optional. Das Fenster des Tierausbilders markiert sie wie beim Klassenlehrer, und das Stufenbuch zeigt, woher jeder Rang kommt: Tierausbilder oder Zähmen, mit den Tieren, die ihn lehren, Begleiterstufe, Ausbildungspunkten und Familien.
 - Mentor-Werkzeuge als Makro: Im Reiter Makros gibt es einen neuen Abschnitt, aus dem du Guide-Fenster, Lehrer finden und (Jäger) Tierausbilder finden und den Reiter Zähmen in die Aktionsleiste ziehst. Ein eigenes Makro mit gleichem Namen überschreibt Mentor nie.
+- Feedback: Ein Knopf im Guide-Fenster, in den Optionen und `/mentor feedback` öffnen ein kleines Fenster mit dem Link zu einem Feedback-Formular (ohne Konto und Anmeldung), dem Link zu den GitHub-Issues und einem Infoblock mit Addon-Version, Klasse, Stufe, Volk, Sprache und aktivem Guide (keine Charakternamen). Der Formular-Link trägt den Infoblock selbst ein. Links öffnen kann das Spiel nicht, du kopierst sie mit Strg+C.
+- Lehrer finden mit Wegbeschreibung: Liegt der beste Lehrer jenseits des Meeres, nennt Mentor im Chat Schiff, Zeppelin, Portal oder Tiefenbahn und setzt die Markierung nach jeder Fahrt auf den nächsten Schritt. Lehrer in Zonen weit über deiner Stufe meidet Mentor (ein Nachtelf der Stufe 11 in Auberdine kommt nach Darnassus, nicht in den Teufelswald). Nur belegte Verbindungen; noch nicht im Spiel bestätigte Anleger sind markiert.
 - Geändert: Die Rahmen im Guide-Fenster folgen überall den Guide-Farben. Unter „Als Nächstes“ pulsiert nur die erste Aufgabe als nächster Schritt, weitere Aufgaben deiner Stufe sind grün statt orange. Im Stufenbuch ist alles über deiner Stufe grau (noch nicht verfügbar), Offenes unter deiner Stufe orange (nachholen), deine Stufe grün.
 - Geändert: Die Rahmen für nächsten Schritt, Empfohlenes und Nachholen sind im Guide-Fenster jetzt bewegt.
 - Geändert: Code nach aktuellen API-Regeln aufgeräumt. Mentor nutzt nur noch die aktuellen Spielfunktionen (C_SpellBook, C_Spell, C_AddOns, Settings, C_CurrencyInfo, SetResizeBounds) und keine veralteten mehr. Die einzige globale Tabelle heißt jetzt `MentorForever` (vorher `Mentor`, das auch ein anderes Addon nutzen könnte). Mentor zeichnet nicht mehr neu, wenn andere Addons laden oder Zauberdaten anfordern.
 - Geändert: Die Addon-Liste zeigt Namen und Beschreibungen der Mentor-Module standardmäßig auf Englisch; Deutsch und die anderen Sprachen erscheinen im jeweiligen Client.
 - Behoben: Knopftexte ragen nicht mehr über den Knopf hinaus. Knöpfe wachsen mit dem Text, nehmen bei Bedarf eine kleinere Schrift und kürzen erst zuletzt. Das betraf etwa die Sprachknöpfe in den Optionen und „Tierausbilder finden“ auf Französisch, Spanisch, Portugiesisch und Russisch.
+- Geändert: Das Guide-Fenster öffnet sich beim Stufenaufstieg nicht mehr von selbst. In den Einstellungen einschaltbar, nie im Kampf.
+- Geändert: Makro-Aufgaben bleiben offen, bis das Makro auf einer Aktionsleiste liegt; die Aufgabe bietet dann an, es aufzunehmen und abzulegen.
+- Geändert: Lehrerfenster mit Statuswort an jedem Zauber, helleren Rahmen mit Schein und einem klareren Tooltip, der sagt, was zu tun ist und warum (z. B. warum man etwas auslassen kann).
+- Geändert: Zähm-Orte auf der Weltkarte sind größere, farbige Pfoten mit Schatten; ein Schalter im Filtermenü der Weltkarte blendet sie ein und aus. Tiernamen erscheinen in der Sprache des Spiels.
+- Geändert: Den KI-Prompt in den Einstellungen gibt es jetzt in allen sechs Sprachen (Französisch, Spanisch, Portugiesisch und Russisch noch von Muttersprachlern zu prüfen).
+- Behoben: Die Mentor-Module zeigen in der Addon-Liste das Mentor-Symbol statt eines Fragezeichens.
+- Behoben: Von Mentor angelegte Makros haben immer ein Symbol; das Begleiter-Makro des Jägers nutzt das Symbol von „Tier rufen“.
+- Behoben: Der Tierausbilder (z. B. Silvaria) wird erkannt: sein Fenster wird wie das der Wildtierausbildung markiert, gekaufte Ränge merkt sich Mentor, und die Begleiter-Aufgabe geht weiter zu „Begleiter ausbilden“.
+- Behoben: Verwaiste Talentknoten mit unmöglicher Position in den Spieldaten werden übergangen; der Jäger-Guide findet so jedes Talent im Forever-Baum.
 
 ## 0.1.0 (unreleased)
 

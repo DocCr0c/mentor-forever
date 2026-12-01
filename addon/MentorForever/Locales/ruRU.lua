@@ -215,7 +215,7 @@ L.COPY_TITLE = "Копировать текст"  -- Begriffe: MENU_EDIT_COPY
 L.COPY_HINT = "Текст выделен. Нажмите Ctrl+C, чтобы скопировать его (Cmd+C на Mac)."  -- Begriffe: MENU_EDIT_COPY
 L.DEBUG_TITLE = "Mentor Forever – Диагностика"
 L.SPELL_LOADING = "Заклинание %d (загрузка)"  -- Begriffe: SPELLS
-L.SLASH_HELP = "Команды: /mentor (окно), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Коротко: /mf"  -- Begriffe: COMMAND
+L.SLASH_HELP = "Команды: /mentor (окно), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Коротко: /mf"  -- Begriffe: COMMAND
 
 -- Kern: Stufe und Aufgaben
 L.LEVEL_HEADER = "%d-й уровень"  -- GlobalStrings UNIT_LEVEL_TEMPLATE
@@ -373,3 +373,15 @@ L.IMPORT_ERR_link_data = "Нет данных о талантах. Модифи�
 L.IMPORT_ERR_link_noTalents = "В модуле данных нет деревьев талантов этого класса. Обновите Mentor Forever."
 L.IMPORT_ERR_race = "%s: неизвестная раса «%s» (допустимо: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE). Запись не показывается ни для одной расы."
 L.IMPORT_ERR_wowhead = "«wowhead» не является ссылкой Wowhead (пропущено)."
+
+-- Kern: Feedback (Core/Feedback.lua, UI/Feedback.lua)
+L.FEEDBACK_BUTTON = "Отзыв"  -- Begriffe: HELPFRAME_SUGGESTION_BUTTON_DESCRIPTION
+L.FEEDBACK_TITLE = "Mentor Forever – Отзыв"
+L.FEEDBACK_TOOLTIP = "Сообщить об ошибке, предложить идею или похвалить."  -- Begriffe: BUG_BUTTON, HELPFRAME_BUG_BUTTON_DESCRIPTION
+L.FEEDBACK_INTRO = "Игра не умеет открывать ссылки. Выделите ссылку, скопируйте ее (Ctrl+C, на Mac Cmd+C) и вставьте в браузер."  -- Begriffe: MENU_EDIT_COPY
+L.FEEDBACK_FORM = "Форма (без входа в аккаунт)"
+L.FEEDBACK_FORM_MISSING = "Форма еще не готова. Пока используйте GitHub."
+L.FEEDBACK_GITHUB = "GitHub (нужен аккаунт GitHub)"
+L.FEEDBACK_INFO = "Блок сведений: версия, класс, уровень, раса, язык и руководство, без имен персонажей"  -- Begriffe: VERSION, CLASS, GUILD_RECRUITMENT_LEVEL, RACE, LANGUAGE
+L.FEEDBACK_INFO_PASTE = "Если сообщаете об ошибке, вставьте его в форму или issue. Так мы сможем воспроизвести ошибку."  -- Begriffe: BUG_BUTTON
+L.FEEDBACK_INFO_IN_LINK = "Ссылка на форму уже содержит его. Для GitHub выделите и скопируйте его здесь."  -- Begriffe: MENU_EDIT_COPY

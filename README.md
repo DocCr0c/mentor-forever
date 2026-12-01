@@ -28,6 +28,7 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 - **Trainer advisor.** At your class trainer (and the pet trainer for hunters), every spell gets a frame in the guide's colours: green learn now, orange catch up, silver optional, red skip, gold learned, grey not yet available. The tooltip shows the guide's note, and one button learns everything recommended that you can afford. Can be switched off in the settings.
 - **Pet abilities for hunters.** The hunter guide lists the pet trainer ranks (Growl, Great Stamina, Natural Armor, resistances) and Bite and Claw. The level book shows for every rank whether it comes from the pet trainer or from taming, which beasts teach it, the pet level and training points it needs, and which families can learn it.
 
+- **Feedback from the game.** The letter button at the top right of the guide window, the *Feedback* button in the settings and `/mentor feedback` show a link to a short form (no account needed), a link to GitHub issues and an info block with version, class, level, race, language and guide, but no character names. Copy a link with Ctrl+C and open it in your browser; the form link already carries the info block.
 - **Talent builds from talentsforever.com.** Paste a talent link into the import window: Mentor takes the talents and their order from it and keeps the trainer, macros and tips of your guide. Links without an order get one from top to bottom, which you can check on the *Levels* tab.
 
 **Planned**
@@ -64,6 +65,7 @@ To build the zip yourself from this repository: `python3 tools/package.py` (resu
 | `/mentor trainer` | Mark the nearest class trainer |
 | `/mentor pettrainer` | Mark the nearest pet trainer (hunters) |
 | `/mentor talents` | Show your talent tree as text (helps map guides to the game) |
+| `/mentor feedback` | Links to the feedback form and GitHub, with an info block for bug reports |
 | `/mentor debug` | Show diagnostic info to copy into a bug report |
 | `/mentor reset` | Reset window position and size |
 
@@ -75,7 +77,7 @@ Mentor follows your game language. You can override it in the settings. Spell, t
 
 ## Contributing
 
-Ideas, bug reports and pull requests are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. The interfaces between the parts are described in [docs/mentor/schnittstellen.md](docs/mentor/schnittstellen.md).
+Ideas, bug reports and pull requests are welcome. Without a GitHub account, use the feedback form from `/mentor feedback`. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. The interfaces between the parts are described in [docs/mentor/schnittstellen.md](docs/mentor/schnittstellen.md).
 
 Tests run outside the game with Lua 5.1 through Python:
 
@@ -135,6 +137,7 @@ Mentor Forever kennt deine Klasse und Stufe und sagt dir, was als Nächstes dran
 - **Lehrer-Ratgeber.** Beim Klassenlehrer (und beim Tierausbilder für Jäger) bekommt jeder Zauber einen Rahmen in den Farben des Guides: Grün jetzt erlernen, Orange nachholen, Silber optional, Rot überspringen, Gold erlernt, Grau noch nicht verfügbar. Der Tooltip zeigt den Hinweis aus dem Guide, und ein Knopf erlernt alles Empfohlene, was dein Geld hergibt. Lässt sich in den Einstellungen abschalten.
 - **Begleiter-Fähigkeiten für Jäger.** Der Jäger-Guide führt die Ränge vom Tierausbilder (Knurren, Große Ausdauer, Natürliche Rüstung, Widerstände) sowie Biss und Klaue. Das Stufenbuch zeigt zu jedem Rang, ob es ihn beim Tierausbilder oder durch Zähmen gibt, welche Tiere ihn lehren, welche Begleiterstufe und wie viele Ausbildungspunkte er braucht und welche Familien ihn lernen können.
 
+- **Feedback aus dem Spiel.** Der Brief-Knopf oben rechts im Guide-Fenster, der Knopf *Feedback* in den Einstellungen und `/mentor feedback` zeigen einen Link zu einem kurzen Formular (ohne Konto), einen Link zu den GitHub-Issues und einen Infoblock mit Version, Klasse, Stufe, Volk, Sprache und Guide, aber ohne Charakternamen. Link mit Strg+C kopieren und im Browser öffnen; der Formular-Link bringt den Infoblock schon mit.
 - **Talentverteilung von talentsforever.com.** Talent-Link ins Import-Fenster einfügen: Mentor übernimmt Talente und Reihenfolge daraus, Lehrer, Makros und Tipps deines Guides bleiben. Links ohne Reihenfolge bekommen eine von oben nach unten, die du im Reiter *Stufen* prüfen kannst.
 
 **Geplant**
@@ -171,6 +174,7 @@ Die Zip-Datei selbst bauen: `python3 tools/package.py` (Ergebnis in `dist/`).
 | `/mentor lehrer` | Nächsten Klassenlehrer markieren |
 | `/mentor tierlehrer` | Nächsten Tierausbilder markieren (Jäger) |
 | `/mentor talente` | Talentbaum als Text ausgeben (hilft, Guides dem Spiel zuzuordnen) |
+| `/mentor feedback` | Links zum Feedback-Formular und zu GitHub, mit Infoblock für Fehlermeldungen |
 | `/mentor debug` | Infos zur Fehlersuche zum Kopieren in eine Fehlermeldung |
 | `/mentor reset` | Position und Größe des Fensters zurücksetzen |
 
@@ -182,7 +186,7 @@ Mentor richtet sich nach deiner Spielsprache, in den Einstellungen lässt sie si
 
 ## Mitmachen
 
-Ideen, Fehlermeldungen und Pull Requests sind willkommen. Bitte vorher [CONTRIBUTING.md](CONTRIBUTING.md) lesen. Die Schnittstellen zwischen den Teilen stehen in [docs/mentor/schnittstellen.md](docs/mentor/schnittstellen.md).
+Ideen, Fehlermeldungen und Pull Requests sind willkommen. Ohne GitHub-Konto geht es über das Feedback-Formular aus `/mentor feedback`. Bitte vorher [CONTRIBUTING.md](CONTRIBUTING.md) lesen. Die Schnittstellen zwischen den Teilen stehen in [docs/mentor/schnittstellen.md](docs/mentor/schnittstellen.md).
 
 Die Tests laufen außerhalb des Spiels mit Lua 5.1 über Python:
 
