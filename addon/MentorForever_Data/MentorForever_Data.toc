@@ -6,6 +6,7 @@
 ## Author: DocCr0c
 ## X-License: GPL-3.0-only
 ## Version: 0.1.0
+## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
 ## Dependencies: MentorForever
 ## LoadOnDemand: 1
 

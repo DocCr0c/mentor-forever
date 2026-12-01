@@ -720,6 +720,17 @@ def test_pkgmeta():
         check(name in folders, ".pkgmeta: move-folders nennt addon/%s, den Ordner gibt es nicht" % name)
 
 
+def test_toc_icons():
+    """Jede TOC hat ein IconTexture, das auf eine vorhandene Datei zeigt, sonst zeigt die AddOn-Liste ein Fragezeichen."""
+    for toc in sorted((ROOT / "addon").glob("*/*.toc")):
+        m = re.search(r"^## IconTexture:\s*(\S+)\s*$", toc.read_text(encoding="utf-8"), flags=re.M)
+        check(m is not None, "%s: ## IconTexture fehlt" % toc.name)
+        if m:
+            rel = m.group(1).replace("\\", "/")
+            path = ROOT / "addon" / rel.split("Interface/AddOns/", 1)[-1]
+            check(rel.startswith("Interface/AddOns/") and path.exists(), "%s: Symboldatei fehlt (%s)" % (toc.name, rel))
+
+
 def main():
     lua = new_runtime()
     core(lua)
@@ -729,6 +740,7 @@ def main():
     test_tasks(lua)
     test_prompt(lua)
     test_pkgmeta()
+    test_toc_icons()
     test_deprecated()
     smoke()
     import test_trainer  # Lehrer-Ratgeber (UI/TrainerAdvisor.lua)

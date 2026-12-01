@@ -47,6 +47,9 @@ class GuideError(Exception):
     pass
 
 
+ICON_TEXTURE = "Interface\\AddOns\\MentorForever\\Media\\Icons\\mentor.tga"
+
+
 def T(**kw):
     """Text in mehreren Sprachen. Pflicht: de und en; ein Standard-Guide hat alle sechs."""
     return kw
@@ -443,6 +446,7 @@ def write_module(g, cd, src):
             "## Author: DocCr0c",
             "## X-License: GPL-3.0-only",
             "## Version: " + VERSION,
+            "## IconTexture: " + ICON_TEXTURE,
             "## Dependencies: MentorForever",
             "## LoadOnDemand: 1",
             "",
