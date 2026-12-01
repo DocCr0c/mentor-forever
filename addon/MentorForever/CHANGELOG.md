@@ -22,6 +22,16 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 0.3.2 (test build, 2026-12-01)
+
+### Fixed
+
+- Trainer tasks for spells you have not learned yet said "The game provides no information on this. Please check it yourself." Mentor now reads them correctly as not learned, so the line is gone and catch-up works as intended.
+
+### Deutsch
+
+- Behoben: Lehrer-Aufgaben für noch nicht gelernte Zauber zeigten „Das Spiel gibt dazu keine Auskunft. Prüfe es selbst.“ Mentor erkennt sie jetzt richtig als nicht gelernt, die Zeile entfällt, und das Nachholen funktioniert wie gedacht.
+
 ## 0.3.1 (test build, 2026-12-01)
 
 ### Changed
@@ -180,7 +190,7 @@ Der Kern des Addons, in jeder Version enthalten.
 <!--
 Template for later versions (copy, fill in, delete empty groups) / Muster für spätere Versionen:
 
-## 0.3.0 (YYYY-MM-DD)
+## 0.3.2 (YYYY-MM-DD)
 
 ### New
 - …

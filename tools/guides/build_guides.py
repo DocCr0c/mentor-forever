@@ -40,7 +40,7 @@ DECISIONS = ("learn", "optional", "skip")
 SOURCES = ("quest", "tome", "portal")  # Regel-Entscheidungen für Ränge, die nicht der Klassenlehrer verkauft
 MODULE = {"WARRIOR": "Warrior", "PALADIN": "Paladin", "HUNTER": "Hunter", "ROGUE": "Rogue", "PRIEST": "Priest",
           "SHAMAN": "Shaman", "MAGE": "Mage", "WARLOCK": "Warlock", "DRUID": "Druid"}
-VERSION = "0.3.1"
+VERSION = "0.3.2"
 
 
 class GuideError(Exception):

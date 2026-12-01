@@ -34,7 +34,9 @@ local function spellBookKnows(id, bank)
     local ok2, r2 = pcall(C_SpellBook.IsSpellInSpellBook, id, bank, false)
     if ok2 and r2 then return true end
   end
-  return ok and false or nil
+  -- Nicht „ok and false or nil“: das ergibt in Lua immer nil, nie false.
+  if ok then return false end
+  return nil
 end
 
 -- true/false, oder nil, wenn das Spiel keine Auskunft gibt.

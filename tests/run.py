@@ -792,6 +792,19 @@ def smoke():
         MOCK.playerMap, MOCK.playerX, MOCK.playerY, MOCK.level = 1429, 0.5, 0.4, 13
         assert(ok, err)
       end)
+      step('Nicht gelernter Zauber heißt nein, nicht „keine Auskunft“', function()
+        -- Spieltest 2026-12-01: Lehrer-Aufgabe zeigte „Das Spiel gibt dazu keine Auskunft“, weil SpellKnown nil statt false gab.
+        local saved = MOCK.known[136]
+        MOCK.known[136] = nil
+        assert(NS.Game.SpellKnown(136) == false, 'nicht gelernter Zauber ergibt ' .. tostring(NS.Game.SpellKnown(136)))
+        MOCK.known[136] = true
+        assert(NS.Game.SpellKnown(136) == true, 'gelernter Zauber nicht erkannt')
+        MOCK.known[136] = nil
+        local t = { kind = 'trainer', level = 12, items = { { ['do'] = 'learn', spells = { 136 } } } }
+        local st = NS.Tasks.Status(t, NS.Game.State())
+        MOCK.known[136] = saved
+        assert(st == 'open', 'Lehrer-Aufgabe ist ' .. tostring(st) .. ' statt open')
+      end)
       step('Ohne Ort', function() MOCK.playerMap = nil; local e, dist, note = NS.Trainers.Nearest('class'); MOCK.playerMap = 1429; assert(e and not dist and note == 'position') end)
       step('Lehrer selbst gelernt', function()
         MentorForeverDB.trainersSeen[999001] = { name = 'Neuer Lehrer', map = 1429, x = 0.5, y = 0.4, class = 'HUNTER', faction = 'Alliance' }
