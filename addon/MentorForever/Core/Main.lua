@@ -4,7 +4,7 @@ local L = ns.L
 local Util, Game = ns.Util, ns.Game
 
 local DEFAULTS_DB = { language = "auto", guides = {}, talentMap = {}, minimap = { angle = 200, hide = false },
-  openOnLevel = true, tab = "now", trainersSeen = {} }
+  openOnLevelUp = false, tab = "now", trainersSeen = {} }
 local DEFAULTS_CHAR = {}
 
 -- Aktiven Guide für den Charakter festlegen (eingebaut oder importiert)
@@ -160,6 +160,9 @@ events:SetScript("OnEvent", function(self, event, arg1)
     if arg1 ~= ADDON then return end
     self:UnregisterEvent("ADDON_LOADED")
     MentorForeverDB = Util.Defaults(type(MentorForeverDB) == "table" and MentorForeverDB or {}, DEFAULTS_DB)
+    -- Bis 0.1.0 öffnete das Fenster beim Stufenaufstieg standardmäßig. Jetzt aus (Spieltest 2026-12-01);
+    -- die alte Einstellung wird verworfen, eingeschaltet wird über openOnLevelUp.
+    MentorForeverDB.openOnLevel = nil
     MentorForeverCharDB = Util.Defaults(type(MentorForeverCharDB) == "table" and MentorForeverCharDB or {}, DEFAULTS_CHAR)
     if ns.SetLanguage then pcall(ns.SetLanguage, MentorForeverDB.language or "auto") end
     if ns.OnLanguageChanged then
@@ -180,7 +183,7 @@ events:SetScript("OnEvent", function(self, event, arg1)
     local level = tonumber(arg1)
     C_Timer.After(1, function()
       if level then levelSummary(level) end
-      if MentorForeverDB.openOnLevel and not Game.InCombat() then ns.Window.Show("now") end
+      if MentorForeverDB.openOnLevelUp and not Game.InCombat() then ns.Window.Show("now") end
       refreshSoon()
     end)
   elseif event == "TRAINER_SHOW" then

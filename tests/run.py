@@ -524,7 +524,17 @@ def smoke():
       step('Einstellungen', function() NS.Settings.Open(); NS.Settings.Refresh() end)
       step('Guide wieder wechseln', function() NS.Guides.SetActive('hunter-bm-doccr0c'); NS.SelectGuide(); assert(NS.activeGuide.id == 'hunter-bm-doccr0c') end)
       step('Befehle', function() for _, c in ipairs({ 'debug', 'talente', 'reset', 'hilfe', 'stufen', 'makros', 'import', 'optionen' }) do SlashCmdList.MENTORFOREVER(c) end MOCK.runTimers() end)
-      step('Stufenaufstieg', function() MOCK.level = 13; MOCK.fire('PLAYER_LEVEL_UP', 13); MOCK.runTimers() end)
+      step('Stufenaufstieg', function()
+        MentorForeverFrame:Hide()
+        MOCK.level = 13; MOCK.fire('PLAYER_LEVEL_UP', 13); MOCK.runTimers()
+        assert(not NS.Window.IsShown(), 'Fenster öffnet beim Stufenaufstieg, obwohl das standardmäßig aus ist')
+        MentorForeverDB.openOnLevelUp = true
+        MOCK.combat = true; MOCK.fire('PLAYER_LEVEL_UP', 13); MOCK.runTimers(); MOCK.combat = false
+        assert(not NS.Window.IsShown(), 'Fenster öffnet im Kampf')
+        MOCK.fire('PLAYER_LEVEL_UP', 13); MOCK.runTimers()
+        assert(NS.Window.IsShown(), 'eingeschaltet öffnet das Fenster nicht')
+        MentorForeverDB.openOnLevelUp = false
+      end)
       step('Lehrer merken', function() MOCK.fire('TRAINER_SHOW'); assert(MentorForeverDB.trainersSeen[3352], 'Lehrer nicht gemerkt') end)
       step('Ereignisse', function() for _, e in ipairs({ 'SPELLS_CHANGED', 'UPDATE_MACROS', 'TRAIT_CONFIG_UPDATED', 'PLAYER_REGEN_ENABLED' }) do MOCK.fire(e) end MOCK.runTimers() end)
       step('Daten laden', function() local d = NS.Data.Load(); assert(d and #d.Trainers > 200 and #d.Taming > 50, 'Datenmodul nicht geladen') end)

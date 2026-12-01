@@ -1462,10 +1462,12 @@ T("SETTINGS_IMPORT",
   uses=["HUD_EDIT_MODE_IMPORT_LAYOUT"])
 
 T("SETTINGS_OPEN_ON_LEVEL",
-  de="Fenster beim Stufenaufstieg öffnen", en="Open the window on level up",
-  fr="Ouvrir la fenêtre lors d’une montée de niveau", es="Abrir la ventana al subir de nivel",
-  pt="Abrir a janela ao passar de nível", ru="Открывать окно при повышении уровня",
-  uses=["PLAYER_LEVEL_UP"])
+  de="Fenster beim Stufenaufstieg öffnen (nie im Kampf)", en="Open the window on level up (never in combat)",
+  fr="Ouvrir la fenêtre lors d’une montée de niveau (jamais en combat)",
+  es="Abrir la ventana al subir de nivel (nunca en combate)",
+  pt="Abrir a janela ao passar de nível (nunca em combate)",
+  ru="Открывать окно при повышении уровня (не в бою)",
+  uses=["PLAYER_LEVEL_UP", "COMBAT"], note="Standard aus (Spieltest 2026-12-01).")
 
 T("SETTINGS_CREATE_TITLE",
   de="Eigenen Guide erstellen", en="Create your own guide", fr="Créer votre propre guide",

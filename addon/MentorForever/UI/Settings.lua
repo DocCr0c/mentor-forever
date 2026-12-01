@@ -92,8 +92,8 @@ local function create()
     function(v) MentorForeverDB.minimap = MentorForeverDB.minimap or {}; MentorForeverDB.minimap.hide = not v; if ns.Minimap then ns.Minimap.Update() end end)
   panel.minimap:ClearAllPoints()
   panel.minimap:SetPoint("TOPLEFT", panel.langHeader, "BOTTOMLEFT", -2, -40)
-  panel.openOnLevel = checkbox("SETTINGS_OPEN_ON_LEVEL", panel.minimap, function() return MentorForeverDB.openOnLevel end,
-    function(v) MentorForeverDB.openOnLevel = v end)
+  panel.openOnLevel = checkbox("SETTINGS_OPEN_ON_LEVEL", panel.minimap, function() return MentorForeverDB.openOnLevelUp == true end,
+    function(v) MentorForeverDB.openOnLevelUp = v and true or false end)
   panel.tomtom = checkbox("SETTINGS_TOMTOM", panel.openOnLevel, function() return MentorForeverDB.useTomTom ~= false end,
     function(v) MentorForeverDB.useTomTom = v end)
   -- Zähm-Orte auf der Weltkarte (nur Jäger, UI/MapPins.lua)
@@ -191,7 +191,7 @@ function Settings_.Refresh()
   panel.minimap.text:SetText(L.SETTINGS_MINIMAP)
   panel.openOnLevel.text:SetText(L.SETTINGS_OPEN_ON_LEVEL)
   panel.minimap:SetChecked(not (MentorForeverDB.minimap and MentorForeverDB.minimap.hide))
-  panel.openOnLevel:SetChecked(MentorForeverDB.openOnLevel)
+  panel.openOnLevel:SetChecked(MentorForeverDB.openOnLevelUp == true)
   panel.tomtom.text:SetText(L.SETTINGS_TOMTOM)
   panel.tomtom:SetChecked(MentorForeverDB.useTomTom ~= false)
   local hunter = Game.Class() == "HUNTER" and ns.MapPins ~= nil
