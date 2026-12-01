@@ -400,8 +400,47 @@ def smoke():
         assert(NS.activeGuide.id == 'hunter-beispiel', 'Import nicht aktiv')
       end)
       step('Einstellungen', function() NS.Settings.Open(); NS.Settings.Refresh() end)
+      step('Feedback', function()
+        local F, FF = NS.Feedback, nil
+        local info = F.Info()
+        for _, want in ipairs({ 'Mentor Forever ' .. NS.VERSION, 'Game: 1.60.1 (71139), Interface 16001', 'Language: client deDE',
+          'Character: HUNTER, level ', 'DWARF, Alliance', 'Guide: ' .. NS.activeGuide.id .. ', 2026-12-01, imported' }) do
+          assert(info:find(want, 1, true), 'Infoblock ohne ' .. want .. ':\n' .. info)
+        end
+        assert(F.Encode('a b\n&=?ä~') == 'a%20b%0A%26%3D%3F%C3%A4~', 'Kodierung: ' .. F.Encode('a b\n&=?ä~'))
+        local keepU, keepE = F.FORM_URL, F.FORM_INFO_ENTRY
+        assert(F.HasForm() and F.Prefilled() and F.FormLink('x'):find('/viewform?usp=pp_url&entry.', 1, true), 'Formular-Adresse oder Feldkennung fehlt')
+        F.FORM_URL, F.FORM_INFO_ENTRY = '', ''
+        assert(F.FormLink() == nil and not F.Prefilled(), 'ohne Formular kein Link')
+        NS.FeedbackUI.Open()
+        FF = MentorForeverFeedbackFrame
+        assert(FF.formMissing:IsShown() and not FF.formBox:IsShown() and not FF.formSelect:IsShown(), 'Hinweis ohne Formular fehlt')
+        assert(FF.ghBox:GetText() == F.ISSUES_URL and FF.info:GetText() == info, 'GitHub-Link oder Infoblock fehlt')
+        assert(FF.infoNote:GetText() == NS.L.FEEDBACK_INFO_PASTE, 'Hinweis zum Einfügen fehlt')
+        F.FORM_URL, F.FORM_INFO_ENTRY = 'https://docs.google.com/forms/d/e/X/viewform', 'entry.42'
+        NS.FeedbackUI.Refresh()
+        local link = FF.formBox:GetText()
+        assert(FF.formBox:IsShown() and not FF.formMissing:IsShown(), 'Formular-Link nicht sichtbar')
+        assert(link:find('viewform?usp=pp_url&entry.42=Mentor%20Forever%20', 1, true) and link:find('%0AGuide%3A%20' .. NS.activeGuide.id, 1, true), 'Link: ' .. link)
+        assert(FF.infoNote:GetText() == NS.L.FEEDBACK_INFO_IN_LINK, 'Hinweis „steckt im Link“ fehlt')
+        F.FORM_URL = 'https://example.test/viewform?hl=de'
+        assert(F.FormLink('x') == 'https://example.test/viewform?hl=de&usp=pp_url&entry.42=x', 'zweiter Parameter: ' .. F.FormLink('x'))
+        F.FORM_INFO_ENTRY = ''
+        assert(F.FormLink() == F.FORM_URL, 'ohne Feldkennung nur die Adresse')
+        FF.formBox:SetText('kaputt'); FF.formBox:GetScript('OnTextChanged')(FF.formBox, true)
+        assert(FF.formBox:GetText() == link, 'Link-Feld ließ sich ändern')
+        FF.formSelect:Click()
+        assert(FF.copyHint:GetText() == NS.L.SETTINGS_PROMPT_COPY_HINT, 'Kopierhinweis fehlt')
+        MOCK.combat = true; NS.FeedbackUI.Toggle(); NS.FeedbackUI.Toggle(); MOCK.combat = false
+        assert(NS.FeedbackUI.IsShown(), 'im Kampf nicht zu öffnen')
+        MentorForeverFrame.feedback:Click()
+        assert(not NS.FeedbackUI.IsShown(), 'Knopf im Fenster schließt nicht')
+        MentorForeverFrame.feedback:Click()
+        assert(NS.FeedbackUI.IsShown(), 'Knopf im Fenster öffnet nicht')
+        F.FORM_URL, F.FORM_INFO_ENTRY = keepU, keepE
+      end)
       step('Guide wieder wechseln', function() NS.Guides.SetActive('hunter-bm-doccr0c'); NS.SelectGuide(); assert(NS.activeGuide.id == 'hunter-bm-doccr0c') end)
-      step('Befehle', function() for _, c in ipairs({ 'debug', 'talente', 'reset', 'hilfe', 'stufen', 'makros', 'import', 'optionen' }) do SlashCmdList.MENTORFOREVER(c) end MOCK.runTimers() end)
+      step('Befehle', function() for _, c in ipairs({ 'debug', 'talente', 'reset', 'hilfe', 'stufen', 'makros', 'import', 'optionen', 'feedback' }) do SlashCmdList.MENTORFOREVER(c) end MOCK.runTimers() end)
       step('Stufenaufstieg', function() MOCK.level = 13; MOCK.fire('PLAYER_LEVEL_UP', 13); MOCK.runTimers() end)
       step('Lehrer merken', function() MOCK.fire('TRAINER_SHOW'); assert(MentorForeverDB.trainersSeen[3352], 'Lehrer nicht gemerkt') end)
       step('Ereignisse', function() for _, e in ipairs({ 'SPELLS_CHANGED', 'UPDATE_MACROS', 'TRAIT_CONFIG_UPDATED', 'PLAYER_REGEN_ENABLED' }) do MOCK.fire(e) end MOCK.runTimers() end)

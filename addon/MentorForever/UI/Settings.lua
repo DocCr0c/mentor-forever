@@ -1,5 +1,5 @@
 -- Mentor Forever: Einstellungen im Spielmenü (Optionen › AddOns › Mentor Forever).
--- Sprache, Guides wählen/löschen/als Text ausgeben, Import, Minikarten-Knopf und die Anleitung mit KI-Prompt.
+-- Sprache, Guides wählen/löschen/als Text ausgeben, Import, Minikarten-Knopf, Feedback und die Anleitung mit KI-Prompt.
 local _, ns = ...
 local L = ns.L
 local Util, Game, W = ns.Util, ns.Game, ns.Widgets
@@ -43,6 +43,7 @@ local function setLanguage(code)
   if ns.SetLanguage then ns.SetLanguage(code) end
   Settings_.Refresh()
   if ns.Window then ns.Window.Refresh(true) end
+  if ns.FeedbackUI then ns.FeedbackUI.Refresh() end
 end
 
 local function header(text, anchor, gap)
@@ -82,6 +83,11 @@ local function create()
   logo:SetSize(32, 32)
   logo:SetPoint("LEFT", title, "RIGHT", 8, 0)
   panel.logo = logo
+  -- Feedback (UI/Feedback.lua)
+  panel.feedback = W.Button(inner, "", 110, 220)
+  panel.feedback:SetPoint("TOPRIGHT", inner, "TOPRIGHT", -16, -12)
+  panel.feedback:SetScript("OnClick", function() ns.FeedbackUI.Open() end)
+  W.Tooltip(panel.feedback, function() return { L.FEEDBACK_BUTTON, L.FEEDBACK_TOOLTIP } end)
 
   -- Sprache
   panel.langHeader = header("", title, 16)
@@ -166,6 +172,7 @@ function Settings_.Refresh()
   if not panel then return end
   panel.title:SetText("Mentor Forever  |cff999999" .. (ns.VERSION or "") .. "|r")
   panel.logo:SetTexture(ns.Media("icon", "mentor"))
+  panel.feedback:SetText(L.FEEDBACK_BUTTON)
 
   -- Sprachknöpfe: Breite nach Text, Umbruch am rechten Rand
   panel.langHeader:SetText(L.SETTINGS_LANGUAGE)
