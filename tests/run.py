@@ -238,16 +238,26 @@ def test_prompt(lua):
         return
     f = lua.eval("""function(code)
       local text = MOCK_NS.Prompt.Text(code)
-      local s = text:find('!MENTOR1!', text:find('BEISPIEL') or text:find('EXAMPLE'), true)
+      local s, pos = nil, 1
+      while true do local i = text:find('!MENTOR1!', pos, true); if not i then break end; s = i; pos = i + 1 end
       local g, r = MOCK_NS.Format.Parse(text:sub(s))
       local errs = {}
       for _, e in ipairs(r.errors) do errs[#errs+1] = e.code end
-      return g ~= nil, table.concat(errs, ' '), #text
+      return g ~= nil, table.concat(errs, ' '), text
     end""")
-    for code in ["de", "en", "fr", "ru"]:
-        ok, errs, size = f(code)
+    codes = list(lua.eval("function() return MOCK_NS.Prompt.Codes() end")().values())
+    check(sorted(codes) == ["de", "en", "es", "fr", "pt", "ru"], "eigener Prompt je Sprache: %s" % codes)
+    # Jeder Prompt muss dieselben Feldnamen, Werte und Grenzen nennen wie der englische (sonst fehlt nach einer
+    # Formatänderung eine Sprache).
+    en_text = f("en")[2]
+    must = sorted(set(re.findall(r'"[A-Za-z]+":', en_text)) | set(re.findall(r'\b[A-Z]{4,}\b', en_text.split("EXAMPLE")[0])) - {"STEPS", "IMPORT", "TEXT", "FIELDS", "SPELL", "ONLY", "YYYY"} | {"16", "18", "51", "255", "1-60", "SKYBORNE", "!MENTOR1!"})
+    for code in codes:
+        ok, errs, text = f(code)
         check(ok, "Beispiel im Prompt (%s) ist ein gültiger Import-Text: %s" % (code, errs))
-    print("  Prompt: %d Zeichen (de)" % f("de")[2])
+        missing = [w for w in must if w not in text]
+        check(not missing, "Prompt %s nennt nicht: %s" % (code, " ".join(missing)))
+    check(f("it")[2] == en_text, "unbekannte Sprache bekommt den englischen Prompt")
+    print("  Prompt: %d Zeichen (de)" % len(f("de")[2]))
 
 
 def smoke():
