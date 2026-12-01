@@ -111,10 +111,13 @@ local function create()
   -- Lehrer-Ratgeber (UI/TrainerAdvisor.lua); nil gilt als eingeschaltet
   panel.trainerAdvisor = checkbox("SETTINGS_TRAINER_COLORS", panel.tamingTab, function() return MentorForeverDB.trainerAdvisor ~= false end,
     function(v) MentorForeverDB.trainerAdvisor = v; if ns.TrainerAdvisor then ns.TrainerAdvisor.Refresh() end end)
+  -- Talentfenster nach dem Guide markieren (UI/TalentAdvisor.lua); nil gilt als eingeschaltet
+  panel.talentAdvisor = checkbox("SETTINGS_TALENT_COLORS", panel.trainerAdvisor, function() return MentorForeverDB.talentAdvisor ~= false end,
+    function(v) MentorForeverDB.talentAdvisor = v; if ns.TalentAdvisor then ns.TalentAdvisor.Refresh() end end)
 
   -- Guides
-  panel.guideHeader = header("", panel.trainerAdvisor, 20)
-  panel.guideHeader:SetPoint("TOPLEFT", panel.trainerAdvisor, "BOTTOMLEFT", 2, -20)
+  panel.guideHeader = header("", panel.talentAdvisor, 20)
+  panel.guideHeader:SetPoint("TOPLEFT", panel.talentAdvisor, "BOTTOMLEFT", 2, -20)
   panel.guideList = CreateFrame("Frame", nil, inner)
   panel.guideList:SetPoint("TOPLEFT", panel.guideHeader, "BOTTOMLEFT", 0, -8)
   panel.guideList:SetPoint("RIGHT", inner, "RIGHT", -12, 0)
@@ -212,8 +215,12 @@ function Settings_.Refresh()
   panel.trainerAdvisor:SetChecked(MentorForeverDB.trainerAdvisor ~= false)
   panel.trainerAdvisor:ClearAllPoints()
   panel.trainerAdvisor:SetPoint("TOPLEFT", hunter and panel.tamingTab or panel.tomtom, "BOTTOMLEFT", 0, -6)
+  panel.talentAdvisor.text:SetText(L.SETTINGS_TALENT_COLORS)
+  panel.talentAdvisor:SetChecked(MentorForeverDB.talentAdvisor ~= false)
+  panel.talentAdvisor:ClearAllPoints()
+  panel.talentAdvisor:SetPoint("TOPLEFT", panel.trainerAdvisor, "BOTTOMLEFT", 0, -6)
   panel.guideHeader:ClearAllPoints()
-  panel.guideHeader:SetPoint("TOPLEFT", panel.trainerAdvisor, "BOTTOMLEFT", 2, -20)
+  panel.guideHeader:SetPoint("TOPLEFT", panel.talentAdvisor, "BOTTOMLEFT", 2, -20)
 
   -- Guides der eigenen Klasse
   panel.guideHeader:SetText(L.SETTINGS_GUIDES)

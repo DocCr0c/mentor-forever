@@ -122,6 +122,12 @@ MentorForever_Data = {
 - In combat and with secret values (`issecretvalue`) the advisor does nothing. Can be switched off in the options: `MentorForeverDB.trainerAdvisor = false` (nil counts as on).
 - Testable without the game: `Advisor.BuildIndex`, `DueLevel`, `Classify`, `PickPurchases`; tests in `tests/test_trainer.py` (runs as part of `tests/run.py`).
 
+### Talent advisor (`UI/TalentAdvisor.lua`)
+
+- Forever's talent window is `PlayerSpellsFrame.TalentsFrame` (Blizzard_PlayerSpells, game type "camelot", buttons from Blizzard_SharedTalentUI). Mentor hooks `OnShow` of the frame, `UpdateVisualState` of each talent button and the event `TalentDisplay.TooltipCreated` (EventRegistry). It only draws its own textures and adds tooltip lines; it never spends talent points.
+- `TalentAdvisor.Plan(guide, level, rankOf)` walks `talentOrder`: the first open point that is due is `learn` (green, "Next"), further due points `catchup` (orange), points of later levels `locked` (only the level as a word), finished talents `learned` (gold). Ranks include points set but not yet applied (`currentRank`).
+- Setting `MentorForeverDB.talentAdvisor = false` switches it off (nil counts as on).
+
 ### Tool macros (`Core/ToolMacros.lua`)
 
 - `ToolMacros.LIST`: Mentor functions as macros (`/mentor`, `/mentor trainer`, and for hunters only `/mentor pettrainer` and `/mentor tame`), icon as the file ID of a spell icon, names via `TOOL_*_NAME`.
@@ -295,6 +301,12 @@ MentorForever_Data = {
 - Knopf „Empfohlenes erlernen“ kauft alle verfügbaren `learn`/`catchup`, älteste Guide-Stufe zuerst, soweit Geld bzw. Ausbildungspunkte reichen; gekauft wird in einem Klick von hinten nach vorn (`BuyTrainerService`).
 - Im Kampf und bei geheimen Werten (`issecretvalue`) tut der Ratgeber nichts. Abschaltbar in den Optionen: `MentorForeverDB.trainerAdvisor = false` (nil gilt als an).
 - Ohne Spiel prüfbar: `Advisor.BuildIndex`, `DueLevel`, `Classify`, `PickPurchases`; Tests in `tests/test_trainer.py` (läuft in `tests/run.py` mit).
+
+### Talent-Ratgeber (`UI/TalentAdvisor.lua`)
+
+- Forevers Talentfenster ist `PlayerSpellsFrame.TalentsFrame` (Blizzard_PlayerSpells, Spieltyp „camelot“, Knöpfe aus Blizzard_SharedTalentUI). Mentor hängt sich an `OnShow` des Fensters, an `UpdateVisualState` jedes Talentknopfs und an das Ereignis `TalentDisplay.TooltipCreated` (EventRegistry). Es zeichnet nur eigene Texturen und hängt Tooltip-Zeilen an; es verteilt nie Talentpunkte.
+- `TalentAdvisor.Plan(guide, level, rankOf)` geht `talentOrder` durch: der erste offene, fällige Punkt ist `learn` (grün, „Jetzt“), weitere fällige `catchup` (orange), Punkte späterer Stufen `locked` (nur die Stufe als Wort), fertige Talente `learned` (gold). Die Ränge zählen gesetzte, noch nicht übernommene Punkte mit (`currentRank`).
+- Einstellung `MentorForeverDB.talentAdvisor = false` schaltet ab (nil gilt als an).
 
 ### Werkzeug-Makros (`Core/ToolMacros.lua`)
 

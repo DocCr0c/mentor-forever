@@ -9,7 +9,7 @@
 ## Notes-ruRU: Ваше руководство в игре: уровень, учителя, таланты и макросы
 ## Author: DocCr0c
 ## X-License: GPL-3.0-only
-## Version: 0.2.0
+## Version: 0.3.0
 ## SavedVariables: MentorForeverDB
 ## SavedVariablesPerCharacter: MentorForeverCharDB
 ## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
@@ -50,4 +50,5 @@ UI\MapPins.lua
 UI\MapPins.xml
 UI\ModelPreview.lua
 UI\TrainerAdvisor.lua
+UI\TalentAdvisor.lua
 Core\Main.lua

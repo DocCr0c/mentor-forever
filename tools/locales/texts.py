@@ -459,6 +459,34 @@ T("TRAINER_FOUND",
   note="%s = NPC-Name, %s = Zone und Koordinaten, %d = Entfernung. Entfernungen nennt der Client "
        "in Yards (en) bzw. Metern (de, fr, es, pt, ru).")
 
+T("TALENT_WORD_NEXT",
+  de="Jetzt", en="Next", fr="Suivant", es="Siguiente", pt="Próximo", ru="Далее",
+  note="Wort über dem Talent, das laut Guide als Nächstes dran ist. Kurz halten.")
+
+T("TALENT_TIP_NEXT",
+  de="Laut Guide als Nächstes: Rang %d von %d.", en="Next by the guide: rank %d of %d.",
+  fr="Suivant selon le guide : rang %d sur %d.", es="Siguiente según la guía: rango %d de %d.",
+  pt="Próximo segundo o guia: grau %d de %d.", ru="Следующий по руководству: ранг %d из %d.",
+  note="%d = Rang, der jetzt gesetzt wird, %d = Ränge, die der Guide insgesamt vorsieht.")
+
+T("TALENT_TIP_CATCHUP",
+  de="Laut Guide fällig seit Stufe %d: Rang %d von %d.", en="Due by the guide since level %d: rank %d of %d.",
+  fr="À faire selon le guide depuis le niveau %d : rang %d sur %d.", es="Pendiente según la guía desde el nivel %d: rango %d de %d.",
+  pt="Pendente segundo o guia desde o nível %d: grau %d de %d.", ru="По руководству положено с %d-го уровня: ранг %d из %d.")
+
+T("TALENT_TIP_LATER",
+  de="Laut Guide Rang %d ab Stufe %d (insgesamt %d).", en="By the guide, rank %d from level %d (%d in total).",
+  fr="Selon le guide, rang %d à partir du niveau %d (%d au total).", es="Según la guía, rango %d desde el nivel %d (%d en total).",
+  pt="Segundo o guia, grau %d a partir do nível %d (%d no total).", ru="По руководству ранг %d с %d-го уровня (всего %d).")
+
+T("TALENT_TIP_DONE",
+  de="Laut Guide fertig (%d Ränge).", en="Done by the guide (%d ranks).", fr="Terminé selon le guide (%d rangs).",
+  es="Completo según la guía (%d rangos).", pt="Completo segundo o guia (%d graus).", ru="По руководству готово (рангов: %d).")
+
+T("TALENT_TIP_NOT_IN_GUIDE",
+  de="Kommt in deinem Guide nicht vor.", en="Not part of your guide.", fr="Ne fait pas partie de votre guide.",
+  es="No forma parte de tu guía.", pt="Não faz parte do seu guia.", ru="Нет в вашем руководстве.")
+
 T("ROUTE_FOUND",
   de="Nächster Lehrer: %s, %s.", en="Nearest trainer: %s, %s.", fr="Maître le plus proche : %s, %s.",
   es="Instructor más cercano: %s, %s.", pt="Instrutor mais próximo: %s, %s.", ru="Ближайший учитель: %s, %s.",
@@ -783,6 +811,14 @@ T("SETTINGS_TRAINER_COLORS",
   pt="Colorir a janela do instrutor conforme o guia",
   ru="Окрашивать окно учителя по руководству",
   uses=["TUTORIAL_TITLE14"])
+
+T("SETTINGS_TALENT_COLORS",
+  de="Talentfenster nach dem Guide markieren", en="Mark the talent window by the guide",
+  fr="Marquer la fenêtre des talents selon le guide",
+  es="Marcar la ventana de talentos según la guía",
+  pt="Marcar a janela de talentos conforme o guia",
+  ru="Отмечать окно талантов по руководству",
+  uses=["TALENTS"])
 
 T("SETTINGS_TOMTOM",
   de="TomTom für Wegpunkte nutzen, wenn installiert", en="Use TomTom for waypoints if installed",

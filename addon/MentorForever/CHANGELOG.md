@@ -22,6 +22,16 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 0.3.0 (test build, 2026-12-01)
+
+### New
+
+- Talent window: the talent your guide wants next gets a green frame and the word "Next"; missed points are orange, finished talents gold, and later talents show the level they are due. Points you set but have not applied yet count right away. The tooltip says which rank comes next and shows the guide's note. Can be switched off in the settings.
+
+### Deutsch
+
+- Talentfenster: Das Talent, das dein Guide als Nächstes will, bekommt einen grünen Rahmen und das Wort „Jetzt“; verpasste Punkte sind orange, fertige Talente golden, und spätere Talente zeigen die Stufe, ab der sie dran sind. Gesetzte, noch nicht übernommene Punkte zählen sofort. Der Tooltip nennt den nächsten Rang und zeigt den Hinweis aus dem Guide. In den Einstellungen abschaltbar.
+
 ## 0.2.0 (test build, 2026-12-01)
 
 Second test build, with the findings from the first play test.

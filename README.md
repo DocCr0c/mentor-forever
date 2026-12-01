@@ -6,7 +6,7 @@
 
 Mentor Forever knows your class and level and tells you what to do next: which talent point to spend, what to learn at the trainer, and which macros to set up. Anything you missed on earlier levels shows up in a catch-up list. Guides are plain text, so you can import your own or write one together with an AI.
 
-> Status: early development (0.2.0). Test builds are being played in game. Expect changes.
+> Status: early development (0.3.0). Test builds are being played in game. Expect changes.
 
 ## Features
 
@@ -25,6 +25,7 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 - **Find trainer.** One click marks the nearest class trainer (hunters: also pet trainer) for your faction, with a TomTom arrow if installed, otherwise a map pin. If the trainer is across the sea, the chat lists the boat, zeppelin, portal or tram to take, and the waypoint moves on after each ride. Trainers in zones far above your level are avoided. Trainers you visit are remembered.
 - **Taming spots for hunters on the world map.** Paw pins show where tameable beasts live. The tooltip names the beast, its family, its level and the ability rank it teaches; a click sets a waypoint (TomTom arrow if installed, otherwise the game's map pin). Can be turned off in the settings.
 - **Special beasts to tame (hunters).** A "Taming" tab in the guide window lists rare beasts, beasts with an unusual look or a special ability, and beasts new in Forever, split into "tameable now" and "at a higher level". Hover an entry to see the beast as a turning 3D model taken from the game; "Set waypoint" marks the nearest spot. Every entry names its sources; spots not yet confirmed in game are marked as such. A second view, "Learn abilities", shows for each pet ability the best rank for your level and the next one, each with a recommended beast to tame and a waypoint.
+- **Talent advisor.** In the talent window, the talent your guide wants next gets a green frame and the word "Next", missed points an orange frame, finished talents a gold frame, and later talents show the level they are due. The tooltip says which rank comes next and shows the guide's note. Can be switched off in the settings.
 - **Trainer advisor.** At your class trainer (and the pet trainer for hunters), every spell gets a frame in the guide's colours: green learn now, orange catch up, silver optional, red skip, gold learned, grey not yet available, with the status as a word on each spell. The tooltip says what to do and why, with the guide's note, and one button learns everything recommended that you can afford. Can be switched off in the settings.
 - **Pet abilities for hunters.** The hunter guide lists the pet trainer ranks (Growl, Great Stamina, Natural Armor, resistances) and Bite and Claw. The level book shows for every rank whether it comes from the pet trainer or from taming, which beasts teach it, the pet level and training points it needs, and which families can learn it.
 
@@ -115,7 +116,7 @@ World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertai
 
 Mentor Forever kennt deine Klasse und Stufe und sagt dir, was als Nächstes dran ist: welcher Talentpunkt, was beim Lehrer zu lernen ist und welche Makros du anlegen solltest. Was du auf früheren Stufen verpasst hast, steht in einer Nachhol-Liste. Guides sind reiner Text, du kannst eigene importieren oder dir mit einer KI einen schreiben lassen.
 
-> Stand: frühe Entwicklung (0.2.0). Testversionen werden gerade im Spiel gespielt. Änderungen sind zu erwarten.
+> Stand: frühe Entwicklung (0.3.0). Testversionen werden gerade im Spiel gespielt. Änderungen sind zu erwarten.
 
 ## Funktionen
 
@@ -134,6 +135,7 @@ Mentor Forever kennt deine Klasse und Stufe und sagt dir, was als Nächstes dran
 - **Lehrer finden.** Ein Klick markiert den nächsten Klassenlehrer deiner Fraktion (Jäger: auch den Tierausbilder), mit TomTom-Pfeil, falls installiert, sonst mit einer Kartenmarkierung. Liegt der Lehrer jenseits des Meeres, nennt der Chat Schiff, Zeppelin, Portal oder Tiefenbahn, und die Markierung rückt nach jeder Fahrt weiter. Lehrer in Zonen weit über deiner Stufe meidet Mentor. Besuchte Lehrer merkt sich Mentor.
 - **Zähm-Orte für Jäger auf der Weltkarte.** Pfoten-Markierungen zeigen, wo zähmbare Tiere leben. Der Tooltip nennt Tier, Familie, Stufe und den Fähigkeitsrang, den es beibringt; ein Klick setzt das Ziel (TomTom-Pfeil, falls installiert, sonst die Kartenmarkierung des Spiels). In den Einstellungen abschaltbar.
 - **Besondere Tiere zum Zähmen (Jäger).** Der Reiter „Zähmen“ im Guide-Fenster listet seltene Tiere, Tiere mit besonderem Aussehen oder besonderer Fähigkeit und in Forever neue Tiere, aufgeteilt in „Jetzt zähmbar“ und „Ab höherer Stufe“. Mit der Maus über einem Eintrag dreht sich das Tier als 3D-Modell aus dem Spiel; „Ziel setzen“ markiert den nächsten Ort. Jeder Eintrag hat Quellen; noch nicht im Spiel bestätigte Orte sind gekennzeichnet. Eine zweite Ansicht „Fähigkeiten lernen“ zeigt je Begleiter-Fähigkeit den besten Rang für deine Stufe und den nächsten, jeweils mit empfohlenem Tier zum Zähmen und Ziel.
+- **Talent-Ratgeber.** Im Talentfenster bekommt das Talent, das dein Guide als Nächstes will, einen grünen Rahmen und das Wort „Jetzt“, verpasste Punkte einen orangen Rahmen, fertige Talente einen goldenen, und spätere Talente zeigen die Stufe, ab der sie dran sind. Der Tooltip nennt den nächsten Rang und zeigt den Hinweis aus dem Guide. Lässt sich in den Einstellungen abschalten.
 - **Lehrer-Ratgeber.** Beim Klassenlehrer (und beim Tierausbilder für Jäger) bekommt jeder Zauber einen Rahmen in den Farben des Guides: Grün jetzt erlernen, Orange nachholen, Silber optional, Rot überspringen, Gold erlernt, Grau noch nicht verfügbar, dazu der Status als Wort an jedem Zauber. Der Tooltip sagt, was zu tun ist und warum, mit dem Hinweis aus dem Guide, und ein Knopf erlernt alles Empfohlene, was dein Geld hergibt. Lässt sich in den Einstellungen abschalten.
 - **Begleiter-Fähigkeiten für Jäger.** Der Jäger-Guide führt die Ränge vom Tierausbilder (Knurren, Große Ausdauer, Natürliche Rüstung, Widerstände) sowie Biss und Klaue. Das Stufenbuch zeigt zu jedem Rang, ob es ihn beim Tierausbilder oder durch Zähmen gibt, welche Tiere ihn lehren, welche Begleiterstufe und wie viele Ausbildungspunkte er braucht und welche Familien ihn lernen können.
 

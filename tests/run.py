@@ -412,6 +412,86 @@ def smoke():
         NS.Game.InvalidateTalents()
         assert(ok, err)
       end)
+      step('Talentfenster nach dem Guide', function()
+        -- Spieltest-Wunsch 2026-12-01: im Talentfenster sehen, was laut Guide als Nächstes dran ist.
+        -- Baum aus tests/data (Forever 1.60.1), Tödliche Aspekte (19552) auf Rang 2, Stufe 12: Rang 3 ist fällig.
+        local rows, byID, bySpell, rank = {}, {}, {}, {}
+        for line in (MOCK.talentCsv):gmatch("[^\n]+") do
+          local node, tree, spell, _, mx, x, y, name = line:match("^(%d+);(%d+);(%d+);(%d+);(%d+);(%d+);(%d+);(.+)$")
+          if node then
+            local r = { ID = tonumber(node), spell = tonumber(spell), max = tonumber(mx), x = tonumber(x), y = tonumber(y), name = name }
+            rows[#rows + 1] = r; byID[r.ID] = r; bySpell[r.spell] = bySpell[r.spell] or r; rank[r.ID] = 0
+          end
+        end
+        local da = bySpell[19552].ID
+        rank[da] = 2
+        local saved = C_Traits
+        C_Traits = {
+          GetConfigInfo = function() return { treeIDs = { 1091 } } end,
+          GetTreeNodes = function() local ids = {} for _, r in ipairs(rows) do ids[#ids + 1] = r.ID end return ids end,
+          GetNodeInfo = function(_, id) local r = byID[id] return { ID = id, entryIDs = { id }, activeRank = rank[id], currentRank = rank[id], maxRanks = r.max, posX = r.x, posY = r.y } end,
+          GetEntryInfo = function(_, e) return { definitionID = e } end,
+          GetDefinitionInfo = function(d) return { spellID = byID[d].spell, overrideName = byID[d].name } end,
+        }
+        -- Nachbau von PlayerSpellsFrame.TalentsFrame mit einem Knopf je Knoten
+        local frame = CreateFrame('Frame')
+        local buttons = {}
+        for _, r in ipairs(rows) do
+          local b = CreateFrame('Button')
+          b.Icon = b:CreateTexture()
+          b.GetNodeID = function() return r.ID end
+          b.GetNodeInfo = function() return C_Traits.GetNodeInfo(1, r.ID) end
+          b.UpdateVisualState = function() end
+          buttons[#buttons + 1] = b
+        end
+        frame.EnumerateAllTalentButtons = function() local i = 0 return function() i = i + 1 return buttons[i] end end
+        frame.GetTalentButtonByNodeID = function(_, id) for _, b in ipairs(buttons) do if b.GetNodeID() == id then return b end end end
+        local callbacks = {}
+        rawset(_G, 'EventRegistry', { RegisterCallback = function(_, ev, fn, owner) callbacks[ev] = function(...) fn(owner, ...) end end })
+        rawset(_G, 'PlayerSpellsFrame', { TalentsFrame = frame })
+        local level = MOCK.level
+        MOCK.level = 12
+        local TA = NS.TalentAdvisor
+        local ok, err = pcall(function()
+          TA.Hook()
+          frame:Hide(); frame:Show(); MOCK.runTimers()
+          local daButton = frame:GetTalentButtonByNodeID(da)
+          local e = TA.ForNode(da)
+          assert(e and e.status == 'learn' and e.rank == 2 and e.final == 5, 'Tödliche Aspekte nicht als nächster Punkt: ' .. tostring(e and e.status))
+          local mark = TA.Mark(daButton)
+          assert(mark and mark.frame:IsShown() and mark.label:IsShown() and mark.label:GetText():find(NS.L.TALENT_WORD_NEXT, 1, true), 'keine Markierung am nächsten Talent')
+          -- Ein Talent ohne Rolle im Guide bleibt unmarkiert
+          local other = frame:GetTalentButtonByNodeID(bySpell[19168].ID)
+          assert(not (TA.Mark(other) and TA.Mark(other).frame:IsShown()), 'Talent außerhalb des Guides markiert')
+          -- Tooltip über Blizzards Ereignis
+          local tip = { lines = {}, AddLine = function(self, t) table.insert(self.lines, t) end, Show = function() end }
+          callbacks['TalentDisplay.TooltipCreated'](daButton, tip)
+          local text = table.concat(tip.lines, '\n')
+          assert(text:find(NS.L.TALENT_TIP_NEXT:format(3, 5), 1, true), 'Tooltip ohne Satz zum nächsten Punkt: ' .. text)
+          -- Punkt gesetzt (noch nicht übernommen): nächster Rang erst auf Stufe 13, nur noch das Stufen-Wort
+          rank[da] = 3
+          daButton:UpdateVisualState(); MOCK.runTimers()
+          e = TA.ForNode(da)
+          assert(e.status == 'locked' and e.level == 13, 'nach dem Punkt nicht auf Stufe 13: ' .. tostring(e.status))
+          assert(not mark.frame:IsShown() and mark.label:GetText():find('13', 1, true), 'Stufen-Wort fehlt')
+          -- Ausgeschaltet: keine Markierungen
+          MentorForeverDB.talentAdvisor = false; TA.Refresh()
+          assert(not mark.label:IsShown(), 'Markierung trotz Ausschalten')
+          MentorForeverDB.talentAdvisor = nil
+          -- Plan ohne Fenster: fertige und spätere Talente
+          local g = { talents = { { key = 'a' }, { key = 'b' } }, talentOrder = { 'a', 'a', 'b' } }
+          local plan = TA.Plan(g, 11, function(t) return t.key == 'a' and 2 or 0 end)
+          assert(plan.a.status == 'learned' and plan.b.status == 'locked' and plan.b.level == 12, 'Plan falsch')
+          plan = TA.Plan(g, 12, function(t) return 0 end)
+          assert(plan.a.status == 'learn' and plan.b.status == 'catchup', 'Nachholen falsch')
+        end)
+        C_Traits = saved
+        MOCK.level = level
+        rawset(_G, 'PlayerSpellsFrame', nil); rawset(_G, 'EventRegistry', nil)
+        if MentorForeverDB then MentorForeverDB.talentMap = {}; MentorForeverDB.talentAdvisor = nil end
+        NS.Game.InvalidateTalents()
+        assert(ok, err)
+      end)
       step('Volk', function() assert(NS.Game.Race() == 'DWARF', 'Volk nicht erkannt'); MOCK.race = 'Scourge'; local r = NS.Game.Race(); MOCK.race = nil; assert(r == 'UNDEAD', 'Untote nicht als UNDEAD'); MOCK.race = 'Skyborne'; r = NS.Game.Race(); MOCK.race = nil; assert(r == 'SKYBORNE' and NS.Format.RACES[r], 'Skyborne nicht erkannt') end)
       step('Fenster', function() SlashCmdList.MENTORFOREVER(''); MOCK.runTimers(); assert(NS.Window.IsShown(), 'Fenster nicht offen') end)
       for _, tab in ipairs({ 'now', 'levels', 'macros', 'tips', 'tame', 'now' }) do
