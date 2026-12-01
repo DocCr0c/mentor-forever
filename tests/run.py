@@ -962,6 +962,27 @@ def test_toc_icons():
             check(rel.startswith("Interface/AddOns/") and path.exists(), "%s: Symboldatei fehlt (%s)" % (toc.name, rel))
 
 
+def test_hunter_languages():
+    """Jeder Text im Jäger-Guide steht in allen sechs Sprachen (Spieltest: englischer Client zeigte deutsche Notizen)."""
+    lua = LuaRuntime(unpack_returned_tuples=True)
+    lua.execute("MentorForever = { RegisterGuide = function(g) GUIDE = g end }")
+    lua.execute((ROOT / "addon" / "MentorForever_Hunter" / "Guide.lua").read_text(encoding="utf-8"))
+    missing = []
+
+    def walk(t, path):
+        keys = list(t.keys())
+        if "de" in keys and all(isinstance(k, str) and len(k) == 2 for k in keys):
+            gaps = [c for c in ("de", "en", "fr", "es", "pt", "ru") if not t[c]]
+            if gaps:
+                missing.append("%s (%s)" % (path, ", ".join(gaps)))
+            return
+        for k in keys:
+            if hasattr(t[k], "keys"):
+                walk(t[k], path + "/" + str(k))
+    walk(lua.globals().GUIDE, "")
+    check(not missing, "Jäger-Guide: Texte ohne alle Sprachen: %s" % "; ".join(missing[:5]))
+
+
 def main():
     lua = new_runtime()
     core(lua)
@@ -973,6 +994,7 @@ def main():
     test_prompt(lua)
     test_pkgmeta()
     test_toc_icons()
+    test_hunter_languages()
     test_deprecated()
     smoke()
     import test_trainer  # Lehrer-Ratgeber (UI/TrainerAdvisor.lua)
