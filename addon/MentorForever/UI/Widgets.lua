@@ -83,6 +83,30 @@ function W.TextBox(parent, readOnly)
   return scroll
 end
 
+-- Einzeiliges Feld für einen Link: lässt sich markieren und kopieren, aber nicht ändern.
+-- Beim Anklicken ist der ganze Link markiert, damit Strg+C reicht.
+function W.LinkBox(parent)
+  local edit = CreateFrame("EditBox", nil, parent, "InputBoxTemplate")
+  edit:SetAutoFocus(false)
+  edit:SetHeight(22)
+  edit:SetMaxLetters(0)
+  edit:SetFontObject(ChatFontNormal)
+  edit:SetScript("OnEscapePressed", edit.ClearFocus)
+  edit:SetScript("OnEnterPressed", edit.ClearFocus)
+  edit:SetScript("OnTextChanged", function(self, user)
+    if user and self.fixedText then self:SetText(self.fixedText); self:HighlightText() end
+  end)
+  edit:SetScript("OnEditFocusGained", function(self) self:HighlightText() end)
+  edit:SetScript("OnEditFocusLost", function(self) self:HighlightText(0, 0) end)
+  function edit:SetLink(t)
+    self.fixedText = t or ""
+    self:SetText(self.fixedText)
+    self:SetCursorPosition(0)
+  end
+  function edit:SelectAll() self:SetFocus(); self:HighlightText() end
+  return edit
+end
+
 -- Fenster zum Kopieren eines Textes (Export, Talent-Auslese, Fehlersuche)
 local copy
 function W.ShowCopy(title, text)

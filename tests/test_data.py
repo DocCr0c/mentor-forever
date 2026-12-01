@@ -3,7 +3,7 @@
 
 Aufruf:  python3 tests/test_data.py
 Voraussetzung: pip install lupa
-Lädt Trainers.lua, Taming.lua, TamingRanks.lua, TamingSpecial.lua, PetAbilities.lua und Families.lua in der Reihenfolge der TOC und prüft jeden Eintrag gegen das
+Lädt Trainers.lua, Taming.lua, TamingRanks.lua, TamingSpecial.lua, PetAbilities.lua, Families.lua, Travel.lua in der Reihenfolge der TOC und prüft jeden Eintrag gegen das
 Format aus docs/mentor/schnittstellen.md (Abschnitt „Daten-Modul“).
 """
 import pathlib
@@ -37,7 +37,7 @@ def fail(msg):
 def to_py(v):
     if hasattr(v, "items"):
         d = dict(v.items())
-        if d and all(isinstance(k, int) for k in d):
+        if d and set(d) == set(range(1, len(d) + 1)):
             return [to_py(d[i]) for i in range(1, len(d) + 1)]
         return {k: to_py(x) for k, x in d.items()}
     return v
@@ -94,6 +94,48 @@ def check_common(where, e, sources, keys):
     if e.get("verified"):
         fail(f"{where}: verified darf erst nach Bestätigung im Spiel gesetzt werden")
     check_place(where, e)
+
+
+TRAVEL_KINDS = {"boat", "zeppelin", "skycutter", "tram", "portal"}
+LINK_KEYS = {"kind", "faction", "oneway", "a", "b", "src", "loc", "check"}
+
+
+def check_travel(t, sources):
+    """Reisewege für „Lehrer finden“: belegte Verbindungen (mindestens zwei Quellen), gültige Anlegestellen."""
+    links = t.get("Links") or []
+    if not links:
+        fail("Travel.Links fehlt")
+    for i, e in enumerate(links, 1):
+        w = f"Travel.Links[{i}]"
+        for k in e:
+            if k not in LINK_KEYS:
+                fail(f"{w}: unbekanntes Feld {k}")
+        if e.get("kind") not in TRAVEL_KINDS:
+            fail(f"{w}: kind {e.get('kind')}")
+        if e.get("faction") is not None and e["faction"] not in ("Alliance", "Horde"):
+            fail(f"{w}: faction {e['faction']}")
+        src = e.get("src") or []
+        if len(src) < 2 or any(s not in sources for s in src):
+            fail(f"{w}: braucht mindestens zwei Quellen aus Sources, hat {src}")
+        if "loc" in e and e["loc"] not in sources:
+            fail(f"{w}: loc {e['loc']} nicht in Sources")
+        for side in ("a", "b"):
+            p = e.get(side) or []
+            if not p or p[0] not in MAPS:
+                fail(f"{w}.{side}: Karte fehlt oder unbekannt")
+            if len(p) not in (1, 3) or any(not 0 < v < 1 for v in p[1:]):
+                fail(f"{w}.{side}: Ort {p}")
+            if len(p) == 1 and side == "a":
+                fail(f"{w}: Abfahrt braucht Koordinaten")
+            if len(p) == 1 and not e.get("check"):
+                fail(f"{w}: Ankunft ohne Koordinaten nur mit check")
+    for m, r in (t.get("Landmass") or {}).items():
+        if m not in MAPS or not (isinstance(r, str) or isinstance(r, dict) and 0 < r.get("at", 0) < 1 and r.get("low") and r.get("high")):
+            fail(f"Travel.Landmass[{m}]: {r}")
+    for m, r in (t.get("ZoneLevels") or {}).items():
+        if m not in MAPS or not isinstance(r, list) or not 1 <= len(r) <= 2 or not all(1 <= v <= 60 for v in r) or r != sorted(r):
+            fail(f"Travel.ZoneLevels[{m}]: {r}")
+    return len(links)
 
 
 def main():
@@ -241,10 +283,11 @@ def main():
                 fail(f"TamingSpecial npc={e.get('npc')}: {p['name']} {p['rank']} gibt es laut Quelle nur beim Tierlehrer")
         if e.get("npc") not in base and not isinstance(e.get("map"), int):
             fail(f"TamingSpecial npc={e.get('npc')}: map fehlt (PetAbilityTamers braucht sie)")
+    links = check_travel(d.get("Travel") or {}, sources)
     trainer_only = sorted({p["name"] for p in pets if p.get("source") == "trainer"})
     print(f"{len(pets)} Ränge von Begleiter-Fähigkeiten, beim Tierlehrer: {', '.join(trainer_only)}")
     print(f"{len(trainers)} Lehrer, {len(taming)} Zähm-Orte, {len(special)} besondere Tiere, {len(families)} Tierfamilien, "
-          f"{len(sources)} Quellen geprüft")
+          f"{links} Reisewege, {len(sources)} Quellen geprüft")
     if FAILS:
         print(f"{len(FAILS)} Fehler")
         sys.exit(1)

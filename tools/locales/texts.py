@@ -459,6 +459,90 @@ T("TRAINER_FOUND",
   note="%s = NPC-Name, %s = Zone und Koordinaten, %d = Entfernung. Entfernungen nennt der Client "
        "in Yards (en) bzw. Metern (de, fr, es, pt, ru).")
 
+T("TALENT_WORD_NEXT",
+  de="Jetzt", en="Next", fr="Suivant", es="Siguiente", pt="Próximo", ru="Далее",
+  note="Wort über dem Talent, das laut Guide als Nächstes dran ist. Kurz halten.")
+
+T("TALENT_TIP_NEXT",
+  de="Laut Guide als Nächstes: Rang %d von %d.", en="Next by the guide: rank %d of %d.",
+  fr="Suivant selon le guide : rang %d sur %d.", es="Siguiente según la guía: rango %d de %d.",
+  pt="Próximo segundo o guia: grau %d de %d.", ru="Следующий по руководству: ранг %d из %d.",
+  note="%d = Rang, der jetzt gesetzt wird, %d = Ränge, die der Guide insgesamt vorsieht.")
+
+T("TALENT_TIP_CATCHUP",
+  de="Laut Guide fällig seit Stufe %d: Rang %d von %d.", en="Due by the guide since level %d: rank %d of %d.",
+  fr="À faire selon le guide depuis le niveau %d : rang %d sur %d.", es="Pendiente según la guía desde el nivel %d: rango %d de %d.",
+  pt="Pendente segundo o guia desde o nível %d: grau %d de %d.", ru="По руководству положено с %d-го уровня: ранг %d из %d.")
+
+T("TALENT_TIP_LATER",
+  de="Laut Guide Rang %d ab Stufe %d (insgesamt %d).", en="By the guide, rank %d from level %d (%d in total).",
+  fr="Selon le guide, rang %d à partir du niveau %d (%d au total).", es="Según la guía, rango %d desde el nivel %d (%d en total).",
+  pt="Segundo o guia, grau %d a partir do nível %d (%d no total).", ru="По руководству ранг %d с %d-го уровня (всего %d).")
+
+T("TALENT_TIP_DONE",
+  de="Laut Guide fertig (%d Ränge).", en="Done by the guide (%d ranks).", fr="Terminé selon le guide (%d rangs).",
+  es="Completo según la guía (%d rangos).", pt="Completo segundo o guia (%d graus).", ru="По руководству готово (рангов: %d).")
+
+T("TALENT_TIP_NOT_IN_GUIDE",
+  de="Kommt in deinem Guide nicht vor.", en="Not part of your guide.", fr="Ne fait pas partie de votre guide.",
+  es="No forma parte de tu guía.", pt="Não faz parte do seu guia.", ru="Нет в вашем руководстве.")
+
+T("ROUTE_FOUND",
+  de="Nächster Lehrer: %s, %s.", en="Nearest trainer: %s, %s.", fr="Maître le plus proche : %s, %s.",
+  es="Instructor más cercano: %s, %s.", pt="Instrutor mais próximo: %s, %s.", ru="Ближайший учитель: %s, %s.",
+  note="%s = NPC-Name, %s = Zone und Koordinaten. Danach folgt die Wegbeschreibung (ROUTE_HEADER).")
+
+T("ROUTE_HEADER",
+  de="So kommst du hin (die Markierung zeigt immer auf den nächsten Schritt):",
+  en="How to get there (the waypoint always points to the next step):",
+  fr="Comment y aller (le repère indique toujours l’étape suivante) :",
+  es="Cómo llegar (la marca siempre señala el siguiente paso):",
+  pt="Como chegar (a marcação sempre aponta para o próximo passo):",
+  ru="Как добраться (метка всегда указывает на следующий шаг):",
+  uses=["MAP_PIN"])
+
+T("ROUTE_BOAT",
+  de="%s: Schiff nach %s nehmen.", en="%s: take the boat to %s.", fr="%s : prendre le bateau pour %s.",
+  es="%s: tomar el barco a %s.", pt="%s: pegar o barco para %s.", ru="%s: сесть на корабль до %s.",
+  note="%s = Zone und Koordinaten der Anlegestelle, %s = Zone am Ziel (Namen aus dem Spiel).")
+
+T("ROUTE_ZEPPELIN",
+  de="%s: Zeppelin nach %s nehmen.", en="%s: take the zeppelin to %s.", fr="%s : prendre le zeppelin pour %s.",
+  es="%s: tomar el zepelín a %s.", pt="%s: pegar o zepelim para %s.", ru="%s: сесть на дирижабль до %s.",
+  note="Wie ROUTE_BOAT, Abfahrt am Zeppelinturm.")
+
+T("ROUTE_SKYCUTTER",
+  de="%s: mit dem Luftschiff nach %s fliegen.", en="%s: take the skycutter to %s.",
+  fr="%s : prendre l’aéronef pour %s.", es="%s: tomar la aeronave a %s.", pt="%s: pegar a aeronave para %s.",
+  ru="%s: лететь на воздушном судне до %s.",
+  check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Forever: Himmelsschneider-Verbindung Valanaar (Zephras) – Dalaran (Alteracgebirge). Name im Spiel ablesen.")
+
+T("ROUTE_TRAM",
+  de="%s: Tiefenbahn nach %s nehmen.", en="%s: take the Deeprun Tram to %s.",
+  fr="%s : prendre le tram des profondeurs pour %s.", es="%s: tomar el tranvía subterráneo a %s.",
+  pt="%s: pegar o metrô subterrâneo para %s.", ru="%s: сесть на подземный поезд до %s.",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Bahn Sturmwind – Eisenschmiede. Name im Spiel ablesen.")
+
+T("ROUTE_PORTAL",
+  de="%s: in den großen Baum gehen und das leuchtende Portal nach %s nehmen.",
+  en="%s: go into the great tree and take the glowing portal to %s.",
+  fr="%s : entrer dans le grand arbre et prendre le portail lumineux pour %s.",
+  es="%s: entrar en el gran árbol y tomar el portal luminoso a %s.",
+  pt="%s: entrar na grande árvore e pegar o portal brilhante para %s.",
+  ru="%s: войти в большое дерево и шагнуть в сияющий портал в %s.",
+  note="Bisher nur das Portal in Rut'theran nach Darnassus.")
+
+T("ROUTE_LAST",
+  de="Zum Lehrer gehen: %s", en="Walk to the trainer: %s", fr="Rejoindre le maître : %s",
+  es="Ir al instructor: %s", pt="Ir até o instrutor: %s", ru="Идти к учителю: %s",
+  note="%s = NPC-Name.")
+
+T("ROUTE_NEXT",
+  de="Nächster Schritt: %s", en="Next step: %s", fr="Étape suivante : %s",
+  es="Siguiente paso: %s", pt="Próximo passo: %s", ru="Следующий шаг: %s")
+
 T("TRAINER_NONE_PET",
   de="Für deine Fraktion ist noch kein Tierausbilder bekannt.",
   en="No pet trainer is known yet for your faction.",
@@ -515,10 +599,45 @@ T("TRAINER_NOT_ENOUGH_MONEY",
 
 # Lehrer-Ratgeber im Lehrerfenster (UI/TrainerAdvisor.lua)
 
-T("TRAINER_ADVICE_GUIDE_LEVEL",
-  de="Im Guide auf Stufe %d", en="In the guide at level %d", fr="Dans le guide au niveau %d",
-  es="En la guía en el nivel %d", pt="No guia no nível %d", ru="В руководстве: %d-й уровень",
-  uses=["UNIT_LEVEL_TEMPLATE"], note="Tooltip einer Fähigkeit im Lehrerfenster. %d = Stufe im Guide.")
+T("TRAINER_LEVEL_SHORT",
+  de="Stufe %d", en="level %d", fr="niv. %d", es="nivel %d", pt="nível %d", ru="ур. %d",
+  uses=["UNIT_LEVEL_TEMPLATE"], note="Hinter dem Status-Wort in einer Zeile des Lehrerfensters, z. B. „Erlernen · Stufe 12“.")
+
+T("TRAINER_TIP_LEARN",
+  de="Laut Guide auf Stufe %d erlernen.", en="The guide says: learn at level %d.",
+  fr="Selon le guide : à apprendre au niveau %d.", es="Según la guía: aprender en el nivel %d.",
+  pt="Segundo o guia: aprender no nível %d.", ru="По руководству: изучить на %d-м уровне.",
+  uses=["LEARN", "UNIT_LEVEL_TEMPLATE"], note="Tooltip einer Fähigkeit im Lehrerfenster.")
+
+T("TRAINER_TIP_CATCHUP",
+  de="Nachholen: Laut Guide schon auf Stufe %d.", en="Catch up: the guide has this at level %d.",
+  fr="À rattraper : le guide le prévoit au niveau %d.", es="Pendiente: la guía lo pone en el nivel %d.",
+  pt="Pendente: o guia indica no nível %d.", ru="Наверстать: по руководству уже на %d-м уровне.",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("TRAINER_TIP_OPTIONAL",
+  de="Optional ab Stufe %d, wenn Geld übrig ist.", en="Optional from level %d if you have money to spare.",
+  fr="Facultatif à partir du niveau %d, s’il vous reste de l’argent.",
+  es="Opcional desde el nivel %d, si te sobra dinero.", pt="Opcional a partir do nível %d, se sobrar dinheiro.",
+  ru="Необязательно, с %d-го уровня, если есть лишние деньги.",
+  uses=["OPTIONAL", "UNIT_LEVEL_TEMPLATE"])
+
+T("TRAINER_TIP_SKIP",
+  de="Der Guide lässt das aus.", en="The guide leaves this out.", fr="Le guide fait l’impasse dessus.",
+  es="La guía lo deja de lado.", pt="O guia deixa isso de fora.", ru="Руководство это пропускает.",
+  uses=["RENOWN_LEVEL_UP_SKIP_BUTTON"])
+
+T("TRAINER_TIP_LEARNED",
+  de="Schon erlernt.", en="Already learned.", fr="Déjà appris.", es="Ya aprendido.", pt="Já aprendido.",
+  ru="Уже изучено.", uses=["TRADE_SKILLS_LEARNED_TAB"])
+
+T("TRAINER_TIP_LOCKED",
+  de="Noch gesperrt. Laut Guide: %s ab Stufe %d.", en="Not available yet. The guide says: %s from level %d.",
+  fr="Pas encore disponible. Selon le guide : %s à partir du niveau %d.",
+  es="Aún no disponible. Según la guía: %s desde el nivel %d.",
+  pt="Ainda indisponível. Segundo o guia: %s a partir do nível %d.",
+  ru="Пока недоступно. По руководству: %s с %d-го уровня.",
+  uses=["UNAVAILABLE", "UNIT_LEVEL_TEMPLATE"], note="%s = Status-Wort (Erlernen, Optional), %d = Stufe im Guide.")
 
 T("TRAINER_LEARN_RECOMMENDED_HINT",
   de="Erlernt alles, was der Guide bis zu deiner Stufe empfiehlt, soweit Geld oder Ausbildungspunkte "
@@ -693,6 +812,14 @@ T("SETTINGS_TRAINER_COLORS",
   ru="Окрашивать окно учителя по руководству",
   uses=["TUTORIAL_TITLE14"])
 
+T("SETTINGS_TALENT_COLORS",
+  de="Talentfenster nach dem Guide markieren", en="Mark the talent window by the guide",
+  fr="Marquer la fenêtre des talents selon le guide",
+  es="Marcar la ventana de talentos según la guía",
+  pt="Marcar a janela de talentos conforme o guia",
+  ru="Отмечать окно талантов по руководству",
+  uses=["TALENTS"])
+
 T("SETTINGS_TOMTOM",
   de="TomTom für Wegpunkte nutzen, wenn installiert", en="Use TomTom for waypoints if installed",
   fr="Utiliser TomTom pour les points de passage s’il est installé",
@@ -751,6 +878,11 @@ T("MAP_PIN_WAYPOINT_FAILED",
 T("MAP_PIN_TRAINER",
   de="Lehrer: %s", en="Trainer: %s", fr="Maître : %s", es="Instructor: %s",
   pt="Instrutor: %s", ru="Учитель: %s", uses=["TUTORIAL_TITLE14"])
+
+T("MAP_FILTER_TAMING",
+  de="Zähm-Orte", en="Taming spots", fr="Lieux de domptage", es="Lugares para domesticar",
+  pt="Locais para domar", ru="Места приручения",
+  uses=["TAMEABLE"], note="Eintrag im Filtermenü der Weltkarte (Lupe oben rechts), unter der Überschrift Mentor Forever.")
 
 T("MAP_PIN_CLICK",
   de="Klicken setzt das Ziel", en="Click to set as waypoint",
@@ -1019,12 +1151,12 @@ T("SPELL_LOADING",
   uses=["SPELLS"])
 
 T("SLASH_HELP",
-  de="Befehle: /mentor (Fenster), /mentor import, /mentor optionen, /mentor talente, /mentor lehrer, /mentor tierlehrer, /mentor zaehmen, /mentor debug, /mentor reset. Kurzform: /mf",
-  en="Commands: /mentor (window), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Short form: /mf",
-  fr="Commandes : /mentor (fenêtre), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Forme courte : /mf",
-  es="Comandos: /mentor (ventana), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Forma corta: /mf",
-  pt="Comandos: /mentor (janela), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Forma curta: /mf",
-  ru="Команды: /mentor (окно), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Коротко: /mf",
+  de="Befehle: /mentor (Fenster), /mentor import, /mentor optionen, /mentor talente, /mentor lehrer, /mentor tierlehrer, /mentor zaehmen, /mentor feedback, /mentor debug, /mentor reset. Kurzform: /mf",
+  en="Commands: /mentor (window), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Short form: /mf",
+  fr="Commandes : /mentor (fenêtre), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Forme courte : /mf",
+  es="Comandos: /mentor (ventana), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Forma corta: /mf",
+  pt="Comandos: /mentor (janela), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Forma curta: /mf",
+  ru="Команды: /mentor (окно), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Коротко: /mf",
   uses=["COMMAND"],
   note="Der Kern versteht optionen/options und talente/talents; außer Deutsch die englischen Wörter.")
 
@@ -1083,13 +1215,29 @@ T("TASK_PET",
   note="Aufgabe: Begleiter-Fähigkeiten aus dem Guide. Titel des Tierlehrers wie TRAINER_PET.")
 
 T("WINDOW_PET_UNKNOWN_HINT",
-  de="Ob du das schon kannst, sieht Mentor beim nächsten Besuch beim Tierausbilder.",
-  en="Mentor will see whether you already know this on your next visit to the pet trainer.",
-  fr="Mentor verra si vous connaissez déjà cela lors de votre prochaine visite chez le dresseur de familiers.",
-  es="Mentor verá si ya lo conoces en tu próxima visita al instructor de mascotas.",
-  pt="O Mentor verá se você já conhece isso na sua próxima visita ao instrutor de ajudantes.",
-  ru="Mentor увидит, знаете ли вы это, при следующем посещении дрессировщика питомцев.",
-  uses=["PETS"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"])
+  de="Beim Tierausbilder zahlst du mit Geld. Was du schon gekauft hast, erkennt Mentor dort, auch an den Voraussetzungen höherer Ränge.",
+  en="At the pet trainer you pay with money. Mentor recognises there what you have already bought, also from the requirements of higher ranks.",
+  fr="Chez le dresseur de familiers, vous payez en argent. Mentor y reconnaît ce que vous avez déjà acheté, y compris grâce aux prérequis des rangs supérieurs.",
+  es="Con el instructor de mascotas pagas con dinero. Mentor reconoce allí lo que ya has comprado, también por los requisitos de rangos superiores.",
+  pt="No instrutor de ajudantes você paga com dinheiro. O Mentor reconhece lá o que você já comprou, também pelos requisitos dos graus superiores.",
+  ru="У дрессировщика питомцев вы платите деньгами. Mentor распознает там, что вы уже купили, в том числе по требованиям более высоких рангов.",
+  uses=["PETS", "ERR_NOT_ENOUGH_MONEY"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("TASK_PET_TEACH",
+  de="Dem Begleiter beibringen", en="Teach your pet", fr="Enseigner à votre familier",
+  es="Enseñar a tu mascota", pt="Ensinar ao seu ajudante", ru="Обучить питомца",
+  uses=["PETS"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Aufgabe, Schritt 2: gekaufte Begleiter-Fähigkeit in der Wildtierausbildung beibringen.")
+
+T("PET_TEACH_HINT",
+  de="Gekauft. Öffne im Zauberbuch die Wildtierausbildung und bring es deinem Begleiter bei; das kostet seine Ausbildungspunkte.",
+  en="Bought. Open Beast Training in your spellbook and teach it to your pet; that costs its training points.",
+  fr="Acheté. Ouvrez Dressage des bêtes dans votre grimoire et enseignez-le à votre familier ; cela coûte ses points d’entraînement.",
+  es="Comprado. Abre Adiestramiento de bestias en tu libro de hechizos y enséñaselo a tu mascota; cuesta sus puntos de entrenamiento.",
+  pt="Comprado. Abra Treinamento de Feras no seu grimório e ensine ao seu ajudante; isso custa os pontos de treinamento dele.",
+  ru="Куплено. Откройте «Дрессировку» в книге заклинаний и обучите питомца; это стоит его очков обучения.",
+  uses=["TRAINING_POINTS_LABEL", "PETS"], check=["deDE", "enUS", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Name des Zaubers „Wildtierausbildung“ (Beast Training) je Client zu prüfen.")
 
 T("PET_PREFIX",
   de="Begleiterfähigkeit", en="Pet ability", fr="Technique de familier", es="Habilidad de mascota",
@@ -1144,6 +1292,36 @@ T("TASK_MACRO",
   de="Makro anlegen: %s", en="Create macro: %s", fr="Créer la macro : %s",
   es="Crear macro: %s", pt="Criar macro: %s", ru="Создать макрос: %s",
   uses=["MACRO"])
+
+T("TASK_MACRO_PLACE",
+  de="Makro auf die Leiste legen: %s", en="Place macro on your bar: %s",
+  fr="Placer la macro sur la barre : %s", es="Colocar la macro en la barra: %s",
+  pt="Colocar a macro na barra: %s", ru="Поместить макрос на панель: %s",
+  uses=["MACRO", "ACTIONBARS_LABEL"])
+
+T("MACRO_PICKUP",
+  de="Auf Leiste ziehen", en="Drag to bar", fr="Glisser sur la barre", es="Arrastrar a la barra",
+  pt="Arrastar para a barra", ru="На панель",
+  uses=["ACTIONBARS_LABEL"])
+
+T("MACRO_PICKUP_HINT",
+  de="Klicken: Das Makro hängt am Mauszeiger. Leg es auf einen freien Platz deiner Aktionsleiste.",
+  en="Click: the macro sticks to your cursor. Drop it on a free slot of your action bar.",
+  fr="Cliquez : la macro suit votre curseur. Déposez-la sur un emplacement libre de votre barre d’actions.",
+  es="Haz clic: la macro se queda en el cursor. Suéltala en un hueco libre de tu barra de acción.",
+  esMX="Haz clic: la macro se queda en el cursor. Suéltala en un espacio libre de tu barra de acción.",
+  pt="Clique: a macro fica presa ao cursor. Solte-a em um espaço livre da sua barra de ação.",
+  ru="Щелкните: макрос прикрепится к курсору. Поместите его в свободную ячейку панели команд.",
+  uses=["MACRO", "ACTIONBARS_LABEL"])
+
+T("MACRO_NOT_ON_BAR",
+  de="Angelegt, aber noch auf keiner Aktionsleiste.",
+  en="Created, but not on any action bar yet.",
+  fr="Créée, mais pas encore sur une barre d’actions.",
+  es="Creada, pero aún no está en ninguna barra de acción.",
+  pt="Criada, mas ainda não está em nenhuma barra de ação.",
+  ru="Создан, но еще не размещен на панели команд.",
+  uses=["MACRO", "ACTIONBARS_LABEL"])
 
 T("STATUS_LEARN", gs="LEARN", note="Offizielles Verb: im deutschen Client „Erlernen“.")
 
@@ -1376,10 +1554,12 @@ T("SETTINGS_IMPORT",
   uses=["HUD_EDIT_MODE_IMPORT_LAYOUT"])
 
 T("SETTINGS_OPEN_ON_LEVEL",
-  de="Fenster beim Stufenaufstieg öffnen", en="Open the window on level up",
-  fr="Ouvrir la fenêtre lors d’une montée de niveau", es="Abrir la ventana al subir de nivel",
-  pt="Abrir a janela ao passar de nível", ru="Открывать окно при повышении уровня",
-  uses=["PLAYER_LEVEL_UP"])
+  de="Fenster beim Stufenaufstieg öffnen (nie im Kampf)", en="Open the window on level up (never in combat)",
+  fr="Ouvrir la fenêtre lors d’une montée de niveau (jamais en combat)",
+  es="Abrir la ventana al subir de nivel (nunca en combate)",
+  pt="Abrir a janela ao passar de nível (nunca em combate)",
+  ru="Открывать окно при повышении уровня (не в бою)",
+  uses=["PLAYER_LEVEL_UP", "COMBAT"], note="Standard aus (Spieltest 2026-12-01).")
 
 T("SETTINGS_CREATE_TITLE",
   de="Eigenen Guide erstellen", en="Create your own guide", fr="Créer votre propre guide",
@@ -1911,3 +2091,77 @@ T("IMPORT_ERR_wowhead",
   es="\"wowhead\" no es un enlace de Wowhead (se ignora).",
   pt="\"wowhead\" não é um link do Wowhead (ignorado).",
   ru="«wowhead» не является ссылкой Wowhead (пропущено).")
+
+# ---------------------------------------------------------------------------
+section("Kern: Feedback (Core/Feedback.lua, UI/Feedback.lua)")
+
+T("FEEDBACK_BUTTON",
+  de="Feedback", en="Feedback", fr="Commentaires", es="Comentarios", pt="Comentários",
+  ru="Отзыв", uses=["HELPFRAME_SUGGESTION_BUTTON_DESCRIPTION"],
+  note="Knopf im Fenster und in den Optionen. Wort wie in Blizzards Beschreibung „Vorschläge sowie Feedback“.")
+
+T("FEEDBACK_TITLE",
+  de="Mentor Forever – Feedback", en="Mentor Forever – Feedback", fr="Mentor Forever – Commentaires",
+  es="Mentor Forever – Comentarios", pt="Mentor Forever – Comentários", ru="Mentor Forever – Отзыв",
+  note="Muss zu FEEDBACK_BUTTON passen.")
+
+T("FEEDBACK_TOOLTIP",
+  de="Fehler melden, Ideen oder Lob schicken.",
+  en="Report a bug, send an idea or praise.",
+  fr="Signaler un bug, envoyer une idée ou un compliment.",
+  es="Informar de un error, enviar una idea o un elogio.",
+  pt="Comunicar um erro, enviar uma ideia ou um elogio.",
+  ru="Сообщить об ошибке, предложить идею или похвалить.",
+  uses=["BUG_BUTTON", "HELPFRAME_BUG_BUTTON_DESCRIPTION"])
+
+T("FEEDBACK_INTRO",
+  de="Das Spiel kann keine Links öffnen. Markiere einen Link, kopiere ihn mit Strg+C (am Mac Cmd+C) und füge ihn im Browser ein.",
+  en="The game cannot open links. Select a link, copy it with Ctrl+C (Cmd+C on Mac) and paste it into your browser.",
+  fr="Le jeu ne peut pas ouvrir de liens. Sélectionnez un lien, copiez-le avec Ctrl+C (Cmd+C sur Mac) et collez-le dans votre navigateur.",
+  es="El juego no puede abrir enlaces. Selecciona un enlace, cópialo con Ctrl+C (Cmd+C en Mac) y pégalo en tu navegador.",
+  pt="O jogo não consegue abrir links. Selecione um link, copie-o com Ctrl+C (Cmd+C no Mac) e cole-o no seu navegador.",
+  ru="Игра не умеет открывать ссылки. Выделите ссылку, скопируйте ее (Ctrl+C, на Mac Cmd+C) и вставьте в браузер.",
+  uses=["MENU_EDIT_COPY"], note="Tastenkürzel wie COPY_HINT.")
+
+T("FEEDBACK_FORM",
+  de="Formular (ohne Anmeldung)", en="Form (no sign-in needed)", fr="Formulaire (sans connexion)",
+  es="Formulario (sin iniciar sesión)", pt="Formulário (sem login)", ru="Форма (без входа в аккаунт)")
+
+T("FEEDBACK_FORM_MISSING",
+  de="Das Formular ist noch nicht eingerichtet. Nutze bis dahin bitte GitHub.",
+  en="The form is not set up yet. Please use GitHub until then.",
+  fr="Le formulaire n’est pas encore prêt. Utilisez GitHub en attendant.",
+  es="El formulario aún no está listo. Mientras tanto, usa GitHub.",
+  pt="O formulário ainda não está pronto. Até lá, use o GitHub.",
+  ru="Форма еще не готова. Пока используйте GitHub.")
+
+T("FEEDBACK_GITHUB",
+  de="GitHub (mit GitHub-Konto)", en="GitHub (with a GitHub account)", fr="GitHub (avec un compte GitHub)",
+  es="GitHub (con una cuenta de GitHub)", pt="GitHub (com uma conta do GitHub)", ru="GitHub (нужен аккаунт GitHub)")
+
+T("FEEDBACK_INFO",
+  de="Infoblock: Version, Klasse, Stufe, Volk, Sprache und Guide, keine Charakternamen",
+  en="Info block: version, class, level, race, language and guide, no character names",
+  fr="Bloc d’infos : version, classe, niveau, race, langue et guide, sans noms de personnage",
+  es="Bloque de información: versión, clase, nivel, raza, idioma y guía, sin nombres de personaje",
+  pt="Bloco de informações: versão, classe, nível, raça, idioma e guia, sem nomes de personagem",
+  ru="Блок сведений: версия, класс, уровень, раса, язык и руководство, без имен персонажей",
+  uses=["VERSION", "CLASS", "GUILD_RECRUITMENT_LEVEL", "RACE", "LANGUAGE"])
+
+T("FEEDBACK_INFO_PASTE",
+  de="Füge ihn bei einem Fehler ins Formular oder Issue ein. So können wir den Fehler nachvollziehen.",
+  en="If you report a bug, paste it into the form or issue. It helps us reproduce the bug.",
+  fr="Si vous signalez un bug, collez-le dans le formulaire ou le ticket. Cela nous aide à reproduire le bug.",
+  es="Si informas de un error, pégalo en el formulario o en la incidencia. Así podemos reproducir el error.",
+  pt="Se for comunicar um erro, cole-o no formulário ou no issue. Assim conseguimos reproduzir o erro.",
+  ru="Если сообщаете об ошибке, вставьте его в форму или issue. Так мы сможем воспроизвести ошибку.",
+  uses=["BUG_BUTTON"])
+
+T("FEEDBACK_INFO_IN_LINK",
+  de="Im Formular-Link steckt er schon. Für GitHub markiere und kopiere ihn hier.",
+  en="The form link already contains it. For GitHub, select and copy it here.",
+  fr="Le lien du formulaire le contient déjà. Pour GitHub, sélectionnez-le et copiez-le ici.",
+  es="El enlace del formulario ya lo incluye. Para GitHub, selecciónalo y cópialo aquí.",
+  pt="O link do formulário já o inclui. Para o GitHub, selecione e copie-o aqui.",
+  ru="Ссылка на форму уже содержит его. Для GitHub выделите и скопируйте его здесь.",
+  uses=["MENU_EDIT_COPY"])

@@ -2,6 +2,7 @@
 -- Reiter: Jetzt (offene Aufgaben), Stufen (Stufenbuch 1–60), Makros, Tipps und für Jäger Zähmen mit zwei Ansichten:
 -- „Fähigkeiten lernen“ (welches Tier welchen Begleiter-Rang lehrt) und „Besondere Tiere“ (seltene Tiere u. a.),
 -- jeweils mit Ort, 3D-Vorschau und Ziel-Knopf. Abschaltbar über MentorForeverDB.tamingTab.
+-- Oben rechts: Feedback, Lehrer finden, Optionen.
 local _, ns = ...
 local L = ns.L
 local Util, Game, Tasks, W = ns.Util, ns.Game, ns.Tasks, ns.Widgets
@@ -141,22 +142,37 @@ local function taskEntry(t, g, frameSlug)
     e.action = { L.BTN_FIND_TRAINER, function() ns.Trainers.FindAndMark("class") end }
   elseif t.kind == "pet" then
     e.icon = ns.Media("icon", "lehrer")
-    e.title = L.TASK_PET
-    local missing = Tasks.MissingSpells(t, Game.State())
+    local state = Game.State()
+    local missing = Tasks.MissingSpells(t, state)
     local lines = {}
-    local label = spellsLabel(#missing > 0 and missing or nil)
-    if label ~= "" then lines[1] = label end
-    for _, it in ipairs(t.items) do if it.note then lines[#lines + 1] = Util.Text(it.note) end end
+    if #missing > 0 then
+      -- Schritt 1: beim Tierausbilder kaufen
+      e.title = L.TASK_PET
+      lines[1] = spellsLabel(missing)
+      for _, it in ipairs(t.items) do if it.note then lines[#lines + 1] = Util.Text(it.note) end end
+      e.action = { L.BTN_FIND_PET_TRAINER, function() ns.Trainers.FindAndMark("pet") end }
+    else
+      -- Schritt 2: gekauft, dem Begleiter in der Wildtierausbildung beibringen
+      e.title = L.TASK_PET_TEACH
+      lines[1] = spellsLabel(Tasks.ToTeach(t, state))
+      lines[2] = L.PET_TEACH_HINT
+    end
     e.detail = table.concat(lines, "\n")
-    e.action = { L.BTN_FIND_PET_TRAINER, function() ns.Trainers.FindAndMark("pet") end }
   elseif t.kind == "macro" then
     local m = t.macro
-    e.icon = (m.icon and ns.Media("icon", "makro")) or firstSpellIcon(m.body) or ns.Media("icon", "makro")
-    e.title = L.TASK_MACRO:format(Game.MacroName(m))
+    e.icon = (type(m.icon) == "number" and m.icon) or firstSpellIcon(m.body) or ns.Media("icon", "makro")
     e.detail = Util.Text(m.note)
-    e.action = { L.MACRO_CREATE, macroAction(m, g) }
     e.drag = macroDrag(m, g)
-    e.tooltip = { Game.MacroName(m), L.MACRO_DRAG_HINT }
+    if Game.MacroExists(m) then
+      -- Angelegt, aber noch auf keiner Aktionsleiste: Aufgabe bleibt, Knopf hängt das Makro an den Mauszeiger.
+      e.title = L.TASK_MACRO_PLACE:format(Game.MacroName(m))
+      e.action = { L.MACRO_PICKUP, e.drag }
+      e.tooltip = { Game.MacroName(m), L.MACRO_PICKUP_HINT }
+    else
+      e.title = L.TASK_MACRO:format(Game.MacroName(m))
+      e.action = { L.MACRO_CREATE, macroAction(m, g) }
+      e.tooltip = { Game.MacroName(m), L.MACRO_DRAG_HINT }
+    end
   end
   if t.status == "unknown" then
     local hint = t.kind == "pet" and L.WINDOW_PET_UNKNOWN_HINT or L.WINDOW_UNKNOWN_HINT
@@ -264,9 +280,16 @@ function build.macros(g, out)
       for _, o in ipairs(g.macros) do if o.key == m.replaces then detail = detail .. " · " .. L.MACRO_REPLACES:format(Game.MacroName(o)) end end
     end
     if m.note then detail = detail .. "\n" .. Util.Text(m.note) end
-    out[#out + 1] = { icon = firstSpellIcon(m.body) or ns.Media("icon", "makro"), frame = exists and "gelernt" or "empfohlen",
-      title = Game.MacroName(m), detail = detail, action = { exists and L.MACRO_UPDATE or L.MACRO_CREATE, macroAction(m, g) },
-      drag = macroDrag(m, g), tooltip = { Game.MacroName(m), L.MACRO_DRAG_HINT } }
+    -- Angelegt und auf der Leiste: erledigt (Knopf aktualisiert). Angelegt, nicht auf der Leiste: Knopf „Auf Leiste ziehen“.
+    local placed = exists and Game.MacroOnBar(m) ~= false
+    local action
+    if exists and not placed then action = { L.MACRO_PICKUP, macroDrag(m, g) }
+    else action = { exists and L.MACRO_UPDATE or L.MACRO_CREATE, macroAction(m, g) } end
+    if exists and not placed then detail = detail .. "\n|cffff9020" .. L.MACRO_NOT_ON_BAR .. "|r" end
+    out[#out + 1] = { icon = (type(m.icon) == "number" and m.icon) or firstSpellIcon(m.body) or ns.Media("icon", "makro"),
+      frame = placed and "gelernt" or (exists and "nachholen" or "empfohlen"),
+      title = Game.MacroName(m), detail = detail, action = action,
+      drag = macroDrag(m, g), tooltip = { Game.MacroName(m), (exists and not placed) and L.MACRO_PICKUP_HINT or L.MACRO_DRAG_HINT } }
   end
   build.tools(out)
 end
@@ -707,7 +730,16 @@ local function create()
     if Game.Class() == "HUNTER" then lines[#lines + 1] = L.TRAINER_FIND_RIGHT end
     return lines
   end)
-  frame.sub:SetPoint("RIGHT", frame.trainer, "LEFT", -6, 0)
+  -- Feedback: Fenster mit Links zum Kopieren und Infoblock (UI/Feedback.lua)
+  frame.feedback = CreateFrame("Button", nil, frame)
+  frame.feedback:SetSize(20, 20)
+  frame.feedback:SetPoint("RIGHT", frame.trainer, "LEFT", -6, 0)
+  frame.feedback.icon = frame.feedback:CreateTexture(nil, "ARTWORK")
+  frame.feedback.icon:SetAllPoints()
+  frame.feedback:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+  frame.feedback:SetScript("OnClick", function() if ns.FeedbackUI then ns.FeedbackUI.Toggle() end end)
+  W.Tooltip(frame.feedback, function() return { L.FEEDBACK_BUTTON, L.FEEDBACK_TOOLTIP } end)
+  frame.sub:SetPoint("RIGHT", frame.feedback, "LEFT", -6, 0)
 
   frame.tabs = {}
   for _, t in ipairs(TABS) do
@@ -772,6 +804,7 @@ function Window.Refresh(now)
   frame.titleText:SetText(L.WINDOW_TITLE)
   frame.logo:SetTexture(ns.Media("icon", "mentor"))
   frame.trainer.icon:SetTexture(ns.Media("icon", "lehrer-finden"))
+  frame.feedback.icon:SetTexture(ns.Media("icon", "feedback"))
   for _, t in ipairs(TABS) do
     frame.tabs[t]:SetText(L[TAB_TEXT[t]])
     if t == Window.tab then frame.tabs[t]:LockHighlight() else frame.tabs[t]:UnlockHighlight() end

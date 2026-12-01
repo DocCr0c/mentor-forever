@@ -1,5 +1,5 @@
 -- Mentor Forever: Einstellungen im Spielmenü (Optionen › AddOns › Mentor Forever).
--- Sprache, Guides wählen/löschen/als Text ausgeben, Import, Minikarten-Knopf und die Anleitung mit KI-Prompt.
+-- Sprache, Guides wählen/löschen/als Text ausgeben, Import, Minikarten-Knopf, Feedback und die Anleitung mit KI-Prompt.
 local _, ns = ...
 local L = ns.L
 local Util, Game, W = ns.Util, ns.Game, ns.Widgets
@@ -43,6 +43,7 @@ local function setLanguage(code)
   if ns.SetLanguage then ns.SetLanguage(code) end
   Settings_.Refresh()
   if ns.Window then ns.Window.Refresh(true) end
+  if ns.FeedbackUI then ns.FeedbackUI.Refresh() end
 end
 
 local function header(text, anchor, gap)
@@ -82,6 +83,11 @@ local function create()
   logo:SetSize(32, 32)
   logo:SetPoint("LEFT", title, "RIGHT", 8, 0)
   panel.logo = logo
+  -- Feedback (UI/Feedback.lua)
+  panel.feedback = W.Button(inner, "", 110, 220)
+  panel.feedback:SetPoint("TOPRIGHT", inner, "TOPRIGHT", -16, -12)
+  panel.feedback:SetScript("OnClick", function() ns.FeedbackUI.Open() end)
+  W.Tooltip(panel.feedback, function() return { L.FEEDBACK_BUTTON, L.FEEDBACK_TOOLTIP } end)
 
   -- Sprache
   panel.langHeader = header("", title, 16)
@@ -92,8 +98,8 @@ local function create()
     function(v) MentorForeverDB.minimap = MentorForeverDB.minimap or {}; MentorForeverDB.minimap.hide = not v; if ns.Minimap then ns.Minimap.Update() end end)
   panel.minimap:ClearAllPoints()
   panel.minimap:SetPoint("TOPLEFT", panel.langHeader, "BOTTOMLEFT", -2, -40)
-  panel.openOnLevel = checkbox("SETTINGS_OPEN_ON_LEVEL", panel.minimap, function() return MentorForeverDB.openOnLevel end,
-    function(v) MentorForeverDB.openOnLevel = v end)
+  panel.openOnLevel = checkbox("SETTINGS_OPEN_ON_LEVEL", panel.minimap, function() return MentorForeverDB.openOnLevelUp == true end,
+    function(v) MentorForeverDB.openOnLevelUp = v and true or false end)
   panel.tomtom = checkbox("SETTINGS_TOMTOM", panel.openOnLevel, function() return MentorForeverDB.useTomTom ~= false end,
     function(v) MentorForeverDB.useTomTom = v end)
   -- Zähm-Orte auf der Weltkarte (nur Jäger, UI/MapPins.lua)
@@ -105,10 +111,13 @@ local function create()
   -- Lehrer-Ratgeber (UI/TrainerAdvisor.lua); nil gilt als eingeschaltet
   panel.trainerAdvisor = checkbox("SETTINGS_TRAINER_COLORS", panel.tamingTab, function() return MentorForeverDB.trainerAdvisor ~= false end,
     function(v) MentorForeverDB.trainerAdvisor = v; if ns.TrainerAdvisor then ns.TrainerAdvisor.Refresh() end end)
+  -- Talentfenster nach dem Guide markieren (UI/TalentAdvisor.lua); nil gilt als eingeschaltet
+  panel.talentAdvisor = checkbox("SETTINGS_TALENT_COLORS", panel.trainerAdvisor, function() return MentorForeverDB.talentAdvisor ~= false end,
+    function(v) MentorForeverDB.talentAdvisor = v; if ns.TalentAdvisor then ns.TalentAdvisor.Refresh() end end)
 
   -- Guides
-  panel.guideHeader = header("", panel.trainerAdvisor, 20)
-  panel.guideHeader:SetPoint("TOPLEFT", panel.trainerAdvisor, "BOTTOMLEFT", 2, -20)
+  panel.guideHeader = header("", panel.talentAdvisor, 20)
+  panel.guideHeader:SetPoint("TOPLEFT", panel.talentAdvisor, "BOTTOMLEFT", 2, -20)
   panel.guideList = CreateFrame("Frame", nil, inner)
   panel.guideList:SetPoint("TOPLEFT", panel.guideHeader, "BOTTOMLEFT", 0, -8)
   panel.guideList:SetPoint("RIGHT", inner, "RIGHT", -12, 0)
@@ -166,6 +175,7 @@ function Settings_.Refresh()
   if not panel then return end
   panel.title:SetText("Mentor Forever  |cff999999" .. (ns.VERSION or "") .. "|r")
   panel.logo:SetTexture(ns.Media("icon", "mentor"))
+  panel.feedback:SetText(L.FEEDBACK_BUTTON)
 
   -- Sprachknöpfe: Breite nach Text, Umbruch am rechten Rand
   panel.langHeader:SetText(L.SETTINGS_LANGUAGE)
@@ -191,7 +201,7 @@ function Settings_.Refresh()
   panel.minimap.text:SetText(L.SETTINGS_MINIMAP)
   panel.openOnLevel.text:SetText(L.SETTINGS_OPEN_ON_LEVEL)
   panel.minimap:SetChecked(not (MentorForeverDB.minimap and MentorForeverDB.minimap.hide))
-  panel.openOnLevel:SetChecked(MentorForeverDB.openOnLevel)
+  panel.openOnLevel:SetChecked(MentorForeverDB.openOnLevelUp == true)
   panel.tomtom.text:SetText(L.SETTINGS_TOMTOM)
   panel.tomtom:SetChecked(MentorForeverDB.useTomTom ~= false)
   local hunter = Game.Class() == "HUNTER" and ns.MapPins ~= nil
@@ -205,8 +215,12 @@ function Settings_.Refresh()
   panel.trainerAdvisor:SetChecked(MentorForeverDB.trainerAdvisor ~= false)
   panel.trainerAdvisor:ClearAllPoints()
   panel.trainerAdvisor:SetPoint("TOPLEFT", hunter and panel.tamingTab or panel.tomtom, "BOTTOMLEFT", 0, -6)
+  panel.talentAdvisor.text:SetText(L.SETTINGS_TALENT_COLORS)
+  panel.talentAdvisor:SetChecked(MentorForeverDB.talentAdvisor ~= false)
+  panel.talentAdvisor:ClearAllPoints()
+  panel.talentAdvisor:SetPoint("TOPLEFT", panel.trainerAdvisor, "BOTTOMLEFT", 0, -6)
   panel.guideHeader:ClearAllPoints()
-  panel.guideHeader:SetPoint("TOPLEFT", panel.trainerAdvisor, "BOTTOMLEFT", 2, -20)
+  panel.guideHeader:SetPoint("TOPLEFT", panel.talentAdvisor, "BOTTOMLEFT", 2, -20)
 
   -- Guides der eigenen Klasse
   panel.guideHeader:SetText(L.SETTINGS_GUIDES)

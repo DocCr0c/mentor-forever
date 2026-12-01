@@ -118,47 +118,63 @@ local function trainerType()
   return "class"
 end
 
--- Index des aktiven Guides für diesen Lehrer, neu gebaut, wenn der Guide wechselt.
--- Beim Tierlehrer zählen die Begleiter-Fähigkeiten (petAbilities), sonst die Lehrerliste (trainer).
+-- Indizes des aktiven Guides, neu gebaut, wenn der Guide wechselt.
+-- Zwei Arten von Fenstern zeigen Begleiter-Fähigkeiten:
+--  * Wildtierausbildung (Enum.TrainerType.Pet): der Jäger bringt dem Begleiter eine Fähigkeit bei, Kosten in
+--    Ausbildungspunkten des Begleiters. „Erlernt“ heißt hier: der Begleiter kann es.
+--  * Tierausbilder-NPC (in Forever ein normaler Lehrer, Kosten in Geld): der Jäger kauft die Fähigkeit, um sie
+--    danach beibringen zu können. „Erlernt“ heißt hier: der Jäger hat sie gekauft.
+-- Beim normalen Lehrer sucht Mentor deshalb erst in der Lehrerliste des Guides (trainer), dann in petAbilities.
 local caches = {}
-local cache = {}
-local function guideIndex()
+local function indexFor(field)
   local g = ns.activeGuide
   if not g then return nil end
-  local field = trainerType() == "pet" and "petAbilities" or "trainer"
-  cache = caches[field] or {}
-  caches[field] = cache
-  if cache.guide ~= g then
-    cache.guide = g
-    cache.index = Advisor.BuildIndex(g, field)
-    cache.byName = nil
+  local c = caches[field] or {}
+  caches[field] = c
+  if c.guide ~= g then
+    c.guide = g
+    c.index = Advisor.BuildIndex(g, field)
+    c.byName = nil
   end
-  return cache.index
-end
-
--- Stufe, nach der sich „fällig“ richtet: beim Tierlehrer die des Begleiters (ohne Begleiter die eigene).
-local function dueFor()
-  if trainerType() == "pet" then return Game.PetLevel() or Game.Level() end
-  return Game.Level()
+  return c.index, c
 end
 
 -- Ersatzweg ohne Zauber-ID: Name und Rang wie im Lehrerfenster („Arkaner Schuss“, „Rang 2“).
 local function nameKey(name, rank)
   return Game.NormName(name) .. "|" .. tostring(rank or ""):gsub("%D", "")
 end
+Advisor.NameKey = nameKey
 
-local function byName(index)
+local function byName(index, c)
   local now = GetTime and GetTime() or 0
   -- Fehlen noch Namen (Spiel lädt sie nach), höchstens einmal je Sekunde neu aufbauen.
-  if cache.byName and (cache.byNameComplete or now - (cache.byNameTime or 0) < 1) then return cache.byName end
-  cache.byNameTime = now
+  if c.byName and (c.byNameComplete or now - (c.byNameTime or 0) < 1) then return c.byName end
+  c.byNameTime = now
   local map, complete = {}, true
   for id, entry in pairs(index.byId) do
     local name = Game.SpellName(id)
     if name then map[nameKey(name, Game.SpellRank(id))] = entry else complete = false end
   end
-  cache.byName, cache.byNameComplete = map, complete
+  c.byName, c.byNameComplete = map, complete
   return map
+end
+
+-- Sucht einen Eintrag im Index eines Feldes: erst über die Zauber-ID, dann über Name und Rang.
+local function lookup(field, id, name, rank)
+  local index, c = indexFor(field)
+  if not index then return nil end
+  local entry = id and index.byId[id]
+  if not entry and name then entry = byName(index, c)[nameKey(name, rank)] end
+  return entry, index
+end
+Advisor.Lookup = lookup
+
+-- „Große Ausdauer (Rang 1)“ → „Große Ausdauer“, „1“. Ohne Rang nur der Name.
+function Advisor.SplitRank(text)
+  if type(text) ~= "string" then return nil end
+  local name, rank = text:match("^(.-)%s*%((.-)%)%s*$")
+  if name and rank and rank:match("%d") then return name, rank end
+  return text, nil
 end
 
 -- Zauber-ID einer Fähigkeit beim Lehrer, aus dem Tooltip-Datensatz des Spiels.
@@ -174,28 +190,61 @@ local function serviceSpellID(index)
   return id
 end
 
+-- Erfüllte Voraussetzungen einer Begleiter-Fähigkeit („Benötigt: Große Ausdauer (Rang 1)“ in Weiß): dann ist dieser
+-- Rang schon erlernt, auch wenn das Spiel ihn in der Liste ausblendet. remember: Game.RememberPetBought beim
+-- Tierausbilder, Game.RememberPetAbility in der Wildtierausbildung.
+local function rememberPetRequirements(index, remember)
+  if not (GetTrainerServiceNumAbilityReq and GetTrainerServiceAbilityReq) then return end
+  local ok, n = pcall(GetTrainerServiceNumAbilityReq, index)
+  n = ok and tonumber(plain(n)) or 0
+  for i = 1, n do
+    local okr, ability, has = pcall(GetTrainerServiceAbilityReq, index, i)
+    ability, has = okr and plain(ability), okr and plain(has)
+    if ability and has then
+      local name, rank = Advisor.SplitRank(ability)
+      local entry = lookup("petAbilities", nil, name, rank)
+      if entry then remember(entry.id) end
+    end
+  end
+end
+
 -- Alles, was der Ratgeber zu einer Fähigkeit beim Lehrer weiß, oder nil.
+-- pet: true, wenn der Eintrag aus petAbilities stammt; shop: true beim Tierausbilder-NPC (Kosten in Geld).
 function Advisor.Service(index)
-  local gi = guideIndex()
-  if not gi or not GetTrainerServiceInfo then return nil end
+  if not ns.activeGuide or not GetTrainerServiceInfo then return nil end
   local ok, name, serviceType, _, _, subText = pcall(GetTrainerServiceInfo, index)
   if not ok then return nil end
   name, serviceType, subText = plain(name), plain(serviceType), plain(subText)
   if not name or not serviceType then return nil end
   local id = serviceSpellID(index)
-  local entry = id and gi.byId[id]
-  if not entry then entry = byName(gi)[nameKey(name, subText)] end
+  local kind = trainerType()
+  local entry, gi, pet, shop
+  if kind == "pet" then
+    entry, gi = lookup("petAbilities", id, name, subText)
+    pet = true
+  else
+    entry, gi = lookup("trainer", id, name, subText)
+    if not entry and Game.Class() == "HUNTER" then
+      entry, gi = lookup("petAbilities", id, name, subText)
+      pet, shop = entry ~= nil, entry ~= nil
+    end
+  end
   if not entry then return nil end
-  local status = Advisor.Classify(entry, serviceType, Advisor.DueLevel(gi, dueFor()))
-  -- Was der Tierlehrer als erlernt zeigt, merkt sich Mentor für die Aufgabenliste (das Spiel verrät es sonst nicht sicher).
-  if serviceType == "used" and trainerType() == "pet" then Game.RememberPetAbility(entry.id) end
+  -- Fällig richtet sich in der Wildtierausbildung nach der Stufe des Begleiters, sonst nach der eigenen.
+  local due = kind == "pet" and (Game.PetLevel() or Game.Level()) or Game.Level()
+  local status = Advisor.Classify(entry, serviceType, Advisor.DueLevel(gi, due))
+  -- Was das Spiel als erlernt zeigt, merkt sich Mentor für die Aufgabenliste (das Spiel verrät es sonst nicht sicher).
+  if serviceType == "used" and kind == "pet" then Game.RememberPetAbility(entry.id) end
+  if serviceType == "used" and shop then Game.RememberPetBought(entry.id) end
+  if shop then rememberPetRequirements(index, Game.RememberPetBought)
+  elseif kind == "pet" then rememberPetRequirements(index, Game.RememberPetAbility) end
   local cost = 0
   if GetTrainerServiceCost then
     local okc, c = pcall(GetTrainerServiceCost, index)
     cost = okc and tonumber(plain(c)) or 0
   end
   return { index = index, name = name, spellID = id, serviceType = serviceType, status = status,
-    level = entry.level, item = entry.item, cost = cost }
+    level = entry.level, item = entry.item, cost = cost, pet = pet, shop = shop }
 end
 
 -- Alle Fähigkeiten in der aktuellen Liste des Lehrers (wie gefiltert), nur solche, zu denen der Guide etwas sagt.
@@ -208,6 +257,24 @@ function Advisor.Services()
     if s then out[#out + 1] = s end
   end
   return out
+end
+
+-- Ist das gerade ein Tierausbilder-NPC (Begleiter-Fähigkeiten gegen Geld)? Für die gemerkten Lehrerorte.
+function Advisor.IsPetShop()
+  for _, svc in ipairs(Advisor.Services()) do if svc.shop then return true end end
+  return false
+end
+
+-- Wildtierausbildung (Fenster des Begleiters, kein NPC)?
+function Advisor.IsBeastTraining() return trainerType() == "pet" end
+
+-- Für /mentor debug: Lehrertyp und wie viele Einträge Mentor erkannt hat.
+function Advisor.DebugLine()
+  if not (ClassTrainerFrame and ClassTrainerFrame:IsShown()) then return "-" end
+  local n, pet = 0, 0
+  for _, svc in ipairs(Advisor.Services()) do n = n + 1; if svc.pet then pet = pet + 1 end end
+  local total = GetNumTrainerServices and tonumber(plain(GetNumTrainerServices())) or 0
+  return ("%s, %d/%d erkannt, davon %d Begleiter"):format(trainerType(), n, total, pet)
 end
 
 local function active()
@@ -223,49 +290,123 @@ local function colored(status)
   return "|c" .. st.color .. L[st.text] .. "|r"
 end
 
--- Rahmen je Zeile. In einer eigenen Tabelle statt als Feld an Blizzards Knöpfen, damit nichts davon fremde Werte berührt.
+-- Was der Guide für eine Fähigkeit vorsieht, unabhängig davon, ob sie gerade gesperrt ist (für gesperrte Zeilen).
+local function plannedStatus(svc)
+  local what = svc.item and svc.item["do"]
+  if what == "learn" then return "learn" end
+  if what == "optional" then return "optional" end
+  if what == "skip" then return "skip" end
+  return nil
+end
+Advisor.PlannedStatus = plannedStatus
+
+local function rgb(hex)
+  return tonumber(hex:sub(3, 4), 16) / 255, tonumber(hex:sub(5, 6), 16) / 255, tonumber(hex:sub(7, 8), 16) / 255
+end
+
+-- Kurzer Status hinter der Zeile: „Erlernen · Stufe 12“, bei gesperrten Zeilen der geplante Status.
+function Advisor.StatusWord(svc)
+  if not svc or not svc.status then return nil end
+  local key = svc.status
+  if key == "locked" then key = plannedStatus(svc) end
+  if not key then return nil end
+  local st = Advisor.STATUS[key]
+  local word = L[st.text]
+  if key == "learn" or key == "catchup" or key == "optional" or svc.status == "locked" then
+    word = word .. " · " .. L.TRAINER_LEVEL_SHORT:format(svc.level)
+  end
+  return "|c" .. st.color .. word .. "|r", key
+end
+
+-- Markierung je Zeile: Rahmen, farbiger Schein (gut sichtbar auf Forevers dunklem Fenster) und Status-Wort.
+-- In einer eigenen Tabelle statt als Feld an Blizzards Knöpfen, damit nichts davon fremde Werte berührt.
 local marks = setmetatable({}, { __mode = "k" })
-function Advisor.Mark(button) return marks[button] end
+function Advisor.Mark(button) return marks[button] and marks[button].frame end
+function Advisor.Label(button) return marks[button] and marks[button].label end
+
+local function hideMark(mark)
+  if not mark then return end
+  mark.frame:Hide(); mark.glow:Hide(); mark.label:Hide()
+end
 
 local function decorate(button)
   if type(button) ~= "table" then return end
   local mark = marks[button]
   local index = button.GetID and button:GetID()
-  local s = active() and index and index > 0 and Advisor.Service(index) or nil
-  local st = s and s.status and Advisor.STATUS[s.status]
+  local svc = active() and index and index > 0 and Advisor.Service(index) or nil
+  local locked = svc and svc.status == "locked"
+  local key = svc and svc.status
+  if locked then key = plannedStatus(svc) end
+  local st = key and Advisor.STATUS[key]
   local path = st and ns.Media("frame", st.frame)
-  if not path then
-    if mark then mark:Hide() end
-    return
-  end
+  if not path then hideMark(mark); return end
   if not mark then
-    mark = button:CreateTexture(nil, "OVERLAY", nil, 7)
+    mark = {
+      frame = button:CreateTexture(nil, "OVERLAY", nil, 7),
+      glow = button:CreateTexture(nil, "OVERLAY", nil, 6),
+      label = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"),
+    }
+    mark.glow:SetBlendMode("ADD")
     marks[button] = mark
   end
   local icon = type(button.icon) == "table" and button.icon or nil
   local size = (icon and icon:GetWidth() or 36) * 2 -- Rahmen-Leinwand ist doppelt so groß wie das Symbol
-  mark:SetSize(size, size)
-  mark:ClearAllPoints()
-  mark:SetPoint("CENTER", icon or button, "CENTER", 0, 0)
-  mark:SetTexture(path)
-  mark:Show()
+  for _, tex in ipairs({ mark.frame, mark.glow }) do
+    tex:SetSize(size, size)
+    tex:ClearAllPoints()
+    tex:SetPoint("CENTER", icon or button, "CENTER", 0, 0)
+  end
+  mark.frame:SetTexture(path)
+  mark.frame:SetAlpha(locked and 0.6 or 1)
+  mark.frame:Show()
+  local glow = ns.Media("glow", "schein")
+  if glow then
+    mark.glow:SetTexture(glow)
+    mark.glow:SetVertexColor(rgb(st.color))
+    mark.glow:SetAlpha(locked and 0.35 or 0.9)
+    mark.glow:Show()
+  else
+    mark.glow:Hide()
+  end
+  local word = Advisor.StatusWord(svc)
+  mark.label:ClearAllPoints()
+  mark.label:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", -10, 8)
+  mark.label:SetText(word or "")
+  mark.label:SetShown(word ~= nil)
 end
 Advisor.Decorate = decorate
 
--- Zeile im Tooltip der Fähigkeit: Status, Hinweis aus dem Guide, Stufe im Guide.
+-- Zeile im Tooltip der Fähigkeit: was der Guide will, in einem Satz, dazu der Hinweis aus dem Guide.
+function Advisor.TooltipLine(svc)
+  local s = svc.status
+  if s == "learn" then return L.TRAINER_TIP_LEARN:format(svc.level) end
+  if s == "catchup" then return L.TRAINER_TIP_CATCHUP:format(svc.level) end
+  if s == "optional" then return L.TRAINER_TIP_OPTIONAL:format(svc.level) end
+  if s == "skip" then return L.TRAINER_TIP_SKIP end
+  if s == "learned" then return L.TRAINER_TIP_LEARNED end
+  if s == "locked" then
+    local planned = plannedStatus(svc)
+    if planned == "skip" then return L.TRAINER_TIP_SKIP end
+    if planned then return L.TRAINER_TIP_LOCKED:format(L[Advisor.STATUS[planned].text], svc.level) end
+  end
+  return nil
+end
+
 local function addTooltip(tooltip, index)
   if not active() or not tooltip or not index then return end
-  local s = Advisor.Service(index)
-  if not s then return end
+  local svc = Advisor.Service(index)
+  if not svc then return end
   tooltip:AddLine(" ")
-  if s.status then
-    tooltip:AddLine(L.ADDON_NAME .. ": " .. colored(s.status))
+  local key = svc.status == "locked" and plannedStatus(svc) or svc.status
+  if key and Advisor.STATUS[key] then
+    tooltip:AddLine(L.ADDON_NAME .. ": " .. colored(key))
   else
     tooltip:AddLine(L.ADDON_NAME, 1, 0.82, 0)
   end
-  local note = s.item.note and Util.Text(s.item.note) or ""
-  if note ~= "" then tooltip:AddLine(note, 1, 1, 1, true) end
-  tooltip:AddLine(L.TRAINER_ADVICE_GUIDE_LEVEL:format(s.level), 0.7, 0.7, 0.7)
+  local line = Advisor.TooltipLine(svc)
+  if line then tooltip:AddLine(line, 1, 1, 1, true) end
+  local note = svc.item.note and Util.Text(svc.item.note) or ""
+  if note ~= "" then tooltip:AddLine(note, 0.8, 0.8, 0.8, true) end
   tooltip:Show()
 end
 Advisor.AddTooltip = addTooltip

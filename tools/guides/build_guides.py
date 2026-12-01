@@ -40,11 +40,14 @@ DECISIONS = ("learn", "optional", "skip")
 SOURCES = ("quest", "tome", "portal")  # Regel-Entscheidungen für Ränge, die nicht der Klassenlehrer verkauft
 MODULE = {"WARRIOR": "Warrior", "PALADIN": "Paladin", "HUNTER": "Hunter", "ROGUE": "Rogue", "PRIEST": "Priest",
           "SHAMAN": "Shaman", "MAGE": "Mage", "WARLOCK": "Warlock", "DRUID": "Druid"}
-VERSION = "0.1.0"
+VERSION = "0.3.0"
 
 
 class GuideError(Exception):
     pass
+
+
+ICON_TEXTURE = "Interface\\AddOns\\MentorForever\\Media\\Icons\\mentor.tga"
 
 
 def T(**kw):
@@ -443,6 +446,7 @@ def write_module(g, cd, src):
             "## Author: DocCr0c",
             "## X-License: GPL-3.0-only",
             "## Version: " + VERSION,
+            "## IconTexture: " + ICON_TEXTURE,
             "## Dependencies: MentorForever",
             "## LoadOnDemand: 1",
             "",

@@ -20,6 +20,62 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 ## Unreleased
 
+Nothing yet. / Noch nichts.
+
+## 0.3.0 (test build, 2026-12-01)
+
+### New
+
+- Talent window: the talent your guide wants next gets a green frame and the word "Next"; missed points are orange, finished talents gold, and later talents show the level they are due. Points you set but have not applied yet count right away. The tooltip says which rank comes next and shows the guide's note. Can be switched off in the settings.
+
+### Deutsch
+
+- Talentfenster: Das Talent, das dein Guide als Nächstes will, bekommt einen grünen Rahmen und das Wort „Jetzt“; verpasste Punkte sind orange, fertige Talente golden, und spätere Talente zeigen die Stufe, ab der sie dran sind. Gesetzte, noch nicht übernommene Punkte zählen sofort. Der Tooltip nennt den nächsten Rang und zeigt den Hinweis aus dem Guide. In den Einstellungen abschaltbar.
+
+## 0.2.0 (test build, 2026-12-01)
+
+Second test build, with the findings from the first play test.
+
+### New
+
+- Find trainer now gives directions: if the best trainer is across the sea, Mentor lists the boat, zeppelin, portal or tram to take in the chat and moves the waypoint on to the next step after each ride. It also avoids trainers in zones far above your level (a level 11 Night Elf in Auberdine is sent to Darnassus, not to Felwood). Routes come only from documented connections; docks not yet confirmed in the game are marked.
+- Feedback: a button in the guide window, in the settings and `/mentor feedback` open a small window with a link to a feedback form (no account or sign-in needed), a link to GitHub issues and an info block with addon version, class, level, race, language and active guide (no character names). The form link fills in the info block for you. The game cannot open links, so you copy them with Ctrl+C.
+- Hunter guide: every note, tip, talent and macro description now in all six languages (English, German, French, Spanish, Portuguese, Russian). French, Spanish, Portuguese and Russian still to be checked by native speakers.
+
+### Changed
+
+- The guide window no longer opens on level up by default. You can turn it on in the settings; it never opens in combat.
+- Macro tasks stay open until the macro is on an action bar; the task then offers to pick it up and place it.
+- Trainer window: status word on every spell, brighter frames with a glow, and a clearer tooltip that says what to do and why (for example why a spell can be skipped).
+- Taming spots on the world map are larger, coloured paws with a shadow; a switch in the world map filter menu shows or hides them. Beast names appear in your game language.
+- The AI prompt in the settings is now available in all six languages (French, Spanish, Portuguese and Russian still to be checked by native speakers).
+
+### Fixed
+
+- Mentor modules in the addon list show the Mentor icon instead of a question mark.
+- Macros created by Mentor always get an icon; the Hunter pet macro uses the Call Pet icon.
+- Pet trainer NPC (e.g. Silvaria) is recognised: its window is marked like the Beast Training window, bought ranks are remembered, and the pet task moves on to "teach your pet".
+- Talents: orphaned talent nodes in the game data with impossible positions are ignored, so the hunter guide finds every talent in the Forever tree.
+
+### Deutsch
+
+Zweite Testversion mit den Befunden aus dem ersten Spieltest.
+
+- Lehrer finden mit Wegbeschreibung: Liegt der beste Lehrer jenseits des Meeres, nennt Mentor im Chat Schiff, Zeppelin, Portal oder Tiefenbahn und setzt die Markierung nach jeder Fahrt auf den nächsten Schritt. Lehrer in Zonen weit über deiner Stufe meidet Mentor (ein Nachtelf der Stufe 11 in Auberdine kommt nach Darnassus, nicht in den Teufelswald). Nur belegte Verbindungen; noch nicht im Spiel bestätigte Anleger sind markiert.
+- Feedback: Ein Knopf im Guide-Fenster, in den Optionen und `/mentor feedback` öffnen ein kleines Fenster mit dem Link zu einem Feedback-Formular (ohne Konto und Anmeldung), dem Link zu den GitHub-Issues und einem Infoblock mit Addon-Version, Klasse, Stufe, Volk, Sprache und aktivem Guide (keine Charakternamen). Der Formular-Link trägt den Infoblock selbst ein. Links öffnen kann das Spiel nicht, du kopierst sie mit Strg+C.
+- Jäger-Guide: alle Notizen, Tipps, Talent- und Makrobeschreibungen jetzt in allen sechs Sprachen (Englisch, Deutsch, Französisch, Spanisch, Portugiesisch, Russisch). Französisch, Spanisch, Portugiesisch und Russisch noch von Muttersprachlern zu prüfen.
+- Geändert: Das Guide-Fenster öffnet sich beim Stufenaufstieg nicht mehr von selbst. In den Einstellungen einschaltbar, nie im Kampf.
+- Geändert: Makro-Aufgaben bleiben offen, bis das Makro auf einer Aktionsleiste liegt; die Aufgabe bietet dann an, es aufzunehmen und abzulegen.
+- Geändert: Lehrerfenster mit Statuswort an jedem Zauber, helleren Rahmen mit Schein und einem klareren Tooltip, der sagt, was zu tun ist und warum (z. B. warum man etwas auslassen kann).
+- Geändert: Zähm-Orte auf der Weltkarte sind größere, farbige Pfoten mit Schatten; ein Schalter im Filtermenü der Weltkarte blendet sie ein und aus. Tiernamen erscheinen in der Sprache des Spiels.
+- Geändert: Den KI-Prompt in den Einstellungen gibt es jetzt in allen sechs Sprachen (Französisch, Spanisch, Portugiesisch und Russisch noch von Muttersprachlern zu prüfen).
+- Behoben: Die Mentor-Module zeigen in der Addon-Liste das Mentor-Symbol statt eines Fragezeichens.
+- Behoben: Von Mentor angelegte Makros haben immer ein Symbol; das Begleiter-Makro des Jägers nutzt das Symbol von „Tier rufen“.
+- Behoben: Der Tierausbilder (z. B. Silvaria) wird erkannt: sein Fenster wird wie das der Wildtierausbildung markiert, gekaufte Ränge merkt sich Mentor, und die Begleiter-Aufgabe geht weiter zu „Begleiter ausbilden“.
+- Behoben: Verwaiste Talentknoten mit unmöglicher Position in den Spieldaten werden übergangen; der Jäger-Guide findet so jedes Talent im Forever-Baum.
+
+## 0.1.0 (first test build, 2026-12-01)
+
 ### New
 
 - Find trainer: a button in the guide window, on trainer tasks and `/mentor trainer` marks the nearest class trainer for your faction (TomTom arrow if installed, otherwise a map pin). Hunters can also find the nearest pet trainer (right-click or `/mentor pettrainer`).
@@ -74,9 +130,9 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 - Geändert: Die Addon-Liste zeigt Namen und Beschreibungen der Mentor-Module standardmäßig auf Englisch; Deutsch und die anderen Sprachen erscheinen im jeweiligen Client.
 - Behoben: Knopftexte ragen nicht mehr über den Knopf hinaus. Knöpfe wachsen mit dem Text, nehmen bei Bedarf eine kleinere Schrift und kürzen erst zuletzt. Das betraf etwa die Sprachknöpfe in den Optionen und „Tierausbilder finden“ auf Französisch, Spanisch, Portugiesisch und Russisch.
 
-## 0.1.0 (unreleased)
+## Basics (since the start)
 
-First public version for WoW Forever 1.60.1.
+The core of the addon, part of every build.
 
 ### New
 
@@ -93,7 +149,7 @@ First public version for WoW Forever 1.60.1.
 
 ### Deutsch
 
-Erste öffentliche Version für WoW Forever 1.60.1.
+Der Kern des Addons, in jeder Version enthalten.
 
 - Guide-Fenster (`/mentor` oder `/mf`): verschiebbar, in der Größe änderbar, Position und Größe bleiben gespeichert.
 - Klasse und Stufe werden automatisch erkannt; beim Aufstieg geht der Guide weiter.
@@ -109,7 +165,7 @@ Erste öffentliche Version für WoW Forever 1.60.1.
 <!--
 Template for later versions (copy, fill in, delete empty groups) / Muster für spätere Versionen:
 
-## 0.2.0 (YYYY-MM-DD)
+## 0.3.0 (YYYY-MM-DD)
 
 ### New
 - …

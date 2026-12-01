@@ -30,6 +30,12 @@ As of 2026-12-01. The module contains facts only: NPC ID, map (UiMapID), place (
 
 Only facts were taken, no texts. The sources are in `MentorForever_Data.Sources`; only talentsforever.com requires attribution. The English NPC names (`name.enUS`) belong to Blizzard; they are only shown until the core has read the name in the game.
 
+## Travel links (`Travel.lua`)
+
+For "Find nearest trainer" the module knows 16 links: the Alliance boats (Stormwind–Auberdine, the Menethil–Southshore–Auberdine loop, Menethil–Theramore, Auberdine–Rut'theran, the Feathermoon ferry), the Rut'theran portal to Darnassus, the Deeprun Tram, the neutral boats Ratchet–Booty Bay and Tanaris–Riverglades, the Zephras skycutter (Alliance) and zeppelin (Horde) and the three Horde zeppelins. Every link is named by at least two sources (classicwowforever.com, foreverwow.com, warcraftmaps.com, gryphonatlas.com, wowforever.be, warcraft.wiki.gg). The coordinates of the docks come from foreverwowmap.com alone, so most links have `check = true`; only the two Zephras links have a second source for the place. Zone levels come from one Icy Veins article and are to be checked.
+
+**Open:** where the portal arrives in Darnassus and whether there is a portal back (Mentor assumes the middle of the map and no way back); where exactly Rut'theran ends on the Teldrassil map (Mentor uses y = 0.85); whether Riverglades can be reached on foot; Feathermoon Stronghold is not modelled as an island; flight paths are not used.
+
 ## Gaps (to check)
 
 **Trainers without a verified NPC ID:** the Forever list names these Forever trainers, but no open source has their NPC ID (for Jessa Weaver there is only an ID from a later expansion). Without an ID the core accepts no entry; Mentor learns them on the first visit. Important: because of this, Alliance shamans only get the starting-area trainer Teo Hammerstorm.
@@ -100,6 +106,12 @@ Stand 2026-12-01. Das Modul enthält nur Fakten: NPC-ID, Karte (UiMapID), Ort (0
 6. **Besondere Tiere:** Auswahl nach Petopia (Forever-Teil: Aussehen, Flags wie Rare oder Exotic, „Knows“), Ort aus warcraft.wiki.gg (Forever-Karten) oder classicdb.ch (Classic). Classic-Koordinaten in Zonen mit geänderten Kartengrenzen rechnet der Generator wie bei den Lehrern auf die Forever-Karte um. Der Hinweis je Tier ist ein eigener Satz in sechs Textsprachen; Fähigkeiten stehen darin als `{spell:ID}` und erscheinen im Spiel mit dem Namen aus dem Client. Ortsnamen stehen nicht im Hinweis, weil es für sie keine belegten Übersetzungen gibt.
 
 Übernommen sind nur Fakten, keine Texte. Die Quellen stehen in `MentorForever_Data.Sources`; nennungspflichtig ist nur talentsforever.com. Die englischen NPC-Namen (`name.enUS`) gehören Blizzard; sie dienen nur als Anzeige, bis der Kern den Namen im Spiel gelesen hat.
+
+## Reisewege (`Travel.lua`)
+
+Für „Lehrer finden“ kennt das Modul 16 Verbindungen: die Allianz-Schiffe (Sturmwind–Auberdine, die Rundfahrt Menethil–Süderstade–Auberdine, Menethil–Theramore, Auberdine–Rut'theran, die Fähre zur Mondfederfeste), das Portal in Rut'theran nach Darnassus, die Tiefenbahn, die neutralen Schiffe Ratschet–Beutebucht und Tanaris–Riverglades, den Himmelsschneider (Allianz) und den Zeppelin (Horde) von Zephras sowie die drei Horde-Zeppeline. Jede Verbindung nennen mindestens zwei Quellen (classicwowforever.com, foreverwow.com, warcraftmaps.com, gryphonatlas.com, wowforever.be, warcraft.wiki.gg). Die Koordinaten der Anleger stammen nur von foreverwowmap.com, daher haben die meisten Verbindungen `check = true`; nur die beiden Zephras-Verbindungen haben für den Ort eine zweite Quelle. Die Zonenstufen stammen aus einem Artikel von Icy Veins und sind zu prüfen.
+
+**Offen:** wo das Portal in Darnassus ankommt und ob es einen Rückweg gibt (Mentor nimmt die Kartenmitte an und keinen Rückweg); wo Rut'theran auf der Karte Teldrassil genau endet (Mentor nimmt y = 0,85); ob Riverglades zu Fuß erreichbar ist; die Mondfederfeste ist nicht als Insel erfasst; Flugrouten werden nicht genutzt.
 
 ## Lücken (zu prüfen)
 

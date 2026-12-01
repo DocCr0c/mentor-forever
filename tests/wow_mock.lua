@@ -28,6 +28,8 @@ local function newObject(kind)
   methods.GetText = function(self) return self._text end
   methods.SetTexture = function(self, t) self._texture = t end
   methods.GetTexture = function(self) return self._texture end
+  methods.SetAlpha = function(self, a) self._alpha = a end
+  methods.GetAlpha = function(self) return self._alpha or 1 end
   methods.SetSize = function(self, w, h) self._w, self._h = w, h end
   methods.SetWidth = function(self, w) self._w = w end
   methods.SetHeight = function(self, h) self._h = h end
@@ -125,7 +127,8 @@ C_SpellBook = {
   IsSpellInSpellBook = function(id, bank, includeOverrides) return bankOf(bank)[id] or false end,
 }
 C_CurrencyInfo = { GetCoinTextureString = function(m) return tostring(m) .. "c" end }
--- Karten: Weltposition = Kartenpunkt * 1000 Yards, Kontinent aus MOCK.continent (Standard 1)
+-- Karten: Weltposition = Kartenpunkt * 1000 Yards, Kontinent aus MOCK.continent (Standard 1).
+-- MOCK.worldOffset[map] = { ox, oy, Größe } legt eine Karte für Wegtests an eine eigene Stelle.
 MOCK.continent = { [1411] = 2, [1412] = 2, [1413] = 2, [1438] = 2, [1454] = 2, [1456] = 2, [1457] = 2 }
 MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1429, 0.5, 0.4
 function CreateVector2D(x, y) return { x = x, y = y, GetXY = function(self) return self.x, self.y end } end
@@ -133,7 +136,11 @@ UiMapPoint = { CreateFromCoordinates = function(map, x, y) return { uiMapID = ma
 C_Map = {
   GetBestMapForUnit = function() return MOCK.playerMap end,
   GetPlayerMapPosition = function() if not MOCK.playerMap then return nil end return CreateVector2D(MOCK.playerX, MOCK.playerY) end,
-  GetWorldPosFromMapPos = function(map, pos) return MOCK.continent[map] or 1, CreateVector2D(pos.x * 1000, pos.y * 1000) end,
+  GetWorldPosFromMapPos = function(map, pos)
+    local o = MOCK.worldOffset and MOCK.worldOffset[map]
+    if o then return MOCK.continent[map] or 1, CreateVector2D(o[1] + pos.x * o[3], o[2] + pos.y * o[3]) end
+    return MOCK.continent[map] or 1, CreateVector2D(pos.x * 1000, pos.y * 1000)
+  end,
   GetMapInfo = function(map) return { mapID = map, name = "Karte" .. map } end,
   CanSetUserWaypointOnMap = function(map) return map ~= 9999 end,
   SetUserWaypoint = function(point) MOCK.waypoint = point end,
@@ -156,6 +163,10 @@ function GetNumMacros() return 0, #MOCK.macros end
 function CreateMacro(name, icon, body, perChar) table.insert(MOCK.macros, { name = name, icon = icon, body = body }); return #MOCK.macros end
 function EditMacro(i, name, icon, body) MOCK.macros[i] = { name = name, icon = icon, body = body }; return i end
 function PickupMacro(i) MOCK.picked = i end
+-- Aktionsleisten: MOCK.actions[slot] = Makro-Index
+MOCK.actions = {}
+function GetActionInfo(slot) local i = MOCK.actions[slot]; if i then return "macro", i end end
+function GetActionText(slot) local i = MOCK.actions[slot]; local m = i and MOCK.macros[i]; return m and m.name end
 Settings = { RegisterCanvasLayoutCategory = function(panel, name) return { GetID = function() return 1 end, panel = panel } end,
   RegisterAddOnCategory = function() end, OpenToCategory = function() MOCK.settingsOpened = true end }
 
@@ -200,3 +211,18 @@ function WorldMapFrame:RefreshAll() for _, p in ipairs(self.dataProviders) do p:
 MOCK.tooltip = {}
 GameTooltip.SetText = function(self, t) MOCK.tooltip = { t } end
 GameTooltip.AddLine = function(self, t) table.insert(MOCK.tooltip, t) end
+GameTooltip.SetOwner = function(self, o) self._owner = o end
+GameTooltip.IsOwned = function(self, o) return self._owner == o end
+-- Namen von Wesen in Spielsprache: MOCK.npcNames[npc]; fehlt einer, kennt der Client ihn noch nicht.
+MOCK.npcNames = {}
+C_TooltipInfo = C_TooltipInfo or {}
+C_TooltipInfo.GetHyperlink = function(link)
+  local npc = tonumber(link:match("Creature%-0%-0%-0%-0%-(%d+)"))
+  local name = npc and MOCK.npcNames[npc]
+  if name then return { lines = { { leftText = name } } } end
+  return { lines = {} }
+end
+
+-- Menüs (Blizzard_Menu): Menu.ModifyMenu merkt sich die Erweiterung je Menü-Tag
+MOCK.menus = {}
+Menu = { ModifyMenu = function(tag, f) MOCK.menus[tag] = f end }

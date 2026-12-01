@@ -4,7 +4,7 @@ local L = ns.L
 local Util, Game = ns.Util, ns.Game
 
 local DEFAULTS_DB = { language = "auto", guides = {}, talentMap = {}, minimap = { angle = 200, hide = false },
-  openOnLevel = true, tab = "now", trainersSeen = {} }
+  openOnLevelUp = false, tab = "now", trainersSeen = {} }
 local DEFAULTS_CHAR = {}
 
 -- Aktiven Guide für den Charakter festlegen (eingebaut oder importiert)
@@ -48,6 +48,9 @@ end
 
 -- Lehrer merken, sobald man einen anspricht (für „Lehrer finden“; Berufslehrer werden markiert und dort übergangen)
 local function rememberTrainer()
+  local Advisor = ns.TrainerAdvisor
+  -- Die Wildtierausbildung ist das Fenster des Begleiters, kein Lehrer mit Ort.
+  if Advisor and Advisor.IsBeastTraining() then return end
   local guid = UnitGUID and UnitGUID("npc")
   if not guid then return end
   local npc = tonumber(select(6, strsplit("-", guid)) or "")
@@ -58,16 +61,18 @@ local function rememberTrainer()
   if pos and pos.GetXY then x, y = pos:GetXY() end
   MentorForeverDB.trainersSeen[npc] = { name = UnitName("npc"), map = map, x = x, y = y,
     faction = UnitFactionGroup and UnitFactionGroup("player"), class = Game.Class(), seen = date and date("%Y-%m-%d") or nil,
-    trade = (IsTradeskillTrainer and IsTradeskillTrainer()) and true or nil }
+    trade = (IsTradeskillTrainer and IsTradeskillTrainer()) and true or nil,
+    kind = (Advisor and Advisor.IsPetShop()) and "pet" or "class" }
 end
 
 -- Ausgabe des Talentbaums aus dem Spiel, um Guides zuzuordnen
 local function talentScan()
   local list = Game.ReadTalents()
   if not list then Util.Print(L.TALENTS_SCAN_NONE); return end
-  local lines = { "nodeID;treeID;spellID;rank;max;posX;posY;name" }
+  Game.MarkOddTalentNodes(list)
+  local lines = { "nodeID;treeID;spellID;rank;max;posX;posY;name;odd" }
   for _, t in ipairs(list) do
-    lines[#lines + 1] = table.concat({ t.nodeID, t.treeID or "", t.spellID or "", t.rank or 0, t.max or 0, t.posX or "", t.posY or "", t.name or "" }, ";")
+    lines[#lines + 1] = table.concat({ t.nodeID, t.treeID or "", t.spellID or "", t.rank or 0, t.max or 0, t.posX or "", t.posY or "", t.name or "", t.odd and "odd" or "" }, ";")
   end
   local g = ns.activeGuide
   if g then
@@ -93,6 +98,9 @@ local function debugInfo()
     "C_Traits: " .. tostring(C_Traits ~= nil) .. ", talents read: " .. tostring(Game.ReadTalents() and #Game.ReadTalents() or 0),
     "Spell API: C_SpellBook.IsSpellKnown " .. tostring(C_SpellBook and C_SpellBook.IsSpellKnown ~= nil) .. ", IsSpellInSpellBook " .. tostring(C_SpellBook and C_SpellBook.IsSpellInSpellBook ~= nil) .. ", DoesSpellExist " .. tostring(C_Spell and C_Spell.DoesSpellExist ~= nil),
     "Media ready: " .. tostring(ns.MediaReady ~= nil),
+    "Trainer: " .. tostring(ns.TrainerAdvisor and ns.TrainerAdvisor.DebugLine() or "-"),
+    "Pet bought: " .. tostring((function() local n = 0 for _ in pairs(MentorForeverCharDB.petBought or {}) do n = n + 1 end return n end)())
+      .. ", pet known: " .. tostring((function() local n = 0 for _ in pairs(MentorForeverCharDB.petLearned or {}) do n = n + 1 end return n end)()),
   }
   if ns.GetMissingTexts then
     local ok, missing = pcall(ns.GetMissingTexts)
@@ -117,6 +125,7 @@ SlashCmdList.MENTORFOREVER = function(msg)
   elseif cmd == "import" or cmd == "importieren" then ns.Import.Open()
   elseif cmd == "optionen" or cmd == "options" or cmd == "config" or cmd == "einstellungen" then ns.Settings.Open()
   elseif cmd == "talente" or cmd == "talents" or cmd == "scan" then talentScan()
+  elseif cmd == "feedback" or cmd == "rückmeldung" or cmd == "rueckmeldung" then ns.FeedbackUI.Open()
   elseif cmd == "debug" then debugInfo()
   elseif cmd == "reset" then ns.Window.ResetPosition(); Util.Print(L.RESET_DONE)
   elseif cmd == "stufen" or cmd == "levels" then ns.Window.Show("levels")
@@ -152,6 +161,9 @@ events:SetScript("OnEvent", function(self, event, arg1)
     if arg1 ~= ADDON then return end
     self:UnregisterEvent("ADDON_LOADED")
     MentorForeverDB = Util.Defaults(type(MentorForeverDB) == "table" and MentorForeverDB or {}, DEFAULTS_DB)
+    -- Bis 0.1.0 öffnete das Fenster beim Stufenaufstieg standardmäßig. Jetzt aus (Spieltest 2026-12-01);
+    -- die alte Einstellung wird verworfen, eingeschaltet wird über openOnLevelUp.
+    MentorForeverDB.openOnLevel = nil
     MentorForeverCharDB = Util.Defaults(type(MentorForeverCharDB) == "table" and MentorForeverCharDB or {}, DEFAULTS_CHAR)
     if ns.SetLanguage then pcall(ns.SetLanguage, MentorForeverDB.language or "auto") end
     if ns.OnLanguageChanged then
@@ -172,11 +184,17 @@ events:SetScript("OnEvent", function(self, event, arg1)
     local level = tonumber(arg1)
     C_Timer.After(1, function()
       if level then levelSummary(level) end
-      if MentorForeverDB.openOnLevel and not Game.InCombat() then ns.Window.Show("now") end
+      if MentorForeverDB.openOnLevelUp and not Game.InCombat() then ns.Window.Show("now") end
       refreshSoon()
     end)
   elseif event == "TRAINER_SHOW" then
     pcall(rememberTrainer)
+  elseif event == "ACTIONBAR_SLOT_CHANGED" or event == "UPDATE_MACROS" then
+    Game.InvalidateActionBars()
+    refreshSoon()
+  elseif event == "ZONE_CHANGED_NEW_AREA" or event == "ZONE_CHANGED" or event == "ZONE_CHANGED_INDOORS" then
+    -- Wegbeschreibung zum Lehrer: nach Schiff, Zeppelin oder Portal die Markierung weitersetzen
+    if ns.Travel and ns.Travel.active then pcall(ns.Travel.Update) end
   elseif event == "SPELL_DATA_LOAD_RESULT" then
     if Game.SpellDataArrived(arg1) then refreshSoon() end
   else
@@ -194,5 +212,9 @@ on("TRAIT_CONFIG_UPDATED")
 on("TRAIT_NODE_CHANGED")
 on("PLAYER_TALENT_UPDATE")
 on("UPDATE_MACROS")
+on("ACTIONBAR_SLOT_CHANGED")
 on("SPELL_DATA_LOAD_RESULT")
 on("TRAINER_SHOW")
+on("ZONE_CHANGED_NEW_AREA")
+on("ZONE_CHANGED")
+on("ZONE_CHANGED_INDOORS")

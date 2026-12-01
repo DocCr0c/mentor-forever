@@ -144,7 +144,34 @@ function Game.ReadTalents()
 end
 
 local cache = { time = 0 }
-function Game.InvalidateTalents() cache.time = 0 end
+function Game.InvalidateTalents() cache.time = 0; cache.list = nil end
+
+-- Die Spieldaten von Forever enthalten einzelne Knoten mit unmöglicher Position (z. B. posX 102800 statt 10280,
+-- verwaiste Doppel mit derselben Zauber-ID). Solche Knoten bekommen odd = true: Position mehr als dreimal so groß
+-- wie der Median ihres Baums.
+local function median(list)
+  if #list == 0 then return nil end
+  table.sort(list)
+  return list[math.floor((#list + 1) / 2)]
+end
+function Game.MarkOddTalentNodes(list)
+  local xs, ys = {}, {}
+  for _, t in ipairs(list) do
+    local tree = t.treeID or 0
+    xs[tree], ys[tree] = xs[tree] or {}, ys[tree] or {}
+    if type(t.posX) == "number" then table.insert(xs[tree], t.posX) end
+    if type(t.posY) == "number" then table.insert(ys[tree], t.posY) end
+  end
+  local mx, my = {}, {}
+  for tree in pairs(xs) do mx[tree], my[tree] = median(xs[tree]), median(ys[tree]) end
+  for _, t in ipairs(list) do
+    local tree = t.treeID or 0
+    local x, y = t.posX, t.posY
+    t.odd = (type(x) == "number" and mx[tree] and mx[tree] > 0 and x > 3 * mx[tree])
+      or (type(y) == "number" and my[tree] and my[tree] > 0 and y > 3 * my[tree]) or nil
+  end
+  return list
+end
 
 local function talentList()
   local now = GetTime and GetTime() or 0
@@ -154,10 +181,16 @@ local function talentList()
   cache.byNode = {}
   cache.byName = {}
   cache.bySpell = {}
+  Game.MarkOddTalentNodes(cache.list or {})
+  -- Bei doppelter Zauber-ID oder doppeltem Namen gewinnt der Knoten mit gültiger Position.
+  local function put(tbl, k, t)
+    local old = tbl[k]
+    if not old or (old.odd and not t.odd) then tbl[k] = t end
+  end
   for _, t in ipairs(cache.list or {}) do
     cache.byNode[t.nodeID] = t
-    if t.spellID then cache.bySpell[t.spellID] = t end
-    if t.name then cache.byName[norm(t.name)] = t end
+    if t.spellID then put(cache.bySpell, t.spellID, t) end
+    if t.name then put(cache.byName, norm(t.name), t) end
   end
   return cache.list
 end
@@ -224,11 +257,17 @@ function Game.MacroBody(m)
   return body
 end
 
-local function macroIcon(m)
+-- Symbol für CreateMacro/EditMacro: immer eine Datei-ID. Ein voller Pfad („Interface\\Icons\\…“) ergibt im Spiel
+-- einen leeren Rahmen; Symbolnamen werden deshalb über GetFileIDFromPath in eine ID umgerechnet.
+function Game.MacroIcon(m)
   if type(m.icon) == "number" then return m.icon end
-  if type(m.icon) == "string" then return "Interface\\Icons\\" .. m.icon end
+  if type(m.icon) == "string" and m.icon:match("^[%w_]+$") and GetFileIDFromPath then
+    local id = Try(GetFileIDFromPath, "Interface\\Icons\\" .. m.icon)
+    if type(id) == "number" and id > 0 then return id end
+  end
   return DEFAULT_ICON
 end
+local macroIcon = Game.MacroIcon
 
 -- Alle Namen, unter denen das Makro bestehen kann (jede Sprache des Guides, gekürzt).
 local function candidateNames(m)
@@ -264,6 +303,31 @@ function Game.MacroExists(m)
     if name and not body:find(name, 1, true) then return false end
   end
   return true
+end
+
+-- Liegt das Makro auf einer Aktionsleiste? true/false, nil ohne Auskunft (Spiel bietet die Abfrage nicht).
+-- Aktionsplätze 1 bis 180 umfassen alle Leisten. Ergebnis wird bis zur nächsten Änderung gemerkt.
+Game.ACTION_SLOTS = 180
+local onBarCache
+function Game.InvalidateActionBars() onBarCache = nil end
+function Game.MacroOnBar(m)
+  if not (GetActionInfo and GetMacroIndexByName) then return nil end
+  local idx = Game.FindMacro(m)
+  if not idx then return false end
+  if not onBarCache then
+    onBarCache = { index = {}, name = {} }
+    for slot = 1, Game.ACTION_SLOTS do
+      local kind, id = GetActionInfo(slot)
+      if kind == "macro" then
+        if type(id) == "number" then onBarCache.index[id] = true end
+        local text = GetActionText and GetActionText(slot)
+        if type(text) == "string" and text ~= "" then onBarCache.name[text] = true end
+      end
+    end
+  end
+  if onBarCache.index[idx] then return true end
+  local name = GetMacroInfo and GetMacroInfo(idx)
+  return name ~= nil and onBarCache.name[name] == true
 end
 
 -- Legt das Makro an oder aktualisiert es. Ein Makro, das ein anderes ersetzt, übernimmt dessen Platz.
@@ -333,13 +397,31 @@ function Game.RememberPetAbility(id)
   MentorForeverCharDB.petLearned[id] = true
 end
 
+-- Hat der Jäger diese Begleiter-Fähigkeit schon beim Tierausbilder gekauft (oder beim Zähmen gelernt)?
+-- true oder nil. Quelle: was Mentor beim Tierausbilder gesehen hat (erlernt oder als erfüllte Voraussetzung eines
+-- höheren Rangs). Kann der Begleiter sie schon, ist sie erst recht gekauft.
+function Game.PetAbilityBought(id)
+  local seen = MentorForeverCharDB and MentorForeverCharDB.petBought
+  if type(seen) == "table" and seen[id] then return true end
+  if Game.PetAbilityKnown(id) then return true end
+  return nil
+end
+
+function Game.RememberPetBought(id)
+  if not (MentorForeverCharDB and type(id) == "number") then return end
+  if type(MentorForeverCharDB.petBought) ~= "table" then MentorForeverCharDB.petBought = {} end
+  MentorForeverCharDB.petBought[id] = true
+end
+
 -- Gesamtzustand für die Aufgaben (siehe Tasks.Status)
 function Game.State()
   return {
     level = Game.Level(),
     spellKnown = Game.SpellKnown,
     petKnown = Game.PetAbilityKnown,
+    petBought = Game.PetAbilityBought,
     talentRank = Game.TalentRank,
     macroExists = Game.MacroExists,
+    macroOnBar = Game.MacroOnBar,
   }
 end

@@ -18,6 +18,7 @@ local FALLBACK = {
   stufenaufstieg = "Interface\\Icons\\Achievement_Level_10",
   umskillen = "Interface\\Icons\\INV_Misc_Book_07",
   nachschlagen = "Interface\\Icons\\INV_Misc_Book_09",
+  feedback = "Interface\\Icons\\INV_Letter_15", -- noch kein eigenes Symbol
   ["status-lernen"] = "Interface\\RaidFrame\\ReadyCheck-Ready",
   ["status-erledigt"] = "Interface\\RaidFrame\\ReadyCheck-Ready",
   ["status-ueberspringen"] = "Interface\\RaidFrame\\ReadyCheck-NotReady",

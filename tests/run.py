@@ -177,6 +177,44 @@ def test_hunter(lua):
     print("  Import-Text des Jäger-Guides: %d Zeichen" % size)
 
 
+TALENT_CSV = ROOT / "tests" / "data" / "talents-hunter-forever-1.60.1.csv"
+
+
+def talent_rows():
+    rows = []
+    for line in TALENT_CSV.read_text(encoding="utf-8").splitlines()[1:]:
+        node, tree, spell, rank, mx, x, y, name = line.split(";")
+        rows.append(dict(node=int(node), tree=int(tree), spell=int(spell), max=int(mx), x=int(x), y=int(y), name=name))
+    return rows
+
+
+def test_talent_positions(lua):
+    """Jäger-Guide gegen den Talentbaum aus dem Spiel (/mentor talente aus dem Spieltest, Forever 1.60.1, 2026-12-01):
+    Zauber-ID, Maximalrang, Baum, Reihe und Spalte jedes Guide-Talents stimmen mit dem Knoten überein."""
+    print("Talente gegen den Baum aus dem Spiel")
+    rows = [r for r in talent_rows() if r["x"] < 20000 and r["y"] < 20000]
+    by_spell = {r["spell"]: r for r in rows}
+    talents = lua.eval("""function()
+      local out = {}
+      for _, t in ipairs(MOCK_NS.Guides.builtin[1].talents) do
+        out[#out+1] = table.concat({ t.key, t.spell or 0, t.max, t.tree, t.row, t.col }, ';')
+      end
+      return table.concat(out, '|')
+    end""")()
+    bases = {1: 1020, 2: 5020, 3: 9080}
+    for item in talents.split("|"):
+        key, spell, mx, tree, row, col = item.split(";")
+        r = by_spell.get(int(spell))
+        if not r:
+            check(False, "Talent %s: Zauber %s nicht im Baum aus dem Spiel" % (key, spell))
+            continue
+        want = (int(mx), int(tree), int(row), int(col))
+        # Bäume liegen nebeneinander (linke Spalte bei x = 1020, 5020, 9080), Raster 600, erste Reihe y = 2130
+        t = max(n for n, b in bases.items() if r["x"] >= b)
+        got = (r["max"], t, (r["y"] - 2130) // 600 + 1, (r["x"] - bases[t]) // 600 + 1)
+        check(want == got, "Talent %s (%s): Guide %s, Spiel %s" % (key, r["name"], want, got))
+
+
 def test_tasks(lua):
     print("Aufgaben je Stufe")
     if not (ADDON / "Core" / "Tasks.lua").exists():
@@ -212,13 +250,27 @@ def test_tasks(lua):
       local s1 = MOCK_NS.Tasks.Status(t10, state)
       for _, it in ipairs(t10.items) do for _, id in ipairs(it.spells) do known[id] = true end end
       local s2 = MOCK_NS.Tasks.Status(t10, state)
+      local bought = {}
+      local state2 = { level = 12, spellKnown = function() return false end, petKnown = function() return nil end,
+        petBought = function(id) return bought[id] end }
+      for _, it in ipairs(t10.items) do for _, id in ipairs(it.spells) do bought[id] = true end end
+      local s3 = MOCK_NS.Tasks.Status(t10, state2)
       local lv = MOCK_NS.Tasks.Level(g, 10)
-      return t10.kind, #t10.items, s1, s2, #lv.pet
+      return t10.kind, #t10.items, s1, s2, #lv.pet, s3
     end""")
-    kind, items, s1, s2, book = pet()
+    kind, items, s1, s2, book, s3 = pet()
+    check(s3 == "teach", "Begleiter-Aufgabe: gekauft, aber nicht beigebracht ist Schritt 2 (%s)" % s3)
     check(kind == "pet" and items == 4, "Stufe 10: 4 Begleiter-Fähigkeiten zum Erlernen (%s, %s)" % (kind, items))
     check(s1 == "unknown" and s2 == "done", "Begleiter-Aufgabe: ohne Auskunft offen, gemerkt erledigt (%s, %s)" % (s1, s2))
     check(book == 8, "Stufenbuch zeigt alle 8 Begleiter-Einträge auf Stufe 10 (%s)" % book)
+    mac = lua.eval("""function()
+      local g = MOCK_NS.Guides.builtin[1]
+      local t = { kind = 'macro', macro = g.macros[1] }
+      local function st(exists, bar) return MOCK_NS.Tasks.Status(t, { macroExists = function() return exists end, macroOnBar = function() return bar end }) end
+      return st(false, false), st(true, false), st(true, true), st(true, nil)
+    end""")
+    r = mac()
+    check(tuple(r) == ("open", "open", "done", "done"), "Makro erst erledigt, wenn es auf der Leiste liegt: %s" % (tuple(r),))
     n, open30 = f(30)
     check("m:M06" not in open30.split() and "m:M08" in open30.split(), "M06 entfällt, sobald M08 fällig ist")
 
@@ -230,16 +282,26 @@ def test_prompt(lua):
         return
     f = lua.eval("""function(code)
       local text = MOCK_NS.Prompt.Text(code)
-      local s = text:find('!MENTOR1!', text:find('BEISPIEL') or text:find('EXAMPLE'), true)
+      local s, pos = nil, 1
+      while true do local i = text:find('!MENTOR1!', pos, true); if not i then break end; s = i; pos = i + 1 end
       local g, r = MOCK_NS.Format.Parse(text:sub(s))
       local errs = {}
       for _, e in ipairs(r.errors) do errs[#errs+1] = e.code end
-      return g ~= nil, table.concat(errs, ' '), #text
+      return g ~= nil, table.concat(errs, ' '), text
     end""")
-    for code in ["de", "en", "fr", "ru"]:
-        ok, errs, size = f(code)
+    codes = list(lua.eval("function() return MOCK_NS.Prompt.Codes() end")().values())
+    check(sorted(codes) == ["de", "en", "es", "fr", "pt", "ru"], "eigener Prompt je Sprache: %s" % codes)
+    # Jeder Prompt muss dieselben Feldnamen, Werte und Grenzen nennen wie der englische (sonst fehlt nach einer
+    # Formatänderung eine Sprache).
+    en_text = f("en")[2]
+    must = sorted(set(re.findall(r'"[A-Za-z]+":', en_text)) | set(re.findall(r'\b[A-Z]{4,}\b', en_text.split("EXAMPLE")[0])) - {"STEPS", "IMPORT", "TEXT", "FIELDS", "SPELL", "ONLY", "YYYY"} | {"16", "18", "51", "255", "1-60", "SKYBORNE", "!MENTOR1!"})
+    for code in codes:
+        ok, errs, text = f(code)
         check(ok, "Beispiel im Prompt (%s) ist ein gültiger Import-Text: %s" % (code, errs))
-    print("  Prompt: %d Zeichen (de)" % f("de")[2])
+        missing = [w for w in must if w not in text]
+        check(not missing, "Prompt %s nennt nicht: %s" % (code, " ".join(missing)))
+    check(f("it")[2] == en_text, "unbekannte Sprache bekommt den englischen Prompt")
+    print("  Prompt: %d Zeichen (de)" % len(f("de")[2]))
 
 
 def smoke():
@@ -281,6 +343,7 @@ def smoke():
             loader(hunter, "Guide.lua", name, lua.eval("{}"))
         return True
     lua.globals().MOCK.loadModule = load_module
+    lua.globals().MOCK.talentCsv = TALENT_CSV.read_text(encoding="utf-8")
     steps = lua.eval(r"""function(importText)
       local errors = {}
       local function step(name, f)
@@ -290,6 +353,145 @@ def smoke():
       step('ADDON_LOADED', function() MOCK.fire('ADDON_LOADED', 'MentorForever') end)
       step('PLAYER_LOGIN', function() MOCK.fire('PLAYER_LOGIN'); MOCK.runTimers() end)
       step('Guide aktiv', function() assert(NS.activeGuide and NS.activeGuide.id == 'hunter-bm-doccr0c', 'kein Jäger-Guide aktiv') end)
+      step('Makro-Symbole', function()
+        for _, m in ipairs(NS.activeGuide.macros) do
+          assert(type(NS.Game.MacroIcon(m)) == 'number', 'Makro ' .. m.key .. ': Symbol ist keine Datei-ID')
+        end
+        assert(type(NS.Game.MacroIcon({ icon = 'Ability_Hunter_BeastCall' })) == 'number', 'Symbolname ergibt keinen Pfad')
+      end)
+      step('Makro auf der Leiste', function()
+        local m = NS.activeGuide.macros[1]
+        NS.Game.InvalidateActionBars()
+        assert(NS.Game.MacroOnBar(m) == false, 'nicht angelegtes Makro gilt nicht als platziert')
+        local idx = NS.Game.EnsureMacro(m, NS.activeGuide)
+        NS.Game.InvalidateActionBars()
+        assert(idx and NS.Game.MacroOnBar(m) == false, 'angelegt, aber nicht auf der Leiste')
+        MOCK.actions[61] = idx
+        NS.Game.InvalidateActionBars()
+        assert(NS.Game.MacroOnBar(m) == true, 'auf der Leiste nicht erkannt')
+        MOCK.actions[61] = nil
+        table.remove(MOCK.macros, idx)
+        NS.Game.InvalidateActionBars()
+      end)
+      step('Talentbaum aus dem Spiel mit verwaisten Knoten', function()
+        -- Echte Daten (tests/data): 104982 und 110859 haben dieselbe Zauber-ID 19168, 104982 mit posX 102800.
+        -- Reihenfolge umgedreht, damit der verwaiste Knoten zuletzt kommt.
+        local rows = {}
+        for line in (MOCK.talentCsv):gmatch("[^\n]+") do
+          local node, tree, spell, rank, mx, x, y, name = line:match("^(%d+);(%d+);(%d+);(%d+);(%d+);(%d+);(%d+);(.+)$")
+          if node then table.insert(rows, 1, { ID = tonumber(node), spell = tonumber(spell), rank = tonumber(rank), max = tonumber(mx), x = tonumber(x), y = tonumber(y), name = name }) end
+        end
+        local byID = {}
+        for _, r in ipairs(rows) do byID[r.ID] = r end
+        local saved = C_Traits
+        C_Traits = {
+          GetConfigInfo = function() return { treeIDs = { 1091 } } end,
+          GetTreeNodes = function() local ids = {} for _, r in ipairs(rows) do ids[#ids + 1] = r.ID end return ids end,
+          GetNodeInfo = function(_, id) local r = byID[id] return { ID = id, entryIDs = { id }, activeRank = r.rank, maxRanks = r.max, posX = r.x, posY = r.y } end,
+          GetEntryInfo = function(_, e) return { definitionID = e } end,
+          GetDefinitionInfo = function(d) return { spellID = byID[d].spell, overrideName = byID[d].name } end,
+        }
+        NS.Game.InvalidateTalents()
+        local ok, err = pcall(function()
+          local n = NS.Game.TalentNode({ key = 'lr', tree = 3, row = 6, col = 3, spell = 19168 })
+          assert(n and n.nodeID == 110859, 'falscher Knoten für 19168: ' .. tostring(n and n.nodeID))
+          local n2 = NS.Game.TalentNode({ key = 'lr2', tree = 3, row = 6, col = 3, name = { de = 'Blitzartige Reflexe' } })
+          assert(n2 and n2.nodeID == 110859, 'falscher Knoten über den Namen: ' .. tostring(n2 and n2.nodeID))
+          local list = NS.Game.MarkOddTalentNodes(NS.Game.ReadTalents())
+          local o = {}
+          for _, t in ipairs(list) do if t.odd then o[#o + 1] = t.nodeID end end
+          table.sort(o)
+          assert(table.concat(o, ',') == '104982,105003', 'verwaiste Knoten: ' .. table.concat(o, ','))
+          for _, t in ipairs(NS.activeGuide.talents) do
+            local hit = NS.Game.TalentNode(t)
+            assert(hit and not hit.odd, 'Guide-Talent ohne gültigen Knoten: ' .. t.key)
+          end
+        end)
+        C_Traits = saved
+        if MentorForeverDB then MentorForeverDB.talentMap = {} end
+        NS.Game.InvalidateTalents()
+        assert(ok, err)
+      end)
+      step('Talentfenster nach dem Guide', function()
+        -- Spieltest-Wunsch 2026-12-01: im Talentfenster sehen, was laut Guide als Nächstes dran ist.
+        -- Baum aus tests/data (Forever 1.60.1), Tödliche Aspekte (19552) auf Rang 2, Stufe 12: Rang 3 ist fällig.
+        local rows, byID, bySpell, rank = {}, {}, {}, {}
+        for line in (MOCK.talentCsv):gmatch("[^\n]+") do
+          local node, tree, spell, _, mx, x, y, name = line:match("^(%d+);(%d+);(%d+);(%d+);(%d+);(%d+);(%d+);(.+)$")
+          if node then
+            local r = { ID = tonumber(node), spell = tonumber(spell), max = tonumber(mx), x = tonumber(x), y = tonumber(y), name = name }
+            rows[#rows + 1] = r; byID[r.ID] = r; bySpell[r.spell] = bySpell[r.spell] or r; rank[r.ID] = 0
+          end
+        end
+        local da = bySpell[19552].ID
+        rank[da] = 2
+        local saved = C_Traits
+        C_Traits = {
+          GetConfigInfo = function() return { treeIDs = { 1091 } } end,
+          GetTreeNodes = function() local ids = {} for _, r in ipairs(rows) do ids[#ids + 1] = r.ID end return ids end,
+          GetNodeInfo = function(_, id) local r = byID[id] return { ID = id, entryIDs = { id }, activeRank = rank[id], currentRank = rank[id], maxRanks = r.max, posX = r.x, posY = r.y } end,
+          GetEntryInfo = function(_, e) return { definitionID = e } end,
+          GetDefinitionInfo = function(d) return { spellID = byID[d].spell, overrideName = byID[d].name } end,
+        }
+        -- Nachbau von PlayerSpellsFrame.TalentsFrame mit einem Knopf je Knoten
+        local frame = CreateFrame('Frame')
+        local buttons = {}
+        for _, r in ipairs(rows) do
+          local b = CreateFrame('Button')
+          b.Icon = b:CreateTexture()
+          b.GetNodeID = function() return r.ID end
+          b.GetNodeInfo = function() return C_Traits.GetNodeInfo(1, r.ID) end
+          b.UpdateVisualState = function() end
+          buttons[#buttons + 1] = b
+        end
+        frame.EnumerateAllTalentButtons = function() local i = 0 return function() i = i + 1 return buttons[i] end end
+        frame.GetTalentButtonByNodeID = function(_, id) for _, b in ipairs(buttons) do if b.GetNodeID() == id then return b end end end
+        local callbacks = {}
+        rawset(_G, 'EventRegistry', { RegisterCallback = function(_, ev, fn, owner) callbacks[ev] = function(...) fn(owner, ...) end end })
+        rawset(_G, 'PlayerSpellsFrame', { TalentsFrame = frame })
+        local level = MOCK.level
+        MOCK.level = 12
+        local TA = NS.TalentAdvisor
+        local ok, err = pcall(function()
+          TA.Hook()
+          frame:Hide(); frame:Show(); MOCK.runTimers()
+          local daButton = frame:GetTalentButtonByNodeID(da)
+          local e = TA.ForNode(da)
+          assert(e and e.status == 'learn' and e.rank == 2 and e.final == 5, 'Tödliche Aspekte nicht als nächster Punkt: ' .. tostring(e and e.status))
+          local mark = TA.Mark(daButton)
+          assert(mark and mark.frame:IsShown() and mark.label:IsShown() and mark.label:GetText():find(NS.L.TALENT_WORD_NEXT, 1, true), 'keine Markierung am nächsten Talent')
+          -- Ein Talent ohne Rolle im Guide bleibt unmarkiert
+          local other = frame:GetTalentButtonByNodeID(bySpell[19168].ID)
+          assert(not (TA.Mark(other) and TA.Mark(other).frame:IsShown()), 'Talent außerhalb des Guides markiert')
+          -- Tooltip über Blizzards Ereignis
+          local tip = { lines = {}, AddLine = function(self, t) table.insert(self.lines, t) end, Show = function() end }
+          callbacks['TalentDisplay.TooltipCreated'](daButton, tip)
+          local text = table.concat(tip.lines, '\n')
+          assert(text:find(NS.L.TALENT_TIP_NEXT:format(3, 5), 1, true), 'Tooltip ohne Satz zum nächsten Punkt: ' .. text)
+          -- Punkt gesetzt (noch nicht übernommen): nächster Rang erst auf Stufe 13, nur noch das Stufen-Wort
+          rank[da] = 3
+          daButton:UpdateVisualState(); MOCK.runTimers()
+          e = TA.ForNode(da)
+          assert(e.status == 'locked' and e.level == 13, 'nach dem Punkt nicht auf Stufe 13: ' .. tostring(e.status))
+          assert(not mark.frame:IsShown() and mark.label:GetText():find('13', 1, true), 'Stufen-Wort fehlt')
+          -- Ausgeschaltet: keine Markierungen
+          MentorForeverDB.talentAdvisor = false; TA.Refresh()
+          assert(not mark.label:IsShown(), 'Markierung trotz Ausschalten')
+          MentorForeverDB.talentAdvisor = nil
+          -- Plan ohne Fenster: fertige und spätere Talente
+          local g = { talents = { { key = 'a' }, { key = 'b' } }, talentOrder = { 'a', 'a', 'b' } }
+          local plan = TA.Plan(g, 11, function(t) return t.key == 'a' and 2 or 0 end)
+          assert(plan.a.status == 'learned' and plan.b.status == 'locked' and plan.b.level == 12, 'Plan falsch')
+          plan = TA.Plan(g, 12, function(t) return 0 end)
+          assert(plan.a.status == 'learn' and plan.b.status == 'catchup', 'Nachholen falsch')
+        end)
+        C_Traits = saved
+        MOCK.level = level
+        rawset(_G, 'PlayerSpellsFrame', nil); rawset(_G, 'EventRegistry', nil)
+        if MentorForeverDB then MentorForeverDB.talentMap = {}; MentorForeverDB.talentAdvisor = nil end
+        NS.Game.InvalidateTalents()
+        assert(ok, err)
+      end)
       step('Volk', function() assert(NS.Game.Race() == 'DWARF', 'Volk nicht erkannt'); MOCK.race = 'Scourge'; local r = NS.Game.Race(); MOCK.race = nil; assert(r == 'UNDEAD', 'Untote nicht als UNDEAD'); MOCK.race = 'Skyborne'; r = NS.Game.Race(); MOCK.race = nil; assert(r == 'SKYBORNE' and NS.Format.RACES[r], 'Skyborne nicht erkannt') end)
       step('Fenster', function() SlashCmdList.MENTORFOREVER(''); MOCK.runTimers(); assert(NS.Window.IsShown(), 'Fenster nicht offen') end)
       for _, tab in ipairs({ 'now', 'levels', 'macros', 'tips', 'tame', 'now' }) do
@@ -400,9 +602,58 @@ def smoke():
         assert(NS.activeGuide.id == 'hunter-beispiel', 'Import nicht aktiv')
       end)
       step('Einstellungen', function() NS.Settings.Open(); NS.Settings.Refresh() end)
+      step('Feedback', function()
+        local F, FF = NS.Feedback, nil
+        local info = F.Info()
+        for _, want in ipairs({ 'Mentor Forever ' .. NS.VERSION, 'Game: 1.60.1 (71139), Interface 16001', 'Language: client deDE',
+          'Character: HUNTER, level ', 'DWARF, Alliance', 'Guide: ' .. NS.activeGuide.id .. ', 2026-12-01, imported' }) do
+          assert(info:find(want, 1, true), 'Infoblock ohne ' .. want .. ':\n' .. info)
+        end
+        assert(F.Encode('a b\n&=?ä~') == 'a%20b%0A%26%3D%3F%C3%A4~', 'Kodierung: ' .. F.Encode('a b\n&=?ä~'))
+        local keepU, keepE = F.FORM_URL, F.FORM_INFO_ENTRY
+        assert(F.HasForm() and F.Prefilled() and F.FormLink('x'):find('/viewform?usp=pp_url&entry.', 1, true), 'Formular-Adresse oder Feldkennung fehlt')
+        F.FORM_URL, F.FORM_INFO_ENTRY = '', ''
+        assert(F.FormLink() == nil and not F.Prefilled(), 'ohne Formular kein Link')
+        NS.FeedbackUI.Open()
+        FF = MentorForeverFeedbackFrame
+        assert(FF.formMissing:IsShown() and not FF.formBox:IsShown() and not FF.formSelect:IsShown(), 'Hinweis ohne Formular fehlt')
+        assert(FF.ghBox:GetText() == F.ISSUES_URL and FF.info:GetText() == info, 'GitHub-Link oder Infoblock fehlt')
+        assert(FF.infoNote:GetText() == NS.L.FEEDBACK_INFO_PASTE, 'Hinweis zum Einfügen fehlt')
+        F.FORM_URL, F.FORM_INFO_ENTRY = 'https://docs.google.com/forms/d/e/X/viewform', 'entry.42'
+        NS.FeedbackUI.Refresh()
+        local link = FF.formBox:GetText()
+        assert(FF.formBox:IsShown() and not FF.formMissing:IsShown(), 'Formular-Link nicht sichtbar')
+        assert(link:find('viewform?usp=pp_url&entry.42=Mentor%20Forever%20', 1, true) and link:find('%0AGuide%3A%20' .. NS.activeGuide.id, 1, true), 'Link: ' .. link)
+        assert(FF.infoNote:GetText() == NS.L.FEEDBACK_INFO_IN_LINK, 'Hinweis „steckt im Link“ fehlt')
+        F.FORM_URL = 'https://example.test/viewform?hl=de'
+        assert(F.FormLink('x') == 'https://example.test/viewform?hl=de&usp=pp_url&entry.42=x', 'zweiter Parameter: ' .. F.FormLink('x'))
+        F.FORM_INFO_ENTRY = ''
+        assert(F.FormLink() == F.FORM_URL, 'ohne Feldkennung nur die Adresse')
+        FF.formBox:SetText('kaputt'); FF.formBox:GetScript('OnTextChanged')(FF.formBox, true)
+        assert(FF.formBox:GetText() == link, 'Link-Feld ließ sich ändern')
+        FF.formSelect:Click()
+        assert(FF.copyHint:GetText() == NS.L.SETTINGS_PROMPT_COPY_HINT, 'Kopierhinweis fehlt')
+        MOCK.combat = true; NS.FeedbackUI.Toggle(); NS.FeedbackUI.Toggle(); MOCK.combat = false
+        assert(NS.FeedbackUI.IsShown(), 'im Kampf nicht zu öffnen')
+        MentorForeverFrame.feedback:Click()
+        assert(not NS.FeedbackUI.IsShown(), 'Knopf im Fenster schließt nicht')
+        MentorForeverFrame.feedback:Click()
+        assert(NS.FeedbackUI.IsShown(), 'Knopf im Fenster öffnet nicht')
+        F.FORM_URL, F.FORM_INFO_ENTRY = keepU, keepE
+      end)
       step('Guide wieder wechseln', function() NS.Guides.SetActive('hunter-bm-doccr0c'); NS.SelectGuide(); assert(NS.activeGuide.id == 'hunter-bm-doccr0c') end)
-      step('Befehle', function() for _, c in ipairs({ 'debug', 'talente', 'reset', 'hilfe', 'stufen', 'makros', 'import', 'optionen' }) do SlashCmdList.MENTORFOREVER(c) end MOCK.runTimers() end)
-      step('Stufenaufstieg', function() MOCK.level = 13; MOCK.fire('PLAYER_LEVEL_UP', 13); MOCK.runTimers() end)
+      step('Befehle', function() for _, c in ipairs({ 'debug', 'talente', 'reset', 'hilfe', 'stufen', 'makros', 'import', 'optionen', 'feedback' }) do SlashCmdList.MENTORFOREVER(c) end MOCK.runTimers() end)
+      step('Stufenaufstieg', function()
+        MentorForeverFrame:Hide()
+        MOCK.level = 13; MOCK.fire('PLAYER_LEVEL_UP', 13); MOCK.runTimers()
+        assert(not NS.Window.IsShown(), 'Fenster öffnet beim Stufenaufstieg, obwohl das standardmäßig aus ist')
+        MentorForeverDB.openOnLevelUp = true
+        MOCK.combat = true; MOCK.fire('PLAYER_LEVEL_UP', 13); MOCK.runTimers(); MOCK.combat = false
+        assert(not NS.Window.IsShown(), 'Fenster öffnet im Kampf')
+        MOCK.fire('PLAYER_LEVEL_UP', 13); MOCK.runTimers()
+        assert(NS.Window.IsShown(), 'eingeschaltet öffnet das Fenster nicht')
+        MentorForeverDB.openOnLevelUp = false
+      end)
       step('Lehrer merken', function() MOCK.fire('TRAINER_SHOW'); assert(MentorForeverDB.trainersSeen[3352], 'Lehrer nicht gemerkt') end)
       step('Ereignisse', function() for _, e in ipairs({ 'SPELLS_CHANGED', 'UPDATE_MACROS', 'TRAIT_CONFIG_UPDATED', 'PLAYER_REGEN_ENABLED' }) do MOCK.fire(e) end MOCK.runTimers() end)
       step('Daten laden', function() local d = NS.Data.Load(); assert(d and #d.Trainers > 200 and #d.Taming > 50, 'Datenmodul nicht geladen') end)
@@ -499,7 +750,47 @@ def smoke():
         MOCK.playerMap = 1438
         local e, dist, note = NS.Trainers.Nearest('class', { faction = 'Alliance', level = 20 })
         MOCK.playerMap = 1429
-        assert(e and (dist or note == 'continent'), 'Kontinent-Suche kaputt')
+        assert(e and (dist or note == 'continent' or note == 'route'), 'Kontinent-Suche kaputt')
+      end)
+      step('Lehrer mit Wegbeschreibung', function()
+        -- Spieltest 2026-12-01: Nachtelf Stufe 11 in Auberdine bekam Kaerbrus im Teufelswald (Stufe 48+).
+        -- Jetzt: Lehrer in Darnassus mit Schiff nach Rut'theran und Portal, die Markierung rückt nach jeder Fahrt weiter.
+        -- Kalimdor grob nachgebaut (Yards): Dunkelküste, Teldrassil, Darnassus, Teufelswald, Eschental.
+        local saved = {}
+        for _, m in ipairs({ 1439, 1440, 1448 }) do saved[m] = MOCK.continent[m]; MOCK.continent[m] = 2 end
+        MOCK.worldOffset = { [1439] = { 0, 0, 6000 }, [1438] = { -3000, -2000, 5000 }, [1457] = { -2600, -600, 1500 },
+          [1448] = { 3000, 1500, 5000 }, [1440] = { 0, 5500, 6000 } }
+        NS.Travel.Reset()
+        MOCK.playerMap, MOCK.playerX, MOCK.playerY, MOCK.level = 1439, 0.37, 0.441, 11
+        local ok, err = pcall(function()
+          local e, dist, note, steps = NS.Trainers.Nearest('class', { faction = 'Alliance' })
+          assert(e and e.npc ~= 5501, 'Kaerbrus im Teufelswald statt Darnassus')
+          assert(e.map == 1457 and note == 'route' and #steps == 2, 'kein Weg nach Darnassus: ' .. tostring(e and e.map) .. ' ' .. tostring(note))
+          assert(steps[1].kind == 'boat' and steps[1].map == 1439 and steps[1].to == 1438, 'erster Schritt nicht das Schiff nach Rut\'theran')
+          assert(steps[2].kind == 'portal' and steps[2].map == 1438 and steps[2].to == 1457, 'zweiter Schritt nicht das Portal')
+          assert(NS.Travel.LevelPenalty(1448, 11) > 0 and NS.Travel.LevelPenalty(1457, 11) == 0, 'Stufenaufschlag falsch')
+          MOCK.printed = {}; MOCK.waypoint = nil
+          local e2, how = NS.Trainers.FindAndMark('class')
+          assert(e2 and how == 'map' and MOCK.waypoint.uiMapID == 1439, 'Markierung nicht am Anleger')
+          local text = table.concat(MOCK.printed, '\n')
+          assert(text:find('Karte1438', 1, true) and text:find('Portal', 1, true), 'Wegbeschreibung fehlt im Chat: ' .. text)
+          -- Ankunft in Rut'theran: Markierung springt zum Portal
+          MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1438, 0.55, 0.95
+          MOCK.fire('ZONE_CHANGED_NEW_AREA')
+          assert(MOCK.waypoint.uiMapID == 1438 and NS.Travel.active.i == 2, 'Schritt 2 nicht erreicht')
+          -- Durch das Portal: Markierung auf dem Lehrer
+          MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1457, 0.5, 0.5
+          MOCK.fire('ZONE_CHANGED')
+          assert(MOCK.waypoint.uiMapID == 1457 and math.abs(MOCK.waypoint.position.x - e2.x) < 1e-6, 'Markierung nicht beim Lehrer')
+          -- Ohne Wasser dazwischen bleibt es beim Fußweg
+          MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1457, 0.5, 0.2
+          local e3, d3, n3, s3 = NS.Trainers.Nearest('class', { faction = 'Alliance' })
+          assert(e3 and e3.map == 1457 and d3 and not n3 and #s3 == 0, 'Fußweg in Darnassus falsch')
+        end)
+        for m, v in pairs(saved) do MOCK.continent[m] = v end
+        MOCK.worldOffset = nil; NS.Travel.Reset(); NS.Travel.Stop()
+        MOCK.playerMap, MOCK.playerX, MOCK.playerY, MOCK.level = 1429, 0.5, 0.4, 13
+        assert(ok, err)
       end)
       step('Ohne Ort', function() MOCK.playerMap = nil; local e, dist, note = NS.Trainers.Nearest('class'); MOCK.playerMap = 1429; assert(e and not dist and note == 'position') end)
       step('Lehrer selbst gelernt', function()
@@ -529,6 +820,12 @@ def smoke():
         assert(tip:find('Nightscreech', 1, true) and tip:find('Raubvogel', 1, true) and tip:find('Stufe 10', 1, true), 'Tooltip unvollständig: ' .. tip)
         assert(tip:find('Zauber1265054 (Rang 1)', 1, true), 'Fähigkeit mit Rang fehlt: ' .. tip)
         assert(tip:find('ab Stufe 10', 1, true), 'Hinweis „zu hoch“ fehlt: ' .. tip)
+        -- Name in Spielsprache: erst unbekannt (englischer Ersatz), kurz darauf vom Client geliefert
+        MOCK.npcNames[276101] = 'Nachtkreischer'
+        MOCK.runTimers()
+        tip = table.concat(MOCK.tooltip, '\n')
+        assert(tip:find('Nachtkreischer', 1, true), 'Tooltip nicht mit Namen in Spielsprache neu aufgebaut: ' .. tip)
+        MOCK.npcNames[276101] = nil
         low:OnMouseEnter()
         tip = table.concat(MOCK.tooltip, '\n')
         assert(tip:find('Stufe 5–6', 1, true) and not tip:find('ab Stufe', 1, true), 'Tooltip Nightsaber: ' .. tip)
@@ -536,6 +833,20 @@ def smoke():
         low:OnClick('LeftButton')
         assert(MOCK.waypoint and MOCK.waypoint.uiMapID == 1438 and MOCK.waypoint.position.x == low.spot.x, 'Ziel nicht gesetzt')
         assert(MOCK.printed[#MOCK.printed]:find('Nightsaber', 1, true), 'keine Bestätigung im Chat')
+        -- Schalter im Filtermenü der Weltkarte
+        local menu = MOCK.menus and MOCK.menus.MENU_WORLD_MAP_TRACKING
+        assert(menu, 'kein Eintrag im Filtermenü der Weltkarte')
+        local root = { items = {} }
+        function root:CreateDivider() end
+        function root:CreateTitle(t) self.title = t end
+        function root:CreateCheckbox(text, isChecked, toggle) self.items[#self.items + 1] = { text = text, isChecked = isChecked, toggle = toggle } end
+        menu(nil, root)
+        local cb = root.items[1]
+        assert(cb and cb.text == 'Zähm-Orte' and cb.isChecked() == true, 'Schalter im Filtermenü fehlt')
+        cb.toggle()
+        assert(#MOCK.pins[T] == 0 and cb.isChecked() == false, 'Schalter im Filtermenü blendet nicht aus')
+        cb.toggle()
+        assert(#MOCK.pins[T] == #pins, 'Schalter im Filtermenü blendet nicht ein')
         NS.MapPins.SetEnabled(false)
         assert(#MOCK.pins[T] == 0 and MentorForeverDB.mapTaming == false, 'Abschalten wirkt nicht')
         NS.Settings.Refresh()
@@ -720,15 +1031,50 @@ def test_pkgmeta():
         check(name in folders, ".pkgmeta: move-folders nennt addon/%s, den Ordner gibt es nicht" % name)
 
 
+def test_toc_icons():
+    """Jede TOC hat ein IconTexture, das auf eine vorhandene Datei zeigt, sonst zeigt die AddOn-Liste ein Fragezeichen."""
+    for toc in sorted((ROOT / "addon").glob("*/*.toc")):
+        m = re.search(r"^## IconTexture:\s*(\S+)\s*$", toc.read_text(encoding="utf-8"), flags=re.M)
+        check(m is not None, "%s: ## IconTexture fehlt" % toc.name)
+        if m:
+            rel = m.group(1).replace("\\", "/")
+            path = ROOT / "addon" / rel.split("Interface/AddOns/", 1)[-1]
+            check(rel.startswith("Interface/AddOns/") and path.exists(), "%s: Symboldatei fehlt (%s)" % (toc.name, rel))
+
+
+def test_hunter_languages():
+    """Jeder Text im Jäger-Guide steht in allen sechs Sprachen (Spieltest: englischer Client zeigte deutsche Notizen)."""
+    lua = LuaRuntime(unpack_returned_tuples=True)
+    lua.execute("MentorForever = { RegisterGuide = function(g) GUIDE = g end }")
+    lua.execute((ROOT / "addon" / "MentorForever_Hunter" / "Guide.lua").read_text(encoding="utf-8"))
+    missing = []
+
+    def walk(t, path):
+        keys = list(t.keys())
+        if "de" in keys and all(isinstance(k, str) and len(k) == 2 for k in keys):
+            gaps = [c for c in ("de", "en", "fr", "es", "pt", "ru") if not t[c]]
+            if gaps:
+                missing.append("%s (%s)" % (path, ", ".join(gaps)))
+            return
+        for k in keys:
+            if hasattr(t[k], "keys"):
+                walk(t[k], path + "/" + str(k))
+    walk(lua.globals().GUIDE, "")
+    check(not missing, "Jäger-Guide: Texte ohne alle Sprachen: %s" % "; ".join(missing[:5]))
+
+
 def main():
     lua = new_runtime()
     core(lua)
     test_json(lua)
     test_format(lua)
     test_hunter(lua)
+    test_talent_positions(lua)
     test_tasks(lua)
     test_prompt(lua)
     test_pkgmeta()
+    test_toc_icons()
+    test_hunter_languages()
     test_deprecated()
     smoke()
     import test_trainer  # Lehrer-Ratgeber (UI/TrainerAdvisor.lua)

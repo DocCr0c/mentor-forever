@@ -44,7 +44,7 @@ function Trainers.List(kind, class)
         -- Im Spiel gesehen: Ort und Name von dort übernehmen
         e.map, e.x, e.y, e.seen = s.map, s.x, s.y, true
         if s.name then e.localName = s.name end
-      elseif not known[npc] and kind == "class" and s.class == class and (s.kind or "class") == "class" then
+      elseif not known[npc] and (s.kind or "class") == kind and (kind ~= "class" or s.class == class) then
         list[#list + 1] = { npc = npc, map = s.map, x = s.x, y = s.y, faction = s.faction, localName = s.name, seen = true }
       end
     end
@@ -57,8 +57,13 @@ function Trainers.Name(e)
   return e.localName or Data.NpcName(e.npc) or e.name or ("NPC " .. tostring(e.npc))
 end
 
--- Sucht den nächsten Lehrer. Gibt den Eintrag, die Entfernung in Yards (oder nil, wenn auf anderem
--- Kontinent) und nil zurück, oder nil und einen Grund: "data", "combat", "none", "position".
+-- Sucht den nächsten Lehrer. Gibt den Eintrag, die Entfernung in Yards, einen Hinweis und die Wegschritte zurück:
+--   e, dist, nil, {}        zu Fuß erreichbar (dist = Luftlinie)
+--   e, nil, "route", steps  mit Schiff, Zeppelin, Portal oder Bahn (steps aus Travel.Route)
+--   e, dist, nil            kein belegter Weg, aber derselbe Kontinent (Luftlinie wie bisher)
+--   e, nil, "continent"     nur auf einem anderen Kontinent;  e, nil, "position"  eigener Ort unbekannt
+-- oder nil und einen Grund: "data", "combat", "none".
+-- Lehrer in Zonen weit über der eigenen Stufe zählen weiter weg (Travel.LevelPenalty).
 function Trainers.Nearest(kind, opts)
   opts = opts or {}
   local class = opts.class or Game.Class()
@@ -89,6 +94,19 @@ function Trainers.Nearest(kind, opts)
     end)
     return fits[1], nil, "position"
   end
+  local Travel = ns.Travel
+  local rBest, rScore, rCost, rSteps
+  for _, e in ipairs(fits) do
+    local cost, steps = Travel.Route(pmap, px, py, e.map, e.x, e.y, mine)
+    if cost then
+      local score = cost + Travel.LevelPenalty(e.map, level)
+      if not rScore or score < rScore then rBest, rScore, rCost, rSteps = e, score, cost, steps end
+    end
+  end
+  if rBest then
+    if #rSteps == 0 then return rBest, rCost, nil, rSteps end
+    return rBest, nil, "route", rSteps
+  end
   local best, bestDist
   local other
   for _, e in ipairs(fits) do
@@ -109,7 +127,7 @@ end
 function Trainers.FindAndMark(kind)
   kind = kind or "class"
   if kind == "pet" and Game.Class() ~= "HUNTER" then Util.Print(L.TRAINER_PET_ONLY_HUNTER); return end
-  local e, dist, note = Trainers.Nearest(kind)
+  local e, dist, note, steps = Trainers.Nearest(kind)
   if not e then
     if dist == "combat" then Util.Print(L.TRAINER_ERR_COMBAT)
     elseif dist == "data" then Util.Print(L.TRAINER_ERR_DATA)
@@ -120,13 +138,16 @@ function Trainers.FindAndMark(kind)
   local place = ("%s %.1f, %.1f"):format(Data.MapName(e.map), e.x * 100, e.y * 100)
   if note == "continent" then
     Util.Print(L.TRAINER_NONE_ON_CONTINENT:format(place))
+  elseif note == "route" then
+    Util.Print(L.ROUTE_FOUND:format(name, place))
   elseif dist then
     Util.Print(L.TRAINER_FOUND:format(name, place, math.floor(dist + 0.5)))
   else
     Util.Print(L.MAP_PIN_TRAINER:format(name .. ", " .. place))
   end
   if e.check and not e.seen and not e.verified then Util.Print("|cffaaaaaa(" .. L.TRAINER_UNVERIFIED .. ")|r") end
-  local how = ns.Waypoint.Set(e.map, e.x, e.y, name)
+  -- Mit Weg: Schritte in den Chat, die Markierung zeigt auf den ersten und rückt nach jeder Fahrt weiter.
+  local how = ns.Travel.Start(note == "route" and steps or nil, e.map, e.x, e.y, name)
   if how then Util.Print(L.TRAINER_WAYPOINT_SET:format(name)) else Util.Print(L.MAP_PIN_FAILED) end
   return e, how
 end

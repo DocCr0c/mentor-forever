@@ -1,6 +1,6 @@
 -- Mentor Forever: Prompt, mit dem eine KI einen eigenen Guide als Import-Text erstellt.
 -- Er beschreibt das Format und die Prüfregeln aus Format.lua. Ändert sich das Format, muss der Prompt mit.
--- Deutsch und Englisch; jede andere Sprache bekommt den englischen Prompt mit der Bitte, in ihrer Sprache zu antworten.
+-- Ein eigener Prompt je Sprache: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch, Russisch.
 local _, ns = ...
 local Prompt = {}
 ns.Prompt = Prompt
@@ -102,13 +102,215 @@ EXAMPLE (shortened)
   "notes": []
 }]]
 
-local LANGUAGE_NAME = { fr = "French (français)", es = "Spanish (español)", pt = "Portuguese (português)", ru = "Russian (русский)" }
+-- Französisch, Spanisch, Portugiesisch, Russisch: aus EN übersetzt (2026-12-01), zu prüfen durch Muttersprachler.
+-- Feldnamen, Werte in Großbuchstaben, !MENTOR1! und das JSON-Beispiel bleiben in allen Sprachen gleich.
+local FR = [[Tu m’aides à créer un guide de montée en niveau pour l’addon WoW « Mentor Forever ». Le jeu est World of Warcraft: Forever (patch 1.60.1), ni Retail ni Classic Era. Forever a ses propres talents, rangs et niveaux d’apprentissage ; ne te fie pas à tes connaissances de Classic en cas de doute.
+Parle-moi en français. Rédige tous les textes du guide dans la ou les langues que je choisis, avec les termes officiels du jeu dans cette langue.
+
+DÉROULEMENT
+1. Demande-moi d’abord, une question à la fois : classe, style de jeu/spécialisation, race et faction, montée en niveau en solo ou en groupe, ce qui compte pour moi (p. ex. économiser de l’or, monter vite, donjons) et dans quelles langues les textes doivent être (de, en, fr, es, pt, ru).
+2. Propose-moi ensuite le guide sous forme de liste à puces (ordre des talents, niveaux importants chez le maître, macros) et attends mon accord.
+3. Ensuite, donne UNIQUEMENT le texte d’import, dans un seul bloc de code, sans rien avant ni après.
+
+TEXTE D’IMPORT
+Première ligne exactement : !MENTOR1!
+Puis un seul objet JSON (JSON valide : guillemets doubles, pas de commentaires, pas de virgule finale, retours à la ligne dans les textes sous la forme \n).
+
+CHAMPS
+- "format": "mentor-guide", "version": 1
+- "id" : lettres minuscules, chiffres et tirets, p. ex. "mage-frost-anna"
+- "class" : WARRIOR, PALADIN, HUNTER, ROGUE, PRIEST, SHAMAN, MAGE, WARLOCK ou DRUID
+- "title" : {"fr": "…", "en": "…"}  (chaque texte est un tel objet avec des codes de langue ; au moins une langue)
+- "author" : mon nom, "updated" : date "AAAA-MM-JJ"
+- "talents" : tous les talents utilisés dans le guide :
+  {"key": "court", "tree": 1-3, "row": 1-9, "col": 1-4, "max": rangs 1-5, "name": {"en": "official English name", "fr": "nom officiel français"}, "note": {"fr": "pourquoi"}}
+  Facultatif, "spell": l’ID de sort du talent dans WoW Forever, seulement si tu en es sûr (Mentor trouve alors le talent dans toutes les langues).
+  key : minuscules/chiffres/_, 16 caractères au maximum. tree = arbre depuis la gauche (1-3), row = rangée depuis le haut, col = colonne depuis la gauche. Noms exactement comme dans le jeu (Mentor associe les talents par leur nom) ; indique l’anglais et le nom dans la langue de mon jeu.
+- "talentOrder" : liste de keys, entrée 1 = point au niveau 10, entrée 2 = niveau 11, etc., 51 entrées au maximum. Un talent ne peut pas apparaître plus souvent qu’il n’a de rangs.
+- "trainer" : une entrée par niveau : {"level": 1-60, "items": [ … ]}, chaque niveau une seule fois.
+  Chaque item : {"do": "learn" | "skip" | "optional" | "info", "spells": [ID de sort du rang, …], "note": {"fr": "…"}}
+  learn/skip/optional exigent au moins un ID de sort (l’ID de ce rang précis). "info" n’a pas besoin d’ID mais d’une note (p. ex. quête de classe).
+- "petAbilities" (chasseurs uniquement, facultatif) : techniques du familier, même structure que "trainer" ; "level" = niveau à partir duquel le familier peut apprendre le rang. IDs de sort des rangs (p. ex. Grondement rang 1 = 2649). Mentor indique lui-même si le rang s’obtient chez le maître des familiers ou en apprivoisant, et quelle bête l’enseigne.
+- "macros" : 18 au maximum : {"key": "M01", "level": à partir du niveau, "name": {"fr": "court, 16 caractères max."}, "body": "#showtooltip\n/cast {spell:ID}", "note": {"fr": "à quoi elle sert"}, "replaces": "key d’une macro plus ancienne (facultatif)"}
+  Noms de sorts dans les macros UNIQUEMENT sous la forme {spell:ID} ; Mentor insère le nom dans la langue du jeu. 255 caractères au maximum après insertion.
+- "tips" : [{"level": 1-60, "text": {"fr": "…"}}]
+- "notes" : [{"title": {"fr": "…"}, "text": {"fr": "…"}}]  (conseils généraux)
+- "races" (facultatif) sur les items de trainer et petAbilities, les macros, tips et notes : liste des races concernées, p. ex. ["TROLL", "ORC"]. Valeurs permises : HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. Sans "races", l’entrée vaut pour tous. Utilise-le pour les techniques raciales (p. ex. dans les macros) et les conseils propres à une race ; n’écris pas un guide séparé par race.
+
+IDS DE SORT
+N’utilise que des IDs dont tu es sûr pour WoW Forever. Mentor vérifie chaque ID dans le jeu et refuse le guide si un ID n’existe pas. Si tu as un doute sur un ID, mets plutôt un item "info" avec un texte et dis-moi à la fin quels IDs je dois vérifier.
+
+EXEMPLE (abrégé)
+!MENTOR1!
+{
+  "format": "mentor-guide", "version": 1, "id": "hunter-exemple", "class": "HUNTER",
+  "title": {"fr": "Exemple chasseur", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01",
+  "talents": [{"key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "name": {"en": "Deadly Aspects", "de": "Tödliche Aspekte"}}],
+  "talentOrder": ["da", "da"],
+  "trainer": [{"level": 4, "items": [{"do": "learn", "spells": [13163]}, {"do": "info", "note": {"fr": "Accepter la première quête de classe."}}]}],
+  "macros": [{"key": "M01", "level": 1, "name": {"en": "Auto Shot", "fr": "Tir auto"}, "body": "#showtooltip\n/cast !{spell:75}"}],
+  "tips": [{"level": 5, "text": {"fr": "D’abord les ennemis, ensuite les quêtes."}}],
+  "notes": []
+}]]
+
+local ES = [[Me ayudas a crear una guía de subida de nivel para el addon de WoW «Mentor Forever». El juego es World of Warcraft: Forever (parche 1.60.1), ni Retail ni Classic Era. Forever tiene sus propios talentos, rangos y niveles de aprendizaje; no te fíes de lo que sabes de Classic si tienes dudas.
+Háblame en español. Escribe todos los textos de la guía en el idioma o idiomas que yo elija, con los términos oficiales del juego en ese idioma.
+
+PASOS
+1. Pregúntame primero, una cosa cada vez: clase, estilo de juego/especialización, raza y facción, si subo de nivel solo o en grupo, qué me importa (p. ej. ahorrar oro, subir rápido, mazmorras) y en qué idiomas deben estar los textos (de, en, fr, es, pt, ru).
+2. Después propónme la guía en viñetas (orden de talentos, niveles importantes del instructor, macros) y espera mi visto bueno.
+3. Luego muestra SOLO el texto de importación, en un único bloque de código, sin nada antes ni después.
+
+TEXTO DE IMPORTACIÓN
+Primera línea exactamente: !MENTOR1!
+Después un único objeto JSON (JSON válido: comillas dobles, sin comentarios, sin coma final, saltos de línea dentro de los textos como \n).
+
+CAMPOS
+- "format": "mentor-guide", "version": 1
+- "id": letras minúsculas, cifras y guiones, p. ej. "mage-frost-anna"
+- "class": WARRIOR, PALADIN, HUNTER, ROGUE, PRIEST, SHAMAN, MAGE, WARLOCK o DRUID
+- "title": {"es": "…", "en": "…"}  (cada texto es un objeto así con códigos de idioma; al menos un idioma)
+- "author": mi nombre, "updated": fecha "AAAA-MM-DD"
+- "talents": todos los talentos que aparecen en la guía:
+  {"key": "corto", "tree": 1-3, "row": 1-9, "col": 1-4, "max": rangos 1-5, "name": {"en": "official English name", "es": "nombre oficial en español"}, "note": {"es": "por qué"}}
+  Opcional, "spell": el ID de hechizo del talento en WoW Forever, solo si lo sabes con seguridad (así Mentor encuentra el talento en cualquier idioma).
+  key: minúsculas/cifras/_, como máximo 16 caracteres. tree = árbol desde la izquierda (1-3), row = fila desde arriba, col = columna desde la izquierda. Nombres exactamente como en el juego (Mentor asocia los talentos por el nombre); incluye el inglés y el nombre en el idioma de mi juego.
+- "talentOrder": lista de keys, entrada 1 = punto en el nivel 10, entrada 2 = nivel 11, etc., como máximo 51 entradas. Un talento no puede aparecer más veces de las que tiene rangos.
+- "trainer": una entrada por nivel: {"level": 1-60, "items": [ … ]}, cada nivel solo una vez.
+  Cada item: {"do": "learn" | "skip" | "optional" | "info", "spells": [ID de hechizo del rango, …], "note": {"es": "…"}}
+  learn/skip/optional necesitan al menos un ID de hechizo (el ID de ese rango concreto). "info" no necesita IDs, pero sí una nota (p. ej. misión de clase).
+- "petAbilities" (solo cazadores, opcional): habilidades de la mascota con la misma estructura que "trainer"; "level" = nivel a partir del cual la mascota puede aprender el rango. IDs de hechizo de los rangos (p. ej. Gruñido rango 1 = 2649). Mentor muestra por sí mismo si el rango se obtiene del instructor de mascotas o domesticando, y qué bestia lo enseña.
+- "macros": como máximo 18: {"key": "M01", "level": desde el nivel, "name": {"es": "corto, máx. 16 caracteres"}, "body": "#showtooltip\n/cast {spell:ID}", "note": {"es": "para qué sirve"}, "replaces": "key de una macro anterior (opcional)"}
+  Nombres de hechizos en las macros SOLO como {spell:ID}; Mentor inserta el nombre en el idioma del juego. Como máximo 255 caracteres tras la inserción.
+- "tips": [{"level": 1-60, "text": {"es": "…"}}]
+- "notes": [{"title": {"es": "…"}, "text": {"es": "…"}}]  (consejos generales)
+- "races" (opcional) en los items de trainer y petAbilities, macros, tips y notes: lista de razas a las que se aplica, p. ej. ["TROLL", "ORC"]. Valores permitidos: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. Sin "races", la entrada vale para todos. Úsalo para habilidades raciales (p. ej. en macros) y consejos propios de una raza; no escribas una guía aparte para cada raza.
+
+IDS DE HECHIZO
+Usa solo IDs de los que estés seguro para WoW Forever. Mentor comprueba cada ID en el juego y rechaza la guía si un ID no existe. Si dudas de un ID, pon en su lugar un item "info" con texto y dime al final qué IDs debo comprobar.
+
+EJEMPLO (abreviado)
+!MENTOR1!
+{
+  "format": "mentor-guide", "version": 1, "id": "hunter-ejemplo", "class": "HUNTER",
+  "title": {"es": "Ejemplo de cazador", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01",
+  "talents": [{"key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "name": {"en": "Deadly Aspects", "de": "Tödliche Aspekte"}}],
+  "talentOrder": ["da", "da"],
+  "trainer": [{"level": 4, "items": [{"do": "learn", "spells": [13163]}, {"do": "info", "note": {"es": "Acepta la primera misión de clase."}}]}],
+  "macros": [{"key": "M01", "level": 1, "name": {"en": "Auto Shot", "es": "Disparo auto"}, "body": "#showtooltip\n/cast !{spell:75}"}],
+  "tips": [{"level": 5, "text": {"es": "Primero los enemigos, luego las misiones."}}],
+  "notes": []
+}]]
+
+local PT = [[Você vai me ajudar a criar um guia de evolução de nível para o addon de WoW "Mentor Forever". O jogo é World of Warcraft: Forever (patch 1.60.1), nem Retail nem Classic Era. Forever tem talentos, graus e níveis de treinamento próprios; não confie no que sabe do Classic quando tiver dúvida.
+Fale comigo em português. Escreva todos os textos do guia no idioma ou idiomas que eu escolher, com os termos oficiais do jogo nesse idioma.
+
+ETAPAS
+1. Primeiro me pergunte, uma coisa de cada vez: classe, estilo de jogo/especialização, raça e facção, se evoluo sozinho ou em grupo, o que é importante para mim (p. ex. economizar ouro, evoluir rápido, masmorras) e em quais idiomas os textos devem estar (de, en, fr, es, pt, ru).
+2. Depois me proponha o guia em tópicos (ordem dos talentos, níveis importantes no instrutor, macros) e espere meu OK.
+3. Em seguida mostre SOMENTE o texto de importação, em um único bloco de código, sem nada antes ou depois.
+
+TEXTO DE IMPORTAÇÃO
+Primeira linha exatamente: !MENTOR1!
+Depois um único objeto JSON (JSON válido: aspas duplas, sem comentários, sem vírgula no final, quebras de linha nos textos como \n).
+
+CAMPOS
+- "format": "mentor-guide", "version": 1
+- "id": letras minúsculas, números e hifens, p. ex. "mage-frost-anna"
+- "class": WARRIOR, PALADIN, HUNTER, ROGUE, PRIEST, SHAMAN, MAGE, WARLOCK ou DRUID
+- "title": {"pt": "…", "en": "…"}  (cada texto é um objeto assim com códigos de idioma; pelo menos um idioma)
+- "author": meu nome, "updated": data "AAAA-MM-DD"
+- "talents": todos os talentos usados no guia:
+  {"key": "curto", "tree": 1-3, "row": 1-9, "col": 1-4, "max": graus 1-5, "name": {"en": "official English name", "pt": "nome oficial em português"}, "note": {"pt": "por quê"}}
+  Opcional, "spell": o ID de feitiço do talento no WoW Forever, só se você tiver certeza (assim o Mentor encontra o talento em qualquer idioma).
+  key: minúsculas/números/_, no máximo 16 caracteres. tree = árvore a partir da esquerda (1-3), row = linha a partir de cima, col = coluna a partir da esquerda. Nomes exatamente como no jogo (o Mentor associa os talentos pelo nome); inclua o inglês e o nome no idioma do meu jogo.
+- "talentOrder": lista de keys, item 1 = ponto no nível 10, item 2 = nível 11 e assim por diante, no máximo 51 itens. Um talento não pode aparecer mais vezes do que tem graus.
+- "trainer": uma entrada por nível: {"level": 1-60, "items": [ … ]}, cada nível só uma vez.
+  Cada item: {"do": "learn" | "skip" | "optional" | "info", "spells": [ID de feitiço do grau, …], "note": {"pt": "…"}}
+  learn/skip/optional precisam de pelo menos um ID de feitiço (o ID daquele grau exato). "info" não precisa de IDs, mas de uma nota (p. ex. missão de classe).
+- "petAbilities" (só caçadores, opcional): habilidades do ajudante na mesma estrutura de "trainer"; "level" = nível a partir do qual o ajudante pode aprender o grau. IDs de feitiço dos graus (p. ex. Rosnado grau 1 = 2649). O próprio Mentor mostra se o grau vem do instrutor de ajudantes ou da domesticação, e qual fera o ensina.
+- "macros": no máximo 18: {"key": "M01", "level": a partir do nível, "name": {"pt": "curto, máx. 16 caracteres"}, "body": "#showtooltip\n/cast {spell:ID}", "note": {"pt": "para que serve"}, "replaces": "key de uma macro mais antiga (opcional)"}
+  Nomes de feitiços nas macros SOMENTE como {spell:ID}; o Mentor insere o nome no idioma do jogo. No máximo 255 caracteres depois da inserção.
+- "tips": [{"level": 1-60, "text": {"pt": "…"}}]
+- "notes": [{"title": {"pt": "…"}, "text": {"pt": "…"}}]  (dicas gerais)
+- "races" (opcional) nos itens de trainer e petAbilities, macros, tips e notes: lista das raças às quais o item se aplica, p. ex. ["TROLL", "ORC"]. Valores permitidos: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. Sem "races", o item vale para todos. Use para habilidades raciais (p. ex. em macros) e dicas de uma raça; não escreva um guia separado para cada raça.
+
+IDS DE FEITIÇO
+Use somente IDs dos quais você tenha certeza para o WoW Forever. O Mentor verifica cada ID no jogo e recusa o guia se um ID não existir. Se tiver dúvida sobre um ID, use em vez disso um item "info" com texto e me diga no final quais IDs devo verificar.
+
+EXEMPLO (resumido)
+!MENTOR1!
+{
+  "format": "mentor-guide", "version": 1, "id": "hunter-exemplo", "class": "HUNTER",
+  "title": {"pt": "Exemplo de caçador", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01",
+  "talents": [{"key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "name": {"en": "Deadly Aspects", "de": "Tödliche Aspekte"}}],
+  "talentOrder": ["da", "da"],
+  "trainer": [{"level": 4, "items": [{"do": "learn", "spells": [13163]}, {"do": "info", "note": {"pt": "Aceite a primeira missão de classe."}}]}],
+  "macros": [{"key": "M01", "level": 1, "name": {"en": "Auto Shot", "pt": "Tiro automático"}, "body": "#showtooltip\n/cast !{spell:75}"}],
+  "tips": [{"level": 5, "text": {"pt": "Primeiro os inimigos, depois as missões."}}],
+  "notes": []
+}]]
+
+local RU = [[Помоги мне составить руководство по прокачке для аддона WoW «Mentor Forever». Игра — World of Warcraft: Forever (патч 1.60.1), не Retail и не Classic Era. В Forever свои таланты, ранги и уровни обучения; если сомневаешься, не полагайся на знания о Classic.
+Говори со мной по-русски. Пиши все тексты руководства на выбранном мной языке или языках, используя официальные игровые термины этого языка.
+
+ПОРЯДОК
+1. Сначала спроси меня, по одному вопросу за раз: класс, стиль игры/специализация, раса и фракция, качаюсь ли я один или в группе, что для меня важно (например, экономить золото, быстро качаться, подземелья) и на каких языках должны быть тексты (de, en, fr, es, pt, ru).
+2. Затем предложи руководство списком (порядок талантов, важные уровни у учителя, макросы) и дождись моего согласия.
+3. После этого выведи ТОЛЬКО текст для импорта, одним блоком кода, без текста до или после.
+
+ТЕКСТ ДЛЯ ИМПОРТА
+Первая строка ровно: !MENTOR1!
+Затем один объект JSON (корректный JSON: двойные кавычки, без комментариев, без запятой в конце, переносы строк в текстах как \n).
+
+ПОЛЯ
+- "format": "mentor-guide", "version": 1
+- "id": строчные латинские буквы, цифры и дефисы, например "mage-frost-anna"
+- "class": WARRIOR, PALADIN, HUNTER, ROGUE, PRIEST, SHAMAN, MAGE, WARLOCK или DRUID
+- "title": {"ru": "…", "en": "…"}  (каждый текст — такой объект с кодами языков; минимум один язык)
+- "author": мое имя, "updated": дата "ГГГГ-ММ-ДД"
+- "talents": все таланты, которые встречаются в руководстве:
+  {"key": "кратко", "tree": 1-3, "row": 1-9, "col": 1-4, "max": ранги 1-5, "name": {"en": "official English name", "ru": "официальное русское название"}, "note": {"ru": "зачем"}}
+  Необязательное "spell": ID заклинания таланта в WoW Forever, только если ты точно его знаешь (тогда Mentor найдет талант на любом языке).
+  key: строчные латинские буквы/цифры/_, не более 16 символов. tree = дерево слева (1-3), row = ряд сверху, col = столбец слева. Названия точно как в игре (Mentor сопоставляет таланты по названию); укажи английское название и название на языке моей игры.
+- "talentOrder": список keys, элемент 1 = очко на 10-м уровне, элемент 2 = 11-й уровень и т. д., не более 51 элемента. Талант не может встречаться чаще, чем у него рангов.
+- "trainer": по одной записи на уровень: {"level": 1-60, "items": [ … ]}, каждый уровень только один раз.
+  Каждый item: {"do": "learn" | "skip" | "optional" | "info", "spells": [ID заклинания ранга, …], "note": {"ru": "…"}}
+  learn/skip/optional требуют хотя бы один ID заклинания (ID именно этого ранга). "info" не требует ID, но требует заметку (например, классовое задание).
+- "petAbilities" (только для охотников, необязательно): способности питомца в том же виде, что и "trainer"; "level" = уровень, с которого питомец может выучить ранг. ID заклинаний рангов (например, Рык ранг 1 = 2649). Mentor сам показывает, дает ли ранг учитель питомцев или приручение, и какой зверь ему учит.
+- "macros": не более 18: {"key": "M01", "level": с уровня, "name": {"ru": "кратко, не более 16 символов"}, "body": "#showtooltip\n/cast {spell:ID}", "note": {"ru": "для чего"}, "replaces": "key более старого макроса (необязательно)"}
+  Названия заклинаний в макросах ТОЛЬКО как {spell:ID}; Mentor подставит название на языке игры. Не более 255 символов после подстановки.
+- "tips": [{"level": 1-60, "text": {"ru": "…"}}]
+- "notes": [{"title": {"ru": "…"}, "text": {"ru": "…"}}]  (общие советы)
+- "races" (необязательно) у элементов trainer и petAbilities, macros, tips и notes: список рас, к которым относится запись, например ["TROLL", "ORC"]. Допустимо: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. Без "races" запись действует для всех. Используй это для расовых способностей (например, в макросах) и советов для конкретной расы; не пиши отдельное руководство для каждой расы.
+
+ID ЗАКЛИНАНИЙ
+Используй только ID, в которых ты уверен для WoW Forever. Mentor проверяет каждый ID в игре и отклоняет руководство, если ID не существует. Если сомневаешься в ID, используй вместо него item "info" с текстом и в конце скажи, какие ID мне нужно проверить.
+
+ПРИМЕР (сокращенно)
+!MENTOR1!
+{
+  "format": "mentor-guide", "version": 1, "id": "hunter-primer", "class": "HUNTER",
+  "title": {"ru": "Пример охотника", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01",
+  "talents": [{"key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "name": {"en": "Deadly Aspects", "de": "Tödliche Aspekte"}}],
+  "talentOrder": ["da", "da"],
+  "trainer": [{"level": 4, "items": [{"do": "learn", "spells": [13163]}, {"do": "info", "note": {"ru": "Возьмите первое классовое задание."}}]}],
+  "macros": [{"key": "M01", "level": 1, "name": {"en": "Auto Shot", "ru": "Автовыстрел"}, "body": "#showtooltip\n/cast !{spell:75}"}],
+  "tips": [{"level": 5, "text": {"ru": "Сначала враги, потом задания."}}],
+  "notes": []
+}]]
+
+local BY_CODE = { de = DE, en = EN, fr = FR, es = ES, pt = PT, ru = RU }
 
 function Prompt.Text(code)
   code = code or ns.Util.LanguageCode()
-  if code == "de" then return DE end
-  if LANGUAGE_NAME[code] then
-    return "Please talk to me in " .. LANGUAGE_NAME[code] .. " and write the guide texts with the code \"" .. code .. "\".\n\n" .. EN
-  end
-  return EN
+  return BY_CODE[code] or EN
+end
+
+-- Für Tests: alle Sprachcodes, für die es einen eigenen Prompt gibt.
+function Prompt.Codes()
+  local out = {}
+  for k in pairs(BY_CODE) do out[#out + 1] = k end
+  table.sort(out)
+  return out
 end
