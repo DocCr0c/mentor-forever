@@ -22,6 +22,21 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 0.3.1 (test build, 2026-12-01)
+
+### Changed
+
+- Hunters: nine more beasts to tame for pet ability ranks that had no beast yet (Charge 4, Sonic Blast 3, Pinch 4, Mine! 2 and 3, Dismember 4, Tendon Rip 4 and 5, Dust Cloud 4). The "Learn abilities" view and the world map now show them; only 4 ranks are left without a known beast.
+
+### Fixed
+
+- Hunters: Methuselah Crab is shown at its real spots in Swamp of Sorrows.
+
+### Deutsch
+
+- Jäger: neun weitere Tiere zum Zähmen für Ränge von Begleiter-Fähigkeiten, die noch kein Tier hatten (Charge 4, Sonic Blast 3, Pinch 4, Mine! 2 und 3, Dismember 4, Tendon Rip 4 und 5, Dust Cloud 4). Die Ansicht „Fähigkeiten lernen“ und die Weltkarte zeigen sie; nur noch 4 Ränge sind ohne bekanntes Tier.
+- Behoben: Methuselah Crab steht jetzt an seinen richtigen Orten in den Sümpfen des Elends.
+
 ## 0.3.0 (test build, 2026-12-01)
 
 ### New

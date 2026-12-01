@@ -6,7 +6,7 @@
 
 Mentor Forever knows your class and level and tells you what to do next: which talent point to spend, what to learn at the trainer, and which macros to set up. Anything you missed on earlier levels shows up in a catch-up list. Guides are plain text, so you can import your own or write one together with an AI.
 
-> Status: early development (0.3.0). Test builds are being played in game. Expect changes.
+> Status: early development (0.3.1). Test builds are being played in game. Expect changes.
 
 ## Features
 
@@ -116,7 +116,7 @@ World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertai
 
 Mentor Forever kennt deine Klasse und Stufe und sagt dir, was als Nächstes dran ist: welcher Talentpunkt, was beim Lehrer zu lernen ist und welche Makros du anlegen solltest. Was du auf früheren Stufen verpasst hast, steht in einer Nachhol-Liste. Guides sind reiner Text, du kannst eigene importieren oder dir mit einer KI einen schreiben lassen.
 
-> Stand: frühe Entwicklung (0.3.0). Testversionen werden gerade im Spiel gespielt. Änderungen sind zu erwarten.
+> Stand: frühe Entwicklung (0.3.1). Testversionen werden gerade im Spiel gespielt. Änderungen sind zu erwarten.
 
 ## Funktionen
 
