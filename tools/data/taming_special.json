@@ -1,0 +1,2070 @@
+[
+ {
+  "npc": 2850,
+  "name": "Broken Tooth",
+  "family": "Cat",
+  "minLevel": 37,
+  "maxLevel": 37,
+  "tags": [
+   "rare",
+   "ability"
+  ],
+  "map": 1418,
+  "coords": [
+   [
+    59.7,
+    29.4
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Dash 1"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "note": {
+   "de": "Angriffstempo 1,0: eines der schnellsten zähmbaren Tiere.",
+   "en": "Attack speed 1.0: one of the fastest tameable beasts.",
+   "fr": "Vitesse d’attaque 1,0 : l’une des bêtes domptables les plus rapides.",
+   "es": "Velocidad de ataque 1,0: una de las bestias domables más rápidas.",
+   "pt": "Velocidade de ataque 1,0: uma das feras domáveis mais rápidas.",
+   "ru": "Скорость атаки 1,0: один из самых быстрых зверей для приручения."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=tigerskinbrown",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://classicdb.ch/?npc=2850",
+   "https://forever.warcraftdb.com/data/npc/2850"
+  ]
+ },
+ {
+  "npc": 521,
+  "name": "Lupos",
+  "family": "Wolf",
+  "minLevel": 23,
+  "maxLevel": 23,
+  "tags": [
+   "rare"
+  ],
+  "map": 1431,
+  "coords": [
+   [
+    32.6,
+    25.8
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Bite 3"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). classicdb führt ihn als Rare-Elite, Petopia und Warcraft DB Forever als Rare.",
+  "note": {
+   "de": "Bekannter seltener Wolf. Den Schattenschaden aus Classic hat er in Forever nicht mehr; Angriffstempo 2,0.",
+   "en": "Well-known rare wolf. It no longer deals its Classic shadow damage in Forever; attack speed 2.0.",
+   "fr": "Loup rare bien connu. Dans Forever, il n’inflige plus ses dégâts d’ombre de Classic ; vitesse d’attaque 2,0.",
+   "es": "Lobo poco común muy conocido. En Forever ya no hace el daño de sombras de Classic; velocidad de ataque 2,0.",
+   "pt": "Lobo raro bem conhecido. No Forever ele não causa mais o dano de sombra do Classic; velocidade de ataque 2,0.",
+   "ru": "Известный редкий волк. В Forever он больше не наносит урон тьмой, как в Classic; скорость атаки 2,0."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=direwolfskinlightblue",
+   "https://classicdb.ch/?npc=521",
+   "https://forever.warcraftdb.com/data/npc/521"
+  ]
+ },
+ {
+  "npc": 10200,
+  "name": "Rak'Shiri",
+  "family": "Cat",
+  "minLevel": 57,
+  "maxLevel": 57,
+  "tags": [
+   "rare"
+  ],
+  "map": 1452,
+  "coords": [
+   [
+    50.3,
+    13.1
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Dash 3"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Stufe: Petopia Forever 57, classicdb 59.",
+  "note": {
+   "de": "Katze mit türkisem Fell; Angriffstempo 1,5.",
+   "en": "Cat with turquoise fur; attack speed 1.5.",
+   "fr": "Félin au pelage turquoise ; vitesse d’attaque 1,5.",
+   "es": "Felino de pelaje turquesa; velocidad de ataque 1,5.",
+   "pt": "Felino de pelagem turquesa; velocidade de ataque 1,5.",
+   "ru": "Кошка с бирюзовым мехом; скорость атаки 1,5."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=ridingtigerskinaqua",
+   "https://www.wow-petopia.com/forever/browse.php?id=rare",
+   "https://classicdb.ch/?npc=10200",
+   "https://forever.warcraftdb.com/data/npc/10200"
+  ]
+ },
+ {
+  "npc": 3068,
+  "name": "Mazzranache",
+  "family": "Tallstrider",
+  "minLevel": 9,
+  "maxLevel": 9,
+  "tags": [
+   "rare",
+   "look"
+  ],
+  "map": 1412,
+  "coords": [
+   [
+    50.4,
+    42.6
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Cower 1"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). warcraft.wiki.gg beschreibt einen Wanderweg quer durch Mittel-Mulgore; classicdb hat nur einen Punkt.",
+  "note": {
+   "de": "Einziger zähmbarer Weitschreiter mit rosa Gefieder.",
+   "en": "The only tameable tallstrider with pink plumage.",
+   "fr": "Le seul haut-trotteur domptable au plumage rose.",
+   "es": "La única zancuda domable de plumaje rosa.",
+   "pt": "O único moa domável de plumagem rosa.",
+   "ru": "Единственный приручаемый долгоног с розовым оперением."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=tallstriderskinpink",
+   "https://www.wow-petopia.com/forever/browse.php?id=collector",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://classicdb.ch/?npc=3068",
+   "https://forever.warcraftdb.com/data/npc/3068"
+  ]
+ },
+ {
+  "npc": 5356,
+  "name": "Snarler",
+  "family": "Wolf",
+  "minLevel": 42,
+  "maxLevel": 42,
+  "tags": [
+   "rare"
+  ],
+  "map": 1444,
+  "coords": [
+   [
+    80.2,
+    39.6
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Bite 6",
+   "Furious Howl 3"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "note": {
+   "de": "Seltener schwarzer Wolf.",
+   "en": "Rare black wolf.",
+   "fr": "Loup noir rare.",
+   "es": "Lobo negro poco común.",
+   "pt": "Lobo preto raro.",
+   "ru": "Редкий черный волк."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=wolfskinblack",
+   "https://www.wow-petopia.com/forever/browse.php?id=rare",
+   "https://classicdb.ch/?npc=5356",
+   "https://forever.warcraftdb.com/data/npc/5356"
+  ]
+ },
+ {
+  "npc": 5828,
+  "name": "Humar the Pridelord",
+  "family": "Cat",
+  "minLevel": 23,
+  "maxLevel": 23,
+  "tags": [
+   "rare",
+   "elite"
+  ],
+  "map": 1413,
+  "coords": [
+   [
+    61.6,
+    32.9
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Einstufung widersprüchlich: Petopia Forever \"Elite\" (nicht in der Rare-Liste), Warcraft DB Forever und classicdb \"Rare Elite\", Wowhead-Forever-Guide zählt ihn zu den Rares.",
+  "note": {
+   "de": "Bekannter seltener Elite-Löwe mit schwarzer Mähne; Angriffstempo 1,3.",
+   "en": "Well-known rare elite lion with a black mane; attack speed 1.3.",
+   "fr": "Lion élite rare bien connu, à crinière noire ; vitesse d’attaque 1,3.",
+   "es": "León élite poco común muy conocido, de melena negra; velocidad de ataque 1,3.",
+   "pt": "Leão elite raro bem conhecido, de juba preta; velocidade de ataque 1,3.",
+   "ru": "Известный редкий элитный лев с черной гривой; скорость атаки 1,3."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=lionskinblack",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://classicdb.ch/?npc=5828",
+   "https://forever.warcraftdb.com/data/npc/5828",
+   "https://warcraft.wiki.gg/wiki/Humar_the_Pridelord"
+  ]
+ },
+ {
+  "npc": 10806,
+  "name": "Ursius",
+  "family": "Bear",
+  "minLevel": 56,
+  "maxLevel": 56,
+  "tags": [
+   "ability",
+   "elite"
+  ],
+  "map": 1452,
+  "coords": [
+   [
+    61.0,
+    32.1
+   ],
+   [
+    63.4,
+    25.1
+   ],
+   [
+    64.0,
+    24.1
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Claw 8",
+   "Swipe 5"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Wanderweg aus 9 Classic-Punkten, hier 3 davon.",
+  "note": {
+   "de": "Weißer Elite-Bär. Einer von nur zwei Lehrern für {ab:Swipe 5}; Angriffstempo 2,4.",
+   "en": "White elite bear. One of only two beasts that teach {ab:Swipe 5}; attack speed 2.4.",
+   "fr": "Ours élite blanc. L’une des deux seules bêtes qui enseignent {ab:Swipe 5} ; vitesse d’attaque 2,4.",
+   "es": "Oso élite blanco. Una de las dos únicas bestias que enseñan {ab:Swipe 5}; velocidad de ataque 2,4.",
+   "pt": "Urso elite branco. Uma das duas únicas feras que ensinam {ab:Swipe 5}; velocidade de ataque 2,4.",
+   "ru": "Белый элитный медведь. Один из двух зверей, обучающих способности {ab:Swipe 5}; скорость атаки 2,4."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=bearskinwhite",
+   "https://www.wow-petopia.com/forever/abilities.php",
+   "https://classicdb.ch/?npc=10806",
+   "https://forever.warcraftdb.com/data/npc/10806"
+  ]
+ },
+ {
+  "npc": 5807,
+  "name": "The Rake",
+  "family": "Cat",
+  "minLevel": 10,
+  "maxLevel": 10,
+  "tags": [
+   "rare",
+   "ability"
+  ],
+  "map": 1412,
+  "coords": [
+   [
+    52.8,
+    19.8
+   ],
+   [
+    50.4,
+    17.9
+   ],
+   [
+    49.4,
+    16.8
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Petopia: Unterzone The Golden Plains.",
+  "note": {
+   "de": "Goldener Löwe mit Angriffstempo 1,2, sehr schnell für eine Katze.",
+   "en": "Golden lion with attack speed 1.2, very fast for a cat.",
+   "fr": "Lion doré avec une vitesse d’attaque de 1,2, très rapide pour un félin.",
+   "es": "León dorado con velocidad de ataque 1,2, muy rápido para un felino.",
+   "pt": "Leão dourado com velocidade de ataque 1,2, muito rápido para um felino.",
+   "ru": "Золотистый лев со скоростью атаки 1,2 — очень быстро для кошки."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=lionskingold",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://classicdb.ch/?npc=5807",
+   "https://forever.warcraftdb.com/data/npc/5807"
+  ]
+ },
+ {
+  "npc": 10077,
+  "name": "Deathmaw",
+  "family": "Wolf",
+  "minLevel": 53,
+  "maxLevel": 53,
+  "tags": [
+   "rare",
+   "ability"
+  ],
+  "map": 1428,
+  "coords": [
+   [
+    86.6,
+    49.6
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Stufe: Petopia Forever 53, classicdb 59–60 (classicdb-Respawn \"2 min\" unplausibel, daher nicht übernommen).",
+  "note": {
+   "de": "Wolf mit Angriffstempo 1,2, der schnellste Wolf in der offenen Welt.",
+   "en": "Wolf with attack speed 1.2, the fastest wolf in the open world.",
+   "fr": "Loup avec une vitesse d’attaque de 1,2, le plus rapide du monde extérieur.",
+   "es": "Lobo con velocidad de ataque 1,2, el más rápido del mundo abierto.",
+   "pt": "Lobo com velocidade de ataque 1,2, o mais rápido do mundo aberto.",
+   "ru": "Волк со скоростью атаки 1,2 — самый быстрый волк в открытом мире."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=direwolfskindarkblack",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://classicdb.ch/?npc=10077",
+   "https://forever.warcraftdb.com/data/npc/10077"
+  ]
+ },
+ {
+  "npc": 8299,
+  "name": "Spiteflayer",
+  "family": "Carrion Bird",
+  "minLevel": 52,
+  "maxLevel": 52,
+  "tags": [
+   "rare",
+   "ability"
+  ],
+  "map": 1419,
+  "coords": [
+   [
+    58.8,
+    42.6
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Dive 3"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Stufe: Petopia Forever 52, classicdb 60.",
+  "note": {
+   "de": "Einziger Aasvogel mit Angriffstempo 1,2 (sonst 2,0).",
+   "en": "The only carrion bird with attack speed 1.2 (others 2.0).",
+   "fr": "Le seul charognard avec une vitesse d’attaque de 1,2 (les autres : 2,0).",
+   "es": "El único carroñero con velocidad de ataque 1,2 (los demás: 2,0).",
+   "pt": "A única ave carniceira com velocidade de ataque 1,2 (as outras: 2,0).",
+   "ru": "Единственный падальщик со скоростью атаки 1,2 (у остальных 2,0)."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=carrionbirdskin",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://classicdb.ch/?npc=8299",
+   "https://forever.warcraftdb.com/data/npc/8299"
+  ]
+ },
+ {
+  "npc": 8300,
+  "name": "Ravage",
+  "family": "Hyena",
+  "minLevel": 51,
+  "maxLevel": 51,
+  "tags": [
+   "rare",
+   "ability"
+  ],
+  "map": 1419,
+  "coords": [
+   [
+    58.6,
+    35.6
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Dash 3"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "note": {
+   "de": "Schnellste Hyäne: Angriffstempo 1,3 (meist 2,0).",
+   "en": "Fastest hyena: attack speed 1.3 (usually 2.0).",
+   "fr": "La hyène la plus rapide : vitesse d’attaque 1,3 (en général 2,0).",
+   "es": "La hiena más rápida: velocidad de ataque 1,3 (normalmente 2,0).",
+   "pt": "A hiena mais rápida: velocidade de ataque 1,3 (normalmente 2,0).",
+   "ru": "Самая быстрая гиена: скорость атаки 1,3 (обычно 2,0)."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=hyenaskinblue",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://classicdb.ch/?npc=8300",
+   "https://forever.warcraftdb.com/data/npc/8300"
+  ]
+ },
+ {
+  "npc": 10644,
+  "name": "Mist Howler",
+  "family": "Wolf",
+  "minLevel": 22,
+  "maxLevel": 22,
+  "tags": [
+   "rare",
+   "ability"
+  ],
+  "map": 1440,
+  "coords": [
+   [
+    20.9,
+    36.9
+   ],
+   [
+    26.8,
+    18.4
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Furious Howl 1"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "note": {
+   "de": "Wolf mit Angriffstempo 1,3 (die meisten Wölfe: 2,0); behält seinen Namen.",
+   "en": "Wolf with attack speed 1.3 (most wolves: 2.0); keeps its name.",
+   "fr": "Loup avec une vitesse d’attaque de 1,3 (la plupart des loups : 2,0) ; garde son nom.",
+   "es": "Lobo con velocidad de ataque 1,3 (la mayoría: 2,0); conserva su nombre.",
+   "pt": "Lobo com velocidade de ataque 1,3 (a maioria: 2,0); mantém o nome.",
+   "ru": "Волк со скоростью атаки 1,3 (у большинства волков 2,0); сохраняет свое имя."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=wolfskintimber",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://classicdb.ch/?npc=10644",
+   "https://forever.warcraftdb.com/data/npc/10644"
+  ]
+ },
+ {
+  "npc": 14222,
+  "name": "Araga",
+  "family": "Cat",
+  "minLevel": 35,
+  "maxLevel": 35,
+  "tags": [
+   "rare"
+  ],
+  "map": 1416,
+  "coords": [
+   [
+    30.2,
+    72.1
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "note": {
+   "de": "Seltene goldene Löwin; Angriffstempo 1,4.",
+   "en": "Rare golden lioness; attack speed 1.4.",
+   "fr": "Lionne dorée rare ; vitesse d’attaque 1,4.",
+   "es": "Leona dorada poco común; velocidad de ataque 1,4.",
+   "pt": "Leoa dourada rara; velocidade de ataque 1,4.",
+   "ru": "Редкая золотистая львица; скорость атаки 1,4."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=lionessskingold",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://classicdb.ch/?npc=14222",
+   "https://forever.warcraftdb.com/data/npc/14222"
+  ]
+ },
+ {
+  "npc": 14430,
+  "name": "Duskstalker",
+  "family": "Cat",
+  "minLevel": 9,
+  "maxLevel": 9,
+  "tags": [
+   "rare"
+  ],
+  "map": 1438,
+  "coords": [
+   [
+    58.2,
+    76.7
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Startgebiet, in Forever evtl. umgebaut.",
+  "note": {
+   "de": "Seltene schwarz gefleckte Katze, schon ab Stufe 9; Angriffstempo 1,4.",
+   "en": "Rare black-spotted cat, already at level 9; attack speed 1.4.",
+   "fr": "Félin rare tacheté de noir, dès le niveau 9 ; vitesse d’attaque 1,4.",
+   "es": "Felino poco común con manchas negras, ya en el nivel 9; velocidad de ataque 1,4.",
+   "pt": "Felino raro com manchas pretas, já no nível 9; velocidade de ataque 1,4.",
+   "ru": "Редкая кошка с черными пятнами, уже на 9-м уровне; скорость атаки 1,4."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=tigerskinblackspotted",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://classicdb.ch/?npc=14430",
+   "https://forever.warcraftdb.com/data/npc/14430"
+  ]
+ },
+ {
+  "npc": 5823,
+  "name": "Death Flayer",
+  "family": "Scorpid",
+  "minLevel": 11,
+  "maxLevel": 11,
+  "tags": [
+   "rare",
+   "ability"
+  ],
+  "map": 1411,
+  "coords": [
+   [
+    38.2,
+    51.1
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Claw 2",
+   "Scorpid Poison 1"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Startgebiet, in Forever evtl. umgebaut.",
+  "note": {
+   "de": "Einziger Skorpid mit Angriffstempo 1,6 (sonst 2,0).",
+   "en": "The only scorpid with attack speed 1.6 (others 2.0).",
+   "fr": "Le seul scorpide avec une vitesse d’attaque de 1,6 (les autres : 2,0).",
+   "es": "El único escórpido con velocidad de ataque 1,6 (los demás: 2,0).",
+   "pt": "O único escorpídeo com velocidade de ataque 1,6 (os outros: 2,0).",
+   "ru": "Единственный скорпид со скоростью атаки 1,6 (у остальных 2,0)."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=scorpionskinblack",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://classicdb.ch/?npc=5823",
+   "https://forever.warcraftdb.com/data/npc/5823"
+  ]
+ },
+ {
+  "npc": 6585,
+  "name": "Uhk'loc",
+  "family": "Gorilla",
+  "minLevel": 52,
+  "maxLevel": 52,
+  "tags": [
+   "rare",
+   "look"
+  ],
+  "map": 1449,
+  "coords": [
+   [
+    68.5,
+    12.7
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Bite 7"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "note": {
+   "de": "Einziger weißer Gorilla.",
+   "en": "The only white gorilla.",
+   "fr": "Le seul gorille blanc.",
+   "es": "El único gorila blanco.",
+   "pt": "O único gorila branco.",
+   "ru": "Единственная белая горилла."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=gorillaskinwhite",
+   "https://www.wow-petopia.com/forever/browse.php?id=collector",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://classicdb.ch/?npc=6585",
+   "https://forever.warcraftdb.com/data/npc/6585"
+  ]
+ },
+ {
+  "npc": 2172,
+  "name": "Strider Clutchmother",
+  "family": "Tallstrider",
+  "minLevel": 20,
+  "maxLevel": 20,
+  "tags": [
+   "rare",
+   "look",
+   "elite"
+  ],
+  "map": 1439,
+  "coords": [
+   [
+    34.8,
+    87.3
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Bite 3",
+   "Dust Cloud 1"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Einstufung: Petopia Forever \"Rare Elite\", Warcraft DB Forever \"Rare\".",
+  "note": {
+   "de": "Einziger türkisfarbener Weitschreiter.",
+   "en": "The only turquoise tallstrider.",
+   "fr": "Le seul haut-trotteur turquoise.",
+   "es": "La única zancuda turquesa.",
+   "pt": "O único moa turquesa.",
+   "ru": "Единственный бирюзовый долгоног."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=tallstriderskinturquoise",
+   "https://www.wow-petopia.com/forever/browse.php?id=collector",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://classicdb.ch/?npc=2172",
+   "https://forever.warcraftdb.com/data/npc/2172",
+   "https://warcraft.wiki.gg/wiki/Rare_pets"
+  ]
+ },
+ {
+  "npc": 8211,
+  "name": "Old Cliff Jumper",
+  "family": "Wolf",
+  "minLevel": 42,
+  "maxLevel": 42,
+  "tags": [
+   "rare",
+   "look"
+  ],
+  "map": 1425,
+  "coords": [
+   [
+    11.9,
+    53.7
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Bite 6",
+   "Dash 2"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "note": {
+   "de": "Einziger zähmbarer Wolf mit dunkelgrauem Worg-Fell.",
+   "en": "The only tameable wolf with dark grey worg fur.",
+   "fr": "Le seul loup domptable au pelage de worg gris foncé.",
+   "es": "El único lobo domable con pelaje de huargo gris oscuro.",
+   "pt": "O único lobo domável com pelagem de worg cinza-escura.",
+   "ru": "Единственный приручаемый волк с темно-серой шкурой ворга."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=direwolfskindarkgrey",
+   "https://www.wow-petopia.com/forever/browse.php?id=collector",
+   "https://classicdb.ch/?npc=8211",
+   "https://forever.warcraftdb.com/data/npc/8211"
+  ]
+ },
+ {
+  "npc": 2931,
+  "name": "Zaricotl",
+  "family": "Carrion Bird",
+  "minLevel": 55,
+  "maxLevel": 55,
+  "tags": [
+   "rare",
+   "ability",
+   "elite"
+  ],
+  "map": 1418,
+  "coords": [
+   [
+    56.1,
+    61.7
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Demoralizing Screech 4",
+   "Dive 3"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "note": {
+   "de": "Einziges Tier, das {ab:Demoralizing Screech 4} lehrt.",
+   "en": "The only beast that teaches {ab:Demoralizing Screech 4}.",
+   "fr": "La seule bête qui enseigne {ab:Demoralizing Screech 4}.",
+   "es": "La única bestia que enseña {ab:Demoralizing Screech 4}.",
+   "pt": "A única fera que ensina {ab:Demoralizing Screech 4}.",
+   "ru": "Единственный зверь, обучающий способности {ab:Demoralizing Screech 4}."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=carrionbirdskinred",
+   "https://www.wow-petopia.com/forever/abilities.php",
+   "https://classicdb.ch/?npc=2931",
+   "https://forever.warcraftdb.com/data/npc/2931"
+  ]
+ },
+ {
+  "npc": 8303,
+  "name": "Grunter",
+  "family": "Boar",
+  "minLevel": 50,
+  "maxLevel": 50,
+  "tags": [
+   "rare",
+   "ability"
+  ],
+  "map": 1419,
+  "coords": [
+   [
+    56.1,
+    31.1
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Charge 5",
+   "Dash 3"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "note": {
+   "de": "Einer von nur zwei Lehrern für {ab:Charge 5}.",
+   "en": "One of only two beasts that teach {ab:Charge 5}.",
+   "fr": "L’une des deux seules bêtes qui enseignent {ab:Charge 5}.",
+   "es": "Una de las dos únicas bestias que enseñan {ab:Charge 5}.",
+   "pt": "Uma das duas únicas feras que ensinam {ab:Charge 5}.",
+   "ru": "Один из двух зверей, обучающих способности {ab:Charge 5}."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=boarskinblue",
+   "https://www.wow-petopia.com/forever/abilities.php",
+   "https://classicdb.ch/?npc=8303",
+   "https://forever.warcraftdb.com/data/npc/8303"
+  ]
+ },
+ {
+  "npc": 16117,
+  "name": "Plagued Swine",
+  "family": "Boar",
+  "minLevel": 60,
+  "maxLevel": 60,
+  "tags": [
+   "look",
+   "ability"
+  ],
+  "map": 1423,
+  "coords": [
+   [
+    18.1,
+    35.3
+   ],
+   [
+    14.1,
+    33.7
+   ],
+   [
+    16.4,
+    29.6
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Charge 6"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Warcraft DB Forever kennt die NPC-ID 16117 nicht (\"Not Found\"), Petopia Forever führt sie als zähmbar.",
+  "note": {
+   "de": "Einziger Eber mit Untoten-Aussehen und einziger Lehrer für {ab:Charge 6}.",
+   "en": "The only boar with an undead look and the only beast that teaches {ab:Charge 6}.",
+   "fr": "Le seul sanglier à l’apparence de mort-vivant et la seule bête qui enseigne {ab:Charge 6}.",
+   "es": "El único jabalí con aspecto de no-muerto y la única bestia que enseña {ab:Charge 6}.",
+   "pt": "O único javali com aparência de morto-vivo e a única fera que ensina {ab:Charge 6}.",
+   "ru": "Единственный вепрь в облике нежити и единственный зверь, обучающий способности {ab:Charge 6}."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=boarskinundead",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://www.wow-petopia.com/forever/abilities.php",
+   "https://classicdb.ch/?npc=16117"
+  ]
+ },
+ {
+  "npc": 6508,
+  "name": "Venomhide Ravasaur",
+  "family": "Raptor",
+  "minLevel": 50,
+  "maxLevel": 51,
+  "tags": [
+   "ability"
+  ],
+  "map": 1449,
+  "coords": [
+   [
+    71.6,
+    61.5
+   ],
+   [
+    68.0,
+    53.9
+   ],
+   [
+    65.5,
+    46.8
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [
+   "Savage Rend 5"
+  ],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Petopia: Osten der Zone (The Marshlands).",
+  "note": {
+   "de": "Einzige Quelle in der offenen Welt für {ab:Savage Rend 5}. Den Rang selbst lernen, bevor du das Tier wegschickst: es ist zu niedrigstufig, um ihn zu behalten.",
+   "en": "The only open-world source of {ab:Savage Rend 5}. Learn the rank yourself before you dismiss the beast: its level is too low to keep it.",
+   "fr": "La seule source en monde extérieur de {ab:Savage Rend 5}. Apprenez le rang avant de renvoyer la bête : son niveau est trop bas pour le garder.",
+   "es": "La única fuente en el mundo abierto de {ab:Savage Rend 5}. Aprende el rango antes de abandonar a la bestia: su nivel es demasiado bajo para conservarlo.",
+   "pt": "A única fonte no mundo aberto de {ab:Savage Rend 5}. Aprenda o ranque antes de dispensar a fera: o nível dela é baixo demais para mantê-lo.",
+   "ru": "Единственный источник способности {ab:Savage Rend 5} в открытом мире. Изучите ранг до того, как отпустите зверя: его уровень слишком низок, чтобы сохранить его."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=ridingraptorskinobsidian",
+   "https://www.wow-petopia.com/forever/abilities.php",
+   "https://classicdb.ch/?npc=6508",
+   "https://forever.warcraftdb.com/data/npc/6508"
+  ]
+ },
+ {
+  "npc": 7434,
+  "name": "Frostsaber Pride Watcher",
+  "family": "Cat",
+  "minLevel": 59,
+  "maxLevel": 60,
+  "tags": [
+   "look"
+  ],
+  "map": 1452,
+  "coords": [
+   [
+    49.3,
+    12.3
+   ],
+   [
+    48.3,
+    9.5
+   ],
+   [
+    51.7,
+    8.9
+   ]
+  ],
+  "coords_game": "classic",
+  "faction": null,
+  "abilities": [],
+  "src": "petopia",
+  "loc": "cdb",
+  "check": true,
+  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "note": {
+   "de": "Einziges zähmbares Tier mit lavendelfarbenem Frostsäbler-Fell; Angriffstempo 1,5.",
+   "en": "The only tameable beast with lavender frostsaber fur; attack speed 1.5.",
+   "fr": "La seule bête domptable au pelage lavande de sabre-de-givre ; vitesse d’attaque 1,5.",
+   "es": "La única bestia domable con pelaje lavanda de sable de hielo; velocidad de ataque 1,5.",
+   "pt": "A única fera domável com pelagem lavanda de sabre-do-gelo; velocidade de ataque 1,5.",
+   "ru": "Единственный приручаемый зверь с лавандовым мехом ледопарда; скорость атаки 1,5."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=ridingtigerskinlavender",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://classicdb.ch/?npc=7434",
+   "https://forever.warcraftdb.com/data/npc/7434"
+  ]
+ },
+ {
+  "npc": 276111,
+  "name": "Ghostfang",
+  "family": "Cat",
+  "minLevel": 10,
+  "maxLevel": 10,
+  "tags": [
+   "rare",
+   "look",
+   "new"
+  ],
+  "map": 1426,
+  "coords": [
+   [
+    80.4,
+    45.8
+   ],
+   [
+    81.6,
+    55.4
+   ],
+   [
+    74.8,
+    63.4
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Claw 2"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": false,
+  "check_reason": "",
+  "note": {
+   "de": "Neu in Forever: einzige zähmbare Katze mit eisblauem Fell; behält ihren Namen.",
+   "en": "New in Forever: the only tameable cat with ice-blue fur; keeps its name.",
+   "fr": "Nouveau dans Forever : le seul félin domptable au pelage bleu glacier ; garde son nom.",
+   "es": "Nuevo en Forever: el único felino domable de pelaje azul hielo; conserva su nombre.",
+   "pt": "Novo no Forever: o único felino domável de pelagem azul-gelo; mantém o nome.",
+   "ru": "Новое в Forever: единственная приручаемая кошка с ледяно-голубым мехом; сохраняет имя."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=tigerskinice",
+   "https://www.wow-petopia.com/forever/browse.php?id=collector",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://warcraft.wiki.gg/wiki/Ghostfang_(Forever)",
+   "https://forever.warcraftdb.com/data/npc/276111"
+  ]
+ },
+ {
+  "npc": 276101,
+  "name": "Nightscreech",
+  "family": "Bird of Prey",
+  "minLevel": 10,
+  "maxLevel": 10,
+  "tags": [
+   "rare",
+   "new"
+  ],
+  "map": 1438,
+  "coords": [
+   [
+    37.6,
+    28.2
+   ],
+   [
+    46.8,
+    32.0
+   ],
+   [
+    40.2,
+    54.8
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Mine! 1"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": false,
+  "check_reason": "",
+  "note": {
+   "de": "Neu in Forever: seltene blaue Eule, lehrt die neue Eulen-Fähigkeit {ab:Mine! 1} (entwaffnet 4 Sekunden).",
+   "en": "New in Forever: rare blue owl that teaches the new owl ability {ab:Mine! 1} (disarms for 4 seconds).",
+   "fr": "Nouveau dans Forever : chouette bleue rare qui enseigne la nouvelle technique {ab:Mine! 1} (désarme 4 secondes).",
+   "es": "Nuevo en Forever: búho azul poco común que enseña la nueva habilidad {ab:Mine! 1} (desarma 4 segundos).",
+   "pt": "Novo no Forever: coruja azul rara que ensina a nova habilidade {ab:Mine! 1} (desarma por 4 segundos).",
+   "ru": "Новое в Forever: редкая синяя сова, обучает новой способности {ab:Mine! 1} (обезоруживает на 4 секунды)."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=owlblue",
+   "https://www.wow-petopia.com/forever/browse.php?id=rare",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://warcraft.wiki.gg/wiki/Nightscreech",
+   "https://forever.warcraftdb.com/data/npc/276101"
+  ]
+ },
+ {
+  "npc": 274300,
+  "name": "Coldrasp",
+  "family": "Wolf",
+  "minLevel": 12,
+  "maxLevel": 12,
+  "tags": [
+   "rare",
+   "look",
+   "new",
+   "elite"
+  ],
+  "map": 1420,
+  "coords": [
+   [
+    19.8,
+    65.0
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Furious Howl 1"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": true,
+  "check_reason": "Einstufung: Petopia Forever \"Rare Elite\", warcraft.wiki.gg und Warcraft DB Forever \"Rare\".",
+  "note": {
+   "de": "Neu in Forever: einziger zähmbarer Geisterwolf; Angriffstempo 1,5.",
+   "en": "New in Forever: the only tameable spectral wolf; attack speed 1.5.",
+   "fr": "Nouveau dans Forever : le seul loup spectral domptable ; vitesse d’attaque 1,5.",
+   "es": "Nuevo en Forever: el único lobo espectral domable; velocidad de ataque 1,5.",
+   "pt": "Novo no Forever: o único lobo espectral domável; velocidade de ataque 1,5.",
+   "ru": "Новое в Forever: единственный приручаемый призрачный волк; скорость атаки 1,5."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=wolfskin_ghost",
+   "https://www.wow-petopia.com/forever/browse.php?id=collector",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://warcraft.wiki.gg/wiki/Coldrasp",
+   "https://forever.warcraftdb.com/data/npc/274300"
+  ]
+ },
+ {
+  "npc": 259388,
+  "name": "Mystmane",
+  "family": "Bear",
+  "minLevel": 13,
+  "maxLevel": 13,
+  "tags": [
+   "rare",
+   "new",
+   "ability"
+  ],
+  "map": 2521,
+  "coords": [
+   [
+    60.7,
+    36.1
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Swipe 1"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": false,
+  "check_reason": "",
+  "note": {
+   "de": "Neu in Forever: seltener weißer Eulenbär; als einziger Bär mit Angriffstempo 1,6.",
+   "en": "New in Forever: rare white owlbear; the only bear with attack speed 1.6.",
+   "fr": "Nouveau dans Forever : ours-hibou blanc rare ; le seul ours avec une vitesse d’attaque de 1,6.",
+   "es": "Nuevo en Forever: oso lechuza blanco poco común; el único oso con velocidad de ataque 1,6.",
+   "pt": "Novo no Forever: urso-coruja branco raro; o único urso com velocidade de ataque 1,6.",
+   "ru": "Новое в Forever: редкий белый совиный медведь; единственный медведь со скоростью атаки 1,6."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=owlbear_c60_white",
+   "https://www.wow-petopia.com/forever/browse.php?id=rare",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://warcraft.wiki.gg/wiki/Mystmane",
+   "https://forever.warcraftdb.com/data/npc/259388"
+  ]
+ },
+ {
+  "npc": 255887,
+  "name": "Slydris",
+  "family": "Fox",
+  "minLevel": 10,
+  "maxLevel": 10,
+  "tags": [
+   "rare",
+   "look",
+   "new"
+  ],
+  "map": 2521,
+  "coords": [
+   [
+    50.6,
+    51.2
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": true,
+  "check_reason": "Stufe/Einstufung widersprüchlich: Petopia Forever Stufe 10 Rare; warcraft.wiki.gg Stufe 6 Rare Elite; Warcraft DB Forever Rare Elite.",
+  "note": {
+   "de": "Neue Familie Fuchs: einziger goldener Slyvern; Angriffstempo 1,5.",
+   "en": "New fox family: the only golden slyvern; attack speed 1.5.",
+   "fr": "Nouvelle famille renard : le seul slyvern doré ; vitesse d’attaque 1,5.",
+   "es": "Nueva familia zorro: el único slyvern dorado; velocidad de ataque 1,5.",
+   "pt": "Nova família raposa: o único slyvern dourado; velocidade de ataque 1,5.",
+   "ru": "Новое семейство лис: единственный золотой слайверн; скорость атаки 1,5."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=foxwyvern_c60_yellow",
+   "https://www.wow-petopia.com/forever/browse.php?id=collector",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://warcraft.wiki.gg/wiki/Slydris",
+   "https://forever.warcraftdb.com/data/npc/255887"
+  ]
+ },
+ {
+  "npc": 256492,
+  "name": "Fernfeather",
+  "family": "Tallstrider",
+  "minLevel": 10,
+  "maxLevel": 10,
+  "tags": [
+   "rare",
+   "new",
+   "ability"
+  ],
+  "map": 2521,
+  "coords": [
+   [
+    48.6,
+    86.0
+   ],
+   [
+    51.4,
+    82.4
+   ],
+   [
+    53.8,
+    78.8
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": false,
+  "check_reason": "",
+  "note": {
+   "de": "Neu in Forever: seltener grauer Kranich-Weitschreiter; Angriffstempo 1,3, schnell für seine Familie.",
+   "en": "New in Forever: rare grey crane-like tallstrider; attack speed 1.3, fast for its family.",
+   "fr": "Nouveau dans Forever : haut-trotteur gris rare à l’allure de grue ; vitesse d’attaque 1,3, rapide pour sa famille.",
+   "es": "Nuevo en Forever: zancuda gris poco común con aspecto de grulla; velocidad de ataque 1,3, rápida para su familia.",
+   "pt": "Novo no Forever: moa cinza raro com aparência de grou; velocidade de ataque 1,3, rápido para a família.",
+   "ru": "Новое в Forever: редкий серый долгоног, похожий на журавля; скорость атаки 1,3 — быстро для его семейства."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=craneskyborne_c60_gray",
+   "https://www.wow-petopia.com/forever/browse.php?id=rare",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://warcraft.wiki.gg/wiki/Fernfeather",
+   "https://forever.warcraftdb.com/data/npc/256492"
+  ]
+ },
+ {
+  "npc": 276198,
+  "name": "Shal'ma",
+  "family": "Cat",
+  "minLevel": 9,
+  "maxLevel": 9,
+  "tags": [
+   "rare",
+   "new"
+  ],
+  "map": 1411,
+  "coords": [
+   [
+    69.0,
+    71.6
+   ],
+   [
+    60.8,
+    90.4
+   ],
+   [
+    63.2,
+    95.4
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Cower 1"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": false,
+  "check_reason": "",
+  "note": {
+   "de": "Neu in Forever: seltene dunkle Katze auf einer Insel vor der Küste; Angriffstempo 1,3.",
+   "en": "New in Forever: rare dark cat on an island off the coast; attack speed 1.3.",
+   "fr": "Nouveau dans Forever : félin sombre rare sur une île au large de la côte ; vitesse d’attaque 1,3.",
+   "es": "Nuevo en Forever: felino oscuro poco común en una isla frente a la costa; velocidad de ataque 1,3.",
+   "pt": "Novo no Forever: felino escuro raro numa ilha perto da costa; velocidade de ataque 1,3.",
+   "ru": "Новое в Forever: редкая темная кошка на острове у побережья; скорость атаки 1,3."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=tigerskindark",
+   "https://www.wow-petopia.com/forever/browse.php?id=rare",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://warcraft.wiki.gg/wiki/Shal'ma",
+   "https://forever.warcraftdb.com/data/npc/276198"
+  ]
+ },
+ {
+  "npc": 276189,
+  "name": "Matriarch Bristlefur",
+  "family": "Bear",
+  "minLevel": 10,
+  "maxLevel": 10,
+  "tags": [
+   "rare",
+   "new"
+  ],
+  "map": 1429,
+  "coords": [
+   [
+    51.8,
+    80.0
+   ],
+   [
+    59.8,
+    80.2
+   ],
+   [
+    64.6,
+    77.4
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Claw 2"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": false,
+  "check_reason": "",
+  "note": {
+   "de": "Neu in Forever: seltene blaue Bärin, wandert im Süden der Zone.",
+   "en": "New in Forever: rare blue she-bear that roams the south of the zone.",
+   "fr": "Nouveau dans Forever : ourse bleue rare qui erre dans le sud de la zone.",
+   "es": "Nuevo en Forever: osa azul poco común que deambula por el sur de la zona.",
+   "pt": "Novo no Forever: ursa azul rara que vagueia pelo sul da zona.",
+   "ru": "Новое в Forever: редкая синяя медведица, бродит на юге зоны."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=bearskinblue",
+   "https://www.wow-petopia.com/forever/browse.php?id=rare",
+   "https://warcraft.wiki.gg/wiki/Matriarch_Bristlefur",
+   "https://forever.warcraftdb.com/data/npc/276189"
+  ]
+ },
+ {
+  "npc": 254589,
+  "name": "Vulgara the Insatiable",
+  "family": "Fox",
+  "minLevel": 8,
+  "maxLevel": 8,
+  "tags": [
+   "look",
+   "new",
+   "elite",
+   "ability"
+  ],
+  "map": 2521,
+  "coords": [
+   [
+    42.8,
+    52.0
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Bite 2"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": false,
+  "check_reason": "",
+  "note": {
+   "de": "Neue Familie Fuchs: einziger schwarzer Slyvern; Angriffstempo 1,5. Seit dem Hotfix vom 9. 11. 2026 ein Fuchs statt Wolf.",
+   "en": "New fox family: the only black slyvern; attack speed 1.5. A fox instead of a wolf since the 9 Nov 2026 hotfix.",
+   "fr": "Nouvelle famille renard : le seul slyvern noir ; vitesse d’attaque 1,5. Renard au lieu de loup depuis le correctif du 9/11/2026.",
+   "es": "Nueva familia zorro: el único slyvern negro; velocidad de ataque 1,5. Zorro en lugar de lobo desde la corrección del 9/11/2026.",
+   "pt": "Nova família raposa: o único slyvern preto; velocidade de ataque 1,5. Raposa em vez de lobo desde a correção de 9/11/2026.",
+   "ru": "Новое семейство лис: единственный черный слайверн; скорость атаки 1,5. С исправления 09.11.2026 — лиса, а не волк."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=foxwyvern_c60_black",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://warcraft.wiki.gg/wiki/Vulgara_the_Insatiable",
+   "https://forever.warcraftdb.com/data/npc/254589"
+  ]
+ },
+ {
+  "npc": 210107,
+  "name": "Kackle",
+  "family": "Crocolisk",
+  "minLevel": 15,
+  "maxLevel": 16,
+  "tags": [
+   "rare",
+   "new"
+  ],
+  "map": 1432,
+  "coords": [
+   [
+    53.0,
+    55.0
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": true,
+  "check_reason": "Einstufung: Petopia Forever und Warcraft DB Forever \"Rare\", warcraft.wiki.gg (SoD-Seite) \"Elite\". Koordinate nur ungefähr (\"around 53,55\").",
+  "note": {
+   "de": "Weißer Krokilisk im Süden des Sees; in Forever zähmbar.",
+   "en": "White crocolisk in the south of the loch; tameable in Forever.",
+   "fr": "Crocilisque blanc au sud du loch ; domptable dans Forever.",
+   "es": "Crocolisco blanco en el sur del lago; domable en Forever.",
+   "pt": "Crocolisco branco no sul do lago; domável no Forever.",
+   "ru": "Белый кроколиск на юге озера; приручается в Forever."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=crocodileskinalbino",
+   "https://www.wow-petopia.com/forever/browse.php?id=rare",
+   "https://warcraft.wiki.gg/wiki/Kackle",
+   "https://forever.warcraftdb.com/data/npc/210107"
+  ]
+ },
+ {
+  "npc": 222243,
+  "name": "Zopilote",
+  "family": "Carrion Bird",
+  "minLevel": 43,
+  "maxLevel": 43,
+  "tags": [
+   "rare",
+   "look",
+   "new",
+   "elite"
+  ],
+  "map": 1446,
+  "coords": [
+   [
+    43.0,
+    33.0
+   ],
+   [
+    56.0,
+    40.0
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Demoralizing Screech 2",
+   "Dive 2"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": true,
+  "check_reason": "Koordinaten sind die beiden Enden des Spawnbereichs laut Petopia (\"around\"). warcraft.wiki.gg (SoD-Seite) nennt nur \"Elite\".",
+  "note": {
+   "de": "Einziger weißer Aasvogel",
+   "en": "The only white carrion bird",
+   "fr": "Le seul charognard blanc",
+   "es": "El único carroñero blanco",
+   "pt": "A única ave carniceira branca",
+   "ru": "Единственный белый падальщик"
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=carrionbirdskinwhite",
+   "https://www.wow-petopia.com/forever/browse.php?id=collector",
+   "https://warcraft.wiki.gg/wiki/Zopilote",
+   "https://forever.warcraftdb.com/data/npc/222243"
+  ]
+ },
+ {
+  "npc": 268231,
+  "name": "Ta'shkal",
+  "family": "Cat",
+  "minLevel": 57,
+  "maxLevel": 57,
+  "tags": [
+   "look",
+   "ability",
+   "new"
+  ],
+  "map": 2482,
+  "coords": [
+   [
+    26.8,
+    63.7
+   ],
+   [
+    47.0,
+    75.0
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Prowl 3",
+   "Cower 6"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": true,
+  "check_reason": "Beschworenes Tier, keine feste Einstufung. Laterne: Petopia 26,8/63,7, Icy Veins 27,0/63,6, warcraft.wiki.gg ca. 26/65. Stufe: Petopia 57, Wiki 57–58.",
+  "note": {
+   "de": "Neu in Forever: einzige grün-orange gestreifte Katze, Angriffstempo 1,0. Erscheint an einer einsamen Laterne, wenn du eine verderbte Katzenfigur aus den Teufelspfützen in der Nähe mitbringst.",
+   "en": "New in Forever: the only green and orange striped cat, attack speed 1.0. Appears at a lonely lantern when you bring a corrupted cat figurine from the nearby fel pools.",
+   "fr": "Nouveau dans Forever : le seul félin rayé vert et orange, vitesse d’attaque 1,0. Apparaît près d’une lanterne isolée si vous apportez une figurine de félin corrompue trouvée dans les mares gangrenées voisines.",
+   "es": "Nuevo en Forever: el único felino de rayas verdes y naranjas, velocidad de ataque 1,0. Aparece junto a un farol solitario si traes una figurilla de felino corrupta de los charcos viles cercanos.",
+   "pt": "Novo no Forever: o único felino listrado de verde e laranja, velocidade de ataque 1,0. Aparece junto a uma lanterna solitária se você trouxer uma estatueta de felino corrompida das poças vis próximas.",
+   "ru": "Новое в Forever: единственная кошка в зелено-оранжевую полоску, скорость атаки 1,0. Появляется у одинокого фонаря, если принести оскверненную фигурку кошки из ближних луж Скверны."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=tigerskingreen",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://warcraft.wiki.gg/wiki/Ta'shkal",
+   "https://www.icy-veins.com/wow-forever/news/hunters-can-get-their-hands-on-a-never-before-seen-pet-in-wow-forever/",
+   "https://forever.warcraftdb.com/data/npc/268231"
+  ]
+ },
+ {
+  "npc": 263615,
+  "name": "Krek the Noxious",
+  "family": "Turtle",
+  "minLevel": 42,
+  "maxLevel": 42,
+  "tags": [
+   "look",
+   "new",
+   "elite"
+  ],
+  "map": 2548,
+  "coords": [
+   [
+    59.0,
+    28.0
+   ],
+   [
+    58.8,
+    32.8
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Bite 6",
+   "Shell Shield 1"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": true,
+  "check_reason": "Zwei leicht abweichende Punkte: Petopia ca. 59,28 (am Wasserfall), warcraft.wiki.gg 58,8/32,8.",
+  "note": {
+   "de": "Neu in Forever: Schildkröte, die ihre grüne Giftwolke nach dem Zähmen behält.",
+   "en": "New in Forever: turtle that keeps its green poison cloud after taming.",
+   "fr": "Nouveau dans Forever : tortue qui garde son nuage de poison vert une fois domptée.",
+   "es": "Nuevo en Forever: tortuga que conserva su nube de veneno verde tras domarla.",
+   "pt": "Novo no Forever: tartaruga que mantém sua nuvem de veneno verde depois de domada.",
+   "ru": "Новое в Forever: черепаха, которая сохраняет зеленое ядовитое облако после приручения."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=seaturtleskin-greenaura",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://warcraft.wiki.gg/wiki/Krek_the_Noxious",
+   "https://forever.warcraftdb.com/data/npc/263615"
+  ]
+ },
+ {
+  "npc": 277645,
+  "name": "Gray Fox",
+  "family": "Fox",
+  "minLevel": 22,
+  "maxLevel": 23,
+  "tags": [
+   "new",
+   "look",
+   "ability"
+  ],
+  "map": 1431,
+  "coords": [
+   [
+    14.0,
+    32.0
+   ],
+   [
+    18.3,
+    50.6
+   ],
+   [
+    41.2,
+    78.2
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Trickster's Dance 1"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": false,
+  "check_reason": "Petopia: in ganz Duskwood verbreitet.",
+  "note": {
+   "de": "Neue Familie Fuchs: einziger zähmbarer schwarzer Fuchs; einer von nur zwei Lehrern der neuen Fuchs-Fähigkeit {ab:Trickster's Dance 1} (mehr Ausweichen und schnellere Angriffe für 12 Sekunden).",
+   "en": "New fox family: the only tameable black fox; one of only two beasts that teach the new fox ability {ab:Trickster's Dance 1} (more dodge and faster attacks for 12 seconds).",
+   "fr": "Nouvelle famille renard : le seul renard noir domptable ; l’une des deux seules bêtes qui enseignent la nouvelle technique de renard {ab:Trickster's Dance 1} (plus d’esquive et attaques plus rapides pendant 12 secondes).",
+   "es": "Nueva familia zorro: el único zorro negro domable; una de las dos únicas bestias que enseñan la nueva habilidad de zorro {ab:Trickster's Dance 1} (más esquiva y ataques más rápidos durante 12 segundos).",
+   "pt": "Nova família raposa: a única raposa preta domável; uma das duas únicas feras que ensinam a nova habilidade de raposa {ab:Trickster's Dance 1} (mais esquiva e ataques mais rápidos por 12 segundos).",
+   "ru": "Новое семейство лис: единственная приручаемая черная лиса; один из двух зверей, обучающих новой лисьей способности {ab:Trickster's Dance 1} (больше уклонения и быстрее атаки на 12 секунд)."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=mistfoxskinblack",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://www.wow-petopia.com/forever/abilities.php",
+   "https://warcraft.wiki.gg/wiki/Gray_Fox",
+   "https://forever.warcraftdb.com/data/npc/277645"
+  ]
+ },
+ {
+  "npc": 249225,
+  "name": "Ghostfang Alpha",
+  "family": "Wolf",
+  "minLevel": 56,
+  "maxLevel": 57,
+  "tags": [
+   "new",
+   "ability"
+  ],
+  "map": 2482,
+  "coords": [
+   [
+    26.0,
+    42.0
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Bite 8",
+   "Furious Howl 4"
+  ],
+  "src": "petopia",
+  "loc": "petopia",
+  "check": true,
+  "check_reason": "Ort nur aus Petopia (\"approximately 26,42\"), keine zweite Forever-Quelle.",
+  "note": {
+   "de": "Neu in Forever: Wolf mit Angriffstempo 1,3; lehrt die Höchstränge {ab:Bite 8} und {ab:Furious Howl 4}.",
+   "en": "New in Forever: wolf with attack speed 1.3; teaches the top ranks {ab:Bite 8} and {ab:Furious Howl 4}.",
+   "fr": "Nouveau dans Forever : loup avec une vitesse d’attaque de 1,3 ; enseigne les rangs maximum {ab:Bite 8} et {ab:Furious Howl 4}.",
+   "es": "Nuevo en Forever: lobo con velocidad de ataque 1,3; enseña los rangos máximos {ab:Bite 8} y {ab:Furious Howl 4}.",
+   "pt": "Novo no Forever: lobo com velocidade de ataque 1,3; ensina os ranques máximos {ab:Bite 8} e {ab:Furious Howl 4}.",
+   "ru": "Новое в Forever: волк со скоростью атаки 1,3; обучает высшим рангам: {ab:Bite 8} и {ab:Furious Howl 4}."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=wolfskinarctic",
+   "https://www.wow-petopia.com/forever/attackspeed.php",
+   "https://forever.warcraftdb.com/data/npc/249225"
+  ]
+ },
+ {
+  "npc": 277881,
+  "name": "Bloodwing Bat",
+  "family": "Bat",
+  "minLevel": 25,
+  "maxLevel": 26,
+  "tags": [
+   "new",
+   "look",
+   "ability"
+  ],
+  "map": 1424,
+  "coords": [
+   [
+    15.8,
+    54.0
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Sonic Blast 2"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": true,
+  "check_reason": "Stufe: Petopia 25–26, warcraft.wiki.gg 24–26.",
+  "note": {
+   "de": "Neu in Forever: einzige Fledermaus mit grauem Körper und lila-roten Flügeln; einer von nur zwei Lehrern für {ab:Sonic Blast 2}.",
+   "en": "New in Forever: the only bat with a grey body and purple-red wings; one of only two beasts that teach {ab:Sonic Blast 2}.",
+   "fr": "Nouveau dans Forever : la seule chauve-souris au corps gris et aux ailes rouge violacé ; l’une des deux seules bêtes qui enseignent {ab:Sonic Blast 2}.",
+   "es": "Nuevo en Forever: el único murciélago de cuerpo gris y alas rojo púrpura; una de las dos únicas bestias que enseñan {ab:Sonic Blast 2}.",
+   "pt": "Novo no Forever: o único morcego de corpo cinza e asas vermelho-arroxeadas; uma das duas únicas feras que ensinam {ab:Sonic Blast 2}.",
+   "ru": "Новое в Forever: единственная летучая мышь с серым телом и красно-фиолетовыми крыльями; один из двух зверей, обучающих способности {ab:Sonic Blast 2}."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=batskin-violet_wings",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://www.wow-petopia.com/forever/abilities.php",
+   "https://warcraft.wiki.gg/wiki/Bloodwing_Bat",
+   "https://forever.warcraftdb.com/data/npc/277881"
+  ]
+ },
+ {
+  "npc": 272377,
+  "name": "Methuselah Crab",
+  "family": "Crab",
+  "minLevel": 60,
+  "maxLevel": 60,
+  "tags": [
+   "new",
+   "look",
+   "ability"
+  ],
+  "map": 1435,
+  "coords": [
+   [
+    56.0,
+    80.0
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Pinch 5"
+  ],
+  "src": "petopia",
+  "loc": "petopia",
+  "check": true,
+  "check_reason": "Ort nur aus Petopia (\"around 56, 80\"); \"new\" abgeleitet aus Forever-ID-Bereich 27xxxx, nicht ausdrücklich belegt.",
+  "note": {
+   "de": "Krabbe mit dunklem Panzer, Stufe 60, und einziger Lehrer für {ab:Pinch 5}.",
+   "en": "Crab with a dark shell, level 60, and the only beast that teaches {ab:Pinch 5}.",
+   "fr": "Crabe à carapace sombre, niveau 60, et seule bête qui enseigne {ab:Pinch 5}.",
+   "es": "Cangrejo de caparazón oscuro, nivel 60, y única bestia que enseña {ab:Pinch 5}.",
+   "pt": "Caranguejo de carapaça escura, nível 60, e a única fera que ensina {ab:Pinch 5}.",
+   "ru": "Краб с темным панцирем, 60-й уровень, и единственный зверь, обучающий способности {ab:Pinch 5}."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=crabskindarkdiamond",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://www.wow-petopia.com/forever/abilities.php",
+   "https://forever.warcraftdb.com/data/npc/272377"
+  ]
+ },
+ {
+  "npc": 272342,
+  "name": "Gargantuan Plaguebat",
+  "family": "Bat",
+  "minLevel": 60,
+  "maxLevel": 60,
+  "tags": [
+   "new",
+   "ability"
+  ],
+  "map": 1423,
+  "coords": [
+   [
+    11.3,
+    67.5
+   ],
+   [
+    25.7,
+    59.9
+   ],
+   [
+    35.6,
+    61.1
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Sonic Blast 5"
+  ],
+  "src": "petopia",
+  "loc": "petopia",
+  "check": true,
+  "check_reason": "Ort nur aus Petopia (5 Punkte, hier 3). \"new\" abgeleitet aus Forever-ID-Bereich, nicht ausdrücklich belegt.",
+  "note": {
+   "de": "Einziger Lehrer für {ab:Sonic Blast 5}.",
+   "en": "The only beast that teaches {ab:Sonic Blast 5}.",
+   "fr": "La seule bête qui enseigne {ab:Sonic Blast 5}.",
+   "es": "La única bestia que enseña {ab:Sonic Blast 5}.",
+   "pt": "A única fera que ensina {ab:Sonic Blast 5}.",
+   "ru": "Единственный зверь, обучающий способности {ab:Sonic Blast 5}."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=batskinbrown",
+   "https://www.wow-petopia.com/forever/abilities.php",
+   "https://forever.warcraftdb.com/data/npc/272342"
+  ]
+ },
+ {
+  "npc": 272392,
+  "name": "Giant Moonstrider",
+  "family": "Tallstrider",
+  "minLevel": 60,
+  "maxLevel": 60,
+  "tags": [
+   "new",
+   "ability"
+  ],
+  "map": 1450,
+  "coords": [
+   [
+    36.0,
+    34.4
+   ],
+   [
+    62.9,
+    43.2
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Bite 8",
+   "Dust Cloud 5"
+  ],
+  "src": "petopia",
+  "loc": "petopia",
+  "check": true,
+  "check_reason": "Ort nur aus Petopia; dritter Punkt (südwestlich des Flugpunkts) ohne Koordinate. \"new\" abgeleitet aus Forever-ID-Bereich.",
+  "note": {
+   "de": "Einziger Lehrer für {ab:Dust Cloud 5}; lehrt auch {ab:Bite 8}.",
+   "en": "The only beast that teaches {ab:Dust Cloud 5}; also teaches {ab:Bite 8}.",
+   "fr": "La seule bête qui enseigne {ab:Dust Cloud 5} ; enseigne aussi {ab:Bite 8}.",
+   "es": "La única bestia que enseña {ab:Dust Cloud 5}; también enseña {ab:Bite 8}.",
+   "pt": "A única fera que ensina {ab:Dust Cloud 5}; também ensina {ab:Bite 8}.",
+   "ru": "Единственный зверь, обучающий способности {ab:Dust Cloud 5}; также обучает {ab:Bite 8}."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=tallstriderskinpurple",
+   "https://www.wow-petopia.com/forever/abilities.php",
+   "https://forever.warcraftdb.com/data/npc/272392"
+  ]
+ },
+ {
+  "npc": 272401,
+  "name": "Vale Screamer",
+  "family": "Wind Serpent",
+  "minLevel": 60,
+  "maxLevel": 60,
+  "tags": [
+   "new",
+   "ability"
+  ],
+  "map": 1444,
+  "coords": [
+   [
+    27.7,
+    94.4
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Dive 3",
+   "Lightning Breath 6"
+  ],
+  "src": "petopia",
+  "loc": "petopia",
+  "check": true,
+  "check_reason": "Ort nur aus Petopia. \"new\" abgeleitet aus Forever-ID-Bereich.",
+  "note": {
+   "de": "Einziger Lehrer für {ab:Lightning Breath 6} außerhalb eines Schlachtzugs; steht auf einer Insel vor der Küste.",
+   "en": "The only beast outside a raid that teaches {ab:Lightning Breath 6}; found on an island off the coast.",
+   "fr": "La seule bête hors raid qui enseigne {ab:Lightning Breath 6} ; se trouve sur une île au large de la côte.",
+   "es": "La única bestia fuera de una banda que enseña {ab:Lightning Breath 6}; está en una isla frente a la costa.",
+   "pt": "A única fera fora de uma raide que ensina {ab:Lightning Breath 6}; fica numa ilha perto da costa.",
+   "ru": "Единственный зверь вне рейдов, обучающий способности {ab:Lightning Breath 6}; обитает на острове у побережья."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=windserpentskinblood-wingskinblack",
+   "https://www.wow-petopia.com/forever/abilities.php",
+   "https://forever.warcraftdb.com/data/npc/272401"
+  ]
+ },
+ {
+  "npc": 244530,
+  "name": "Tainted Hyjal Bear",
+  "family": "Bear",
+  "minLevel": 56,
+  "maxLevel": 57,
+  "tags": [
+   "new",
+   "look"
+  ],
+  "map": 2482,
+  "coords": [
+   [
+    44.0,
+    87.0
+   ],
+   [
+    70.0,
+    77.5
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Swipe 4"
+  ],
+  "src": "petopia",
+  "loc": "petopia",
+  "check": true,
+  "check_reason": "Punkte sind Mitten der von Petopia genannten Bereiche (Felblood Scar 42,85–46,89; Tainted Foothills 67,76–73,79).",
+  "note": {
+   "de": "Neu in Forever: einziger kranker Braunbär mit grüner Teufelsaura.",
+   "en": "New in Forever: the only sickly brown bear with a green fel aura.",
+   "fr": "Nouveau dans Forever : le seul ours brun malade à l’aura gangrenée verte.",
+   "es": "Nuevo en Forever: el único oso pardo enfermo con aura vil verde.",
+   "pt": "Novo no Forever: o único urso-pardo doente com aura vil verde.",
+   "ru": "Новое в Forever: единственный больной бурый медведь с зеленой аурой Скверны."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=bearskinbrowndiseased-greenaura",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://forever.warcraftdb.com/data/npc/244530"
+  ]
+ },
+ {
+  "npc": 213795,
+  "name": "Gharrik",
+  "family": "Carrion Bird",
+  "minLevel": 40,
+  "maxLevel": 40,
+  "tags": [
+   "look"
+  ],
+  "map": 1418,
+  "coords": [
+   [
+    22.0,
+    67.0
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Demoralizing Screech 2"
+  ],
+  "src": "petopia",
+  "loc": "petopia",
+  "check": true,
+  "check_reason": "Beschworenes Tier; Ort nur aus Petopia (ca. 22,67). Ob neu in Forever, ist nicht belegt.",
+  "note": {
+   "de": "Einziges Tier mit diesem roten Sturmkrähen-Aussehen; erscheint über eine Questreihe am großen Nest nördlich des Lagers.",
+   "en": "The only beast with this red storm crow look; summoned through a quest chain at the large nest north of the camp.",
+   "fr": "La seule bête avec cette apparence de corbeau des tempêtes rouge ; invoquée via une suite de quêtes au grand nid au nord du camp.",
+   "es": "La única bestia con este aspecto de cuervo de tormenta rojo; aparece mediante una cadena de misiones en el gran nido al norte del campamento.",
+   "pt": "A única fera com essa aparência de corvo-da-tempestade vermelho; surge por uma série de missões no grande ninho ao norte do acampamento.",
+   "ru": "Единственный зверь с обликом красного грозового ворона; появляется после цепочки заданий у большого гнезда к северу от лагеря."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=parrotskincrimson-stormcrow",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://www.wow-petopia.com/forever/browse.php?id=spawned",
+   "https://forever.warcraftdb.com/data/npc/213795"
+  ]
+ },
+ {
+  "npc": 251115,
+  "name": "Urs'anah",
+  "family": "Bear",
+  "minLevel": 5,
+  "maxLevel": 5,
+  "tags": [
+   "new",
+   "look"
+  ],
+  "map": 2521,
+  "coords": [
+   [
+    35.6,
+    26.0
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [
+   "Claw 1"
+  ],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": false,
+  "check_reason": "",
+  "note": {
+   "de": "Neu in Forever: einziger blauer Eulenbär, in einer Höhle; betäubt beim Zähmversuch.",
+   "en": "New in Forever: the only blue owlbear, in a cave; stuns you while you try to tame it.",
+   "fr": "Nouveau dans Forever : le seul ours-hibou bleu, dans une grotte ; vous étourdit pendant le domptage.",
+   "es": "Nuevo en Forever: el único oso lechuza azul, en una cueva; aturde mientras intentas domarlo.",
+   "pt": "Novo no Forever: o único urso-coruja azul, numa caverna; atordoa enquanto você tenta domá-lo.",
+   "ru": "Новое в Forever: единственный синий совиный медведь, в пещере; оглушает при попытке приручения."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=owlbear_c60_blue",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://warcraft.wiki.gg/wiki/Urs'anah",
+   "https://forever.warcraftdb.com/data/npc/251115"
+  ]
+ },
+ {
+  "npc": 253283,
+  "name": "Shriekling Matriarch",
+  "family": "Bird of Prey",
+  "minLevel": 9,
+  "maxLevel": 9,
+  "tags": [
+   "new",
+   "look"
+  ],
+  "map": 2521,
+  "coords": [
+   [
+    51.9,
+    65.6
+   ]
+  ],
+  "coords_game": "forever",
+  "faction": null,
+  "abilities": [],
+  "src": "petopia",
+  "loc": "wiki",
+  "check": false,
+  "check_reason": "",
+  "note": {
+   "de": "Neu in Forever: einziges silbernes Jungvogel-Modell; seit dem Hotfix vom 9. 11. 2026 ein Raubvogel.",
+   "en": "New in Forever: the only silver fledgling model; a bird of prey since the 9 Nov 2026 hotfix.",
+   "fr": "Nouveau dans Forever : le seul modèle d’oisillon argenté ; oiseau de proie depuis le correctif du 9/11/2026.",
+   "es": "Nuevo en Forever: el único modelo de polluelo plateado; ave rapaz desde la corrección del 9/11/2026.",
+   "pt": "Novo no Forever: o único modelo de filhote prateado; ave de rapina desde a correção de 9/11/2026.",
+   "ru": "Новое в Forever: единственная серебристая модель птенца; хищная птица с исправления 09.11.2026."
+  },
+  "sources": [
+   "https://www.wow-petopia.com/forever/look.php?id=thunderisleyoungbird_c60_silver",
+   "https://www.wow-petopia.com/forever/browse.php?id=looks",
+   "https://www.wowhead.com/forever/guide/classes/hunter/best-pets-and-pet-management-guide",
+   "https://warcraft.wiki.gg/wiki/Shriekling_Matriarch",
+   "https://forever.warcraftdb.com/data/npc/253283"
+  ]
+ }
+]

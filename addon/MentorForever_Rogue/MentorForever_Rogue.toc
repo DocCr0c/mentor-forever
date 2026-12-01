@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: Mentor Forever – Schurke
+## Title-enUS: Mentor Forever – Rogue
+## Title-frFR: Mentor Forever – Voleur
+## Title-esES: Mentor Forever – Pícaro
+## Title-esMX: Mentor Forever – Pícaro
+## Title-ptBR: Mentor Forever – Ladino
+## Title-ruRU: Mentor Forever – Разбойник
+## Notes: Schurke-Guide für Mentor Forever. Wird bei Bedarf geladen.
+## Notes-enUS: Rogue guide for Mentor Forever. Loaded when needed.
+## Author: DocCr0c
+## X-License: GPL-3.0-only
+## Version: 0.1.0
+## Dependencies: MentorForever
+## LoadOnDemand: 1
+
+Guide.lua

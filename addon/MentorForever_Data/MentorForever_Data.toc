@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: Mentor Forever – Daten
+## Title-enUS: Mentor Forever – Data
+## Notes: Orte der Klassen- und Tierlehrer, Zähm-Orte und Talentbäume für Mentor Forever. Wird bei Bedarf geladen.
+## Notes-enUS: Class and pet trainer locations, taming spots and talent trees for Mentor Forever. Loaded when needed.
+## Author: DocCr0c
+## X-License: GPL-3.0-only
+## Version: 0.1.0
+## Dependencies: MentorForever
+## LoadOnDemand: 1
+
+Trainers.lua
+Taming.lua
+TamingRanks.lua
+TamingSpecial.lua
+PetAbilities.lua
+Families.lua
+Talents.lua

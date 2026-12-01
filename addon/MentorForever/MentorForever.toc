@@ -1,0 +1,51 @@
+## Interface: 16001
+## Title: Mentor Forever
+## Notes: Dein Guide im Spiel: Stufe, Lehrer, Talente und Makros
+## Notes-deDE: Dein Guide im Spiel: Stufe, Lehrer, Talente und Makros
+## Notes-enUS: Your guide in the game: level, trainers, talents and macros
+## Notes-frFR: Votre guide en jeu : niveau, maîtres, talents et macros
+## Notes-esES: Tu guía en el juego: nivel, instructores, talentos y macros
+## Notes-esMX: Tu guía en el juego: nivel, instructores, talentos y macros
+## Notes-ptBR: Seu guia no jogo: nível, instrutores, talentos e macros
+## Notes-ruRU: Ваше руководство в игре: уровень, учителя, таланты и макросы
+## Author: DocCr0c
+## X-License: GPL-3.0-only
+## Version: 0.1.0
+## SavedVariables: MentorForeverDB
+## SavedVariablesPerCharacter: MentorForeverCharDB
+## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
+
+Locales\Locales.lua
+Locales\deDE.lua
+Locales\enUS.lua
+Locales\frFR.lua
+Locales\esES.lua
+Locales\esMX.lua
+Locales\ptBR.lua
+Locales\ruRU.lua
+Core\Init.lua
+Core\LocaleDefaults.lua
+Media\Ready.lua
+Core\Util.lua
+Core\Json.lua
+Core\Format.lua
+Core\Media.lua
+Core\Guides.lua
+Core\Tasks.lua
+Core\Game.lua
+Core\Data.lua
+Core\Waypoint.lua
+Core\Trainers.lua
+Core\TalentLink.lua
+Core\ToolMacros.lua
+Core\Prompt.lua
+UI\Widgets.lua
+UI\Window.lua
+UI\Import.lua
+UI\Settings.lua
+UI\Minimap.lua
+UI\MapPins.lua
+UI\MapPins.xml
+UI\ModelPreview.lua
+UI\TrainerAdvisor.lua
+Core\Main.lua

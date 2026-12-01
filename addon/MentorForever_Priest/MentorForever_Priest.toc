@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: Mentor Forever – Priester
+## Title-enUS: Mentor Forever – Priest
+## Title-frFR: Mentor Forever – Prêtre
+## Title-esES: Mentor Forever – Sacerdote
+## Title-esMX: Mentor Forever – Sacerdote
+## Title-ptBR: Mentor Forever – Sacerdote
+## Title-ruRU: Mentor Forever – Жрец
+## Notes: Priester-Guide für Mentor Forever. Wird bei Bedarf geladen.
+## Notes-enUS: Priest guide for Mentor Forever. Loaded when needed.
+## Author: DocCr0c
+## X-License: GPL-3.0-only
+## Version: 0.1.0
+## Dependencies: MentorForever
+## LoadOnDemand: 1
+
+Guide.lua

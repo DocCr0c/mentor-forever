@@ -1,0 +1,1913 @@
+# -*- coding: utf-8 -*-
+"""Quelle aller Oberflächentexte von Mentor Forever in sieben Sprachen.
+
+Hier ist der einzige Ort, an dem Texte gepflegt werden. Die Dateien
+addon/MentorForever/Locales/<Sprache>.lua erzeugt tools/locales/build_locales.py
+daraus. Danach `python3 tests/test_locales.py` laufen lassen.
+
+Regeln:
+- Nie Wort für Wort übersetzen. Spielbegriffe so, wie der jeweilige Client sie nennt.
+- Quelle der Spielbegriffe: Blizzards GlobalStrings aus WoW Forever, Build BUILD,
+  abgerufen über wago.tools (Auszug in tools/locales/globalstrings.json).
+  gs="KEY": der Text wird 1:1 aus GlobalStrings übernommen.
+  uses=[...]: eigener Satz, der die Begriffe aus diesen GlobalStrings verwendet.
+- check=[...]: Sprachen, deren Begriff nicht belegt ist ("zu prüfen").
+- Zauber-, Talent-, Gegenstands-, Klassen- und Zonennamen gehören nicht hierher,
+  der Kern holt sie zur Laufzeit über ihre ID aus dem Spiel.
+- Platzhalter: %s, %d in derselben Reihenfolge in allen Sprachen (keine %1$s,
+  damit die Tests außerhalb des Spiels laufen). Kein einzelnes "|" (Spiel-Steuerzeichen).
+- Anrede: Deutsch "du", Französisch "vous", Spanisch "tú", Portugiesisch "você",
+  Russisch "вы", wie im jeweiligen Client.
+- es= gilt für esES und esMX, esMX= überschreibt nur Mexiko.
+"""
+
+BUILD = "1.60.1.71139"
+LANGS = ["deDE", "enUS", "frFR", "esES", "esMX", "ptBR", "ruRU"]
+
+SECTIONS = []
+
+
+def section(title):
+    SECTIONS.append((title, []))
+
+
+def T(key, de=None, en=None, fr=None, es=None, esMX=None, pt=None, ru=None,
+      gs=None, uses=(), check=(), note=None):
+    texts = None
+    if gs is None:
+        texts = {"deDE": de, "enUS": en, "frFR": fr, "esES": es,
+                 "esMX": esMX if esMX is not None else es, "ptBR": pt, "ruRU": ru}
+    SECTIONS[-1][1].append({"key": key, "gs": gs, "texts": texts,
+                            "uses": list(uses), "check": list(check), "note": note})
+
+
+# ---------------------------------------------------------------------------
+section("Allgemein")
+
+T("ADDON_NAME",
+  de="Mentor Forever", en="Mentor Forever", fr="Mentor Forever", es="Mentor Forever",
+  pt="Mentor Forever", ru="Mentor Forever",
+  note="Eigenname, wird nicht übersetzt.")
+
+T("ADDON_NOTES",
+  de="Dein Guide im Spiel: Stufe, Lehrer, Talente und Makros",
+  en="Your guide in the game: level, trainers, talents and macros",
+  fr="Votre guide en jeu : niveau, maîtres, talents et macros",
+  es="Tu guía en el juego: nivel, instructores, talentos y macros",
+  pt="Seu guia no jogo: nível, instrutores, talentos e macros",
+  ru="Ваше руководство в игре: уровень, учителя, таланты и макросы",
+  uses=["TUTORIAL_TITLE14", "TALENTS", "MACROS"],
+  note="Gleicher Text wie ## Notes in der TOC.")
+
+T("ADDON_LOADED",
+  de="Mentor Forever %s ist geladen. Öffne den Guide mit /mentor oder /mf.",
+  en="Mentor Forever %s loaded. Open the guide with /mentor or /mf.",
+  fr="Mentor Forever %s est chargé. Ouvrez le guide avec /mentor ou /mf.",
+  es="Mentor Forever %s cargado. Abre la guía con /mentor o /mf.",
+  pt="Mentor Forever %s carregado. Abra o guia com /mentor ou /mf.",
+  ru="Mentor Forever %s загружен. Откройте руководство командой /mentor или /mf.",
+  note="%s = Versionsnummer.")
+
+T("UNKNOWN", gs="UNKNOWN")
+T("YES", gs="YES")
+T("NO", gs="NO")
+T("NONE", gs="NONE")
+T("ALL", gs="ALL")
+
+# ---------------------------------------------------------------------------
+section("Befehle")
+
+
+
+
+
+T("SLASH_UNKNOWN",
+  de="Unbekannter Befehl: %s", en="Unknown command: %s",
+  fr="Commande inconnue : %s", es="Comando desconocido: %s",
+  pt="Comando desconhecido: %s", ru="Неизвестная команда: %s",
+  uses=["UNKNOWN", "COMMAND"])
+
+T("DEBUG_ON",
+  de="Prüfmeldungen sind an.", en="Diagnostic messages are on.",
+  fr="Les messages de diagnostic sont activés.", es="Los mensajes de diagnóstico están activados.",
+  pt="As mensagens de diagnóstico estão ativadas.", ru="Диагностические сообщения включены.")
+
+T("DEBUG_OFF",
+  de="Prüfmeldungen sind aus.", en="Diagnostic messages are off.",
+  fr="Les messages de diagnostic sont désactivés.", es="Los mensajes de diagnóstico están desactivados.",
+  pt="As mensagens de diagnóstico estão desativadas.", ru="Диагностические сообщения выключены.")
+
+T("DEBUG_MISSING_TEXTS",
+  de="Fehlende Texte in %s: %d", en="Missing texts in %s: %d",
+  fr="Textes manquants en %s : %d", es="Textos que faltan en %s: %d",
+  pt="Textos ausentes em %s: %d", ru="Недостающие тексты (%s): %d",
+  note="%s = Sprachcode, %d = Anzahl.")
+
+# ---------------------------------------------------------------------------
+section("Kampf und Module")
+
+T("COMBAT_BLOCKED", gs="ERR_NOT_IN_COMBAT")
+
+T("COMBAT_BANNER",
+  de="Im Kampf: Die Anzeige bleibt, Knöpfe sind bis zum Kampfende gesperrt.",
+  en="In combat: the display stays, buttons are locked until combat ends.",
+  fr="En combat : l’affichage reste visible, les boutons sont verrouillés jusqu’à la fin du combat.",
+  es="En combate: la información sigue visible, los botones se bloquean hasta que termine el combate.",
+  pt="Em combate: as informações continuam visíveis, os botões ficam bloqueados até o fim do combate.",
+  ru="В бою: информация остается на экране, кнопки заблокированы до конца боя.",
+  uses=["COMBAT"])
+
+T("COMBAT_QUEUED",
+  de="Wird nach dem Kampf ausgeführt.", en="Will be done after combat.",
+  fr="Sera effectué après le combat.", es="Se hará después del combate.",
+  pt="Será feito após o combate.", ru="Будет выполнено после боя.",
+  uses=["COMBAT"])
+
+
+T("MODULE_MISSING",
+  de="Das Modul %s fehlt. Installiere Mentor Forever bitte neu.",
+  en="The module %s is missing. Please reinstall Mentor Forever.",
+  fr="Le module %s est manquant. Veuillez réinstaller Mentor Forever.",
+  es="Falta el módulo %s. Vuelve a instalar Mentor Forever.",
+  pt="O módulo %s está ausente. Reinstale o Mentor Forever.",
+  ru="Модуль %s отсутствует. Переустановите Mentor Forever.",
+  uses=["ADDON_MISSING"])
+
+T("MODULE_LOAD_FAILED",
+  de="Das Modul %s ließ sich nicht laden (%s).",
+  en="The module %s could not be loaded (%s).",
+  fr="Impossible de charger le module %s (%s).",
+  es="No se pudo cargar el módulo %s (%s).",
+  pt="Não foi possível carregar o módulo %s (%s).",
+  ru="Не удалось загрузить модуль %s (%s).",
+  note="1. %s = Modulname, 2. %s = Grund aus dem Spiel.")
+
+# ---------------------------------------------------------------------------
+section("Guide-Fenster")
+
+
+T("WINDOW_MOVE_HINT",
+  de="Zum Verschieben am Titel ziehen", en="Drag the title bar to move",
+  fr="Faites glisser la barre de titre pour déplacer", es="Arrastra la barra de título para mover",
+  pt="Arraste a barra de título para mover", ru="Перетащите заголовок, чтобы переместить окно",
+  uses=["DRAG_MODEL"])
+
+T("WINDOW_RESIZE_HINT",
+  de="Ziehen, um die Größe zu ändern", en="Drag to resize",
+  fr="Faites glisser pour redimensionner", es="Arrastra para cambiar el tamaño",
+  pt="Arraste para redimensionar", ru="Потяните, чтобы изменить размер",
+  uses=["DRAG_MODEL"])
+
+
+
+
+
+
+T("TAB_ROTATION",
+  de="Rotation", en="Rotation", fr="Rotation", es="Rotación", pt="Rotação", ru="Ротация",
+  note="Kein Begriff aus dem Spiel, in allen Sprachen in der Spielergemeinde üblich.")
+
+T("TAB_RAID", gs="RAID",
+  note="Offizieller Begriff, im deutschen Client „Schlachtzug“.")
+
+T("TAB_GUIDES",
+  de="Guides", en="Guides", fr="Guides", es="Guías", pt="Guias", ru="Руководства")
+
+
+# ---------------------------------------------------------------------------
+section("Stufe und Stufen-Karte")
+
+
+
+
+
+T("LEVEL_REQUIRES", gs="ITEM_MIN_LEVEL")
+
+T("LEVEL_RANGE",
+  de="Stufe %d bis %d", en="Level %d to %d", fr="Niveau %d à %d", es="Nivel %d a %d",
+  pt="Nível %d a %d", ru="Уровни с %d по %d",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("LEVEL_NEXT",
+  de="Nächste Stufe: %s", en="Next level: %s", fr="Niveau suivant : %s",
+  es="Siguiente nivel: %s", pt="Próximo nível: %s", ru="Следующий уровень: %s")
+
+
+T("ROW_TALENT", gs="TALENT")
+
+T("ROW_TRAINER",
+  de="Lehrer", en="Trainer", fr="Maître", es="Instructor", pt="Instrutor", ru="Учитель",
+  uses=["TUTORIAL_TITLE14", "MINIMAP_TRACKING_TRAINER_CLASS"],
+  note="Einzahl zu TUTORIAL_TITLE14 („Lehrer“, „Trainers“).")
+
+T("ROW_MACROS", gs="MACROS")
+
+
+
+
+
+# ---------------------------------------------------------------------------
+section("Knöpfe")
+
+T("BTN_SET_POINT",
+  de="Punkt setzen", en="Spend point", fr="Placer le point", es="Asignar punto",
+  pt="Distribuir ponto", ru="Вложить очко",
+  uses=["BONUS_TALENTS"])
+
+T("BTN_SET_DUE",
+  de="Fällige Punkte setzen (%d)", en="Spend due points (%d)",
+  fr="Placer les points prévus (%d)", es="Asignar puntos pendientes (%d)",
+  pt="Distribuir pontos pendentes (%d)", ru="Вложить положенные очки (%d)",
+  uses=["BONUS_TALENTS"])
+
+T("BTN_VIEW",
+  de="Ansehen", en="View", fr="Voir", es="Ver", pt="Ver", ru="Открыть")
+
+T("BTN_FIND_TRAINER",
+  de="Lehrer finden", en="Find trainer", fr="Trouver un maître", es="Buscar instructor",
+  pt="Encontrar instrutor", ru="Найти учителя",
+  uses=["MINIMAP_TRACKING_TRAINER_CLASS"])
+
+T("BTN_FIND_PET_TRAINER",
+  de="Tierausbilder finden", en="Find pet trainer", fr="Trouver un dresseur de familiers",
+  es="Buscar instructor de mascotas", pt="Encontrar instrutor de ajudantes",
+  ru="Найти дрессировщика питомцев",
+  uses=["PETS"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="NPC-Titel des Tierlehrers steht nicht in GlobalStrings, siehe TRAINER_PET.")
+
+
+
+T("BTN_LEARN_RECOMMENDED",
+  de="Empfohlenes erlernen", en="Learn recommended", fr="Apprendre ce qui est recommandé",
+  es="Aprender lo recomendado", pt="Aprender o recomendado", ru="Изучить рекомендуемое",
+  uses=["LEARN", "VIDEO_OPTIONS_RECOMMENDED"])
+
+T("BTN_IMPORT", gs="HUD_EDIT_MODE_IMPORT_LAYOUT")
+T("BTN_CANCEL", gs="CANCEL")
+T("BTN_RESET", gs="RESET")
+
+
+# ---------------------------------------------------------------------------
+section("Status (Rahmenfarben)")
+
+T("STATUS_LEARNED",
+  de="Erlernt", en="Learned", fr="Appris", es="Aprendido", pt="Aprendido", ru="Изучено",
+  uses=["TRADE_SKILLS_LEARNED_TAB"], note="Rahmen Gold.")
+
+
+T("STATUS_NEXT_STEP",
+  de="Nächster Schritt", en="Next step", fr="Prochaine étape", es="Siguiente paso",
+  pt="Próximo passo", ru="Следующий шаг",
+  note="Rahmen hellgrün pulsierend.")
+
+T("STATUS_CATCHUP",
+  de="Nachholen", en="Catch up", fr="À rattraper", es="Pendiente", pt="Pendente",
+  ru="Наверстать", note="Rahmen Orange.")
+
+T("STATUS_OPTIONAL",
+  de="Optional", en="Optional", fr="Optionnel", es="Opcional", pt="Opcional",
+  ru="Дополнительно",
+  uses=["OPTIONAL"], note="Rahmen Silber. GlobalStrings hat das Wort klein geschrieben.")
+
+T("STATUS_SKIP", gs="RENOWN_LEVEL_UP_SKIP_BUTTON", note="Rahmen Rot.")
+
+T("STATUS_UNAVAILABLE",
+  de="Nicht verfügbar", en="Unavailable", fr="Indisponible", es="No disponible",
+  pt="Indisponível", ru="Недоступно",
+  uses=["UNAVAILABLE"],
+  note="Rahmen Grau. Französisch und Portugiesisch ausgeschrieben bzw. Einzahl, "
+       "GlobalStrings kürzt dort („Indisp.“, „Indisponíveis“).")
+
+T("STATUS_DONE",
+  de="Erledigt", en="Done", fr="Terminé", es="Hecho", pt="Concluído", ru="Готово",
+  uses=["DONE"])
+
+T("STATUS_DETECTED",
+  de="erkannt", en="detected", fr="détecté", es="detectado", pt="detectado",
+  ru="определено", note="Haken kam automatisch aus dem Spiel.")
+
+T("STATUS_CHECK_INGAME",
+  de="im Spiel prüfen", en="check in game", fr="à vérifier en jeu",
+  es="comprobar en el juego", pt="verificar no jogo", ru="проверить в игре")
+
+
+T("STATUS_OTHER_CLASS",
+  de="andere Klasse", en="other class", fr="autre classe", es="otra clase",
+  pt="outra classe", ru="другой класс",
+  uses=["CLASS"])
+
+# ---------------------------------------------------------------------------
+section("Nachholen")
+
+T("CATCHUP_SUMMARY",
+  de="Bis Stufe %d: %d offen, %d erledigt",
+  en="Up to level %d: %d open, %d done",
+  fr="Jusqu’au niveau %d : %d en attente, %d terminés",
+  es="Hasta el nivel %d: %d pendientes, %d hechas",
+  pt="Até o nível %d: %d pendentes, %d concluídas",
+  ru="До %d-го уровня: осталось %d, выполнено %d")
+
+T("CATCHUP_OLDEST_FIRST",
+  de="älteste zuerst", en="oldest first", fr="les plus anciens d’abord",
+  es="las más antiguas primero", pt="as mais antigas primeiro", ru="сначала самые старые")
+
+
+T("CATCHUP_NOT_IN_SPELLBOOK",
+  de="fehlt im Zauberbuch", en="missing from spellbook", fr="absent du grimoire",
+  es="no está en Hechizos", pt="ausente do grimório", ru="нет среди заклинаний",
+  uses=["SPELLBOOK"],
+  note="Spanisch: Das Zauberbuch heißt im Client „Hechizos“.")
+
+T("CATCHUP_MARK",
+  de="Abhaken", en="Check off", fr="Cocher", es="Marcar", pt="Marcar", ru="Отметить")
+
+T("CATCHUP_UNMARK",
+  de="Haken entfernen", en="Uncheck", fr="Décocher", es="Desmarcar", pt="Desmarcar",
+  ru="Снять отметку")
+
+# ---------------------------------------------------------------------------
+section("Talente")
+
+T("TALENT_RANK", gs="TOOLTIP_TALENT_RANK")
+T("TALENT_UNSPENT", gs="UNSPENT_TALENT_POINTS")
+T("TALENT_POINTS", gs="BONUS_TALENTS")
+
+T("TALENT_DUE",
+  de="Fällig: %s", en="Due: %s", fr="À placer : %s", es="Pendiente: %s",
+  pt="Pendente: %s", ru="Следующий: %s",
+  note="%s = Talentname mit Rang aus dem Spiel.")
+
+T("TALENT_PLAN_LEVELING",
+  de="Leveln", en="Leveling", fr="Montée en niveau", es="Subir de nivel",
+  pt="Passar de nível", ru="Прокачка",
+  uses=["PLAYER_LEVEL_UP"],
+  note="Deutsch bewusst „Leveln“ (gängiger Spielerbegriff); GlobalStrings sagt „Aufsteigen“.")
+
+T("TALENT_PLAN_RAID", gs="RAID")
+
+T("TALENT_CONFIRM_HINT",
+  de="Bestätige die Punkte danach im Talentfenster.",
+  en="Then confirm the points in the talent window.",
+  fr="Confirmez ensuite les points dans la fenêtre des talents.",
+  es="Después confirma los puntos en la ventana de talentos.",
+  pt="Depois confirme os pontos na janela de talentos.",
+  ru="Затем подтвердите очки в окне талантов.",
+  uses=["TALENTS"])
+
+T("TALENT_RESPEC_HINT",
+  de="Talente verlernen geht nur beim Lehrer deiner Klasse.",
+  en="You can only unlearn talents at your class trainer.",
+  fr="Vous ne pouvez oublier vos talents qu’auprès de votre maître de classe.",
+  es="Solo puedes olvidar tus talentos con tu instructor de clase.",
+  pt="Você só pode desaprender talentos com o instrutor da sua classe.",
+  ru="Забыть таланты можно только у учителя вашего класса.",
+  uses=["CONFIRM_TALENT_WIPE_1", "MINIMAP_TRACKING_TRAINER_CLASS"])
+
+T("TALENT_DUAL_SPEC", gs="LEVEL_UP_DUALSPEC")
+T("TALENT_SPEC_PRIMARY", gs="DUAL_SPEC_PRIMARY")
+T("TALENT_SPEC_SECONDARY", gs="DUAL_SPEC_SECONDARY")
+
+# ---------------------------------------------------------------------------
+section("Lehrer")
+
+T("TRAINER_CLASS", gs="MINIMAP_TRACKING_TRAINER_CLASS",
+  note="Offizieller Begriff aus dem Minikarten-Menü, deutsch „Lehrer für eine Klasse“.")
+
+T("TRAINER_PET",
+  de="Tierausbilder", en="Pet Trainer", fr="Dresseur de familiers",
+  es="Instructor de mascotas", pt="Instrutor de ajudantes", ru="Дрессировщик питомцев",
+  uses=["PETS", "TRAINING_POINTS_LABEL"],
+  check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="NPC-Titel, steht nicht in GlobalStrings. Englisch ist der bekannte Classic-Titel. "
+       "Bitte im Spiel am Tierlehrer ablesen und hier eintragen.")
+
+T("TRAINER_STABLE", gs="MINIMAP_TRACKING_STABLEMASTER")
+
+T("TRAINER_NOTHING",
+  de="Beim Lehrer gibt es nichts Neues.", en="Nothing new at the trainer.",
+  fr="Rien de nouveau chez le maître.", es="Nada nuevo con el instructor.",
+  pt="Nada de novo com o instrutor.", ru="У учителя ничего нового.",
+  uses=["TUTORIAL_TITLE14"])
+
+T("TRAINER_ONLY_OPTIONAL",
+  de="Beim Lehrer ist nur Optionales dabei.", en="Only optional ranks at the trainer.",
+  fr="Uniquement des rangs facultatifs chez le maître.",
+  es="Solo hay rangos opcionales con el instructor.",
+  pt="Só há graus opcionais com o instrutor.",
+  ru="У учителя только необязательные уровни.",
+  uses=["TUTORIAL_TITLE14", "TOOLTIP_TALENT_RANK", "OPTIONAL"])
+
+T("TRAINER_WAYPOINT_SET",
+  de="Ziel gesetzt: %s", en="Waypoint set: %s", fr="Destination définie : %s",
+  es="Destino marcado: %s", pt="Destino marcado: %s", ru="Цель отмечена: %s",
+  uses=["MAP_PIN"])
+
+T("TRAINER_NONE_ON_CONTINENT",
+  de="Auf diesem Kontinent ist kein passender Lehrer bekannt. Der nächste ist in %s.",
+  en="No matching trainer is known on this continent. The nearest one is in %s.",
+  fr="Aucun maître correspondant n’est connu sur ce continent. Le plus proche se trouve à %s.",
+  es="No se conoce ningún instructor adecuado en este continente. El más cercano está en %s.",
+  pt="Nenhum instrutor adequado é conhecido neste continente. O mais próximo fica em %s.",
+  ru="На этом континенте подходящий учитель не известен. Ближайший: %s.",
+  uses=["CONTINENT"], note="%s = Zonenname aus dem Spiel.")
+
+T("TRAINER_NONE_KNOWN",
+  de="Für deine Klasse und Fraktion ist noch kein Lehrer bekannt.",
+  en="No trainer is known yet for your class and faction.",
+  fr="Aucun maître n’est encore connu pour votre classe et votre faction.",
+  es="Aún no se conoce ningún instructor para tu clase y facción.",
+  pt="Ainda não há instrutor conhecido para sua classe e facção.",
+  ru="Для вашего класса и фракции учитель пока не известен.",
+  uses=["CLASS", "FACTION"])
+
+T("TRAINER_SAVED",
+  de="Lehrer gemerkt: %s", en="Trainer saved: %s", fr="Maître enregistré : %s",
+  es="Instructor guardado: %s", pt="Instrutor salvo: %s", ru="Учитель сохранен: %s",
+  note="%s = NPC-Name aus dem Spiel. Mentor merkt sich besuchte Lehrer.")
+
+T("TRAINER_UNVERIFIED",
+  de="Ort noch nicht im Spiel bestätigt", en="Location not yet confirmed in game",
+  fr="Emplacement pas encore confirmé en jeu", es="Ubicación aún no confirmada en el juego",
+  pt="Local ainda não confirmado no jogo", ru="Место еще не подтверждено в игре")
+
+T("TRAINER_FIND_LEFT",
+  de="Linksklick: nächsten Klassenlehrer auf der Karte markieren",
+  en="Left-click: mark the nearest class trainer on the map",
+  fr="Clic gauche : marquer le maître de classe le plus proche sur la carte",
+  es="Clic izquierdo: marcar en el mapa el instructor de clase más cercano",
+  pt="Clique esquerdo: marcar no mapa o instrutor de classe mais próximo",
+  ru="Левый щелчок: отметить на карте ближайшего учителя класса",
+  uses=["MINIMAP_TRACKING_TRAINER_CLASS", "MAP_PIN"])
+
+T("TRAINER_FIND_RIGHT",
+  de="Rechtsklick: nächsten Tierausbilder markieren",
+  en="Right-click: mark the nearest pet trainer",
+  fr="Clic droit : marquer le dresseur de familiers le plus proche",
+  es="Clic derecho: marcar el instructor de mascotas más cercano",
+  pt="Clique direito: marcar o instrutor de ajudantes mais próximo",
+  ru="Правый щелчок: отметить ближайшего дрессировщика питомцев",
+  check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Tierausbilder wie TRAINER_PET, dort im Spiel ablesen.")
+
+T("TRAINER_FOUND",
+  de="Nächster Lehrer: %s, %s, %d Meter entfernt.",
+  en="Nearest trainer: %s, %s, %d yards away.",
+  fr="Maître le plus proche : %s, %s, à %d mètres.",
+  es="Instructor más cercano: %s, %s, a %d metros.",
+  pt="Instrutor mais próximo: %s, %s, a %d metros.",
+  ru="Ближайший учитель: %s, %s, в %d м.",
+  note="%s = NPC-Name, %s = Zone und Koordinaten, %d = Entfernung. Entfernungen nennt der Client "
+       "in Yards (en) bzw. Metern (de, fr, es, pt, ru).")
+
+T("TRAINER_NONE_PET",
+  de="Für deine Fraktion ist noch kein Tierausbilder bekannt.",
+  en="No pet trainer is known yet for your faction.",
+  fr="Aucun dresseur de familiers n’est encore connu pour votre faction.",
+  es="Aún no se conoce ningún instructor de mascotas para tu facción.",
+  pt="Ainda não há instrutor de ajudantes conhecido para sua facção.",
+  ru="Для вашей фракции дрессировщик питомцев пока не известен.",
+  uses=["FACTION"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Tierausbilder wie TRAINER_PET.")
+
+T("TRAINER_PET_ONLY_HUNTER",
+  de="Tierausbilder gibt es nur für Jäger.",
+  en="Pet trainers are only for hunters.",
+  fr="Les dresseurs de familiers ne servent qu’aux chasseurs.",
+  es="Los instructores de mascotas son solo para cazadores.",
+  pt="Instrutores de ajudantes são só para caçadores.",
+  ru="Дрессировщики питомцев нужны только охотникам.",
+  check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Klassenname „Jäger“ hier fest, weil es um die Klasse allgemein geht; Tierausbilder wie TRAINER_PET.")
+
+T("TRAINER_ERR_COMBAT",
+  de="Im Kampf kann Mentor Forever keine Lehrer suchen. Versuch es danach noch einmal.",
+  en="Mentor Forever cannot look for trainers in combat. Try again afterwards.",
+  fr="Mentor Forever ne peut pas chercher de maître en combat. Réessayez ensuite.",
+  es="Mentor Forever no puede buscar instructores en combate. Inténtalo después.",
+  pt="O Mentor Forever não pode procurar instrutores em combate. Tente de novo depois.",
+  ru="Mentor Forever не может искать учителей в бою. Попробуйте позже.",
+  uses=["COMBAT"])
+
+T("TRAINER_ERR_DATA",
+  de="Die Lehrerdaten fehlen. Ist das Addon „Mentor Forever – Daten“ installiert und aktiv?",
+  en="The trainer data is missing. Is the addon \"Mentor Forever – Data\" installed and enabled?",
+  fr="Les données des maîtres sont absentes. L’addon « Mentor Forever – Data » est-il installé et activé ?",
+  es="Faltan los datos de instructores. ¿Está instalado y activado el addon «Mentor Forever – Data»?",
+  esMX="Faltan los datos de instructores. ¿Está instalado y activado el accesorio «Mentor Forever – Data»?",
+  pt="Os dados dos instrutores estão faltando. O addon \"Mentor Forever – Data\" está instalado e ativado?",
+  ru="Нет данных об учителях. Модификация «Mentor Forever – Data» установлена и включена?",
+  uses=["ADDON_LIST"], note="Titel des Datenmoduls wie in seiner TOC (Deutsch „Daten“, sonst „Data“).")
+
+T("TRAINER_LEARNED_COUNT",
+  de="Erlernt: %d", en="Learned: %d", fr="Appris : %d", es="Aprendidos: %d",
+  pt="Aprendidos: %d", ru="Изучено: %d",
+  uses=["TRADE_SKILLS_LEARNED_TAB"])
+
+T("TRAINER_NOT_ENOUGH_MONEY",
+  de="Nicht genug Geld für alles Empfohlene. Es fehlen %s.",
+  en="Not enough money for everything recommended. You need %s more.",
+  fr="Pas assez d’argent pour tout ce qui est recommandé. Il vous manque %s.",
+  es="No tienes suficiente dinero para todo lo recomendado. Te faltan %s.",
+  pt="Dinheiro insuficiente para tudo o que é recomendado. Faltam %s.",
+  ru="Не хватает денег на все рекомендуемое. Нужно еще %s.",
+  uses=["ERR_NOT_ENOUGH_MONEY", "VIDEO_OPTIONS_RECOMMENDED"],
+  note="%s = Betrag, vom Kern mit GetCoinTextureString formatiert.")
+
+# Lehrer-Ratgeber im Lehrerfenster (UI/TrainerAdvisor.lua)
+
+T("TRAINER_ADVICE_GUIDE_LEVEL",
+  de="Im Guide auf Stufe %d", en="In the guide at level %d", fr="Dans le guide au niveau %d",
+  es="En la guía en el nivel %d", pt="No guia no nível %d", ru="В руководстве: %d-й уровень",
+  uses=["UNIT_LEVEL_TEMPLATE"], note="Tooltip einer Fähigkeit im Lehrerfenster. %d = Stufe im Guide.")
+
+T("TRAINER_LEARN_RECOMMENDED_HINT",
+  de="Erlernt alles, was der Guide bis zu deiner Stufe empfiehlt, soweit Geld oder Ausbildungspunkte "
+     "reichen. Optionales und Übersprungenes bleibt liegen.",
+  en="Learns everything the guide recommends up to your level, as far as your money or training points "
+     "allow. Optional and skipped entries are left out.",
+  fr="Apprend tout ce que le guide recommande jusqu’à votre niveau, dans la limite de votre argent ou de "
+     "vos points d’entraînement. Les éléments facultatifs ou à passer sont ignorés.",
+  es="Aprende todo lo que la guía recomienda hasta tu nivel, hasta donde te alcancen el dinero o los "
+     "puntos de entrenamiento. Lo opcional y lo que se omite se queda fuera.",
+  pt="Aprende tudo o que o guia recomenda até o seu nível, até onde seu dinheiro ou seus pontos de "
+     "treinamento permitirem. O que é opcional ou deve ser pulado fica de fora.",
+  ru="Изучает все, что руководство рекомендует до вашего уровня, насколько хватает денег или очков "
+     "обучения. Необязательное и пропускаемое остается.",
+  uses=["LEARN", "VIDEO_OPTIONS_RECOMMENDED", "TRAINING_POINTS_LABEL"],
+  note="Tooltip des Knopfs „Empfohlenes erlernen“ im Lehrerfenster.")
+
+T("TRAINER_COST", gs="COSTS_LABEL")
+
+T("TRAINER_POINTS_AMOUNT", gs="TRAINING_POINTS_ABBREV",
+  note="Kosten beim Tierlehrer. %s = Anzahl Ausbildungspunkte.")
+
+T("TRAINER_NOT_ENOUGH_POINTS",
+  de="Nicht genug Ausbildungspunkte für alles Empfohlene. Es fehlen %s.",
+  en="Not enough training points for everything recommended. You need %s more.",
+  fr="Pas assez de points d’entraînement pour tout ce qui est recommandé. Il vous en manque %s.",
+  es="No tienes suficientes puntos de entrenamiento para todo lo recomendado. Te faltan %s.",
+  pt="Pontos de treinamento insuficientes para tudo o que é recomendado. Faltam %s.",
+  ru="Не хватает очков обучения на все рекомендуемое. Нужно еще %s.",
+  uses=["SPELL_FAILED_TRAINING_POINTS", "TRAINING_POINTS_LABEL", "VIDEO_OPTIONS_RECOMMENDED"],
+  note="Tierlehrer. %s = fehlende Punkte als Zahl. Spanisch nach TRAINING_POINTS_LABEL "
+       "(„entrenamiento“); der esES-Client sagt in Fehlermeldungen auch „instrucción“.")
+
+T("TRAINER_BUYING",
+  de="Wird erlernt: %s", en="Learning: %s", fr="Apprentissage : %s", es="Aprendiendo: %s",
+  pt="Aprendendo: %s", ru="Изучается: %s",
+  uses=["LEARN"], note="Chatmeldung nach „Empfohlenes erlernen“. %s = Zaubernamen aus dem Spiel.")
+
+
+# ---------------------------------------------------------------------------
+section("Makros")
+
+
+T("MACRO_UPDATED",
+  de="Makro aktualisiert: %s", en="Macro updated: %s", fr="Macro mise à jour : %s",
+  es="Macro actualizada: %s", pt="Macro atualizada: %s", ru="Макрос обновлен: %s",
+  uses=["MACRO"])
+
+
+
+T("MACRO_SLOTS",
+  de="Belegt: %d von %d Charakter-Makros", en="Used: %d of %d character macros",
+  fr="Utilisées : %d sur %d macros du personnage", es="En uso: %d de %d macros del personaje",
+  pt="Em uso: %d de %d macros do personagem", ru="Занято: %d из %d макросов персонажа",
+  uses=["CHARACTER_SPECIFIC_MACROS", "MACROS"])
+
+
+
+T("MACRO_REPLACES",
+  de="ersetzt %s", en="replaces %s", fr="remplace %s", es="reemplaza a %s",
+  pt="substitui %s", ru="заменяет %s",
+  uses=["REPLACE"])
+
+# ---------------------------------------------------------------------------
+section("Import")
+
+T("IMPORT_TITLE",
+  de="Guide importieren", en="Import guide", fr="Importer un guide", es="Importar guía",
+  pt="Importar guia", ru="Импорт руководства",
+  uses=["HUD_EDIT_MODE_IMPORT_LAYOUT"])
+
+
+T("IMPORT_CHECK",
+  de="Prüfen", en="Check", fr="Vérifier", es="Comprobar", pt="Verificar", ru="Проверить")
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+T("IMPORT_DELETE_CONFIRM",
+  de="Guide %s wirklich löschen? Dein Fortschritt dazu geht verloren.",
+  en="Really delete the guide %s? Your progress for it will be lost.",
+  fr="Supprimer vraiment le guide %s ? Votre progression associée sera perdue.",
+  es="¿Seguro que quieres eliminar la guía %s? Se perderá tu progreso en ella.",
+  pt="Excluir mesmo o guia %s? Seu progresso nele será perdido.",
+  ru="Удалить руководство %s? Прогресс по нему будет потерян.",
+  uses=["DELETE"])
+
+# ---------------------------------------------------------------------------
+section("Guide-Liste")
+
+T("GUIDES_AUTO_SELECTED",
+  de="automatisch gewählt für %s", en="chosen automatically for %s",
+  fr="choisi automatiquement pour %s", es="elegida automáticamente para %s",
+  pt="escolhido automaticamente para %s", ru="выбрано автоматически для: %s",
+  note="%s = Charaktername oder Klasse aus dem Spiel.")
+
+
+
+
+T("GUIDE_BY",
+  de="von %s", en="by %s", fr="par %s", es="por %s", pt="por %s", ru="автор: %s")
+
+T("GUIDE_UPDATED",
+  de="Stand: %s", en="Updated: %s", fr="Mis à jour : %s", es="Actualizada: %s",
+  pt="Atualizado em: %s", ru="Обновлено: %s")
+
+# ---------------------------------------------------------------------------
+section("Optionen")
+
+T("SETTINGS_LANGUAGE", gs="LANGUAGE")
+
+T("SETTINGS_LANGUAGE_AUTO",
+  de="Automatisch (Spielsprache)", en="Automatic (game language)",
+  fr="Automatique (langue du jeu)", es="Automático (idioma del juego)",
+  pt="Automático (idioma do jogo)", ru="Автоматически (язык игры)",
+  uses=["LANGUAGE"])
+
+T("SETTINGS_LANGUAGE_NOTE",
+  de="Namen von Zaubern, Talenten und Gegenständen erscheinen immer in der Sprache deines Spiels.",
+  en="Names of spells, talents and items always appear in your game's language.",
+  fr="Les noms des sorts, talents et objets s’affichent toujours dans la langue de votre jeu.",
+  es="Los nombres de hechizos, talentos y objetos aparecen siempre en el idioma de tu juego.",
+  pt="Os nomes de feitiços, talentos e itens aparecem sempre no idioma do seu jogo.",
+  ru="Названия заклинаний, талантов и предметов всегда отображаются на языке вашей игры.",
+  uses=["SPELLS", "TALENTS"])
+
+T("SETTINGS_MINIMAP",
+  de="Knopf an der Minikarte anzeigen", en="Show minimap button",
+  fr="Afficher le bouton de la minicarte", es="Mostrar botón en el minimapa",
+  pt="Mostrar botão no minimapa", ru="Показывать кнопку у мини-карты",
+  uses=["MINIMAP_LABEL", "SHOW"])
+
+T("SETTINGS_LEVEL_CARD",
+  de="Stufen-Karte beim Aufstieg zeigen", en="Show level card on level up",
+  fr="Afficher la carte de niveau lors d’une montée de niveau",
+  es="Mostrar la tarjeta de nivel al subir de nivel",
+  pt="Mostrar o cartão de nível ao passar de nível",
+  ru="Показывать карточку уровня при повышении уровня",
+  uses=["PLAYER_LEVEL_UP", "SHOW"])
+
+T("SETTINGS_TALENT_HIGHLIGHT",
+  de="Nächsten Talentpunkt im Talentfenster hervorheben",
+  en="Highlight the next talent point in the talent window",
+  fr="Mettre en évidence le prochain point de talent dans la fenêtre des talents",
+  es="Resaltar el siguiente punto de talento en la ventana de talentos",
+  pt="Destacar o próximo ponto de talento na janela de talentos",
+  ru="Подсвечивать следующее очко таланта в окне талантов",
+  uses=["BONUS_TALENTS"])
+
+T("SETTINGS_TRAINER_COLORS",
+  de="Lehrerfenster nach dem Guide einfärben", en="Color the trainer window by the guide",
+  fr="Colorer la fenêtre du maître selon le guide",
+  es="Colorear la ventana del instructor según la guía",
+  pt="Colorir a janela do instrutor conforme o guia",
+  ru="Окрашивать окно учителя по руководству",
+  uses=["TUTORIAL_TITLE14"])
+
+T("SETTINGS_TOMTOM",
+  de="TomTom für Wegpunkte nutzen, wenn installiert", en="Use TomTom for waypoints if installed",
+  fr="Utiliser TomTom pour les points de passage s’il est installé",
+  es="Usar TomTom para los puntos de ruta si está instalado",
+  pt="Usar o TomTom para pontos de referência, se instalado",
+  ru="Использовать TomTom для путевых точек, если он установлен",
+  note="TomTom ist ein Addon-Name und wird nicht übersetzt.")
+
+T("SETTINGS_MAP_TAMING",
+  de="Zähm-Orte auf der Weltkarte zeigen (Jäger)", en="Show taming spots on the map (Hunter)",
+  fr="Afficher les lieux de domptage sur la carte (Chasseur)",
+  es="Mostrar lugares para domesticar en el mapa (Cazador)",
+  pt="Mostrar locais para domar no mapa (Caçador)",
+  ru="Показывать места приручения на карте (Охотник)",
+  uses=["WORLD_MAP", "NOT_TAMEABLE"],
+  note="Klassenname in Klammern wie im Client (LOCALIZED_CLASS_NAMES_MALE.HUNTER).")
+
+
+
+
+
+
+
+
+
+# ---------------------------------------------------------------------------
+section("Karte und Zähm-Orte")
+
+T("MAP_PIN_TAMEABLE",
+  de="Zähmbar: %s", en="Tameable: %s", fr="Domptable : %s", es="Domesticable: %s",
+  pt="Domesticável: %s", ru="Можно приручить: %s",
+  uses=["NOT_TAMEABLE", "PET_SPELLS_TEMPLATE"],
+  note="%s = Kreaturname aus den Daten. Verb wie im Client (zähmen, domestiquer, domesticar, приручить).")
+
+T("MAP_PIN_ABILITIES", gs="PET_SPELLS_TEMPLATE",
+  note="Enthält eine Farbangabe des Spiels; %s = Fähigkeiten mit Rang aus dem Spiel.")
+
+T("MAP_PIN_LEVEL",
+  de="Stufe %s", en="Level %s", fr="Niveau %s", es="Nivel %s", pt="Nível %s", ru="Уровень %s",
+  uses=["UNIT_LEVEL_TEMPLATE"],
+  note="%s = Stufe oder Stufenbereich, z. B. 12–13. Begriff wie UNIT_LEVEL_TEMPLATE, aber mit %s für Bereiche.")
+
+T("MAP_PIN_TOO_HIGH",
+  de="Zähmbar ab Stufe %d", en="Can be tamed from level %d", fr="Domptable à partir du niveau %d",
+  es="Domesticable a partir del nivel %d", pt="Domesticável a partir do nível %d",
+  ru="Можно приручить с %d-го уровня",
+  uses=["NOT_TAMEABLE", "UNIT_LEVEL_TEMPLATE"],
+  note="Jäger zähmen nur Tiere bis zur eigenen Stufe.")
+
+T("MAP_PIN_WAYPOINT_FAILED",
+  de="Das Ziel ließ sich nicht setzen.", en="The waypoint could not be set.",
+  fr="Impossible de définir la destination.", es="No se pudo marcar el destino.",
+  pt="Não foi possível marcar o destino.", ru="Не удалось отметить цель.",
+  uses=["MAP_PIN"])
+
+T("MAP_PIN_TRAINER",
+  de="Lehrer: %s", en="Trainer: %s", fr="Maître : %s", es="Instructor: %s",
+  pt="Instrutor: %s", ru="Учитель: %s", uses=["TUTORIAL_TITLE14"])
+
+T("MAP_PIN_CLICK",
+  de="Klicken setzt das Ziel", en="Click to set as waypoint",
+  fr="Cliquez pour en faire votre destination", es="Haz clic para marcarlo como destino",
+  pt="Clique para definir como destino", ru="Щелкните, чтобы отметить как цель")
+
+T("MAP_PIN_FAILED",
+  de="Auf dieser Karte lässt sich keine Kartenmarkierung setzen.",
+  en="A map pin cannot be placed on this map.",
+  fr="Impossible de placer un repère cartographique sur cette carte.",
+  es="No se puede poner una marca de mapa en este mapa.",
+  esMX="No se puede colocar un marcador de mapa en este mapa.",
+  pt="Não é possível colocar um marcador de mapa neste mapa.",
+  ru="На этой карте нельзя поставить точку.",
+  uses=["MAP_PIN"])
+
+# ---------------------------------------------------------------------------
+section("Zähmen: besondere Tiere (Reiter im Fenster, nur Jäger)")
+
+T("WINDOW_TAB_TAMING",
+  de="Zähmen", en="Taming", fr="Domptage", es="Doma", pt="Domar", ru="Приручение",
+  uses=["TAMEABLE"],
+  note="Reitername, kurz halten (ca. 80 Pixel). Verb wie im Client: zähmen, tame, dompter, domar, приручить.")
+
+T("TAMING_INTRO",
+  de="Besondere Tiere zum Zähmen: seltene Tiere, ungewöhnliches Aussehen und besondere Fähigkeiten. Fahre mit der Maus über ein Tier, um es in 3D zu sehen. „Ziel setzen“ markiert den nächsten Ort.",
+  en="Special beasts to tame: rare beasts, unusual looks and special abilities. Hover over a beast to see it in 3D. “Set waypoint” marks the nearest spot.",
+  fr="Bêtes particulières à dompter : bêtes rares, apparences inhabituelles et capacités particulières. Survolez une bête pour la voir en 3D. « Destination » marque l’endroit le plus proche.",
+  es="Bestias especiales para domar: bestias poco comunes, aspectos poco habituales y habilidades especiales. Pasa el ratón por encima de una bestia para verla en 3D. «Marcar destino» marca el lugar más cercano.",
+  pt="Feras especiais para domar: feras raras, aparências incomuns e habilidades especiais. Passe o mouse sobre uma fera para vê-la em 3D. “Marcar destino” marca o local mais próximo.",
+  ru="Особые звери для приручения: редкие звери, необычный облик и особые способности. Наведите курсор на зверя, чтобы увидеть его в 3D. «Отметить цель» отмечает ближайшее место.",
+  uses=["TAMEABLE", "MAP_LEGEND_RARE", "ABILITIES"],
+  note="Nennt den Knopf BTN_WAYPOINT mit seinem Text; bei Änderung beide anpassen.")
+
+T("TAMING_VIEW_LEARN",
+  de="Fähigkeiten lernen", en="Learn abilities", fr="Apprendre des techniques", es="Aprender habilidades",
+  pt="Aprender habilidades", ru="Изучить способности",
+  uses=["ABILITIES", "PET_SPELLS_TEMPLATE"],
+  note="Ansicht und Umschaltknopf im Reiter Zähmen (Knopf ca. 130 Pixel). fr: Technique wie bei den Familiersorts im Client (PET_PREFIX).")
+
+T("TAMING_VIEW_SPECIAL",
+  de="Besondere Tiere", en="Special beasts", fr="Bêtes particulières", es="Bestias especiales",
+  pt="Feras especiais", ru="Особые звери",
+  note="Ansicht und Umschaltknopf im Reiter Zähmen (Knopf ca. 130 Pixel).")
+
+T("TAMING_LEARN_INTRO",
+  de="Höhere Ränge vieler Begleiter-Fähigkeiten gibt es durch Zähmen. Hier steht je Fähigkeit der beste Rang für deine Stufe und der nächste, jeweils mit einem Tier, das ihn beibringt. Fahre mit der Maus darüber, um das Tier in 3D zu sehen; „Ziel setzen“ markiert seinen Ort.",
+  en="Higher ranks of many pet abilities come from taming. For each ability you see the best rank for your level and the next one, each with a beast that teaches it. Hover to see the beast in 3D; “Set waypoint” marks where it lives.",
+  fr="Les rangs supérieurs de nombreuses techniques de familier s’obtiennent en domptant. Pour chaque technique, vous voyez le meilleur rang pour votre niveau et le suivant, chacun avec une bête qui l’enseigne. Survolez pour voir la bête en 3D ; « Destination » marque l’endroit où elle vit.",
+  es="Los rangos superiores de muchas habilidades de mascota se consiguen domando. Para cada habilidad ves el mejor rango para tu nivel y el siguiente, cada uno con una bestia que lo enseña. Pasa el ratón por encima para ver la bestia en 3D; «Marcar destino» marca dónde vive.",
+  pt="Os ranques mais altos de muitas habilidades de ajudante vêm da doma. Para cada habilidade você vê o melhor ranque para o seu nível e o próximo, cada um com uma fera que o ensina. Passe o mouse por cima para ver a fera em 3D; “Marcar destino” marca onde ela vive.",
+  ru="Высокие ранги многих способностей питомца можно получить, приручив зверя. Для каждой способности указан лучший ранг для вашего уровня и следующий, у каждого есть зверь, который ему учит. Наведите курсор, чтобы увидеть зверя в 3D; «Отметить цель» отмечает, где он живет.",
+  uses=["PET_SPELLS_TEMPLATE", "TAMEABLE"],
+  note="Nennt BTN_WAYPOINT mit seinem Text; bei Änderung beide anpassen. Keine Aussage darüber, wie die Weitergabe im Spiel abläuft (für Forever nicht belegt).")
+
+T("PET_LEARN_NOW",
+  de="Bester Rang für deine Stufe", en="Best rank for your level", fr="Meilleur rang pour votre niveau",
+  es="Mejor rango para tu nivel", pt="Melhor ranque para o seu nível", ru="Лучший ранг для вашего уровня",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("PET_LEARN_NEXT",
+  de="Nächster Rang", en="Next rank", fr="Rang suivant", es="Siguiente rango", pt="Próximo ranque",
+  ru="Следующий ранг", uses=["NEXT"])
+
+T("PET_RANK_FROM_LEVEL",
+  de="Ab Stufe %d", en="From level %d", fr="À partir du niveau %d", es="A partir del nivel %d",
+  pt="A partir do nível %d", ru="С %d-го уровня",
+  uses=["UNIT_LEVEL_TEMPLATE"], note="%d = Stufe, ab der der Rang laut Spieldaten gelernt werden kann.")
+
+T("PET_BEST_TAMER",
+  de="Empfohlenes Tier: %s, %s", en="Suggested beast: %s, %s", fr="Bête conseillée : %s, %s",
+  es="Bestia recomendada: %s, %s", pt="Fera recomendada: %s, %s", ru="Рекомендуемый зверь: %s, %s",
+  note="1. %s = Tiername aus dem Spiel, 2. %s = Zone und Koordinaten. Gewählt: zähmbar, nah, niedrigste Stufe.")
+
+T("TAMING_NOW",
+  de="Jetzt zähmbar", en="Tameable now", fr="Domptable maintenant", es="Domable ahora",
+  esMX="Domable ahora", pt="Domável agora", ru="Можно приручить сейчас",
+  uses=["TAMEABLE"])
+
+T("TAMING_LATER",
+  de="Ab höherer Stufe", en="At a higher level", fr="À un niveau supérieur", es="A un nivel superior",
+  pt="Em um nível mais alto", ru="На более высоком уровне",
+  uses=["PETTAME_TOOHIGHLEVEL"])
+
+T("TAMING_TAG_RARE", gs="MAP_LEGEND_RARE")
+T("TAMING_TAG_RAREELITE", gs="MAP_LEGEND_RAREELITE")
+T("TAMING_TAG_ELITE", gs="ELITE")
+T("TAMING_TAG_EXOTIC", gs="TAMEABLE_EXOTIC")
+
+T("TAMING_TAG_LOOK",
+  de="Besonderes Aussehen", en="Unusual look", fr="Apparence inhabituelle", es="Aspecto poco habitual",
+  pt="Aparência incomum", ru="Необычный облик",
+  note="Tier mit seltener Farbe oder seltenem Modell.")
+
+T("TAMING_TAG_ABILITY",
+  de="Besondere Fähigkeit", en="Special ability", fr="Capacité particulière", es="Habilidad especial",
+  pt="Habilidade especial", ru="Особая способность",
+  uses=["ABILITIES", "SPECIAL"],
+  note="Tier mit Besonderheit im Kampf oder mit einem Fähigkeitsrang, den kaum ein anderes Tier lehrt.")
+
+T("TAMING_TAG_NEW",
+  de="Neu in Forever", en="New in Forever", fr="Nouveau dans Forever", es="Nuevo en Forever",
+  pt="Novo no Forever", ru="Новое в Forever",
+  uses=["NEW"], note="Forever = Name des Spiels, nicht übersetzen.")
+
+T("TAMING_EMPTY",
+  de="Für deine Fraktion sind noch keine besonderen Tiere eingetragen.",
+  en="No special beasts are listed for your faction yet.",
+  fr="Aucune bête particulière n’est encore répertoriée pour votre faction.",
+  es="Todavía no hay bestias especiales registradas para tu facción.",
+  pt="Ainda não há feras especiais registradas para sua facção.",
+  ru="Для вашей фракции особые звери пока не указаны.",
+  uses=["FACTION"])
+
+T("TAMING_ERR_COMBAT",
+  de="Im Kampf kann Mentor Forever die Zähm-Daten nicht laden. Öffne den Reiter danach noch einmal.",
+  en="Mentor Forever cannot load the taming data in combat. Open the tab again afterwards.",
+  fr="Mentor Forever ne peut pas charger les données de domptage en combat. Rouvrez l’onglet ensuite.",
+  es="Mentor Forever no puede cargar los datos de doma en combate. Vuelve a abrir la pestaña después.",
+  pt="O Mentor Forever não consegue carregar os dados de doma em combate. Abra a aba de novo depois.",
+  ru="Mentor Forever не может загрузить данные о приручении в бою. Откройте вкладку позже.")
+
+T("TAMING_PREVIEW_WAIT",
+  de="Das 3D-Modell erscheint, sobald das Spiel das Tier kennt.",
+  en="The 3D model appears as soon as the game knows this beast.",
+  fr="Le modèle 3D apparaît dès que le jeu connaît cette bête.",
+  es="El modelo 3D aparece en cuanto el juego conoce a esta bestia.",
+  pt="O modelo 3D aparece assim que o jogo conhecer esta fera.",
+  ru="3D-модель появится, как только игра узнает этого зверя.",
+  uses=["MODEL"])
+
+T("BTN_WAYPOINT",
+  de="Ziel setzen", en="Set waypoint", fr="Destination", es="Marcar destino", pt="Marcar destino",
+  ru="Отметить цель",
+  uses=["MAP_PIN"], note="Knopf, höchstens ca. 96 Pixel breit.")
+
+T("TAMING_ONLY_HUNTER",
+  de="Zähmen können nur Jäger.", en="Only hunters can tame beasts.",
+  fr="Seuls les chasseurs peuvent dompter des bêtes.", es="Solo los cazadores pueden domar bestias.",
+  pt="Só caçadores podem domar feras.", ru="Приручать зверей могут только охотники.",
+  uses=["PETTAME_UNITSCANTTAME"])
+
+T("TAMING_TAB_OFF",
+  de="Der Reiter „Zähmen“ ist in den Optionen von Mentor Forever ausgeschaltet.",
+  en="The “Taming” tab is turned off in the Mentor Forever options.",
+  fr="L’onglet « Domptage » est désactivé dans les options de Mentor Forever.",
+  es="La pestaña «Doma» está desactivada en las opciones de Mentor Forever.",
+  pt="A aba “Domar” está desativada nas opções do Mentor Forever.",
+  ru="Вкладка «Приручение» отключена в настройках Mentor Forever.",
+  note="Nennt WINDOW_TAB_TAMING mit seinem Text.")
+
+T("SETTINGS_TAMING_TAB",
+  de="Reiter „Zähmen“ mit besonderen Tieren im Fenster (Jäger)",
+  en="“Taming” tab with special beasts in the window (Hunter)",
+  fr="Onglet « Domptage » avec des bêtes particulières dans la fenêtre (Chasseur)",
+  es="Pestaña «Doma» con bestias especiales en la ventana (Cazador)",
+  pt="Aba “Domar” com feras especiais na janela (Caçador)",
+  ru="Вкладка «Приручение» с особыми зверями в окне (Охотник)",
+  note="Klassenname in Klammern wie im Client (LOCALIZED_CLASS_NAMES_MALE.HUNTER).")
+
+# ===========================================================================
+# Texte des Kerns (Schlüssel aus Core/LocaleDefaults.lua, Namen unverändert)
+# ===========================================================================
+
+section("Kern: Fenster")
+
+T("WINDOW_TITLE",
+  de="Mentor Forever", en="Mentor Forever", fr="Mentor Forever", es="Mentor Forever",
+  pt="Mentor Forever", ru="Mentor Forever")
+
+T("WINDOW_HEADER",
+  de="Stufe %d · %s", en="Level %d · %s", fr="Niveau %d · %s", es="Nivel %d · %s",
+  pt="Nível %d · %s", ru="Уровень %d · %s",
+  uses=["UNIT_LEVEL_TEMPLATE"], note="%d = Stufe, %s = Name des Guides.")
+
+T("WINDOW_TAB_NOW",
+  de="Jetzt", en="Now", fr="Maintenant", es="Ahora", pt="Agora", ru="Сейчас")
+
+T("WINDOW_TAB_LEVELS",
+  de="Stufen", en="Levels", fr="Niveaux", es="Niveles", pt="Níveis", ru="Уровни",
+  uses=["GUILD_RECRUITMENT_LEVEL"])
+
+T("WINDOW_TAB_MACROS", gs="MACROS")
+
+T("WINDOW_TAB_TIPS",
+  de="Tipps", en="Tips", fr="Conseils", es="Consejos", pt="Dicas", ru="Советы")
+
+T("WINDOW_CATCHUP",
+  de="Nachholen", en="Catch up", fr="Rattrapage", es="Pendientes", pt="Pendências",
+  ru="Пропущенное")
+
+T("WINDOW_NEXT",
+  de="Als Nächstes", en="Up next", fr="Ensuite", es="A continuación", pt="A seguir",
+  ru="Далее", uses=["NEXT"])
+
+T("WINDOW_TIP",
+  de="Tipp", en="Tip", fr="Conseil", es="Consejo", pt="Dica", ru="Совет")
+
+T("WINDOW_SETTINGS", gs="SETTINGS",
+  note="Offizieller Begriff: im deutschen Client „Optionen“.")
+
+T("WINDOW_ALL_DONE",
+  de="Alles erledigt bis Stufe %d.", en="Everything done up to level %d.",
+  fr="Tout est fait jusqu’au niveau %d.", es="Todo hecho hasta el nivel %d.",
+  pt="Tudo feito até o nível %d.", ru="Все выполнено до %d-го уровня.")
+
+T("WINDOW_NO_GUIDE",
+  de="Für deine Klasse gibt es noch keinen Guide. In den Optionen kannst du einen importieren oder dir einen erstellen lassen.",
+  en="There is no guide for your class yet. In Settings you can import one or have one created.",
+  fr="Il n’existe pas encore de guide pour votre classe. Dans les Réglages, vous pouvez en importer un ou en faire créer un.",
+  es="Todavía no hay ninguna guía para tu clase. En Configuración puedes importar una o pedir que te creen una.",
+  pt="Ainda não há guia para sua classe. Em Configurações, você pode importar um ou pedir que criem um.",
+  ru="Для вашего класса пока нет руководства. В параметрах его можно импортировать или создать.",
+  uses=["SETTINGS", "CLASS"], note="Muss zu WINDOW_SETTINGS passen.")
+
+T("WINDOW_MODULE_OFF",
+  de="Das Modul %s ist ausgeschaltet. Schalte es in der Addon-Liste ein und lade die Oberfläche neu.",
+  en="The module %s is disabled. Enable it in the AddOn List and reload the UI.",
+  fr="Le module %s est désactivé. Activez-le dans la liste des add-ons et rechargez l’interface.",
+  es="El módulo %s está desactivado. Actívalo en la lista de addons y vuelve a cargar la interfaz.",
+  esMX="El módulo %s está desactivado. Actívalo en Accesorios y recarga la interfaz.",
+  pt="O módulo %s está desativado. Ative-o na lista de AddOns e recarregue a interface.",
+  ru="Модуль %s отключен. Включите его в списке модификаций и перезагрузите интерфейс.",
+  uses=["ADDON_LIST", "ADDON_DISABLED", "RELOADUI"])
+
+T("WINDOW_UNKNOWN_HINT",
+  de="Das Spiel gibt dazu keine Auskunft. Prüfe es selbst.",
+  en="The game provides no information on this. Please check it yourself.",
+  fr="Le jeu ne fournit aucune information à ce sujet. Vérifiez par vous-même.",
+  es="El juego no da información sobre esto. Compruébalo tú.",
+  pt="O jogo não fornece informações sobre isso. Verifique você mesmo.",
+  ru="Игра не сообщает этих данных. Проверьте сами.")
+
+T("CLOSE", gs="CLOSE")
+
+T("RESET_DONE",
+  de="Fenstergröße und -position zurückgesetzt.", en="Window size and position reset.",
+  fr="Taille et position de la fenêtre réinitialisées.",
+  es="Se han restablecido el tamaño y la posición de la ventana.",
+  esMX="Se restablecieron el tamaño y la posición de la ventana.",
+  pt="Tamanho e posição da janela redefinidos.", ru="Размер и положение окна сброшены.",
+  uses=["RESET"])
+
+T("COPY_TITLE",
+  de="Text kopieren", en="Copy text", fr="Copier le texte", es="Copiar texto",
+  pt="Copiar texto", ru="Копировать текст", uses=["MENU_EDIT_COPY"])
+
+T("COPY_HINT",
+  de="Der Text ist markiert. Strg+C kopiert ihn (am Mac Cmd+C).",
+  en="The text is selected. Press Ctrl+C to copy it (Cmd+C on Mac).",
+  fr="Le texte est sélectionné. Appuyez sur Ctrl+C pour le copier (Cmd+C sur Mac).",
+  es="El texto está seleccionado. Pulsa Ctrl+C para copiarlo (Cmd+C en Mac).",
+  esMX="El texto está seleccionado. Presiona Ctrl+C para copiarlo (Cmd+C en Mac).",
+  pt="O texto está selecionado. Pressione Ctrl+C para copiá-lo (Cmd+C no Mac).",
+  ru="Текст выделен. Нажмите Ctrl+C, чтобы скопировать его (Cmd+C на Mac).",
+  uses=["MENU_EDIT_COPY"], note="Tastenkürzel: deutsche Tastatur Strg, sonst Ctrl, Mac Cmd.")
+
+T("DEBUG_TITLE",
+  de="Mentor Forever – Fehlersuche", en="Mentor Forever – Troubleshooting",
+  fr="Mentor Forever – Diagnostic", es="Mentor Forever – Diagnóstico",
+  pt="Mentor Forever – Diagnóstico", ru="Mentor Forever – Диагностика")
+
+T("SPELL_LOADING",
+  de="Zauber %d (lädt)", en="Spell %d (loading)", fr="Sort %d (chargement)",
+  es="Hechizo %d (cargando)", pt="Feitiço %d (carregando)", ru="Заклинание %d (загрузка)",
+  uses=["SPELLS"])
+
+T("SLASH_HELP",
+  de="Befehle: /mentor (Fenster), /mentor import, /mentor optionen, /mentor talente, /mentor lehrer, /mentor tierlehrer, /mentor zaehmen, /mentor debug, /mentor reset. Kurzform: /mf",
+  en="Commands: /mentor (window), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Short form: /mf",
+  fr="Commandes : /mentor (fenêtre), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Forme courte : /mf",
+  es="Comandos: /mentor (ventana), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Forma corta: /mf",
+  pt="Comandos: /mentor (janela), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Forma curta: /mf",
+  ru="Команды: /mentor (окно), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Коротко: /mf",
+  uses=["COMMAND"],
+  note="Der Kern versteht optionen/options und talente/talents; außer Deutsch die englischen Wörter.")
+
+# ---------------------------------------------------------------------------
+section("Kern: Stufe und Aufgaben")
+
+T("LEVEL_HEADER", gs="UNIT_LEVEL_TEMPLATE")
+
+T("LEVEL_CURRENT",
+  de="deine Stufe", en="your level", fr="votre niveau", es="tu nivel", pt="seu nível",
+  ru="ваш уровень")
+
+T("LEVEL_TALENT",
+  de="Talent: %s %d/%d", en="Talent: %s %d/%d", fr="Talent : %s %d/%d",
+  es="Talento: %s %d/%d", pt="Talento: %s %d/%d", ru="Талант: %s %d/%d",
+  uses=["TALENT", "TOOLTIP_TALENT_RANK"], note="%s = Talentname, dann Rang/Höchstrang.")
+
+T("LEVELUP_SUMMARY",
+  de="Stufe %d: %s", en="Level %d: %s", fr="Niveau %d : %s", es="Nivel %d: %s",
+  pt="Nível %d: %s", ru="Уровень %d: %s",
+  uses=["UNIT_LEVEL_TEMPLATE"], note="%s = Aufzählung aus LEVELUP_TALENT, LEVELUP_TRAINER, LEVELUP_MACRO.")
+
+T("LEVELUP_TALENT",
+  de="Talentpunkt in %s", en="talent point in %s", fr="point de talent dans %s",
+  es="punto de talento en %s", pt="ponto de talento em %s", ru="очко таланта в «%s»",
+  uses=["BONUS_TALENTS"])
+
+T("LEVELUP_TRAINER",
+  de="beim Lehrer %s", en="at the trainer: %s", fr="chez le maître : %s",
+  es="con el instructor: %s", pt="com o instrutor: %s", ru="у учителя: %s",
+  uses=["TUTORIAL_TITLE14"])
+
+T("LEVELUP_MACRO",
+  de="Makro %s", en="macro %s", fr="macro %s", es="macro %s", pt="macro %s", ru="макрос %s",
+  uses=["MACRO"])
+
+T("LEVELUP_NOTHING",
+  de="nichts Neues", en="nothing new", fr="rien de nouveau", es="nada nuevo",
+  pt="nada de novo", ru="ничего нового")
+
+T("TASK_TALENT",
+  de="Talentpunkt: %s %d/%d", en="Talent point: %s %d/%d", fr="Point de talent : %s %d/%d",
+  es="Punto de talento: %s %d/%d", pt="Ponto de talento: %s %d/%d", ru="Очко таланта: %s %d/%d",
+  uses=["BONUS_TALENTS"])
+
+T("TASK_TRAINER",
+  de="Beim Lehrer erlernen", en="Learn at the trainer", fr="Apprendre auprès du maître",
+  es="Aprender con el instructor", pt="Aprender com o instrutor", ru="Изучить у учителя",
+  uses=["LEARN", "TUTORIAL_TITLE14"])
+
+T("TASK_PET",
+  de="Beim Tierausbilder erlernen", en="Learn at the pet trainer", fr="Apprendre auprès du dresseur de familiers",
+  es="Aprender con el instructor de mascotas", pt="Aprender com o instrutor de ajudantes",
+  ru="Изучить у дрессировщика питомцев",
+  uses=["LEARN", "PETS"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Aufgabe: Begleiter-Fähigkeiten aus dem Guide. Titel des Tierlehrers wie TRAINER_PET.")
+
+T("WINDOW_PET_UNKNOWN_HINT",
+  de="Ob du das schon kannst, sieht Mentor beim nächsten Besuch beim Tierausbilder.",
+  en="Mentor will see whether you already know this on your next visit to the pet trainer.",
+  fr="Mentor verra si vous connaissez déjà cela lors de votre prochaine visite chez le dresseur de familiers.",
+  es="Mentor verá si ya lo conoces en tu próxima visita al instructor de mascotas.",
+  pt="O Mentor verá se você já conhece isso na sua próxima visita ao instrutor de ajudantes.",
+  ru="Mentor увидит, знаете ли вы это, при следующем посещении дрессировщика питомцев.",
+  uses=["PETS"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("PET_PREFIX",
+  de="Begleiterfähigkeit", en="Pet ability", fr="Technique de familier", es="Habilidad de mascota",
+  pt="Habilidade de ajudante", ru="Способность питомца",
+  uses=["PET_SPELLS_TEMPLATE", "PETS"],
+  note="Stufenbuch: Kennzeichen vor einer Begleiter-Fähigkeit.")
+
+T("PET_FROM_TRAINER",
+  de="Beim Tierausbilder", en="From the pet trainer", fr="Auprès du dresseur de familiers",
+  es="Con el instructor de mascotas", pt="Com o instrutor de ajudantes", ru="У дрессировщика питомцев",
+  uses=["PETS"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("PET_FROM_TAMING",
+  de="Durch Zähmen: %s", en="By taming: %s", fr="En domptant : %s", es="Domesticando: %s",
+  pt="Domesticando: %s", ru="Приручением: %s",
+  uses=["NOT_TAMEABLE"],
+  note="%s = Liste der Tiere (PET_TAMER), getrennt durch Semikolon.")
+
+T("PET_TAMER",
+  de="%s (%s, Stufe %s)", en="%s (%s, level %s)", fr="%s (%s, niveau %s)", es="%s (%s, nivel %s)",
+  pt="%s (%s, nível %s)", ru="%s (%s, уровень %s)",
+  uses=["UNIT_LEVEL_TEMPLATE"],
+  note="Tier, Zone, Stufe des Tiers (z. B. 16–17).")
+
+T("PET_FROM_TAMING_NONE",
+  de="Durch Zähmen (kein Tier mit bekanntem Ort)", en="By taming (no beast with a known location)",
+  fr="En domptant (aucune bête à l’emplacement connu)", es="Domesticando (ninguna bestia con ubicación conocida)",
+  pt="Domesticando (nenhuma fera com local conhecido)", ru="Приручением (нет зверя с известным местом)",
+  uses=["NOT_TAMEABLE"])
+
+T("PET_LEVEL_TP",
+  de="Begleiter ab Stufe %d, %d Ausbildungspunkte", en="Pet level %d, %d training points",
+  fr="Familier niveau %d, %d points d’entraînement", es="Mascota de nivel %d, %d puntos de entrenamiento",
+  pt="Ajudante nível %d, %d pontos de treinamento", ru="Питомец %d-го уровня, очки обучения: %d",
+  uses=["PETS", "UNIT_LEVEL_TEMPLATE", "TRAINING_POINTS_LABEL"])
+
+T("PET_ONLY_FAMILIES",
+  de="Nur: %s", en="Only: %s", fr="Uniquement : %s", es="Solo: %s", pt="Somente: %s", ru="Только: %s",
+  note="%s = Tierfamilien, Namen aus dem Spiel.")
+
+T("PET_NOT_FAMILIES",
+  de="Alle außer: %s", en="All except: %s", fr="Toutes sauf : %s", es="Todas excepto: %s",
+  pt="Todas exceto: %s", ru="Все, кроме: %s",
+  note="%s = Tierfamilien, Namen aus dem Spiel.")
+
+T("PET_CHECK",
+  de="Stufe zu prüfen: die Quellen weichen ab", en="Level to be checked: the sources differ",
+  fr="Niveau à vérifier : les sources divergent", es="Nivel por comprobar: las fuentes no coinciden",
+  pt="Nível a verificar: as fontes divergem", ru="Уровень нужно проверить: источники расходятся")
+
+T("TASK_MACRO",
+  de="Makro anlegen: %s", en="Create macro: %s", fr="Créer la macro : %s",
+  es="Crear macro: %s", pt="Criar macro: %s", ru="Создать макрос: %s",
+  uses=["MACRO"])
+
+T("STATUS_LEARN", gs="LEARN", note="Offizielles Verb: im deutschen Client „Erlernen“.")
+
+T("STATUS_INFO",
+  de="Hinweis", en="Note", fr="Remarque", es="Nota", pt="Observação", ru="Примечание")
+
+T("STATUS_OPEN",
+  de="Offen", en="Open", fr="À faire", es="Pendiente", pt="Pendente", ru="Не выполнено")
+
+T("TALENTS_SCAN_TITLE",
+  de="Talentbaum aus dem Spiel", en="Talent tree from the game", fr="Arbre de talents du jeu",
+  es="Árbol de talentos del juego", pt="Árvore de talentos do jogo", ru="Дерево талантов из игры",
+  uses=["TALENTS"])
+
+T("TALENTS_SCAN_NONE",
+  de="Das Spiel liefert gerade keine Talentdaten. Öffne einmal das Talentfenster und versuch es erneut.",
+  en="The game is not providing talent data right now. Open the talent window once and try again.",
+  fr="Le jeu ne fournit pas de données de talents pour le moment. Ouvrez une fois la fenêtre des talents et réessayez.",
+  es="El juego no ofrece datos de talentos ahora mismo. Abre una vez la ventana de talentos y vuelve a intentarlo.",
+  pt="O jogo não está fornecendo dados de talentos agora. Abra a janela de talentos uma vez e tente novamente.",
+  ru="Игра сейчас не передает данные талантов. Откройте окно талантов и попробуйте снова.",
+  uses=["TALENTS"])
+
+# ---------------------------------------------------------------------------
+section("Kern: Makros")
+
+T("MACRO_CREATE",
+  de="Anlegen", en="Create", fr="Créer", es="Crear", pt="Criar", ru="Создать")
+
+T("MACRO_UPDATE",
+  de="Aktualisieren", en="Update", fr="Mettre à jour", es="Actualizar", pt="Atualizar",
+  ru="Обновить")
+
+T("MACRO_FROM_LEVEL",
+  de="ab Stufe %d", en="from level %d", fr="à partir du niveau %d", es="desde el nivel %d",
+  pt="a partir do nível %d", ru="с %d-го уровня",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("MACRO_DONE",
+  de="Makro „%s“ ist angelegt. Zieh es in deine Aktionsleiste.",
+  en="Macro \"%s\" has been created. Drag it to your action bar.",
+  fr="La macro « %s » a été créée. Faites-la glisser sur votre barre d’actions.",
+  es="Se ha creado la macro \"%s\". Arrástrala a tu barra de acción.",
+  esMX="Se creó la macro \"%s\". Arrástrala a tu barra de acción.",
+  pt="A macro \"%s\" foi criada. Arraste-a para sua barra de ação.",
+  ru="Макрос «%s» создан. Перетащите его на панель команд.",
+  uses=["MACRO", "ACTIONBARS_LABEL"])
+
+T("TOOL_HEADER",
+  de="Mentor-Werkzeuge", en="Mentor tools", fr="Outils de Mentor", es="Herramientas de Mentor",
+  pt="Ferramentas do Mentor", ru="Инструменты Mentor",
+  uses=["MACROS"],
+  note="Abschnitt im Reiter Makros: Funktionen von Mentor als Makro für die Aktionsleiste.")
+
+T("TOOL_WINDOW",
+  de="Guide-Fenster öffnen", en="Open guide window", fr="Ouvrir la fenêtre du guide",
+  es="Abrir la ventana de la guía", pt="Abrir a janela do guia", ru="Открыть окно руководства")
+
+T("TOOL_WINDOW_NAME",
+  de="Mentor Forever", en="Mentor Forever", fr="Mentor Forever", es="Mentor Forever", pt="Mentor Forever",
+  ru="Mentor Forever",
+  note="Makroname, höchstens 16 Byte. Eigenname.")
+
+T("TOOL_TAME",
+  de="Reiter Zähmen öffnen", en="Open Taming tab", fr="Ouvrir l’onglet Domptage", es="Abrir la pestaña Doma",
+  pt="Abrir a aba Domar", ru="Открыть вкладку «Приручение»",
+  uses=["TAMEABLE"],
+  note="Name des Reiters wie WINDOW_TAB_TAMING.")
+
+T("TOOL_TAME_NAME",
+  de="Zähmen", en="Taming", fr="Domptage", es="Doma", pt="Domar", ru="Звери",
+  uses=["TAMEABLE"], check=["ruRU"],
+  note="Makroname, höchstens 16 Byte. Russisch: «Приручение» hat 20 Byte, deshalb «Звери» (Tiere).")
+
+T("TOOL_TAME_HINT",
+  de="Öffnet den Reiter Zähmen: besondere Tiere und welches Tier welche Begleiter-Fähigkeit lehrt.",
+  en="Opens the Taming tab: special beasts and which beast teaches which pet ability.",
+  fr="Ouvre l’onglet Domptage : bêtes particulières et quelle bête enseigne quelle technique de familier.",
+  es="Abre la pestaña Doma: bestias especiales y qué bestia enseña cada habilidad de mascota.",
+  pt="Abre a aba Domar: feras especiais e qual fera ensina cada habilidade de ajudante.",
+  ru="Открывает вкладку «Приручение»: особые звери и какой зверь учит какой способности питомца.",
+  uses=["TAMEABLE", "PETS"])
+
+T("TOOL_ERR_TAKEN",
+  de="Es gibt schon ein eigenes Makro namens „%s“. Mentor überschreibt es nicht; benenne es um und versuch es noch einmal.",
+  en="You already have your own macro named \"%s\". Mentor won't overwrite it; rename it and try again.",
+  fr="Vous avez déjà une macro nommée « %s ». Mentor ne l’écrasera pas ; renommez-la et réessayez.",
+  es="Ya tienes una macro propia llamada «%s». Mentor no la sobrescribe; cámbiale el nombre e inténtalo de nuevo.",
+  pt="Você já tem uma macro própria chamada \"%s\". O Mentor não a substitui; renomeie-a e tente de novo.",
+  ru="У вас уже есть свой макрос «%s». Mentor не перезапишет его; переименуйте его и попробуйте снова.",
+  uses=["MACRO"],
+  note="%s = Makroname.")
+
+T("TOOL_WINDOW_HINT",
+  de="Öffnet und schließt das Guide-Fenster.", en="Opens and closes the guide window.",
+  fr="Ouvre et ferme la fenêtre du guide.", es="Abre y cierra la ventana de la guía.",
+  pt="Abre e fecha a janela do guia.", ru="Открывает и закрывает окно руководства.")
+
+T("TOOL_TRAINER_NAME",
+  de="Lehrer", en="Trainer", fr="Maître", es="Instructor", pt="Instrutor", ru="Учитель",
+  uses=["MINIMAP_TRACKING_TRAINER_CLASS"],
+  note="Makroname, höchstens 16 Byte.")
+
+T("TOOL_TRAINER_HINT",
+  de="Markiert den nächsten Klassenlehrer deiner Fraktion auf der Karte.",
+  en="Marks the nearest class trainer of your faction on the map.",
+  fr="Indique sur la carte le maître de classe le plus proche de votre faction.",
+  es="Marca en el mapa el instructor de clase más cercano de tu facción.",
+  pt="Marca no mapa o instrutor de classe mais próximo da sua facção.",
+  ru="Отмечает на карте ближайшего учителя класса вашей фракции.",
+  uses=["MINIMAP_TRACKING_TRAINER_CLASS"])
+
+T("TOOL_PET_TRAINER_NAME",
+  de="Tierausbilder", en="Pet trainer", fr="Dresseur", es="Inst. mascotas", pt="Inst. ajudantes", ru="Питомцы",
+  uses=["PETS"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Makroname, höchstens 16 Byte. Russisch: Дрессировщик wäre zu lang, deshalb PETS.")
+
+T("TOOL_PET_TRAINER_HINT",
+  de="Markiert den nächsten Tierausbilder deiner Fraktion auf der Karte.",
+  en="Marks the nearest pet trainer of your faction on the map.",
+  fr="Indique sur la carte le dresseur de familiers le plus proche de votre faction.",
+  es="Marca en el mapa el instructor de mascotas más cercano de tu facción.",
+  pt="Marca no mapa o instrutor de ajudantes mais próximo da sua facção.",
+  ru="Отмечает на карте ближайшего дрессировщика питомцев вашей фракции.",
+  uses=["PETS"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("MACRO_DRAG_HINT",
+  de="Klicken oder ziehen: Makro anlegen und in die Aktionsleiste ziehen.",
+  en="Click or drag: create the macro and drag it to your action bar.",
+  fr="Cliquez ou faites glisser : créez la macro et placez-la sur votre barre d’actions.",
+  es="Haz clic o arrastra: crea la macro y arrástrala a tu barra de acción.",
+  pt="Clique ou arraste: crie a macro e arraste-a para sua barra de ação.",
+  ru="Щелкните или перетащите: создайте макрос и перетащите его на панель команд.",
+  uses=["ACTIONBARS_LABEL", "DRAG_MODEL"])
+
+T("MACRO_ERR_COMBAT",
+  de="Im Kampf kann Mentor Forever keine Makros anlegen.",
+  en="Mentor Forever cannot create macros in combat.",
+  fr="Mentor Forever ne peut pas créer de macros en combat.",
+  es="Mentor Forever no puede crear macros en combate.",
+  pt="O Mentor Forever não pode criar macros em combate.",
+  ru="Mentor Forever не может создавать макросы в бою.",
+  uses=["COMBAT", "MACROS"])
+
+T("MACRO_ERR_FULL",
+  de="Kein Platz mehr für Makros. Lösche ein altes Makro.",
+  en="No room left for macros. Delete an old macro.",
+  fr="Plus de place pour les macros. Supprimez une ancienne macro.",
+  es="No queda espacio para macros. Elimina una macro antigua.",
+  pt="Não há mais espaço para macros. Exclua uma macro antiga.",
+  ru="Места для макросов больше нет. Удалите старый макрос.",
+  uses=["MACROS", "DELETE"])
+
+T("MACRO_ERR_TOOLONG",
+  de="Das Makro wäre länger als 255 Zeichen.", en="The macro would be longer than 255 characters.",
+  fr="La macro dépasserait 255 caractères.", es="La macro superaría los 255 caracteres.",
+  pt="A macro ultrapassaria 255 caracteres.", ru="Макрос был бы длиннее 255 символов.",
+  uses=["MACROFRAME_CHAR_LIMIT"])
+
+T("MACRO_ERR_LOADING",
+  de="Die Zaubernamen werden noch geladen. Versuch es gleich noch einmal.",
+  en="Spell names are still loading. Try again in a moment.",
+  fr="Les noms des sorts sont encore en cours de chargement. Réessayez dans un instant.",
+  es="Los nombres de los hechizos aún se están cargando. Vuelve a intentarlo en un momento.",
+  pt="Os nomes dos feitiços ainda estão carregando. Tente novamente em instantes.",
+  ru="Названия заклинаний еще загружаются. Повторите попытку чуть позже.",
+  uses=["SPELLS"])
+
+T("MACRO_ERR_API",
+  de="Das Spiel erlaubt das gerade nicht.", en="The game does not allow that right now.",
+  fr="Le jeu ne le permet pas pour le moment.", es="El juego no lo permite ahora mismo.",
+  pt="O jogo não permite isso agora.", ru="Сейчас игра этого не позволяет.")
+
+# ---------------------------------------------------------------------------
+section("Kern: Minikarte")
+
+T("MINIMAP_LEFT",
+  de="Linksklick: Fenster öffnen oder schließen", en="Left-click: open or close the window",
+  fr="Clic gauche : ouvrir ou fermer la fenêtre", es="Clic izquierdo: abrir o cerrar la ventana",
+  pt="Clique esquerdo: abrir ou fechar a janela", ru="Левый щелчок: открыть или закрыть окно",
+  uses=["CLOSE"])
+
+T("MINIMAP_RIGHT",
+  de="Rechtsklick: Optionen", en="Right-click: Settings", fr="Clic droit : Réglages",
+  es="Clic derecho: Configuración", pt="Clique direito: Configurações",
+  ru="Правый щелчок: параметры",
+  uses=["SETTINGS", "HELPFRAME_REPORT_PLAYER_RIGHT_CLICK"], note="Muss zu WINDOW_SETTINGS passen.")
+
+T("MINIMAP_DRAG",
+  de="Ziehen: Knopf verschieben", en="Drag: move the button", fr="Glisser : déplacer le bouton",
+  es="Arrastrar: mover el botón", pt="Arrastar: mover o botão",
+  ru="Перетаскивание: переместить кнопку", uses=["DRAG_MODEL"])
+
+T("MINIMAP_OPEN_COUNT",
+  de="%d offene Aufgaben", en="Open tasks: %d", fr="Tâches en attente : %d",
+  es="Tareas pendientes: %d", pt="Tarefas pendentes: %d", ru="Открытые задачи: %d")
+
+# ---------------------------------------------------------------------------
+section("Kern: Optionen")
+
+T("SETTINGS_GUIDES",
+  de="Guides für deine Klasse", en="Guides for your class", fr="Guides pour votre classe",
+  es="Guías para tu clase", pt="Guias para sua classe", ru="Руководства для вашего класса",
+  uses=["CLASS"])
+
+T("SETTINGS_ACTIVE",
+  de="aktiv", en="active", fr="actif", es="activa", pt="ativo", ru="активно",
+  note="Bezieht sich auf einen Guide (es: la guía, pt: o guia, ru: руководство).")
+
+T("SETTINGS_BUILTIN",
+  de="eingebaut", en="built in", fr="intégré", es="integrada", pt="integrado", ru="встроенное")
+
+T("SETTINGS_IMPORTED",
+  de="importiert", en="imported", fr="importé", es="importada", pt="importado",
+  ru="импортировано")
+
+T("SETTINGS_USE",
+  de="Verwenden", en="Use", fr="Utiliser", es="Usar", pt="Usar", ru="Использовать")
+
+T("SETTINGS_EXPORT",
+  de="Als Text", en="As text", fr="En texte", es="Como texto", pt="Como texto", ru="Как текст")
+
+T("SETTINGS_DELETE",
+  de="Löschen", en="Delete", fr="Supprimer", es="Eliminar", pt="Excluir", ru="Удалить",
+  uses=["DELETE"], note="Französisch ausgeschrieben, GlobalStrings kürzt dort („Suppr.“).")
+
+T("SETTINGS_IMPORT",
+  de="Guide importieren …", en="Import guide …", fr="Importer un guide…", es="Importar guía…",
+  pt="Importar guia…", ru="Импорт руководства…",
+  uses=["HUD_EDIT_MODE_IMPORT_LAYOUT"])
+
+T("SETTINGS_OPEN_ON_LEVEL",
+  de="Fenster beim Stufenaufstieg öffnen", en="Open the window on level up",
+  fr="Ouvrir la fenêtre lors d’une montée de niveau", es="Abrir la ventana al subir de nivel",
+  pt="Abrir a janela ao passar de nível", ru="Открывать окно при повышении уровня",
+  uses=["PLAYER_LEVEL_UP"])
+
+T("SETTINGS_CREATE_TITLE",
+  de="Eigenen Guide erstellen", en="Create your own guide", fr="Créer votre propre guide",
+  es="Crear tu propia guía", pt="Criar seu próprio guia", ru="Создать свое руководство")
+
+T("SETTINGS_CREATE_HOWTO",
+  de="1. Markiere den Text unten und kopiere ihn mit Strg+C (am Mac Cmd+C).\n2. Füge ihn in einen KI-Chat ein (z. B. Claude) und beantworte die Fragen der KI zu Klasse, Spielweise und Wünschen.\n3. Die KI gibt am Ende einen Import-Text aus, der mit !MENTOR1! beginnt. Kopiere ihn ganz.\n4. Hier auf „Guide importieren …“ klicken, einfügen, prüfen, übernehmen.\nMentor Forever prüft jeden Eintrag gegen das Spiel und zeigt Fehler mit Zeilennummer.",
+  en="1. Select the text below and copy it with Ctrl+C (Cmd+C on Mac).\n2. Paste it into an AI chat (e.g. Claude) and answer the AI's questions about class, play style and wishes.\n3. At the end the AI outputs an import text starting with !MENTOR1!. Copy all of it.\n4. Click \"Import guide …\" here, paste, check and apply.\nMentor Forever checks every entry against the game and shows errors with line numbers.",
+  fr="1. Sélectionnez le texte ci-dessous et copiez-le avec Ctrl+C (Cmd+C sur Mac).\n2. Collez-le dans une discussion avec une IA (par ex. Claude) et répondez à ses questions sur votre classe, votre style de jeu et vos souhaits.\n3. À la fin, l’IA fournit un texte d’importation qui commence par !MENTOR1!. Copiez-le en entier.\n4. Cliquez ici sur « Importer un guide… », collez le texte, vérifiez-le et appliquez-le.\nMentor Forever vérifie chaque entrée par rapport au jeu et affiche les erreurs avec leur numéro de ligne.",
+  es="1. Selecciona el texto de abajo y cópialo con Ctrl+C (Cmd+C en Mac).\n2. Pégalo en un chat con una IA (p. ej. Claude) y responde a sus preguntas sobre tu clase, estilo de juego y preferencias.\n3. Al final, la IA genera un texto de importación que empieza por !MENTOR1!. Cópialo entero.\n4. Haz clic aquí en \"Importar guía…\", pégalo, compruébalo y aplícalo.\nMentor Forever comprueba cada entrada con el juego y muestra los errores con su número de línea.",
+  pt="1. Selecione o texto abaixo e copie-o com Ctrl+C (Cmd+C no Mac).\n2. Cole-o em um chat com uma IA (por ex. Claude) e responda às perguntas dela sobre classe, estilo de jogo e preferências.\n3. No final, a IA gera um texto de importação que começa com !MENTOR1!. Copie-o inteiro.\n4. Clique aqui em \"Importar guia…\", cole, verifique e aplique.\nO Mentor Forever verifica cada entrada no jogo e mostra os erros com o número da linha.",
+  ru="1. Выделите текст ниже и скопируйте его клавишами Ctrl+C (Cmd+C на Mac).\n2. Вставьте его в чат с ИИ (например, Claude) и ответьте на вопросы ИИ о классе, стиле игры и пожеланиях.\n3. В конце ИИ выдаст текст импорта, который начинается с !MENTOR1!. Скопируйте его целиком.\n4. Нажмите здесь «Импорт руководства…», вставьте текст, проверьте и примените.\nMentor Forever сверяет каждую запись с игрой и показывает ошибки с номерами строк.",
+  uses=["MENU_EDIT_COPY", "APPLY"],
+  note="Knopfnamen müssen zu SETTINGS_IMPORT, IMPORT_CHECK und IMPORT_APPLY passen.")
+
+T("SETTINGS_PROMPT_SELECT", gs="MENU_EDIT_SELECT_ALL")
+
+T("SETTINGS_PROMPT_COPY_HINT",
+  de="Markiert. Jetzt Strg+C drücken (am Mac Cmd+C).",
+  en="Selected. Now press Ctrl+C (Cmd+C on Mac).",
+  fr="Sélectionné. Appuyez maintenant sur Ctrl+C (Cmd+C sur Mac).",
+  es="Seleccionado. Ahora pulsa Ctrl+C (Cmd+C en Mac).",
+  esMX="Seleccionado. Ahora presiona Ctrl+C (Cmd+C en Mac).",
+  pt="Selecionado. Agora pressione Ctrl+C (Cmd+C no Mac).",
+  ru="Выделено. Теперь нажмите Ctrl+C (Cmd+C на Mac).",
+  uses=["MENU_EDIT_COPY"])
+
+# ---------------------------------------------------------------------------
+section("Kern: Import")
+
+T("IMPORT_HINT",
+  de="Füge den Import-Text ein (er beginnt mit !MENTOR1!). Einfügen mit Strg+V (am Mac Cmd+V), dann „Prüfen“.",
+  en="Paste the import text (it starts with !MENTOR1!) with Ctrl+V (Cmd+V on Mac), then click \"Check\".",
+  fr="Collez le texte d’importation (il commence par !MENTOR1!) avec Ctrl+V (Cmd+V sur Mac), puis cliquez sur « Vérifier ».",
+  es="Pega el texto de importación (empieza por !MENTOR1!) con Ctrl+V (Cmd+V en Mac) y luego pulsa \"Comprobar\".",
+  esMX="Pega el texto de importación (empieza por !MENTOR1!) con Ctrl+V (Cmd+V en Mac) y luego haz clic en \"Comprobar\".",
+  pt="Cole o texto de importação (ele começa com !MENTOR1!) com Ctrl+V (Cmd+V no Mac) e clique em \"Verificar\".",
+  ru="Вставьте текст импорта (он начинается с !MENTOR1!) клавишами Ctrl+V (Cmd+V на Mac), затем нажмите «Проверить».",
+  uses=["MENU_EDIT_PASTE"], note="Knopfname muss zu IMPORT_CHECK passen.")
+
+T("IMPORT_APPLY", gs="APPLY")
+
+T("IMPORT_CLEAR",
+  de="Leeren", en="Clear", fr="Effacer", es="Borrar", pt="Limpar", ru="Очистить",
+  uses=["CLEAR"])
+
+T("IMPORT_REPLACES",
+  de="Ersetzt deinen bisherigen Guide mit derselben Kennung.",
+  en="Replaces your existing guide with the same ID.",
+  fr="Remplace votre guide existant ayant le même identifiant.",
+  es="Reemplaza tu guía actual con el mismo identificador.",
+  pt="Substitui seu guia atual com o mesmo identificador.",
+  ru="Заменяет ваше текущее руководство с тем же идентификатором.",
+  uses=["REPLACE"])
+
+T("IMPORT_OK",
+  de="Gültig: „%s“ für %s. %d Talentpunkte, %d Lehrer-Stufen, %d Makros.",
+  en="Valid: \"%s\" for %s. Talent points: %d, trainer levels: %d, macros: %d.",
+  fr="Valide : « %s » pour %s. Points de talent : %d, niveaux avec maître : %d, macros : %d.",
+  es="Válida: \"%s\" para %s. Puntos de talento: %d, niveles con instructor: %d, macros: %d.",
+  pt="Válido: \"%s\" para %s. Pontos de talento: %d, níveis com instrutor: %d, macros: %d.",
+  ru="Проверено: «%s» для класса %s. Очки талантов: %d, уровни с учителем: %d, макросы: %d.",
+  uses=["BONUS_TALENTS", "TUTORIAL_TITLE14", "MACROS"],
+  note="1. %s = Guide-Titel, 2. %s = Klassenname aus dem Spiel.")
+
+T("IMPORT_SAVED",
+  de="Guide „%s“ ist gespeichert und aktiv.", en="Guide \"%s\" is saved and active.",
+  fr="Le guide « %s » est enregistré et actif.", es="La guía \"%s\" está guardada y activa.",
+  pt="O guia \"%s\" foi salvo e está ativo.", ru="Руководство «%s» сохранено и активно.")
+
+T("IMPORT_ERRORS",
+  de="%d Fehler. So wird der Guide nicht übernommen:",
+  en="Errors: %d. The guide cannot be imported like this:",
+  fr="Erreurs : %d. Le guide ne peut pas être importé en l’état :",
+  es="Errores: %d. La guía no se puede importar así:",
+  pt="Erros: %d. O guia não pode ser importado assim:",
+  ru="Ошибок: %d. В таком виде руководство не импортируется:")
+
+T("IMPORT_WARNINGS",
+  de="%d Hinweise:", en="Notes (%d):", fr="Remarques (%d) :", es="Avisos (%d):",
+  pt="Avisos (%d):", ru="Замечания (%d):")
+
+T("IMPORT_LINE",
+  de="Zeile %d: %s", en="Line %d: %s", fr="Ligne %d : %s", es="Línea %d: %s",
+  pt="Linha %d: %s", ru="Строка %d: %s")
+
+T("GUIDE_REJECTED",
+  de="Der eingebaute Guide %s ist fehlerhaft und wurde nicht geladen. Details: /mentor debug",
+  en="The built-in guide %s is faulty and was not loaded. Details: /mentor debug",
+  fr="Le guide intégré %s contient des erreurs et n’a pas été chargé. Détails : /mentor debug",
+  es="La guía integrada %s tiene errores y no se ha cargado. Detalles: /mentor debug",
+  esMX="La guía integrada %s tiene errores y no se cargó. Detalles: /mentor debug",
+  pt="O guia integrado %s tem erros e não foi carregado. Detalhes: /mentor debug",
+  ru="Встроенное руководство %s содержит ошибки и не загружено. Подробности: /mentor debug")
+
+# ---------------------------------------------------------------------------
+section("Kern: Import-Fehler (Core/Format.lua, Core/Json.lua)")
+# Feldnamen in Anführungszeichen ("do", "key", "format", "talents" ...) und Werte wie
+# learn/skip/optional/info gehören zum Import-Format und bleiben in allen Sprachen gleich.
+# Das erste %s ist meist eine Fundstelle wie trainer[3].items[1].
+
+T("IMPORT_ERR_empty",
+  de="Das Feld ist leer.", en="The field is empty.", fr="Le champ est vide.",
+  es="El campo está vacío.", pt="O campo está vazio.", ru="Поле пустое.")
+
+T("IMPORT_ERR_header",
+  de="Die Kennung !MENTOR1! fehlt. Kopiere den ganzen Text.",
+  en="The !MENTOR1! marker is missing. Copy the whole text.",
+  fr="L’en-tête !MENTOR1! est manquant. Copiez le texte en entier.",
+  es="Falta la marca !MENTOR1!. Copia el texto completo.",
+  pt="A marca !MENTOR1! está ausente. Copie o texto inteiro.",
+  ru="Нет метки !MENTOR1!. Скопируйте текст целиком.")
+
+T("IMPORT_ERR_json_empty",
+  de="Nach der Kennung fehlt der Inhalt.", en="The content after the marker is missing.",
+  fr="Le contenu après l’en-tête est manquant.", es="Falta el contenido después de la marca.",
+  pt="Falta o conteúdo depois da marca.", ru="После метки нет содержимого.")
+
+T("IMPORT_ERR_json_toolong",
+  de="Der Text ist zu lang.", en="The text is too long.", fr="Le texte est trop long.",
+  es="El texto es demasiado largo.", pt="O texto é longo demais.", ru="Текст слишком длинный.")
+
+T("IMPORT_ERR_json_string",
+  de="Ein Text in Anführungszeichen ist nicht geschlossen.", en="A quoted text is not closed.",
+  fr="Un texte entre guillemets n’est pas fermé.", es="Un texto entre comillas no está cerrado.",
+  pt="Um texto entre aspas não foi fechado.", ru="Текст в кавычках не закрыт.")
+
+T("IMPORT_ERR_json_newline",
+  de="Zeilenumbruch mitten in einem Text. Für einen Umbruch \\n schreiben.",
+  en="Line break inside a text. Write \\n for a line break.",
+  fr="Saut de ligne au milieu d’un texte. Écrivez \\n pour un saut de ligne.",
+  es="Salto de línea dentro de un texto. Escribe \\n para un salto de línea.",
+  pt="Quebra de linha no meio de um texto. Escreva \\n para uma quebra de linha.",
+  ru="Перенос строки внутри текста. Для переноса пишите \\n.",
+  note="\\n wird wörtlich angezeigt (Backslash und n).")
+
+T("IMPORT_ERR_json_escape",
+  de="Ungültiges Zeichen nach \\.", en="Invalid character after \\.",
+  fr="Caractère non valide après \\.", es="Carácter no válido después de \\.",
+  pt="Caractere inválido depois de \\.", ru="Недопустимый символ после \\.")
+
+T("IMPORT_ERR_json_number",
+  de="Ungültige Zahl.", en="Invalid number.", fr="Nombre non valide.", es="Número no válido.",
+  pt="Número inválido.", ru="Недопустимое число.")
+
+T("IMPORT_ERR_json_value",
+  de="Hier steht kein gültiger Wert.", en="There is no valid value here.",
+  fr="Aucune valeur valide ici.", es="Aquí no hay un valor válido.",
+  pt="Não há um valor válido aqui.", ru="Здесь нет допустимого значения.")
+
+T("IMPORT_ERR_json_key",
+  de="Hier wird ein Feldname in Anführungszeichen erwartet (oder ein Komma zu viel).",
+  en="A field name in quotes is expected here (or there is one comma too many).",
+  fr="Un nom de champ entre guillemets est attendu ici (ou il y a une virgule en trop).",
+  es="Aquí se espera un nombre de campo entre comillas (o sobra una coma).",
+  pt="Aqui é esperado um nome de campo entre aspas (ou há uma vírgula a mais).",
+  ru="Здесь ожидается имя поля в кавычках (или стоит лишняя запятая).")
+
+T("IMPORT_ERR_json_colon",
+  de="Nach dem Feldnamen fehlt der Doppelpunkt.", en="A colon is missing after the field name.",
+  fr="Il manque les deux-points après le nom du champ.",
+  es="Faltan los dos puntos después del nombre del campo.",
+  pt="Faltam os dois-pontos depois do nome do campo.", ru="После имени поля нет двоеточия.")
+
+T("IMPORT_ERR_json_comma",
+  de="Hier fehlt ein Komma oder eine schließende Klammer.",
+  en="A comma or closing bracket is missing here.",
+  fr="Il manque ici une virgule ou un crochet fermant.",
+  es="Aquí falta una coma o un corchete de cierre.",
+  pt="Falta aqui uma vírgula ou um colchete de fechamento.",
+  ru="Здесь не хватает запятой или закрывающей скобки.")
+
+T("IMPORT_ERR_json_duplicate",
+  de="Das Feld „%s“ steht doppelt.", en="The field \"%s\" appears twice.",
+  fr="Le champ « %s » apparaît deux fois.", es="El campo \"%s\" aparece dos veces.",
+  pt="O campo \"%s\" aparece duas vezes.", ru="Поле «%s» указано дважды.")
+
+T("IMPORT_ERR_json_depth",
+  de="Zu tief verschachtelt.", en="Nested too deeply.", fr="Imbrication trop profonde.",
+  es="Demasiados niveles anidados.", pt="Aninhamento profundo demais.",
+  ru="Слишком глубокая вложенность.")
+
+T("IMPORT_ERR_json_eof",
+  de="Der Text endet zu früh. Ist er vollständig kopiert?",
+  en="The text ends too early. Was it copied completely?",
+  fr="Le texte s’arrête trop tôt. A-t-il été copié en entier ?",
+  es="El texto termina demasiado pronto. ¿Lo has copiado entero?",
+  esMX="El texto termina demasiado pronto. ¿Lo copiaste completo?",
+  pt="O texto termina cedo demais. Ele foi copiado inteiro?",
+  ru="Текст обрывается слишком рано. Он скопирован полностью?")
+
+T("IMPORT_ERR_json_trailing",
+  de="Nach dem Ende des Guides steht noch Text.", en="There is more text after the end of the guide.",
+  fr="Du texte suit la fin du guide.", es="Hay más texto después del final de la guía.",
+  pt="Há mais texto depois do fim do guia.", ru="После конца руководства есть лишний текст.")
+
+T("IMPORT_ERR_json_internal",
+  de="Unerwarteter Fehler beim Lesen.", en="Unexpected error while reading.",
+  fr="Erreur inattendue lors de la lecture.", es="Error inesperado al leer.",
+  pt="Erro inesperado durante a leitura.", ru="Непредвиденная ошибка при чтении.")
+
+T("IMPORT_ERR_notObject",
+  de="Der Guide muss mit { beginnen.", en="The guide must start with {.",
+  fr="Le guide doit commencer par {.", es="La guía debe empezar por {.",
+  pt="O guia deve começar com {.", ru="Руководство должно начинаться с {.")
+
+T("IMPORT_ERR_format",
+  de="„format“ muss \"mentor-guide\" sein.", en="\"format\" must be \"mentor-guide\".",
+  fr="« format » doit valoir \"mentor-guide\".", es="\"format\" debe ser \"mentor-guide\".",
+  pt="\"format\" deve ser \"mentor-guide\".", ru="«format» должно быть \"mentor-guide\".")
+
+T("IMPORT_ERR_version",
+  de="Version %s wird nicht unterstützt (erwartet: 1).",
+  en="Version %s is not supported (expected: 1).",
+  fr="La version %s n’est pas prise en charge (attendue : 1).",
+  es="La versión %s no es compatible (se esperaba: 1).",
+  pt="A versão %s não é compatível (esperada: 1).",
+  ru="Версия %s не поддерживается (ожидается: 1).",
+  uses=["VERSION"])
+
+T("IMPORT_ERR_id",
+  de="„id“ fehlt oder ist ungültig (nur Kleinbuchstaben, Ziffern und Bindestriche).",
+  en="\"id\" is missing or invalid (only lowercase letters, digits and hyphens).",
+  fr="« id » est manquant ou non valide (uniquement des minuscules, des chiffres et des tirets).",
+  es="\"id\" falta o no es válido (solo minúsculas, números y guiones).",
+  pt="\"id\" está ausente ou é inválido (apenas letras minúsculas, números e hifens).",
+  ru="«id» отсутствует или недопустим (только строчные латинские буквы, цифры и дефисы).")
+
+T("IMPORT_ERR_class",
+  de="Unbekannte Klasse „%s“.", en="Unknown class \"%s\".", fr="Classe inconnue « %s ».",
+  es="Clase desconocida \"%s\".", pt="Classe desconhecida \"%s\".", ru="Неизвестный класс «%s».",
+  uses=["CLASS", "UNKNOWN"])
+
+T("IMPORT_ERR_otherClass",
+  de="Der Guide ist für %s, nicht für deine Klasse. Er erscheint nur bei passenden Charakteren.",
+  en="This guide is for %s, not for your class. It only appears for matching characters.",
+  fr="Ce guide est prévu pour %s, pas pour votre classe. Il n’apparaît que pour les personnages concernés.",
+  es="Esta guía es para %s, no para tu clase. Solo aparece en los personajes que correspondan.",
+  pt="Este guia é para %s, não para sua classe. Ele só aparece para personagens compatíveis.",
+  ru="Это руководство для класса «%s», а не для вашего. Оно появится только у подходящих персонажей.",
+  uses=["CLASS"], note="%s = Klassenname aus dem Spiel.")
+
+T("IMPORT_ERR_date",
+  de="„%s“ ist kein Datum im Format JJJJ-MM-TT.", en="\"%s\" is not a date in the format YYYY-MM-DD.",
+  fr="« %s » n’est pas une date au format AAAA-MM-JJ.",
+  es="\"%s\" no es una fecha con el formato AAAA-MM-DD.",
+  pt="\"%s\" não é uma data no formato AAAA-MM-DD.",
+  ru="«%s» не является датой в формате ГГГГ-ММ-ДД.")
+
+T("IMPORT_ERR_missing",
+  de="„%s“ fehlt.", en="\"%s\" is missing.", fr="« %s » est manquant.", es="Falta \"%s\".",
+  pt="\"%s\" está ausente.", ru="Отсутствует «%s».", uses=["ADDON_MISSING"])
+
+T("IMPORT_ERR_type",
+  de="„%s“ hat den falschen Typ (erwartet: %s).", en="\"%s\" has the wrong type (expected: %s).",
+  fr="« %s » n’a pas le bon type (attendu : %s).",
+  es="\"%s\" tiene un tipo incorrecto (se esperaba: %s).",
+  pt="\"%s\" tem o tipo errado (esperado: %s).", ru="У «%s» неверный тип (ожидается: %s).")
+
+T("IMPORT_ERR_emptyText",
+  de="„%s“ ist leer.", en="\"%s\" is empty.", fr="« %s » est vide.", es="\"%s\" está vacío.",
+  pt="\"%s\" está vazio.", ru="Поле «%s» пустое.")
+
+T("IMPORT_ERR_textNotObject",
+  de="„%s“ muss Sprachen enthalten, z. B. { \"de\": \"…\" }.",
+  en="\"%s\" must contain languages, e.g. { \"de\": \"…\" }.",
+  fr="« %s » doit contenir des langues, par ex. { \"de\": \"…\" }.",
+  es="\"%s\" debe contener idiomas, p. ej. { \"de\": \"…\" }.",
+  pt="\"%s\" deve conter idiomas, por ex. { \"de\": \"…\" }.",
+  ru="«%s» должно содержать языки, например { \"de\": \"…\" }.",
+  note="\"de\" ist im Import-Format Pflicht, daher überall als Beispiel.")
+
+T("IMPORT_ERR_tooLong",
+  de="„%s“ ist zu lang (höchstens %s Zeichen).", en="\"%s\" is too long (at most %s characters).",
+  fr="« %s » est trop long (%s caractères maximum).",
+  es="\"%s\" es demasiado largo (máximo %s caracteres).",
+  pt="\"%s\" é longo demais (máximo de %s caracteres).",
+  ru="«%s» слишком длинное (не более %s символов).")
+
+T("IMPORT_ERR_tooMany",
+  de="„%s“ hat zu viele Einträge (höchstens %s).", en="\"%s\" has too many entries (at most %s).",
+  fr="« %s » contient trop d’entrées (%s maximum).",
+  es="\"%s\" tiene demasiadas entradas (máximo %s).",
+  pt="\"%s\" tem entradas demais (máximo de %s).", ru="В «%s» слишком много записей (не более %s).")
+
+T("IMPORT_ERR_range",
+  de="„%s“ muss zwischen %s und %s liegen.", en="\"%s\" must be between %s and %s.",
+  fr="« %s » doit être compris entre %s et %s.", es="\"%s\" debe estar entre %s y %s.",
+  pt="\"%s\" deve estar entre %s e %s.", ru="«%s» должно быть от %s до %s.")
+
+T("IMPORT_ERR_unknownField",
+  de="Unbekanntes Feld in %s: „%s“ (wird ignoriert).", en="Unknown field in %s: \"%s\" (ignored).",
+  fr="Champ inconnu dans %s : « %s » (ignoré).", es="Campo desconocido en %s: \"%s\" (se ignora).",
+  pt="Campo desconhecido em %s: \"%s\" (ignorado).", ru="Неизвестное поле в %s: «%s» (пропущено).")
+
+T("IMPORT_ERR_unknownLanguage",
+  de="Unbekannte Sprache in %s: „%s“ (wird ignoriert).",
+  en="Unknown language in %s: \"%s\" (ignored).",
+  fr="Langue inconnue dans %s : « %s » (ignorée).",
+  es="Idioma desconocido en %s: \"%s\" (se ignora).",
+  pt="Idioma desconhecido em %s: \"%s\" (ignorado).",
+  ru="Неизвестный язык в %s: «%s» (пропущен).", uses=["LANGUAGE"])
+
+T("IMPORT_ERR_key",
+  de="%s: „key“ fehlt oder ist ungültig.", en="%s: \"key\" is missing or invalid.",
+  fr="%s : « key » est manquant ou non valide.", es="%s: \"key\" falta o no es válido.",
+  pt="%s: \"key\" está ausente ou é inválido.", ru="%s: «key» отсутствует или недопустим.")
+
+T("IMPORT_ERR_duplicateKey",
+  de="%s: Kennung „%s“ gibt es schon.", en="%s: the key \"%s\" already exists.",
+  fr="%s : l’identifiant « %s » existe déjà.", es="%s: el identificador \"%s\" ya existe.",
+  pt="%s: o identificador \"%s\" já existe.", ru="%s: идентификатор «%s» уже существует.")
+
+T("IMPORT_ERR_duplicateLevel",
+  de="%s: Stufe %s gibt es schon.", en="%s: level %s already exists.",
+  fr="%s : le niveau %s existe déjà.", es="%s: el nivel %s ya existe.",
+  pt="%s: o nível %s já existe.", ru="%s: уровень %s уже есть.",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("IMPORT_ERR_sameCell",
+  de="%s liegt auf demselben Feld wie „%s“.", en="%s is on the same slot as \"%s\".",
+  fr="%s se trouve sur la même case que « %s ».", es="%s está en la misma casilla que \"%s\".",
+  pt="%s está na mesma posição que \"%s\".", ru="%s занимает ту же ячейку, что и «%s».",
+  note="Zwei Talente auf derselben Stelle im Talentbaum.")
+
+T("IMPORT_ERR_overMax",
+  de="%s: „%s“ hat mehr Punkte als %s Ränge.", en="%s: \"%s\" has more points than its %s ranks.",
+  fr="%s : « %s » a plus de points que ses %s rangs.",
+  es="%s: \"%s\" tiene más puntos que sus %s rangos.",
+  pt="%s: \"%s\" tem mais pontos do que seus %s graus.",
+  ru="%s: у «%s» больше очков, чем уровней (%s).",
+  uses=["TOOLTIP_TALENT_RANK"], note="Rang heißt im Talent-Tooltip pt „Grau“, ru „Уровень“.")
+
+T("IMPORT_ERR_unknownTalent",
+  de="%s: Talent „%s“ steht nicht in „talents“.", en="%s: talent \"%s\" is not listed in \"talents\".",
+  fr="%s : le talent « %s » ne figure pas dans « talents ».",
+  es="%s: el talento \"%s\" no está en \"talents\".",
+  pt="%s: o talento \"%s\" não está em \"talents\".",
+  ru="%s: таланта «%s» нет в «talents».", uses=["TALENT"])
+
+T("IMPORT_ERR_talentNotFound",
+  de="Talent „%s“ wurde im Talentbaum nicht gefunden. Es wird nicht automatisch abgehakt.",
+  en="Talent \"%s\" was not found in the talent tree. It will not be checked off automatically.",
+  fr="Le talent « %s » est introuvable dans l’arbre de talents. Il ne sera pas coché automatiquement.",
+  es="No se ha encontrado el talento \"%s\" en el árbol de talentos. No se marcará automáticamente.",
+  esMX="No se encontró el talento \"%s\" en el árbol de talentos. No se marcará automáticamente.",
+  pt="O talento \"%s\" não foi encontrado na árvore de talentos. Ele não será marcado automaticamente.",
+  ru="Талант «%s» не найден в дереве талантов. Он не будет отмечаться автоматически.",
+  uses=["TALENT"])
+
+T("IMPORT_ERR_do",
+  de="%s: „do“ muss learn, skip, optional oder info sein, nicht „%s“.",
+  en="%s: \"do\" must be learn, skip, optional or info, not \"%s\".",
+  fr="%s : « do » doit valoir learn, skip, optional ou info, pas « %s ».",
+  es="%s: \"do\" debe ser learn, skip, optional o info, no \"%s\".",
+  pt="%s: \"do\" deve ser learn, skip, optional ou info, não \"%s\".",
+  ru="%s: «do» должно быть learn, skip, optional или info, а не «%s».")
+
+T("IMPORT_ERR_needsSpells",
+  de="%s: Zum Lernen oder Überspringen braucht es Zauber-IDs. Sonst „do“: \"info\" mit Text.",
+  en="%s: learning or skipping needs spell IDs. Otherwise use \"do\": \"info\" with a text.",
+  fr="%s : apprendre ou passer nécessite des ID de sort. Sinon, utilisez \"do\": \"info\" avec un texte.",
+  es="%s: para aprender u omitir hacen falta ID de hechizo. Si no, usa \"do\": \"info\" con un texto.",
+  pt="%s: aprender ou pular exige IDs de feitiço. Caso contrário, use \"do\": \"info\" com um texto.",
+  ru="%s: для изучения или пропуска нужны ID заклинаний. Иначе укажите \"do\": \"info\" с текстом.",
+  uses=["LEARN", "RENOWN_LEVEL_UP_SKIP_BUTTON", "SPELLS"])
+
+T("IMPORT_ERR_spellId",
+  de="%s: „%s“ ist keine Zauber-ID.", en="%s: \"%s\" is not a spell ID.",
+  fr="%s : « %s » n’est pas un ID de sort.", es="%s: \"%s\" no es un ID de hechizo.",
+  pt="%s: \"%s\" não é um ID de feitiço.", ru="%s: «%s» не является ID заклинания.",
+  uses=["SPELLS"])
+
+T("IMPORT_ERR_noSuchSpell",
+  de="%s: Zauber-ID %s gibt es im Spiel nicht.", en="%s: spell ID %s does not exist in the game.",
+  fr="%s : l’ID de sort %s n’existe pas dans le jeu.",
+  es="%s: el ID de hechizo %s no existe en el juego.",
+  pt="%s: o ID de feitiço %s não existe no jogo.", ru="%s: заклинания с ID %s нет в игре.",
+  uses=["SPELLS"])
+
+T("IMPORT_ERR_token",
+  de="%s: Platzhalter {%s} ist ungültig. Erlaubt ist nur {spell:ID}.",
+  en="%s: placeholder {%s} is invalid. Only {spell:ID} is allowed.",
+  fr="%s : l’espace réservé {%s} n’est pas valide. Seul {spell:ID} est autorisé.",
+  es="%s: el marcador {%s} no es válido. Solo se permite {spell:ID}.",
+  pt="%s: o marcador {%s} é inválido. Só {spell:ID} é permitido.",
+  ru="%s: подстановка {%s} недопустима. Разрешена только {spell:ID}.")
+
+T("IMPORT_ERR_replaces",
+  de="%s: ersetzt ein Makro, das es nicht gibt („%s“).",
+  en="%s: replaces a macro that does not exist (\"%s\").",
+  fr="%s : remplace une macro qui n’existe pas (« %s »).",
+  es="%s: reemplaza una macro que no existe (\"%s\").",
+  pt="%s: substitui uma macro que não existe (\"%s\").",
+  ru="%s: заменяет несуществующий макрос («%s»).", uses=["MACRO", "REPLACE"])
+
+T("IMPORT_ERR_icon",
+  de="%s: Symbol ungültig (wird ignoriert).", en="%s: invalid icon (ignored).",
+  fr="%s : icône non valide (ignorée).", es="%s: icono no válido (se ignora).",
+  pt="%s: ícone inválido (ignorado).", ru="%s: недопустимый значок (пропущен).")
+
+T("IMPORT_HINT_LINK",
+  de="Oder einen Talent-Link von talentsforever.com: Er ersetzt die Talente deines Guides.",
+  en="Or a talent link from talentsforever.com: it replaces the talents of your guide.",
+  fr="Ou un lien de talents de talentsforever.com : il remplace les talents de votre guide.",
+  es="O un enlace de talentos de talentsforever.com: sustituye los talentos de tu guía.",
+  pt="Ou um link de talentos do talentsforever.com: ele substitui os talentos do seu guia.",
+  ru="Или ссылку на таланты с talentsforever.com: она заменит таланты вашего руководства.")
+
+T("LINK_POINTS",
+  de="Talente aus dem Link: %d / %d / %d Punkte.",
+  en="Talents from the link: %d / %d / %d points.",
+  fr="Talents du lien : %d / %d / %d points.",
+  es="Talentos del enlace: %d / %d / %d puntos.",
+  pt="Talentos do link: %d / %d / %d pontos.",
+  ru="Таланты из ссылки: %d / %d / %d очков.")
+
+T("LINK_ORDER_GUESSED",
+  de="Der Link enthält keine Reihenfolge. Mentor verteilt die Punkte Baum für Baum von oben nach unten; prüfe die Reihenfolge im Reiter Stufen.",
+  en="The link has no order. Mentor spends the points tree by tree from top to bottom; check the order on the Levels tab.",
+  fr="Le lien ne contient pas d’ordre. Mentor répartit les points arbre par arbre, de haut en bas ; vérifiez l’ordre dans l’onglet Niveaux.",
+  es="El enlace no tiene orden. Mentor reparte los puntos árbol por árbol de arriba abajo; revisa el orden en la pestaña Niveles.",
+  pt="O link não tem ordem. O Mentor distribui os pontos árvore por árvore, de cima para baixo; confira a ordem na aba Níveis.",
+  ru="В ссылке нет порядка. Mentor распределяет очки по деревьям сверху вниз; проверьте порядок на вкладке «Уровни».",
+  note="Reitername muss zu TAB_LEVELS passen.")
+
+T("LINK_ORDER_PARTIAL",
+  de="Die Reihenfolge im Link ist unvollständig. Die restlichen Punkte verteilt Mentor Baum für Baum von oben nach unten.",
+  en="The order in the link is incomplete. Mentor spends the remaining points tree by tree from top to bottom.",
+  fr="L’ordre du lien est incomplet. Mentor répartit les points restants arbre par arbre, de haut en bas.",
+  es="El orden del enlace está incompleto. Mentor reparte los puntos restantes árbol por árbol de arriba abajo.",
+  pt="A ordem no link está incompleta. O Mentor distribui os pontos restantes árvore por árvore, de cima para baixo.",
+  ru="Порядок в ссылке неполный. Оставшиеся очки Mentor распределяет по деревьям сверху вниз.")
+
+T("LINK_BASE",
+  de="Lehrer, Makros, Tipps und Notizen bleiben aus „%s“.",
+  en="Trainer, macros, tips and notes stay from \"%s\".",
+  fr="Maître, macros, conseils et notes restent ceux de « %s ».",
+  es="Instructor, macros, consejos y notas se mantienen de \"%s\".",
+  pt="Instrutor, macros, dicas e notas continuam de \"%s\".",
+  ru="Наставник, макросы, советы и заметки остаются из «%s».")
+
+T("LINK_NO_BASE",
+  de="Für diese Klasse gibt es keinen Guide. Der neue Guide enthält nur die Talente.",
+  en="There is no guide for this class. The new guide only has the talents.",
+  fr="Il n’y a pas de guide pour cette classe. Le nouveau guide ne contient que les talents.",
+  es="No hay guía para esta clase. La nueva guía solo contiene los talentos.",
+  pt="Não há guia para esta classe. O novo guia contém apenas os talentos.",
+  ru="Для этого класса нет руководства. Новое руководство содержит только таланты.")
+
+T("IMPORT_ERR_link_bad",
+  de="Das ist kein Talent-Link von talentsforever.com. Kopiere den Link aus der Adresszeile der Seite.",
+  en="This is not a talentsforever.com talent link. Copy the link from the page's address bar.",
+  fr="Ce n’est pas un lien de talents talentsforever.com. Copiez le lien depuis la barre d’adresse de la page.",
+  es="No es un enlace de talentos de talentsforever.com. Copia el enlace de la barra de direcciones de la página.",
+  pt="Este não é um link de talentos do talentsforever.com. Copie o link da barra de endereço da página.",
+  ru="Это не ссылка на таланты talentsforever.com. Скопируйте ссылку из адресной строки страницы.")
+
+T("IMPORT_ERR_link_class",
+  de="Der Link nennt keine bekannte Klasse.",
+  en="The link does not name a known class.",
+  fr="Le lien ne contient aucune classe connue.",
+  es="El enlace no indica una clase conocida.",
+  pt="O link não indica uma classe conhecida.",
+  ru="В ссылке нет известного класса.")
+
+T("IMPORT_ERR_link_oldVersion",
+  de="Der Link stammt von älteren Talentbäumen. Öffne ihn auf talentsforever.com und kopiere den Link danach neu aus der Adresszeile.",
+  en="The link was made for older talent trees. Open it on talentsforever.com, then copy the link again from the address bar.",
+  fr="Le lien a été créé pour d’anciens arbres de talents. Ouvrez-le sur talentsforever.com, puis recopiez le lien depuis la barre d’adresse.",
+  es="El enlace es de árboles de talentos antiguos. Ábrelo en talentsforever.com y vuelve a copiar el enlace de la barra de direcciones.",
+  pt="O link é de árvores de talentos antigas. Abra-o no talentsforever.com e copie o link novamente da barra de endereço.",
+  ru="Ссылка создана для старых деревьев талантов. Откройте её на talentsforever.com и снова скопируйте ссылку из адресной строки.")
+
+T("IMPORT_ERR_link_tooMany",
+  de="Der Link verteilt mehr als 51 Talentpunkte.",
+  en="The link spends more than 51 talent points.",
+  fr="Le lien répartit plus de 51 points de talent.",
+  es="El enlace reparte más de 51 puntos de talento.",
+  pt="O link distribui mais de 51 pontos de talento.",
+  ru="В ссылке распределено больше 51 очка талантов.")
+
+T("IMPORT_ERR_link_empty",
+  de="Im Link ist kein Talentpunkt verteilt.",
+  en="The link has no talent points spent.",
+  fr="Le lien ne contient aucun point de talent.",
+  es="El enlace no tiene puntos de talento asignados.",
+  pt="O link não tem pontos de talento distribuídos.",
+  ru="В ссылке не распределено ни одного очка талантов.")
+
+T("IMPORT_ERR_link_combat",
+  de="Im Kampf kann Mentor die Talentdaten nicht laden. Versuch es nach dem Kampf noch einmal.",
+  en="Mentor cannot load the talent data in combat. Try again after combat.",
+  fr="Mentor ne peut pas charger les données de talents en combat. Réessayez après le combat.",
+  es="Mentor no puede cargar los datos de talentos en combate. Inténtalo de nuevo tras el combate.",
+  pt="O Mentor não consegue carregar os dados de talentos em combate. Tente de novo depois do combate.",
+  ru="В бою Mentor не может загрузить данные талантов. Повторите после боя.")
+
+T("IMPORT_ERR_link_data",
+  de="Die Talentdaten fehlen. Ist das Addon „Mentor Forever – Daten“ installiert und aktiv?",
+  en="The talent data is missing. Is the addon \"Mentor Forever – Data\" installed and enabled?",
+  fr="Les données de talents sont absentes. L’addon « Mentor Forever – Data » est-il installé et activé ?",
+  es="Faltan los datos de talentos. ¿Está instalado y activado el addon «Mentor Forever – Data»?",
+  esMX="Faltan los datos de talentos. ¿Está instalado y activado el accesorio «Mentor Forever – Data»?",
+  pt="Os dados de talentos estão faltando. O addon \"Mentor Forever – Data\" está instalado e ativado?",
+  ru="Нет данных о талантах. Модификация «Mentor Forever – Data» установлена и включена?",
+  uses=["ADDON_LIST"], note="Wie TRAINER_ERR_DATA.")
+
+T("IMPORT_ERR_link_noTalents",
+  de="Für diese Klasse fehlen im Datenmodul die Talentbäume. Bitte Mentor Forever aktualisieren.",
+  en="The data module has no talent trees for this class. Please update Mentor Forever.",
+  fr="Le module de données ne contient pas les arbres de talents de cette classe. Veuillez mettre Mentor Forever à jour.",
+  es="Al módulo de datos le faltan los árboles de talentos de esta clase. Actualiza Mentor Forever.",
+  pt="O módulo de dados não tem as árvores de talentos desta classe. Atualize o Mentor Forever.",
+  ru="В модуле данных нет деревьев талантов этого класса. Обновите Mentor Forever.")
+
+T("IMPORT_ERR_race",
+  de="%s: unbekanntes Volk „%s“ (erlaubt: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE). Der Eintrag wird bei keinem Volk gezeigt.",
+  en="%s: unknown race \"%s\" (allowed: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE). The entry is not shown for any race.",
+  fr="%s : peuple inconnu « %s » (autorisés : HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE). L’entrée n’est affichée pour aucun peuple.",
+  es="%s: raza desconocida \"%s\" (permitidas: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE). La entrada no se muestra para ninguna raza.",
+  pt="%s: raça desconhecida \"%s\" (permitidas: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE). A entrada não é mostrada para nenhuma raça.",
+  ru="%s: неизвестная раса «%s» (допустимо: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE). Запись не показывается ни для одной расы.")
+
+T("IMPORT_ERR_wowhead",
+  de="„wowhead“ ist kein Wowhead-Link (wird ignoriert).",
+  en="\"wowhead\" is not a Wowhead link (ignored).",
+  fr="« wowhead » n’est pas un lien Wowhead (ignoré).",
+  es="\"wowhead\" no es un enlace de Wowhead (se ignora).",
+  pt="\"wowhead\" não é um link do Wowhead (ignorado).",
+  ru="«wowhead» не является ссылкой Wowhead (пропущено).")

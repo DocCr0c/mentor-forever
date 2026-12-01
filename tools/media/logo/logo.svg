@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<!-- Projekt-Logo Mentor Forever: Kompassrose aus dem Addon-Symbol, eigene Zeichnung, ohne Schrift. -->
+<defs>
+  <radialGradient id="bg" cx="38%" cy="30%" r="85%"><stop offset="0" stop-color="#3f86b0"/><stop offset=".48" stop-color="#15405e"/><stop offset="1" stop-color="#050f18"/></radialGradient>
+  <radialGradient id="vig" cx="50%" cy="47%" r="64%"><stop offset=".58" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".66"/></radialGradient>
+  <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffe9a0" stop-opacity=".42"/><stop offset=".45" stop-color="#ffcf5a" stop-opacity=".14"/><stop offset="1" stop-color="#ffcf5a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="ink" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff4c4"/><stop offset="1" stop-color="#d29a2c"/></linearGradient>
+  <linearGradient id="ring" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#f6dc8c"/><stop offset=".55" stop-color="#c08a2a"/><stop offset="1" stop-color="#6e4c14"/></linearGradient>
+  <linearGradient id="frame" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8c"/><stop offset=".5" stop-color="#b07e26"/><stop offset="1" stop-color="#5a3c10"/></linearGradient>
+  <filter id="paint" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".0031" numOctaves="3" seed="32" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1.6 0 0 0 .95" result="dark"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".0022 .0038" numOctaves="2" seed="5" result="t2"/>
+    <feColorMatrix in="t2" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 1.8 0 0 -1.05" result="lightMask"/>
+    <feFlood flood-color="#3f86b0"/><feComposite in2="lightMask" operator="in" result="light"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".18" numOctaves="2" seed="4" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.5 .26" result="grain"/>
+    <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="light"/><feMergeNode in="dark"/><feMergeNode in="grain"/></feMerge>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="emb" x="-20%" y="-20%" width="140%" height="140%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="12" result="thick"/>
+    <feGaussianBlur in="thick" stdDeviation="30" result="gl"/>
+    <feFlood flood-color="#ffd45a" flood-opacity=".5"/><feComposite in2="gl" operator="in" result="glow"/>
+    <feOffset in="thick" dx="9" dy="16" result="sh0"/><feGaussianBlur in="sh0" stdDeviation="4" result="sh1"/><feFlood flood-color="#000" flood-opacity=".85"/><feComposite in2="sh1" operator="in" result="shadow"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="12" result="b"/>
+    <feSpecularLighting in="b" surfaceScale="24" specularConstant=".9" specularExponent="18" lighting-color="#fff" result="spec"><feDistantLight azimuth="225" elevation="42"/></feSpecularLighting>
+    <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".12" numOctaves="2" seed="9" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -.4 .2" result="g2"/>
+    <feComposite in="g2" in2="SourceAlpha" operator="in" result="grainIn"/>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/><feMergeNode in="grainIn"/></feMerge>
+    <feComposite in2="SourceGraphic" operator="arithmetic" k1="0" k2="1" k3="0" k4="0" result="base"/>
+    <feComposite in="specIn" in2="base" operator="arithmetic" k1="0" k2=".55" k3="1" k4="0"/>
+  </filter>
+  <filter id="embRing" x="-10%" y="-10%" width="120%" height="120%">
+    <feOffset in="SourceAlpha" dx="5" dy="9" result="o"/><feGaussianBlur in="o" stdDeviation="5" result="ob"/>
+    <feFlood flood-color="#000" flood-opacity=".8"/><feComposite in2="ob" operator="in" result="shadow"/>
+    <feGaussianBlur in="SourceAlpha" stdDeviation="4" result="b"/>
+    <feSpecularLighting in="b" surfaceScale="8" specularConstant=".8" specularExponent="20" lighting-color="#fff" result="spec"><feDistantLight azimuth="225" elevation="45"/></feSpecularLighting>
+    <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"/>
+    <feMerge><feMergeNode in="shadow"/><feMergeNode in="SourceGraphic"/></feMerge>
+    <feComposite in="specIn" operator="arithmetic" k1="0" k2=".5" k3="1" k4="0"/>
+  </filter>
+  <clipPath id="clip"><path d="M48 0H976L1024 48V976L976 1024H48L0 976V48Z"/></clipPath>
+</defs>
+<g clip-path="url(#clip)">
+  <rect width="1024" height="1024" fill="url(#bg)" filter="url(#paint)"/>
+  <circle cx="512" cy="512" r="470" fill="url(#halo)"/>
+  <!-- Zifferblatt: zwei Ringe und Striche -->
+  <g filter="url(#embRing)" fill="none" stroke="url(#ring)">
+    <circle cx="512" cy="512" r="392" stroke-width="22"/>
+    <circle cx="512" cy="512" r="346" stroke-width="7"/>
+  </g>
+  <g filter="url(#embRing)" stroke="url(#ring)" stroke-linecap="round">
+    <line x1="512.0" y1="212.0" x2="512.0" y2="182.0" stroke-width="12"/>
+    <line x1="595.3" y1="201.0" x2="599.0" y2="187.4" stroke-width="6"/>
+    <line x1="673.0" y1="233.1" x2="680.0" y2="221.0" stroke-width="6"/>
+    <line x1="732.6" y1="291.4" x2="748.2" y2="275.8" stroke-width="9"/>
+    <line x1="790.9" y1="351.0" x2="803.0" y2="344.0" stroke-width="6"/>
+    <line x1="823.0" y1="428.7" x2="836.6" y2="425.0" stroke-width="6"/>
+    <line x1="812.0" y1="512.0" x2="842.0" y2="512.0" stroke-width="12"/>
+    <line x1="823.0" y1="595.3" x2="836.6" y2="599.0" stroke-width="6"/>
+    <line x1="790.9" y1="673.0" x2="803.0" y2="680.0" stroke-width="6"/>
+    <line x1="732.6" y1="732.6" x2="748.2" y2="748.2" stroke-width="9"/>
+    <line x1="673.0" y1="790.9" x2="680.0" y2="803.0" stroke-width="6"/>
+    <line x1="595.3" y1="823.0" x2="599.0" y2="836.6" stroke-width="6"/>
+    <line x1="512.0" y1="812.0" x2="512.0" y2="842.0" stroke-width="12"/>
+    <line x1="428.7" y1="823.0" x2="425.0" y2="836.6" stroke-width="6"/>
+    <line x1="351.0" y1="790.9" x2="344.0" y2="803.0" stroke-width="6"/>
+    <line x1="291.4" y1="732.6" x2="275.8" y2="748.2" stroke-width="9"/>
+    <line x1="233.1" y1="673.0" x2="221.0" y2="680.0" stroke-width="6"/>
+    <line x1="201.0" y1="595.3" x2="187.4" y2="599.0" stroke-width="6"/>
+    <line x1="212.0" y1="512.0" x2="182.0" y2="512.0" stroke-width="12"/>
+    <line x1="201.0" y1="428.7" x2="187.4" y2="425.0" stroke-width="6"/>
+    <line x1="233.1" y1="351.0" x2="221.0" y2="344.0" stroke-width="6"/>
+    <line x1="291.4" y1="291.4" x2="275.8" y2="275.8" stroke-width="9"/>
+    <line x1="351.0" y1="233.1" x2="344.0" y2="221.0" stroke-width="6"/>
+    <line x1="428.7" y1="201.0" x2="425.0" y2="187.4" stroke-width="6"/>
+  </g>
+  <!-- Kompassrose -->
+  <g filter="url(#emb)">
+    <g transform="translate(512 512) scale(1.42) translate(-256 -256)" fill="url(#ink)">
+      <path d="M256 24L292 220L488 256L292 292L256 488L220 292L24 256L220 220Z"/>
+      <path d="M256 104L282 230L408 256L282 282L256 408L230 282L104 256L230 230Z" transform="rotate(45 256 256)"/>
+      <circle cx="256" cy="256" r="34"/>
+    </g>
+  </g>
+  <rect width="1024" height="1024" fill="url(#vig)"/>
+  <!-- Rahmen mit abgeschrägten Ecken -->
+  <path d="M48 0H976L1024 48V976L976 1024H48L0 976V48Z" fill="none" stroke="#000" stroke-width="40" opacity=".9"/>
+  <path d="M42 20H982L1004 42V982L982 1004H42L20 982V42Z" fill="none" stroke="url(#frame)" stroke-width="14"/>
+  <path d="M38 958V60L60 38H966" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/>
+  <path d="M986 64V964L964 986H58" fill="none" stroke="#000" stroke-opacity=".45" stroke-width="5"/>
+</g>
+</svg>

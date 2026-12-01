@@ -1,0 +1,24 @@
+# Paketbeschreibung für den BigWigs-Packager (lokal, nicht über GitHub Actions).
+# Ohne Packager: python3 tools/package.py
+package-as: MentorForever
+
+move-folders:
+  MentorForever/addon/MentorForever: MentorForever
+  MentorForever/addon/MentorForever_Hunter: MentorForever_Hunter
+  MentorForever/addon/MentorForever_Data: MentorForever_Data
+
+ignore:
+  - docs
+  - tools
+  - tests
+  - dist
+  - README.md
+  - .pkgmeta
+  - .gitignore
+  - .github
+  - CONTRIBUTING.md
+  - LICENSE
+
+manual-changelog:
+  filename: addon/MentorForever/CHANGELOG.md
+  markup-type: markdown

@@ -1,0 +1,157 @@
+{
+ "build": "1.60.1.71139",
+ "items": {
+  "11287": {
+   "de": "Geringer Magiezauberstab",
+   "en": "Lesser Magic Wand",
+   "es": "Varita mágica inferior",
+   "fr": "Baguette magique inférieure",
+   "pt": "Varinha Mágica Inferior",
+   "ru": "Малый магический жезл"
+  },
+  "11288": {
+   "de": "Großer Magiezauberstab",
+   "en": "Greater Magic Wand",
+   "es": "Varita mágica superior",
+   "fr": "Baguette magique supérieure",
+   "pt": "Varinha Mágica Maior",
+   "ru": "Большой магический жезл"
+  },
+  "16309": {
+   "de": "Drachenfeueramulett",
+   "en": "Drakefire Amulet",
+   "es": "Amuleto Pirodraco",
+   "fr": "Amulette drakefeu",
+   "pt": "Amuleto da Chama Dracônica",
+   "ru": "Амулет Пламени дракона"
+  },
+  "17029": {
+   "de": "Hochheilige Kerze",
+   "en": "Sacred Candle",
+   "es": "Vela sacra",
+   "fr": "Bougie sacrée",
+   "pt": "Vela Sacra",
+   "ru": "Священная свеча"
+  },
+  "17056": {
+   "de": "Leichte Feder",
+   "en": "Light Feather",
+   "es": "Pluma ligera",
+   "fr": "Plume légère",
+   "pt": "Pluma",
+   "ru": "Легкое перышко"
+  },
+  "2589": {
+   "de": "Leinenstoff",
+   "en": "Linen Cloth",
+   "es": "Paño de lino",
+   "fr": "Etoffe de lin",
+   "pt": "Linho",
+   "ru": "Льняной материал"
+  },
+  "3357": {
+   "de": "Lebenswurz",
+   "en": "Liferoot",
+   "es": "Vidarraíz",
+   "fr": "Vietérule",
+   "pt": "Raiz-da-vida",
+   "ru": "Жизнекорень"
+  },
+  "3901": {
+   "de": "Hauer der Bloodscalp",
+   "en": "Bloodscalp Tusk",
+   "es": "Colmillo Sangrapellejo",
+   "fr": "Défense de Bloodscalp",
+   "pt": "Presa de Sanguescalpo",
+   "ru": "Клык тролля из клана Кровавый Скальп"
+  },
+  "4479": {
+   "de": "Brennender Glücksbringer",
+   "en": "Burning Charm",
+   "es": "Talismán ardiente",
+   "fr": "Charme ardent",
+   "pt": "Patuá Ardente",
+   "ru": "Пылающий оберег"
+  },
+  "4480": {
+   "de": "Donnernder Glücksbringer",
+   "en": "Thundering Charm",
+   "es": "Talismán del trueno",
+   "fr": "Charme de tonnerre",
+   "pt": "Patuá Trovejante",
+   "ru": "Громовой оберег"
+  },
+  "4481": {
+   "de": "Schäumender Glücksbringer",
+   "en": "Cresting Charm",
+   "es": "Talismán blasonado",
+   "fr": "Charme armorié",
+   "pt": "Patuá Pontudo",
+   "ru": "Оберег Гребня"
+  },
+  "5060": {
+   "de": "Diebeswerkzeug",
+   "en": "Thieves' Tools",
+   "es": "Herramientas de ladrón",
+   "fr": "Outils de voleur",
+   "pt": "Ferramentas de Ladrões",
+   "ru": "Отмычки"
+  },
+  "5140": {
+   "de": "Blitzstrahlpulver",
+   "en": "Flash Powder",
+   "es": "Partículas cegadoras",
+   "fr": "Poudre éclipsante",
+   "pt": "Pó de Clarão",
+   "ru": "Воспламеняющийся порошок"
+  },
+  "6851": {
+   "de": "Essenz der Verbannung",
+   "en": "Essence of the Exile",
+   "es": "Esencia del exilio",
+   "fr": "Essence d'exil",
+   "pt": "Essência dos Exilados",
+   "ru": "Субстанция Изгнанников"
+  },
+  "6953": {
+   "de": "Verigans Faust",
+   "en": "Verigan's Fist",
+   "es": "Puño de Verigan",
+   "fr": "Poing de Verigan",
+   "pt": "Punho de Verigan",
+   "ru": "Боевая перчатка Веригана"
+  },
+  "6975": {
+   "de": "Wirbelaxt",
+   "en": "Whirlwind Axe",
+   "es": "Hacha espirálica",
+   "fr": "Hache de tourbillon",
+   "pt": "Machado Redemoinho",
+   "ru": "Топор Смерча"
+  },
+  "6976": {
+   "de": "Wirbelkriegshammer",
+   "en": "Whirlwind Warhammer",
+   "es": "Martillo de guerra espirálico",
+   "fr": "Marteau de tourbillon",
+   "pt": "Martelo de Guerra Redemoinho",
+   "ru": "Боевой молот Сердца Вихря"
+  },
+  "6977": {
+   "de": "Wirbelschwert",
+   "en": "Whirlwind Sword",
+   "es": "Espada espirálica",
+   "fr": "Epée de tourbillon",
+   "pt": "Espada Redemoinho",
+   "ru": "Меч Смерча"
+  },
+  "7676": {
+   "de": "Disteltee",
+   "en": "Thistle Tea",
+   "es": "Té de cardo",
+   "fr": "Thé de chardon",
+   "pt": "Chá de Cardo",
+   "ru": "Артишоковый чай"
+  }
+ }
+}

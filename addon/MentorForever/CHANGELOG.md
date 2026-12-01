@@ -1,0 +1,115 @@
+<!--
+Änderungsliste von Mentor Forever (liest der Packager über .pkgmeta, markup-type markdown).
+So pflegen:
+- Neueste Version oben. Überschrift: ## <Version> (<JJJJ-MM-TT>), dieselbe Version wie in MentorForever.toc.
+- Je Version erst Englisch (CurseForge verlangt Englisch zuerst), dann Deutsch. Nach Sinn übersetzen, nicht Wort für Wort.
+- Nur Gruppen nutzen, die etwas enthalten: New / Changed / Fixed / Removed.
+- Eine Zeile pro Änderung, aus Sicht der Spielerin oder des Spielers: was ist anders, nicht welche Datei.
+- Zauber- und Talentnamen so, wie sie im englischen bzw. deutschen Client heißen.
+- Beim Hochladen auf CurseForge den Block der neuen Version ins Feld „Changelog“ kopieren (Format Markdown).
+Dieser Kommentar kann in der echten CHANGELOG.md stehen bleiben; CurseForge zeigt HTML-Kommentare nicht an.
+-->
+
+# Mentor Forever
+
+## Unreleased
+
+### New
+
+- Find trainer: a button in the guide window, on trainer tasks and `/mentor trainer` marks the nearest class trainer for your faction (TomTom arrow if installed, otherwise a map pin). Hunters can also find the nearest pet trainer (right-click or `/mentor pettrainer`).
+- Trainer and taming data module (MentorForever_Data), loaded only when needed.
+- Hunters: taming spots on the world map. Hover a paw pin for beast, family, level and ability rank; click to set a waypoint (TomTom or the game's map pin).
+- Hunters: new "Taming" tab in the guide window with special beasts to tame (rare beasts, unusual looks, special abilities, new in Forever). Each entry shows level, family, zone, what makes it special and the ability ranks it teaches; hover for a turning 3D model of the beast, "Set waypoint" marks the nearest spot. Sorted into "tameable now" and "at a higher level". The beasts also appear as paw pins on the world map. Can be turned off in the settings; `/mentor tame` opens the tab.
+- Hunters: "Learn abilities" view in the Taming tab. For every pet ability learned by taming it shows the best rank for your level and the next rank, each with the recommended beast (tameable now, same continent, nearest spot) and a waypoint button. Ranks your pet already knows get a gold frame. Three more beasts for missing ranks (Dust Cloud 2 and 3, Dismember 3).
+- Trainer advisor: the class trainer and pet trainer windows mark each spell by your guide (learn now, catch up, optional, skip, learned, not yet available), add the guide's note to the tooltip and offer a button to learn everything recommended you can afford.
+- Guides can mark trainer entries, macros, tips and notes for certain races (`races`). Mentor shows each player only what fits their race, so one guide per class covers all races.
+- Guide checklist for writing your own guides (`docs/writing-guides.md`).
+- Talent builds from talentsforever.com: paste a talent link into the import window. Mentor takes the talents and their order and keeps the trainer, macros, tips and notes of your guide.
+- Talents in guides can carry their spell ID (`spell`). Mentor then finds them in every client language, including talents that esES and esMX name differently.
+- Warrior (Arms), Paladin (Retribution) and Priest (Shadow) guides, level 1 to 60 plus an endgame part, in six languages, with notes for every race of the class. Researched from Blizzard's Forever notes, the game data and several Forever guides; anything not yet confirmed is marked "to verify". Built from the new guide generator (`tools/guides/`), which checks talent order, trainer levels and macros against the game data. Macros get the icon of their first spell.
+- Rogue guide (Combat, level 1 to 60) plus an endgame part, in six languages, with a Night Elf route and notes for every Rogue race. Uncertain points are marked "to be checked".
+- The data module now contains the talent trees of all classes, for importing talent calculator links.
+- The Hunter guide carries the spell ID of every talent, so talents are found on Latin American Spanish clients too.
+- Hunters: pet abilities in the guide (`petAbilities`). The built-in hunter guide now covers Growl, Great Stamina, Natural Armor and the resistances from the pet trainer, plus Bite and Claw as optional. The pet trainer window marks them like the class trainer, and the level book shows where each rank comes from: pet trainer or taming, with the beasts that teach it, pet level, training points and families.
+- Mentor tools as macros: the Macros tab has a new section to drag the guide window, Find trainer and (hunters) Find pet trainer and the Taming tab onto your action bar. Mentor never overwrites a macro of your own with the same name.
+
+### Changed
+
+- Guide window frames follow the guide colours everywhere: under "Next" only the first task is the pulsing next step, further tasks of your level are green instead of orange. In the level book, entries above your level are grey (not yet available), open entries below your level orange (catch up), your own level green.
+- The next step, recommended and catch-up frames are now animated in the guide window.
+
+### Fixed
+
+- Button labels no longer spill over the button edges. Buttons grow with their text, switch to a smaller font if needed and shorten the text as a last resort. This fixes e.g. the language buttons in the options and "Find pet trainer" in French, Spanish, Portuguese and Russian.
+
+### Deutsch
+
+- Lehrer finden: Ein Knopf im Guide-Fenster, an Lehrer-Aufgaben und `/mentor lehrer` markieren den nächsten Klassenlehrer deiner Fraktion (TomTom-Pfeil, falls installiert, sonst Kartenmarkierung). Jäger finden auch den nächsten Tierausbilder (Rechtsklick oder `/mentor tierlehrer`).
+- Datenmodul für Lehrer und Zähm-Orte (MentorForever_Data), wird nur bei Bedarf geladen.
+- Jäger: Zähm-Orte auf der Weltkarte. Tooltip der Pfote mit Tier, Familie, Stufe und Fähigkeitsrang; Klick setzt das Ziel (TomTom oder Kartenmarkierung des Spiels).
+- Jäger: neuer Reiter „Zähmen“ im Guide-Fenster mit besonderen Tieren zum Zähmen (seltene Tiere, besonderes Aussehen, besondere Fähigkeiten, neu in Forever). Jeder Eintrag zeigt Stufe, Familie, Zone, die Besonderheit und die Fähigkeitsränge, die das Tier beibringt; mit der Maus darüber dreht sich das Tier als 3D-Modell, „Ziel setzen“ markiert den nächsten Ort. Aufgeteilt in „Jetzt zähmbar“ und „Ab höherer Stufe“. Die Tiere stehen auch als Pfoten auf der Weltkarte. In den Einstellungen abschaltbar; `/mentor zaehmen` öffnet den Reiter.
+- Jäger: Ansicht „Fähigkeiten lernen“ im Reiter „Zähmen“. Für jede Begleiter-Fähigkeit, die man durch Zähmen lernt, stehen der beste Rang für deine Stufe und der nächste Rang, jeweils mit empfohlenem Tier (jetzt zähmbar, gleicher Kontinent, nächster Ort) und Knopf für das Ziel. Ränge, die der Begleiter schon kann, haben einen goldenen Rahmen. Drei weitere Tiere für fehlende Ränge (Staubwolke 2 und 3, Zerfleischen 3).
+- Lehrer-Ratgeber: Im Fenster des Klassenlehrers und des Tierausbilders markiert Mentor jeden Zauber nach deinem Guide (jetzt erlernen, nachholen, optional, überspringen, erlernt, noch nicht verfügbar), ergänzt den Hinweis aus dem Guide im Tooltip und erlernt per Knopf alles Empfohlene, was dein Geld hergibt.
+- Guides können Lehrer-Einträge, Makros, Tipps und Notizen für bestimmte Völker markieren (`races`). Mentor zeigt jedem nur, was zu seinem Volk passt; ein Guide je Klasse reicht damit für alle Völker.
+- Checkliste zum Schreiben eigener Guides (`docs/writing-guides.md`).
+- Talentverteilung von talentsforever.com: Talent-Link ins Import-Fenster einfügen. Mentor übernimmt Talente und Reihenfolge, Lehrer, Makros, Tipps und Notizen deines Guides bleiben.
+- Talente im Guide können ihre Zauber-ID tragen (`spell`). Mentor findet sie damit in jeder Client-Sprache, auch dort, wo esES und esMX sie verschieden benennen.
+- Guides für Krieger (Waffen), Paladin (Vergeltung) und Priester (Schatten), Stufe 1 bis 60 plus Endgame-Teil, in sechs Sprachen, mit Hinweisen für jedes Volk der Klasse. Recherchiert aus Blizzards Forever-Notizen, den Spieldaten und mehreren Forever-Guides; noch nicht Bestätigtes ist mit „zu prüfen“ markiert. Erzeugt mit dem neuen Guide-Generator (`tools/guides/`), der Talentreihenfolge, Lehrerstufen und Makros gegen die Spieldaten prüft. Makros bekommen das Symbol ihres ersten Zaubers.
+- Schurken-Guide (Kampf, Stufe 1 bis 60) plus Endgame-Teil, in sechs Sprachen, mit einer Route für Nachtelfen und Hinweisen für jedes Schurken-Volk. Unsichere Angaben sind mit „zu prüfen“ markiert.
+- Das Datenmodul enthält jetzt die Talentbäume aller Klassen, für den Import von Talentrechner-Links.
+- Der Jäger-Guide trägt an jedem Talent die Zauber-ID; Talente werden so auch im lateinamerikanisch-spanischen Client gefunden.
+- Jäger: Begleiter-Fähigkeiten im Guide (`petAbilities`). Der eingebaute Jäger-Guide enthält jetzt Knurren, Große Ausdauer, Natürliche Rüstung und die Widerstände vom Tierausbilder, dazu Biss und Klaue als optional. Das Fenster des Tierausbilders markiert sie wie beim Klassenlehrer, und das Stufenbuch zeigt, woher jeder Rang kommt: Tierausbilder oder Zähmen, mit den Tieren, die ihn lehren, Begleiterstufe, Ausbildungspunkten und Familien.
+- Mentor-Werkzeuge als Makro: Im Reiter Makros gibt es einen neuen Abschnitt, aus dem du Guide-Fenster, Lehrer finden und (Jäger) Tierausbilder finden und den Reiter Zähmen in die Aktionsleiste ziehst. Ein eigenes Makro mit gleichem Namen überschreibt Mentor nie.
+- Geändert: Die Rahmen im Guide-Fenster folgen überall den Guide-Farben. Unter „Als Nächstes“ pulsiert nur die erste Aufgabe als nächster Schritt, weitere Aufgaben deiner Stufe sind grün statt orange. Im Stufenbuch ist alles über deiner Stufe grau (noch nicht verfügbar), Offenes unter deiner Stufe orange (nachholen), deine Stufe grün.
+- Geändert: Die Rahmen für nächsten Schritt, Empfohlenes und Nachholen sind im Guide-Fenster jetzt bewegt.
+- Behoben: Knopftexte ragen nicht mehr über den Knopf hinaus. Knöpfe wachsen mit dem Text, nehmen bei Bedarf eine kleinere Schrift und kürzen erst zuletzt. Das betraf etwa die Sprachknöpfe in den Optionen und „Tierausbilder finden“ auf Französisch, Spanisch, Portugiesisch und Russisch.
+
+## 0.1.0 (unreleased)
+
+First public version for WoW Forever 1.60.1.
+
+### New
+
+- Guide window (`/mentor` or `/mf`): movable, resizable, position and size are saved.
+- Class and level are detected automatically; the guide moves on when you level up.
+- Tasks per level with automatic tick-off for learned spells, spent talent points and created macros.
+- Catch-up list for anything missed at earlier levels.
+- Create the guide's macros with one click and drag them to your action bar (out of combat).
+- Hunter levelling guide built in.
+- Import your own guides as plain text, with a line-by-line check, including spells that don't exist in the game.
+- Minimap button with a counter of open tasks.
+- Instructions and a ready-made prompt in the settings for writing guides with an AI assistant.
+- 7 languages: English, German, French, Spanish (Europe, Latin America), Portuguese (Brazil), Russian.
+
+### Deutsch
+
+Erste öffentliche Version für WoW Forever 1.60.1.
+
+- Guide-Fenster (`/mentor` oder `/mf`): verschiebbar, in der Größe änderbar, Position und Größe bleiben gespeichert.
+- Klasse und Stufe werden automatisch erkannt; beim Aufstieg geht der Guide weiter.
+- Aufgaben je Stufe, die sich bei gelernten Zaubern, gesetzten Talentpunkten und angelegten Makros selbst abhaken.
+- Nachhol-Liste für alles, was auf früheren Stufen offen geblieben ist.
+- Makros aus dem Guide per Knopf anlegen und in die Aktionsleiste ziehen (außerhalb des Kampfes).
+- Jäger-Levelguide eingebaut.
+- Eigene Guides als Klartext importieren, mit zeilengenauer Prüfung, auch gegen Zauber, die es im Spiel nicht gibt.
+- Knopf an der Minikarte mit Zähler für offene Aufgaben.
+- Anleitung und fertiger Prompt in den Einstellungen, um Guides mit einem KI-Assistenten zu schreiben.
+- 7 Sprachen: Englisch, Deutsch, Französisch, Spanisch (Europa, Lateinamerika), Portugiesisch (Brasilien), Russisch.
+
+<!--
+Muster für spätere Versionen (zum Kopieren, dann ausfüllen und Leeres löschen):
+
+## 0.2.0 (JJJJ-MM-TT)
+
+### New
+- …
+### Changed
+- …
+### Fixed
+- …
+
+### Deutsch
+- Neu: …
+- Geändert: …
+- Behoben: …
+-->

@@ -1,0 +1,5 @@
+dist/
+.env
+*.zip
+__pycache__/
+.release/

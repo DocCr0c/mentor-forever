@@ -1,0 +1,17 @@
+## Interface: 16001
+## Title: Mentor Forever – Krieger
+## Title-enUS: Mentor Forever – Warrior
+## Title-frFR: Mentor Forever – Guerrier
+## Title-esES: Mentor Forever – Guerrero
+## Title-esMX: Mentor Forever – Guerrero
+## Title-ptBR: Mentor Forever – Guerreiro
+## Title-ruRU: Mentor Forever – Воин
+## Notes: Krieger-Guide für Mentor Forever. Wird bei Bedarf geladen.
+## Notes-enUS: Warrior guide for Mentor Forever. Loaded when needed.
+## Author: DocCr0c
+## X-License: GPL-3.0-only
+## Version: 0.1.0
+## Dependencies: MentorForever
+## LoadOnDemand: 1
+
+Guide.lua

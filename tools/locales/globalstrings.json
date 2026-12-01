@@ -1,0 +1,780 @@
+{
+ "build": "1.60.1.71139",
+ "source": "Blizzard GlobalStrings, WoW Forever (wowf) 1.60.1.71139, via wago.tools",
+ "strings": {
+  "ABILITIES": {
+   "deDE": "Fähigkeiten",
+   "enUS": "Abilities",
+   "esES": "Habilidades",
+   "esMX": "Facultades",
+   "frFR": "Techniques",
+   "ptBR": "Habilidades",
+   "ruRU": "Способности"
+  },
+  "ACTIONBARS_LABEL": {
+   "deDE": "Aktionsleisten",
+   "enUS": "Action Bars",
+   "esES": "Barras de acción",
+   "esMX": "Barras de acción",
+   "frFR": "Barres d’actions",
+   "ptBR": "Barras de ação",
+   "ruRU": "Панели команд"
+  },
+  "ADDON_DISABLED": {
+   "deDE": "Deaktiviert",
+   "enUS": "Disabled",
+   "esES": "Desactivado",
+   "esMX": "Desactivado",
+   "frFR": "Désactivé",
+   "ptBR": "Desativado",
+   "ruRU": "Отключено"
+  },
+  "ADDON_LIST": {
+   "deDE": "Addon-Liste",
+   "enUS": "AddOn List",
+   "esES": "Lista de addons",
+   "esMX": "Accesorios",
+   "frFR": "Liste des add-ons",
+   "ptBR": "AddOn",
+   "ruRU": "Модификации"
+  },
+  "ADDON_MISSING": {
+   "deDE": "Fehlt",
+   "enUS": "Missing",
+   "esES": "Falta",
+   "esMX": "Falta",
+   "frFR": "Manquant",
+   "ptBR": "Ausente",
+   "ruRU": "Отсутствует"
+  },
+  "ALL": {
+   "deDE": "Alle",
+   "enUS": "All",
+   "esES": "Todo",
+   "esMX": "Todo",
+   "frFR": "Tous",
+   "ptBR": "Tudo",
+   "ruRU": "Все"
+  },
+  "APPLY": {
+   "deDE": "Übernehmen",
+   "enUS": "Apply",
+   "esES": "Aplicar",
+   "esMX": "Aplicar",
+   "frFR": "Appliquer",
+   "ptBR": "Aplicar",
+   "ruRU": "Применить"
+  },
+  "BONUS_TALENTS": {
+   "deDE": "Talentpunkte",
+   "enUS": "Talent Points",
+   "esES": "Puntos de talento",
+   "esMX": "Puntos de talento",
+   "frFR": "Points de talent",
+   "ptBR": "Pontos de talento",
+   "ruRU": "Очки талантов"
+  },
+  "CANCEL": {
+   "deDE": "Abbrechen",
+   "enUS": "Cancel",
+   "esES": "Cancelar",
+   "esMX": "Cancelar",
+   "frFR": "Annuler",
+   "ptBR": "Cancelar",
+   "ruRU": "Отмена"
+  },
+  "CHARACTER_SPECIFIC_MACROS": {
+   "deDE": "Makros von %s",
+   "enUS": "%s Specific Macros",
+   "esES": "%s macros específ.",
+   "esMX": "Macros de %s",
+   "frFR": "Macros |2 %s",
+   "ptBR": "Macros de %s",
+   "ruRU": "Макросы |3-1(%s)"
+  },
+  "CLASS": {
+   "deDE": "Klasse",
+   "enUS": "Class",
+   "esES": "Clase",
+   "esMX": "Clase",
+   "frFR": "Classe",
+   "ptBR": "Classe",
+   "ruRU": "Класс"
+  },
+  "CLEAR": {
+   "deDE": "Löschen",
+   "enUS": "Clear",
+   "esES": "Borrar",
+   "esMX": "Borrar",
+   "frFR": "Effacer",
+   "ptBR": "Limpar",
+   "ruRU": "Очистить"
+  },
+  "CLOSE": {
+   "deDE": "Schließen",
+   "enUS": "Close",
+   "esES": "Cerrar",
+   "esMX": "Cerrar",
+   "frFR": "Fermer",
+   "ptBR": "Fechar",
+   "ruRU": "Закрыть"
+  },
+  "COMBAT": {
+   "deDE": "Kampf",
+   "enUS": "Combat",
+   "esES": "Combate",
+   "esMX": "Combate",
+   "frFR": "Combat",
+   "ptBR": "Combate",
+   "ruRU": "Бой"
+  },
+  "COMMAND": {
+   "deDE": "Befehl",
+   "enUS": "Command",
+   "esES": "Comando",
+   "esMX": "Comando",
+   "frFR": "Commande",
+   "ptBR": "Comando",
+   "ruRU": "Команда"
+  },
+  "CONFIRM_TALENT_WIPE_1": {
+   "deDE": "Sollen alle Talente verlernt werden?",
+   "enUS": "Do you want to unlearn all of your talents?",
+   "esES": "¿Quieres olvidar todos tus talentos?",
+   "esMX": "¿Quieres olvidar todos tus talentos?",
+   "frFR": "Voulez-vous oublier tous vos talents ?",
+   "ptBR": "Deseja desaprender todos os talentos?",
+   "ruRU": "Вы уверены, что хотите забыть свои таланты?"
+  },
+  "CONTINENT": {
+   "deDE": "Kontinent",
+   "enUS": "Continent",
+   "esES": "Continente",
+   "esMX": "Continente",
+   "frFR": "Continent",
+   "ptBR": "Continente",
+   "ruRU": "Континент"
+  },
+  "COSTS_LABEL": {
+   "deDE": "Kosten:",
+   "enUS": "Cost:",
+   "esES": "Coste:",
+   "esMX": "Costo:",
+   "frFR": "Coût :",
+   "ptBR": "Custo:",
+   "ruRU": "Цена:"
+  },
+  "DELETE": {
+   "deDE": "Löschen",
+   "enUS": "Delete",
+   "esES": "Eliminar",
+   "esMX": "Eliminar",
+   "frFR": "Suppr.",
+   "ptBR": "Excluir",
+   "ruRU": "Удалить"
+  },
+  "DONE": {
+   "deDE": "Fertig",
+   "enUS": "Done",
+   "esES": "Hecho",
+   "esMX": "Hecho",
+   "frFR": "Terminé",
+   "ptBR": "Concluído",
+   "ruRU": "Готово"
+  },
+  "DRAG_MODEL": {
+   "deDE": "Ziehen",
+   "enUS": "Drag",
+   "esES": "Arrastrar",
+   "esMX": "Arrastrar",
+   "frFR": "Glisser",
+   "ptBR": "Arrastar",
+   "ruRU": "Перетащить"
+  },
+  "DUAL_SPEC_PRIMARY": {
+   "deDE": "Primär",
+   "enUS": "Primary",
+   "esES": "Principal",
+   "esMX": "Principal",
+   "frFR": "Principale",
+   "ptBR": "Principal",
+   "ruRU": "Основное"
+  },
+  "DUAL_SPEC_SECONDARY": {
+   "deDE": "Sekundär",
+   "enUS": "Secondary",
+   "esES": "Secundario",
+   "esMX": "Secundario",
+   "frFR": "Secondaire",
+   "ptBR": "Secundário",
+   "ruRU": "Дополнительное"
+  },
+  "ELITE": {
+   "deDE": "Elite",
+   "enUS": "Elite",
+   "esES": "Élite",
+   "esMX": "Élite",
+   "frFR": "Élite",
+   "ptBR": "Elite",
+   "ruRU": "элита"
+  },
+  "ERR_NOT_ENOUGH_MONEY": {
+   "deDE": "Ihr habt nicht genug Geld.",
+   "enUS": "You don't have enough money.",
+   "esES": "No tienes suficiente dinero",
+   "esMX": "No tienes suficiente dinero.",
+   "frFR": "Vous n'avez pas assez d'argent.",
+   "ptBR": "Você não tem dinheiro suficiente.",
+   "ruRU": "У вас недостаточно денег."
+  },
+  "ERR_NOT_IN_COMBAT": {
+   "deDE": "Während eines Kampfes ist das nicht möglich!",
+   "enUS": "You can't do that while in combat",
+   "esES": "No puedes hacer eso mientras estás en combate",
+   "esMX": "No puedes hacer eso mientras estás en combate",
+   "frFR": "Impossible de faire ceci tout en combattant.",
+   "ptBR": "Você não pode fazer isso em combate",
+   "ruRU": "Вы не можете этого делать, пока участвуете в бою"
+  },
+  "FACTION": {
+   "deDE": "Fraktion",
+   "enUS": "Faction",
+   "esES": "Facción",
+   "esMX": "Facción",
+   "frFR": "Faction",
+   "ptBR": "Facção",
+   "ruRU": "Фракция"
+  },
+  "GUILD_RECRUITMENT_LEVEL": {
+   "deDE": "Stufe",
+   "enUS": "Level",
+   "esES": "Nivel",
+   "esMX": "Nivel",
+   "frFR": "Niveau",
+   "ptBR": "Nível",
+   "ruRU": "Уровень"
+  },
+  "HELPFRAME_REPORT_PLAYER_RIGHT_CLICK": {
+   "deDE": "Rechtsklick",
+   "enUS": "Right-Click",
+   "esES": "Haz clic derecho",
+   "esMX": "Haz clic derecho",
+   "frFR": "Clic droit",
+   "ptBR": "Clique (botão direito)",
+   "ruRU": "Щелкните ПКМ"
+  },
+  "HUD_EDIT_MODE_IMPORT_LAYOUT": {
+   "deDE": "Importieren",
+   "enUS": "Import",
+   "esES": "Importar",
+   "esMX": "Importar",
+   "frFR": "Importer",
+   "ptBR": "Importar",
+   "ruRU": "Импорт"
+  },
+  "ITEM_MIN_LEVEL": {
+   "deDE": "Benötigt Stufe %d",
+   "enUS": "Requires Level %d",
+   "esES": "Necesitas ser de nivel %d",
+   "esMX": "Necesitas ser de nivel %d",
+   "frFR": "Niveau %d requis",
+   "ptBR": "Requer o Nível %d",
+   "ruRU": "Требуется %d-й уровень"
+  },
+  "LANGUAGE": {
+   "deDE": "Sprache",
+   "enUS": "Language",
+   "esES": "Idioma",
+   "esMX": "Idioma",
+   "frFR": "Langue",
+   "ptBR": "Idioma",
+   "ruRU": "Язык"
+  },
+  "LEARN": {
+   "deDE": "Erlernen",
+   "enUS": "Learn",
+   "esES": "Aprender",
+   "esMX": "Aprender",
+   "frFR": "Apprendre",
+   "ptBR": "Aprender",
+   "ruRU": "Изучить"
+  },
+  "LEVEL_UP_DUALSPEC": {
+   "deDE": "Duale Spezialisierung",
+   "enUS": "Dual Specialization",
+   "esES": "Doble especialización",
+   "esMX": "Doble especialización",
+   "frFR": "Double spécialisation",
+   "ptBR": "Especialização Dupla",
+   "ruRU": "Двойная специализация"
+  },
+  "MACRO": {
+   "deDE": "Makro",
+   "enUS": "Macro",
+   "esES": "Macro",
+   "esMX": "Macro",
+   "frFR": "Macro",
+   "ptBR": "Macro",
+   "ruRU": "Макрос"
+  },
+  "MACROFRAME_CHAR_LIMIT": {
+   "deDE": "%d/255 Zeichen benutzt",
+   "enUS": "%d/255 Characters Used",
+   "esES": "%d/255 caracteres utilizados",
+   "esMX": "%d/255 caracteres utilizados",
+   "frFR": "%d/255 caractères utilisés",
+   "ptBR": "%d/255 caracteres usados",
+   "ruRU": "Символы: %d/255"
+  },
+  "MACROS": {
+   "deDE": "Makros",
+   "enUS": "Macros",
+   "esES": "Macros",
+   "esMX": "Macros",
+   "frFR": "Macros",
+   "ptBR": "Macros",
+   "ruRU": "Макросы"
+  },
+  "MAP_LEGEND_RARE": {
+   "deDE": "Selten",
+   "enUS": "Rare",
+   "esES": "Poco común",
+   "esMX": "Rara",
+   "frFR": "Rare",
+   "ptBR": "Raro",
+   "ruRU": "Редкое"
+  },
+  "MAP_LEGEND_RAREELITE": {
+   "deDE": "Selten - Elite",
+   "enUS": "Rare Elite",
+   "esES": "Élite poco común",
+   "esMX": "Raro de élite",
+   "frFR": "Élite rare",
+   "ptBR": "Elite Raro",
+   "ruRU": "Элита (редкое)"
+  },
+  "MAP_PIN": {
+   "deDE": "Kartenmarkierung",
+   "enUS": "Map Pin",
+   "esES": "Marca de mapa",
+   "esMX": "Marcador de mapa",
+   "frFR": "Repère cartographique",
+   "ptBR": "Marcador de mapa",
+   "ruRU": "Точка на карте"
+  },
+  "MENU_EDIT_COPY": {
+   "deDE": "Kopieren",
+   "enUS": "Copy",
+   "esES": "Copiar",
+   "esMX": "Copiar",
+   "frFR": "Copier",
+   "ptBR": "Copiar",
+   "ruRU": "Копировать"
+  },
+  "MENU_EDIT_PASTE": {
+   "deDE": "Einfügen",
+   "enUS": "Paste",
+   "esES": "Pegar",
+   "esMX": "Pegar",
+   "frFR": "Coller",
+   "ptBR": "Colar",
+   "ruRU": "Вставить"
+  },
+  "MENU_EDIT_SELECT_ALL": {
+   "deDE": "Alles markieren",
+   "enUS": "Select All",
+   "esES": "Seleccionar todo",
+   "esMX": "Seleccionar todo",
+   "frFR": "Tout sélectionner",
+   "ptBR": "Selecionar todos",
+   "ruRU": "Выбрать все"
+  },
+  "MINIMAP_LABEL": {
+   "deDE": "Minikarte",
+   "enUS": "Minimap",
+   "esES": "Minimapa",
+   "esMX": "Minimapa",
+   "frFR": "Minicarte",
+   "ptBR": "Minimapa",
+   "ruRU": "Мини-карта"
+  },
+  "MINIMAP_TRACKING_STABLEMASTER": {
+   "deDE": "Stallmeister",
+   "enUS": "Stable Master",
+   "esES": "Maestro de establos",
+   "esMX": "Maestro de establos",
+   "frFR": "Maître des écuries",
+   "ptBR": "Mestre de estábulo",
+   "ruRU": "Хозяин стойл"
+  },
+  "MINIMAP_TRACKING_TRAINER_CLASS": {
+   "deDE": "Lehrer für eine Klasse",
+   "enUS": "Class Trainer",
+   "esES": "Instructor de clase",
+   "esMX": "Instructor de clase",
+   "frFR": "Maître de classe",
+   "ptBR": "Instrutor de classe",
+   "ruRU": "Учитель классовых навыков"
+  },
+  "MODEL": {
+   "deDE": "Modell",
+   "enUS": "Model",
+   "esES": "Modelo",
+   "esMX": "Modelo",
+   "frFR": "Modèle",
+   "ptBR": "Modelo",
+   "ruRU": "Модель"
+  },
+  "NEW": {
+   "deDE": "Neu",
+   "enUS": "New",
+   "esES": "Nuevo",
+   "esMX": "Nuevo",
+   "frFR": "Nouvelle",
+   "ptBR": "Novo",
+   "ruRU": "Создать"
+  },
+  "NEXT": {
+   "deDE": "Weiter",
+   "enUS": "Next",
+   "esES": "Sig.",
+   "esMX": "Sig.",
+   "frFR": "Suivant",
+   "ptBR": "Próx.",
+   "ruRU": "Далее"
+  },
+  "NO": {
+   "deDE": "Nein",
+   "enUS": "No",
+   "esES": "No",
+   "esMX": "No",
+   "frFR": "Non",
+   "ptBR": "Não",
+   "ruRU": "Нет"
+  },
+  "NONE": {
+   "deDE": "Nichts",
+   "enUS": "None",
+   "esES": "Ninguno",
+   "esMX": "Ninguno",
+   "frFR": "Aucun",
+   "ptBR": "Nenhum",
+   "ruRU": "Нет"
+  },
+  "NOT_TAMEABLE": {
+   "deDE": "Nicht zähmbar",
+   "enUS": "Cannot Be Tamed",
+   "esES": "Indomable",
+   "esMX": "Indomable",
+   "frFR": "Insensible au domptage",
+   "ptBR": "Não é possível domar",
+   "ruRU": "Приручить нельзя"
+  },
+  "OPTIONAL": {
+   "deDE": "optional",
+   "enUS": "optional",
+   "esES": "opcional",
+   "esMX": "opcional",
+   "frFR": "optionnel",
+   "ptBR": "opcional",
+   "ruRU": "дополнительно"
+  },
+  "PETS": {
+   "deDE": "Begleiter",
+   "enUS": "Pets",
+   "esES": "Mascotas",
+   "esMX": "Mascotas",
+   "frFR": "Familiers",
+   "ptBR": "Ajudantes",
+   "ruRU": "Питомцы"
+  },
+  "PETTAME_TOOHIGHLEVEL": {
+   "deDE": "Eure Stufe ist zu niedrig, um diese Kreatur zu zähmen.",
+   "enUS": "Creature is too high level for you to tame",
+   "esES": "La criatura tiene un nivel demasiado alto para ti y no la puedes domar",
+   "esMX": "La criatura tiene un nivel demasiado alto para ti y no la puedes domar",
+   "frFR": "La créature est d'un niveau trop élevé pour que vous puissiez la dompter.",
+   "ptBR": "O nível da criatura é alto demais para que possa você domá-la",
+   "ruRU": "Вы не можете приручить это животное, оно слишком высокого уровня"
+  },
+  "PETTAME_UNITSCANTTAME": {
+   "deDE": "Ihr könnt Kreaturen nicht zähmen.",
+   "enUS": "You cannot tame creatures",
+   "esES": "No puedes domesticar criaturas",
+   "esMX": "No puedes domesticar criaturas",
+   "frFR": "Vous ne pouvez pas dompter de créatures",
+   "ptBR": "Você não pode domar criaturas",
+   "ruRU": "Вы не можете приручать животных"
+  },
+  "PET_SPELLS_TEMPLATE": {
+   "deDE": "|cffffd200Begleiterfähigkeiten:|r %s",
+   "enUS": "|cffffd200Tamed Abilities:|r %s",
+   "esES": "|cffffd200Habilidades si está domesticado: |r %s",
+   "esMX": "|cffffd200Habilidades si está domesticado:|r %s",
+   "frFR": "|cffffd200Techniques quand dressé(e) : |r%s",
+   "ptBR": "|cffffd200Habilidades do ajudante domesticado:|r %s",
+   "ruRU": "|cffffd200Выученные способности:|r %s"
+  },
+  "PLAYER_LEVEL_UP": {
+   "deDE": "Aufsteigen",
+   "enUS": "Level Up",
+   "esES": "Subir de nivel",
+   "esMX": "Subir de nivel",
+   "frFR": "Prise de niveau",
+   "ptBR": "Passar de nível",
+   "ruRU": "Вы перешли на новый уровень"
+  },
+  "RAID": {
+   "deDE": "Schlachtzug",
+   "enUS": "Raid",
+   "esES": "Banda",
+   "esMX": "Banda",
+   "frFR": "Raid",
+   "ptBR": "Raide",
+   "ruRU": "Рейд"
+  },
+  "RELOADUI": {
+   "deDE": "Neu laden",
+   "enUS": "Reload UI",
+   "esES": "Reiniciar IU",
+   "esMX": "Recargar",
+   "frFR": "Recharger",
+   "ptBR": "Recarregar IU",
+   "ruRU": "Перезагрузка"
+  },
+  "RENOWN_LEVEL_UP_SKIP_BUTTON": {
+   "deDE": "Überspringen",
+   "enUS": "Skip",
+   "esES": "Saltar",
+   "esMX": "Omitir",
+   "frFR": "Passer",
+   "ptBR": "Pular",
+   "ruRU": "Пропустить"
+  },
+  "REPLACE": {
+   "deDE": "Ersetzen",
+   "enUS": "Replace",
+   "esES": "Reemplazar",
+   "esMX": "Reemplazar",
+   "frFR": "Remplacer",
+   "ptBR": "Substituir",
+   "ruRU": "Замена"
+  },
+  "RESET": {
+   "deDE": "Zurücksetzen",
+   "enUS": "Reset",
+   "esES": "Reiniciar",
+   "esMX": "Restablecer",
+   "frFR": "Réinitialiser",
+   "ptBR": "Reiniciar",
+   "ruRU": "Сброс"
+  },
+  "SETTINGS": {
+   "deDE": "Optionen",
+   "enUS": "Settings",
+   "esES": "Configuración",
+   "esMX": "Configuración",
+   "frFR": "Réglages",
+   "ptBR": "Configurações",
+   "ruRU": "Параметры"
+  },
+  "SHOW": {
+   "deDE": "Anzeigen",
+   "enUS": "Show",
+   "esES": "Mostrar",
+   "esMX": "Mostrar",
+   "frFR": "Afficher",
+   "ptBR": "Exibir",
+   "ruRU": "Показать"
+  },
+  "SPECIAL": {
+   "deDE": "Spezial",
+   "enUS": "Special",
+   "esES": "Especial",
+   "esMX": "Especial",
+   "frFR": "Spécial",
+   "ptBR": "Especial",
+   "ruRU": "Особые"
+  },
+  "SPELLBOOK": {
+   "deDE": "Zauberbuch",
+   "enUS": "Spellbook",
+   "esES": "Hechizos",
+   "esMX": "Hechizos",
+   "frFR": "Grimoire",
+   "ptBR": "Grimório",
+   "ruRU": "Заклинания"
+  },
+  "SPELLS": {
+   "deDE": "Zauber",
+   "enUS": "Spells",
+   "esES": "Hechizos",
+   "esMX": "Hechizos",
+   "frFR": "Sorts",
+   "ptBR": "Feitiços",
+   "ruRU": "Заклинания"
+  },
+  "SPELL_FAILED_TRAINING_POINTS": {
+   "deDE": "Nicht genug Ausbildungspunkte",
+   "enUS": "Not enough training points",
+   "esES": "No tienes suficientes puntos de instrucción",
+   "esMX": "No tienes suficientes puntos de instrucción",
+   "frFR": "Pas assez de points d'entraînement",
+   "ptBR": "Pontos de treinamento insuficientes",
+   "ruRU": "Недостаточно очков обучения."
+  },
+  "TALENT": {
+   "deDE": "Talent",
+   "enUS": "Talent",
+   "esES": "Talento",
+   "esMX": "Talento",
+   "frFR": "Talent",
+   "ptBR": "Talento",
+   "ruRU": "Талант"
+  },
+  "TALENTS": {
+   "deDE": "Talente",
+   "enUS": "Talents",
+   "esES": "Talentos",
+   "esMX": "Talentos",
+   "frFR": "Talents",
+   "ptBR": "Talentos",
+   "ruRU": "Таланты"
+  },
+  "TAMEABLE": {
+   "deDE": "Zähmbar",
+   "enUS": "Tameable",
+   "esES": "Domable",
+   "esMX": "Domable",
+   "frFR": "Domptable",
+   "ptBR": "Domável",
+   "ruRU": "Приручается"
+  },
+  "TAMEABLE_EXOTIC": {
+   "deDE": "Zähmbar (Exotisch)",
+   "enUS": "Tameable (Exotic)",
+   "esES": "Domable (exótica)",
+   "esMX": "Domable (exótica)",
+   "frFR": "Domptable (exotique)",
+   "ptBR": "Domável (Exótico)",
+   "ruRU": "Приручается (Экзотичное)"
+  },
+  "TOOLTIP_TALENT_RANK": {
+   "deDE": "Rang %d/%d",
+   "enUS": "Rank %d/%d",
+   "esES": "Rango %d/%d",
+   "esMX": "Rango %d/%d",
+   "frFR": "Rang %d/%d",
+   "ptBR": "Grau %d/%d",
+   "ruRU": "Уровень %d/%d"
+  },
+  "TRADE_SKILLS_LEARNED_TAB": {
+   "deDE": "Erlernt",
+   "enUS": "Learned",
+   "esES": "Aprendidas",
+   "esMX": "Aprendido",
+   "frFR": "Appris",
+   "ptBR": "Aprendido",
+   "ruRU": "Изученные"
+  },
+  "TRAINING_POINTS_ABBREV": {
+   "deDE": "%s TP",
+   "enUS": "%s TP",
+   "esES": "%s PT",
+   "esMX": "%s PT",
+   "frFR": "%s PE",
+   "ptBR": "%s PdT",
+   "ruRU": "Очки обучения: %s"
+  },
+  "TRAINING_POINTS_LABEL": {
+   "deDE": "Ausbildungspunkte",
+   "enUS": "Training Points",
+   "esES": "Puntos de entrenamiento",
+   "esMX": "Puntos de entrenamiento",
+   "frFR": "Points d'entraînement",
+   "ptBR": "Pontos de Treinamento",
+   "ruRU": "Очки обучения"
+  },
+  "TUTORIAL_TITLE14": {
+   "deDE": "Lehrer",
+   "enUS": "Trainers",
+   "esES": "Instructores",
+   "esMX": "Instructores",
+   "frFR": "Maîtres",
+   "ptBR": "Instrutores",
+   "ruRU": "Учителя"
+  },
+  "UNAVAILABLE": {
+   "deDE": "Nicht verfügbar",
+   "enUS": "Unavailable",
+   "esES": "No disponible",
+   "esMX": "No disponible",
+   "frFR": "Indisp.",
+   "ptBR": "Indisponíveis",
+   "ruRU": "Недоступно"
+  },
+  "UNIT_LEVEL_TEMPLATE": {
+   "deDE": "Stufe %d",
+   "enUS": "Level %d",
+   "esES": "Nivel %d",
+   "esMX": "Nivel %d",
+   "frFR": "Niveau %d",
+   "ptBR": "Nível %d",
+   "ruRU": "%d-й уровень"
+  },
+  "UNKNOWN": {
+   "deDE": "Unbekannt",
+   "enUS": "Unknown",
+   "esES": "Desconocido",
+   "esMX": "Desconocido",
+   "frFR": "Inconnu",
+   "ptBR": "Desconhecido",
+   "ruRU": "Неизвестно"
+  },
+  "UNSPENT_TALENT_POINTS": {
+   "deDE": "Unverteilte Talentpunkte: %s",
+   "enUS": "Unspent Talents: %s",
+   "esES": "Talentos sin usar: %s",
+   "esMX": "Talentos sin usar: %s",
+   "frFR": "Talents restants : %s",
+   "ptBR": "Pontos não usados: %s",
+   "ruRU": "Очки талантов: %s"
+  },
+  "VERSION": {
+   "deDE": "Version",
+   "enUS": "Version",
+   "esES": "Versión",
+   "esMX": "Versión",
+   "frFR": "Version",
+   "ptBR": "Versão",
+   "ruRU": "Версия"
+  },
+  "VIDEO_OPTIONS_RECOMMENDED": {
+   "deDE": "Empfohlen",
+   "enUS": "Recommended",
+   "esES": "Recomendado",
+   "esMX": "Recomendado",
+   "frFR": "Recommandé",
+   "ptBR": "Recomendado",
+   "ruRU": "Рекомендуется"
+  },
+  "WORLD_MAP": {
+   "deDE": "Weltkarte",
+   "enUS": "Map",
+   "esES": "Mapa",
+   "esMX": "Mapa",
+   "frFR": "Carte",
+   "ptBR": "Mapa",
+   "ruRU": "Карта"
+  },
+  "YES": {
+   "deDE": "Ja",
+   "enUS": "Yes",
+   "esES": "Sí",
+   "esMX": "Sí",
+   "frFR": "Oui",
+   "ptBR": "Sim",
+   "ruRU": "Да"
+  }
+ }
+}
