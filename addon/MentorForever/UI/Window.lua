@@ -151,7 +151,7 @@ local function taskEntry(t, g, frameSlug)
     e.action = { L.BTN_FIND_PET_TRAINER, function() ns.Trainers.FindAndMark("pet") end }
   elseif t.kind == "macro" then
     local m = t.macro
-    e.icon = (m.icon and ns.Media("icon", "makro")) or firstSpellIcon(m.body) or ns.Media("icon", "makro")
+    e.icon = (type(m.icon) == "number" and m.icon) or firstSpellIcon(m.body) or ns.Media("icon", "makro")
     e.title = L.TASK_MACRO:format(Game.MacroName(m))
     e.detail = Util.Text(m.note)
     e.action = { L.MACRO_CREATE, macroAction(m, g) }

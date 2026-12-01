@@ -290,6 +290,12 @@ def smoke():
       step('ADDON_LOADED', function() MOCK.fire('ADDON_LOADED', 'MentorForever') end)
       step('PLAYER_LOGIN', function() MOCK.fire('PLAYER_LOGIN'); MOCK.runTimers() end)
       step('Guide aktiv', function() assert(NS.activeGuide and NS.activeGuide.id == 'hunter-bm-doccr0c', 'kein Jäger-Guide aktiv') end)
+      step('Makro-Symbole', function()
+        for _, m in ipairs(NS.activeGuide.macros) do
+          assert(type(NS.Game.MacroIcon(m)) == 'number', 'Makro ' .. m.key .. ': Symbol ist keine Datei-ID')
+        end
+        assert(type(NS.Game.MacroIcon({ icon = 'Ability_Hunter_BeastCall' })) == 'number', 'Symbolname ergibt keinen Pfad')
+      end)
       step('Volk', function() assert(NS.Game.Race() == 'DWARF', 'Volk nicht erkannt'); MOCK.race = 'Scourge'; local r = NS.Game.Race(); MOCK.race = nil; assert(r == 'UNDEAD', 'Untote nicht als UNDEAD'); MOCK.race = 'Skyborne'; r = NS.Game.Race(); MOCK.race = nil; assert(r == 'SKYBORNE' and NS.Format.RACES[r], 'Skyborne nicht erkannt') end)
       step('Fenster', function() SlashCmdList.MENTORFOREVER(''); MOCK.runTimers(); assert(NS.Window.IsShown(), 'Fenster nicht offen') end)
       for _, tab in ipairs({ 'now', 'levels', 'macros', 'tips', 'tame', 'now' }) do

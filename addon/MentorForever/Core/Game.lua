@@ -224,11 +224,17 @@ function Game.MacroBody(m)
   return body
 end
 
-local function macroIcon(m)
+-- Symbol für CreateMacro/EditMacro: immer eine Datei-ID. Ein voller Pfad („Interface\\Icons\\…“) ergibt im Spiel
+-- einen leeren Rahmen; Symbolnamen werden deshalb über GetFileIDFromPath in eine ID umgerechnet.
+function Game.MacroIcon(m)
   if type(m.icon) == "number" then return m.icon end
-  if type(m.icon) == "string" then return "Interface\\Icons\\" .. m.icon end
+  if type(m.icon) == "string" and m.icon:match("^[%w_]+$") and GetFileIDFromPath then
+    local id = Try(GetFileIDFromPath, "Interface\\Icons\\" .. m.icon)
+    if type(id) == "number" and id > 0 then return id end
+  end
   return DEFAULT_ICON
 end
+local macroIcon = Game.MacroIcon
 
 -- Alle Namen, unter denen das Makro bestehen kann (jede Sprache des Guides, gekürzt).
 local function candidateNames(m)

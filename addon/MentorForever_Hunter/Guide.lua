@@ -1280,8 +1280,8 @@ MentorForever.RegisterGuide({
       level = 10,
       name = { de = "Tier", en = "Pet" },
       body = "/petattack [nomod]\n/petfollow [mod:shift]",
-      note = { de = "Tier angreifen / zurückrufen. Ein Knopf für das Tier: normal drücken schickt es auf das Ziel, mit gedrückter Umschalttaste kommt es zurück. Als Symbol besser eine Pfote wählen statt des Fragezeichens. (Makro für Forever noch nicht im Spiel bestätigt.)" },
-      icon = "Ability_Hunter_BeastCall"
+      note = { de = "Tier angreifen / zurückrufen. Ein Knopf für das Tier: normal drücken schickt es auf das Ziel, mit gedrückter Umschalttaste kommt es zurück. (Makro für Forever noch nicht im Spiel bestätigt.)" },
+      icon = 132161 -- Symbol von „Tier rufen“ (FileDataID aus tools/guides/gamedata.json)
     },
     {
       key = "M05",
