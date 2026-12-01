@@ -515,10 +515,45 @@ T("TRAINER_NOT_ENOUGH_MONEY",
 
 # Lehrer-Ratgeber im Lehrerfenster (UI/TrainerAdvisor.lua)
 
-T("TRAINER_ADVICE_GUIDE_LEVEL",
-  de="Im Guide auf Stufe %d", en="In the guide at level %d", fr="Dans le guide au niveau %d",
-  es="En la guía en el nivel %d", pt="No guia no nível %d", ru="В руководстве: %d-й уровень",
-  uses=["UNIT_LEVEL_TEMPLATE"], note="Tooltip einer Fähigkeit im Lehrerfenster. %d = Stufe im Guide.")
+T("TRAINER_LEVEL_SHORT",
+  de="Stufe %d", en="level %d", fr="niv. %d", es="nivel %d", pt="nível %d", ru="ур. %d",
+  uses=["UNIT_LEVEL_TEMPLATE"], note="Hinter dem Status-Wort in einer Zeile des Lehrerfensters, z. B. „Erlernen · Stufe 12“.")
+
+T("TRAINER_TIP_LEARN",
+  de="Laut Guide auf Stufe %d erlernen.", en="The guide says: learn at level %d.",
+  fr="Selon le guide : à apprendre au niveau %d.", es="Según la guía: aprender en el nivel %d.",
+  pt="Segundo o guia: aprender no nível %d.", ru="По руководству: изучить на %d-м уровне.",
+  uses=["LEARN", "UNIT_LEVEL_TEMPLATE"], note="Tooltip einer Fähigkeit im Lehrerfenster.")
+
+T("TRAINER_TIP_CATCHUP",
+  de="Nachholen: Laut Guide schon auf Stufe %d.", en="Catch up: the guide has this at level %d.",
+  fr="À rattraper : le guide le prévoit au niveau %d.", es="Pendiente: la guía lo pone en el nivel %d.",
+  pt="Pendente: o guia indica no nível %d.", ru="Наверстать: по руководству уже на %d-м уровне.",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("TRAINER_TIP_OPTIONAL",
+  de="Optional ab Stufe %d, wenn Geld übrig ist.", en="Optional from level %d if you have money to spare.",
+  fr="Facultatif à partir du niveau %d, s’il vous reste de l’argent.",
+  es="Opcional desde el nivel %d, si te sobra dinero.", pt="Opcional a partir do nível %d, se sobrar dinheiro.",
+  ru="Необязательно, с %d-го уровня, если есть лишние деньги.",
+  uses=["OPTIONAL", "UNIT_LEVEL_TEMPLATE"])
+
+T("TRAINER_TIP_SKIP",
+  de="Der Guide lässt das aus.", en="The guide leaves this out.", fr="Le guide fait l’impasse dessus.",
+  es="La guía lo deja de lado.", pt="O guia deixa isso de fora.", ru="Руководство это пропускает.",
+  uses=["RENOWN_LEVEL_UP_SKIP_BUTTON"])
+
+T("TRAINER_TIP_LEARNED",
+  de="Schon erlernt.", en="Already learned.", fr="Déjà appris.", es="Ya aprendido.", pt="Já aprendido.",
+  ru="Уже изучено.", uses=["TRADE_SKILLS_LEARNED_TAB"])
+
+T("TRAINER_TIP_LOCKED",
+  de="Noch gesperrt. Laut Guide: %s ab Stufe %d.", en="Not available yet. The guide says: %s from level %d.",
+  fr="Pas encore disponible. Selon le guide : %s à partir du niveau %d.",
+  es="Aún no disponible. Según la guía: %s desde el nivel %d.",
+  pt="Ainda indisponível. Segundo o guia: %s a partir do nível %d.",
+  ru="Пока недоступно. По руководству: %s с %d-го уровня.",
+  uses=["UNAVAILABLE", "UNIT_LEVEL_TEMPLATE"], note="%s = Status-Wort (Erlernen, Optional), %d = Stufe im Guide.")
 
 T("TRAINER_LEARN_RECOMMENDED_HINT",
   de="Erlernt alles, was der Guide bis zu deiner Stufe empfiehlt, soweit Geld oder Ausbildungspunkte "
@@ -1083,13 +1118,29 @@ T("TASK_PET",
   note="Aufgabe: Begleiter-Fähigkeiten aus dem Guide. Titel des Tierlehrers wie TRAINER_PET.")
 
 T("WINDOW_PET_UNKNOWN_HINT",
-  de="Ob du das schon kannst, sieht Mentor beim nächsten Besuch beim Tierausbilder.",
-  en="Mentor will see whether you already know this on your next visit to the pet trainer.",
-  fr="Mentor verra si vous connaissez déjà cela lors de votre prochaine visite chez le dresseur de familiers.",
-  es="Mentor verá si ya lo conoces en tu próxima visita al instructor de mascotas.",
-  pt="O Mentor verá se você já conhece isso na sua próxima visita ao instrutor de ajudantes.",
-  ru="Mentor увидит, знаете ли вы это, при следующем посещении дрессировщика питомцев.",
-  uses=["PETS"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"])
+  de="Beim Tierausbilder zahlst du mit Geld. Was du schon gekauft hast, erkennt Mentor dort, auch an den Voraussetzungen höherer Ränge.",
+  en="At the pet trainer you pay with money. Mentor recognises there what you have already bought, also from the requirements of higher ranks.",
+  fr="Chez le dresseur de familiers, vous payez en argent. Mentor y reconnaît ce que vous avez déjà acheté, y compris grâce aux prérequis des rangs supérieurs.",
+  es="Con el instructor de mascotas pagas con dinero. Mentor reconoce allí lo que ya has comprado, también por los requisitos de rangos superiores.",
+  pt="No instrutor de ajudantes você paga com dinheiro. O Mentor reconhece lá o que você já comprou, também pelos requisitos dos graus superiores.",
+  ru="У дрессировщика питомцев вы платите деньгами. Mentor распознает там, что вы уже купили, в том числе по требованиям более высоких рангов.",
+  uses=["PETS", "ERR_NOT_ENOUGH_MONEY"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("TASK_PET_TEACH",
+  de="Dem Begleiter beibringen", en="Teach your pet", fr="Enseigner à votre familier",
+  es="Enseñar a tu mascota", pt="Ensinar ao seu ajudante", ru="Обучить питомца",
+  uses=["PETS"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Aufgabe, Schritt 2: gekaufte Begleiter-Fähigkeit in der Wildtierausbildung beibringen.")
+
+T("PET_TEACH_HINT",
+  de="Gekauft. Öffne im Zauberbuch die Wildtierausbildung und bring es deinem Begleiter bei; das kostet seine Ausbildungspunkte.",
+  en="Bought. Open Beast Training in your spellbook and teach it to your pet; that costs its training points.",
+  fr="Acheté. Ouvrez Dressage des bêtes dans votre grimoire et enseignez-le à votre familier ; cela coûte ses points d’entraînement.",
+  es="Comprado. Abre Adiestramiento de bestias en tu libro de hechizos y enséñaselo a tu mascota; cuesta sus puntos de entrenamiento.",
+  pt="Comprado. Abra Treinamento de Feras no seu grimório e ensine ao seu ajudante; isso custa os pontos de treinamento dele.",
+  ru="Куплено. Откройте «Дрессировку» в книге заклинаний и обучите питомца; это стоит его очков обучения.",
+  uses=["TRAINING_POINTS_LABEL", "PETS"], check=["deDE", "enUS", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Name des Zaubers „Wildtierausbildung“ (Beast Training) je Client zu prüfen.")
 
 T("PET_PREFIX",
   de="Begleiterfähigkeit", en="Pet ability", fr="Technique de familier", es="Habilidad de mascota",

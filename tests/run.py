@@ -212,10 +212,16 @@ def test_tasks(lua):
       local s1 = MOCK_NS.Tasks.Status(t10, state)
       for _, it in ipairs(t10.items) do for _, id in ipairs(it.spells) do known[id] = true end end
       local s2 = MOCK_NS.Tasks.Status(t10, state)
+      local bought = {}
+      local state2 = { level = 12, spellKnown = function() return false end, petKnown = function() return nil end,
+        petBought = function(id) return bought[id] end }
+      for _, it in ipairs(t10.items) do for _, id in ipairs(it.spells) do bought[id] = true end end
+      local s3 = MOCK_NS.Tasks.Status(t10, state2)
       local lv = MOCK_NS.Tasks.Level(g, 10)
-      return t10.kind, #t10.items, s1, s2, #lv.pet
+      return t10.kind, #t10.items, s1, s2, #lv.pet, s3
     end""")
-    kind, items, s1, s2, book = pet()
+    kind, items, s1, s2, book, s3 = pet()
+    check(s3 == "teach", "Begleiter-Aufgabe: gekauft, aber nicht beigebracht ist Schritt 2 (%s)" % s3)
     check(kind == "pet" and items == 4, "Stufe 10: 4 Begleiter-Fähigkeiten zum Erlernen (%s, %s)" % (kind, items))
     check(s1 == "unknown" and s2 == "done", "Begleiter-Aufgabe: ohne Auskunft offen, gemerkt erledigt (%s, %s)" % (s1, s2))
     check(book == 8, "Stufenbuch zeigt alle 8 Begleiter-Einträge auf Stufe 10 (%s)" % book)

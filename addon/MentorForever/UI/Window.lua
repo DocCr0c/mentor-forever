@@ -141,14 +141,22 @@ local function taskEntry(t, g, frameSlug)
     e.action = { L.BTN_FIND_TRAINER, function() ns.Trainers.FindAndMark("class") end }
   elseif t.kind == "pet" then
     e.icon = ns.Media("icon", "lehrer")
-    e.title = L.TASK_PET
-    local missing = Tasks.MissingSpells(t, Game.State())
+    local state = Game.State()
+    local missing = Tasks.MissingSpells(t, state)
     local lines = {}
-    local label = spellsLabel(#missing > 0 and missing or nil)
-    if label ~= "" then lines[1] = label end
-    for _, it in ipairs(t.items) do if it.note then lines[#lines + 1] = Util.Text(it.note) end end
+    if #missing > 0 then
+      -- Schritt 1: beim Tierausbilder kaufen
+      e.title = L.TASK_PET
+      lines[1] = spellsLabel(missing)
+      for _, it in ipairs(t.items) do if it.note then lines[#lines + 1] = Util.Text(it.note) end end
+      e.action = { L.BTN_FIND_PET_TRAINER, function() ns.Trainers.FindAndMark("pet") end }
+    else
+      -- Schritt 2: gekauft, dem Begleiter in der Wildtierausbildung beibringen
+      e.title = L.TASK_PET_TEACH
+      lines[1] = spellsLabel(Tasks.ToTeach(t, state))
+      lines[2] = L.PET_TEACH_HINT
+    end
     e.detail = table.concat(lines, "\n")
-    e.action = { L.BTN_FIND_PET_TRAINER, function() ns.Trainers.FindAndMark("pet") end }
   elseif t.kind == "macro" then
     local m = t.macro
     e.icon = (type(m.icon) == "number" and m.icon) or firstSpellIcon(m.body) or ns.Media("icon", "makro")

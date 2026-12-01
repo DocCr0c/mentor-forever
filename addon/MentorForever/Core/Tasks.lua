@@ -73,7 +73,13 @@ function Tasks.Status(t, state)
     local r = state.talentRank and state.talentRank(t.talent)
     if r == nil then return "unknown" end
     return r >= t.rank and "done" or "open"
-  elseif t.kind == "trainer" or t.kind == "pet" then
+  elseif t.kind == "pet" then
+    -- Zwei Schritte: beim Tierausbilder kaufen (petBought), dann dem Begleiter beibringen (petKnown).
+    local missing, teach = Tasks.MissingSpells(t, state), Tasks.ToTeach(t, state)
+    if #missing > 0 then return "unknown" end
+    if #teach > 0 then return "teach" end
+    return "done"
+  elseif t.kind == "trainer" then
     local unknown = false
     local known = knownCheck(t, state)
     for _, it in ipairs(t.items) do
@@ -106,12 +112,27 @@ function Tasks.Open(g, tasks, state)
 end
 
 -- Einzelne Zauber einer Lehrer-Aufgabe, die noch fehlen (für die Anzeige „noch zu lernen“).
+-- Bei Begleiter-Fähigkeiten: noch nicht gekauft (weder gekauft noch dem Begleiter beigebracht).
 function Tasks.MissingSpells(t, state)
   local out = {}
   local known = knownCheck(t, state)
   for _, it in ipairs(t.items or {}) do
     for _, id in ipairs(it.spells or {}) do
-      if not (known and known(id) == true) then out[#out + 1] = id end
+      local have = known and known(id) == true
+      if not have and t.kind == "pet" and state.petBought then have = state.petBought(id) == true end
+      if not have then out[#out + 1] = id end
+    end
+  end
+  return out
+end
+
+-- Begleiter-Fähigkeiten, die der Jäger schon gekauft, dem Begleiter aber noch nicht beigebracht hat.
+function Tasks.ToTeach(t, state)
+  local out = {}
+  if t.kind ~= "pet" or not state.petBought then return out end
+  for _, it in ipairs(t.items or {}) do
+    for _, id in ipairs(it.spells or {}) do
+      if state.petBought(id) == true and not (state.petKnown and state.petKnown(id) == true) then out[#out + 1] = id end
     end
   end
   return out

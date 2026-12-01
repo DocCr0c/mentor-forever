@@ -48,6 +48,9 @@ end
 
 -- Lehrer merken, sobald man einen anspricht (für „Lehrer finden“; Berufslehrer werden markiert und dort übergangen)
 local function rememberTrainer()
+  local Advisor = ns.TrainerAdvisor
+  -- Die Wildtierausbildung ist das Fenster des Begleiters, kein Lehrer mit Ort.
+  if Advisor and Advisor.IsBeastTraining() then return end
   local guid = UnitGUID and UnitGUID("npc")
   if not guid then return end
   local npc = tonumber(select(6, strsplit("-", guid)) or "")
@@ -58,7 +61,8 @@ local function rememberTrainer()
   if pos and pos.GetXY then x, y = pos:GetXY() end
   MentorForeverDB.trainersSeen[npc] = { name = UnitName("npc"), map = map, x = x, y = y,
     faction = UnitFactionGroup and UnitFactionGroup("player"), class = Game.Class(), seen = date and date("%Y-%m-%d") or nil,
-    trade = (IsTradeskillTrainer and IsTradeskillTrainer()) and true or nil }
+    trade = (IsTradeskillTrainer and IsTradeskillTrainer()) and true or nil,
+    kind = (Advisor and Advisor.IsPetShop()) and "pet" or "class" }
 end
 
 -- Ausgabe des Talentbaums aus dem Spiel, um Guides zuzuordnen
@@ -93,6 +97,9 @@ local function debugInfo()
     "C_Traits: " .. tostring(C_Traits ~= nil) .. ", talents read: " .. tostring(Game.ReadTalents() and #Game.ReadTalents() or 0),
     "Spell API: C_SpellBook.IsSpellKnown " .. tostring(C_SpellBook and C_SpellBook.IsSpellKnown ~= nil) .. ", IsSpellInSpellBook " .. tostring(C_SpellBook and C_SpellBook.IsSpellInSpellBook ~= nil) .. ", DoesSpellExist " .. tostring(C_Spell and C_Spell.DoesSpellExist ~= nil),
     "Media ready: " .. tostring(ns.MediaReady ~= nil),
+    "Trainer: " .. tostring(ns.TrainerAdvisor and ns.TrainerAdvisor.DebugLine() or "-"),
+    "Pet bought: " .. tostring((function() local n = 0 for _ in pairs(MentorForeverCharDB.petBought or {}) do n = n + 1 end return n end)())
+      .. ", pet known: " .. tostring((function() local n = 0 for _ in pairs(MentorForeverCharDB.petLearned or {}) do n = n + 1 end return n end)()),
   }
   if ns.GetMissingTexts then
     local ok, missing = pcall(ns.GetMissingTexts)

@@ -28,6 +28,8 @@ local function newObject(kind)
   methods.GetText = function(self) return self._text end
   methods.SetTexture = function(self, t) self._texture = t end
   methods.GetTexture = function(self) return self._texture end
+  methods.SetAlpha = function(self, a) self._alpha = a end
+  methods.GetAlpha = function(self) return self._alpha or 1 end
   methods.SetSize = function(self, w, h) self._w, self._h = w, h end
   methods.SetWidth = function(self, w) self._w = w end
   methods.SetHeight = function(self, h) self._h = h end

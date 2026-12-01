@@ -425,6 +425,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Zieht den Gegner auf dich (Bedrohung). Beim Leveln hält dein Begleiter die Gegner; nützlich erst in Gruppen.", en = "Draws the enemy to you (threat). While leveling your pet holds the enemies; only useful in groups." },
           spells = { 20736 }
         }
       }
@@ -455,10 +456,12 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Nur nutzbar, nachdem der Gegner ausgewichen ist; im Nahkampf, den der Guide meidet. Spart Gold.", en = "Only usable after the enemy dodged, in melee, which the guide avoids. Saves gold." },
           spells = { 1495 }
         },
         {
           ["do"] = "skip",
+          note = { de = "Nahkampf nur im Notfall; die frühen Ränge reichen dafür. Höhere Ränge kosten Gold für wenig Nutzen.", en = "Melee only in emergencies; the early ranks are enough for that. Higher ranks cost gold for little benefit." },
           spells = { 14261 }
         }
       }
@@ -513,6 +516,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Zieht den Gegner auf dich (Bedrohung). Beim Leveln hält dein Begleiter die Gegner; nützlich erst in Gruppen.", en = "Draws the enemy to you (threat). While leveling your pet holds the enemies; only useful in groups." },
           spells = { 14274 }
         }
       }
@@ -526,6 +530,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Es wirkt nur ein Stich je Jäger; der Guide setzt beim Leveln auf Schlangenbiss für Schaden.", en = "Only one sting per hunter can be active; the guide uses Serpent Sting for damage while leveling." },
           spells = { 3043 }
         }
       }
@@ -543,6 +548,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Nahkampf nur im Notfall; die frühen Ränge reichen dafür. Höhere Ränge kosten Gold für wenig Nutzen.", en = "Melee only in emergencies; the early ranks are enough for that. Higher ranks cost gold for little benefit." },
           spells = { 14262 }
         }
       }
@@ -610,10 +616,12 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Zieht den Gegner auf dich (Bedrohung). Beim Leveln hält dein Begleiter die Gegner; nützlich erst in Gruppen.", en = "Draws the enemy to you (threat). While leveling your pet holds the enemies; only useful in groups." },
           spells = { 15629 }
         },
         {
           ["do"] = "skip",
+          note = { de = "Nur nutzbar, nachdem der Gegner ausgewichen ist; im Nahkampf, den der Guide meidet. Spart Gold.", en = "Only usable after the enemy dodged, in melee, which the guide avoids. Saves gold." },
           spells = { 14269 }
         }
       }
@@ -631,6 +639,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Nahkampf nur im Notfall; die frühen Ränge reichen dafür. Höhere Ränge kosten Gold für wenig Nutzen.", en = "Melee only in emergencies; the early ranks are enough for that. Higher ranks cost gold for little benefit." },
           spells = { 14263 }
         }
       }
@@ -719,10 +728,12 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Zieht den Gegner auf dich (Bedrohung). Beim Leveln hält dein Begleiter die Gegner; nützlich erst in Gruppen.", en = "Draws the enemy to you (threat). While leveling your pet holds the enemies; only useful in groups." },
           spells = { 15630 }
         },
         {
           ["do"] = "skip",
+          note = { de = "Nahkampf nur im Notfall; die frühen Ränge reichen dafür. Höhere Ränge kosten Gold für wenig Nutzen.", en = "Melee only in emergencies; the early ranks are enough for that. Higher ranks cost gold for little benefit." },
           spells = { 14264 }
         }
       }
@@ -757,6 +768,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Nur nutzbar, nachdem der Gegner ausgewichen ist; im Nahkampf, den der Guide meidet. Spart Gold.", en = "Only usable after the enemy dodged, in melee, which the guide avoids. Saves gold." },
           spells = { 14270 }
         }
       }
@@ -795,6 +807,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Nahkampf nur im Notfall; die frühen Ränge reichen dafür. Höhere Ränge kosten Gold für wenig Nutzen.", en = "Melee only in emergencies; the early ranks are enough for that. Higher ranks cost gold for little benefit." },
           spells = { 14265 }
         }
       }
@@ -816,6 +829,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Zieht den Gegner auf dich (Bedrohung). Beim Leveln hält dein Begleiter die Gegner; nützlich erst in Gruppen.", en = "Draws the enemy to you (threat). While leveling your pet holds the enemies; only useful in groups." },
           spells = { 15631 }
         }
       }
@@ -863,6 +877,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Nahkampf nur im Notfall; die frühen Ränge reichen dafür. Höhere Ränge kosten Gold für wenig Nutzen.", en = "Melee only in emergencies; the early ranks are enough for that. Higher ranks cost gold for little benefit." },
           spells = { 14266 }
         }
       }
@@ -888,6 +903,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Nur nutzbar, nachdem der Gegner ausgewichen ist; im Nahkampf, den der Guide meidet. Spart Gold.", en = "Only usable after the enemy dodged, in melee, which the guide avoids. Saves gold." },
           spells = { 14271 }
         }
       }
@@ -913,6 +929,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "skip",
+          note = { de = "Zieht den Gegner auf dich (Bedrohung). Beim Leveln hält dein Begleiter die Gegner; nützlich erst in Gruppen.", en = "Draws the enemy to you (threat). While leveling your pet holds the enemies; only useful in groups." },
           spells = { 15632 }
         }
       }
@@ -924,7 +941,7 @@ MentorForever.RegisterGuide({
       items = {
         {
           ["do"] = "learn",
-          note = { de = "Erst lernst du die Fähigkeit selbst (Tierausbilder oder Zähmen), dann bringst du sie deinem Begleiter bei. Das kostet seine Ausbildungspunkte.", en = "First you learn the ability yourself (pet trainer or taming), then you teach it to your pet. That costs its training points." },
+          note = { de = "Erst lernst du die Fähigkeit selbst: beim Tierausbilder für Geld oder beim Zähmen. Danach bringst du sie deinem Begleiter in der Wildtierausbildung bei; erst das kostet seine Ausbildungspunkte.", en = "First you learn the ability yourself: from the pet trainer for money, or by taming. Then you teach it to your pet in Beast Training; only that costs its training points." },
           spells = { 2649 }
         },
         {

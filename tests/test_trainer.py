@@ -45,6 +45,8 @@ function GetTrainerServiceInfo(i)
   if not s then return nil end
   return "Zauber" .. s.id, s.type, 1000 + s.id, 1, "Rang 1", ""
 end
+function GetTrainerServiceNumAbilityReq(i) local s = MOCK.services[i]; return s and s.req and #s.req or 0 end
+function GetTrainerServiceAbilityReq(i, r) local q = MOCK.services[i].req[r]; return q[1], q[2] end
 function GetTrainerServiceCost(i) local s = MOCK.services[i]; return s and s.cost or 0, false end
 function BuyTrainerService(i) table.insert(MOCK.bought, i) end
 function GetMoney() return MOCK.money end
@@ -179,8 +181,15 @@ def test_window(lua):
         ClassTrainerFrame_Update()
       end)
       step("Rahmen je Zeile", function()
-        local want = "empfohlen nachholen ueberspringen optional gelernt gesperrt - empfohlen"
+        -- Gesperrte Zeile (Stufe 16) zeigt, was der Guide später will, abgeschwächt, mit Stufe im Status-Wort.
+        local want = "empfohlen nachholen ueberspringen optional gelernt empfohlen - empfohlen"
         assert(marks() == want, "Rahmen: " .. marks())
+        local m6 = NS.TrainerAdvisor.Mark(ClassTrainerFrame.rows[6])
+        assert(m6:GetAlpha() < 1, "gesperrte Zeile nicht abgeschwächt")
+        local label = NS.TrainerAdvisor.Label(ClassTrainerFrame.rows[6]):GetText()
+        assert(label:find("Stufe 16", 1, true), "Status-Wort der gesperrten Zeile: " .. tostring(label))
+        local l3 = NS.TrainerAdvisor.Label(ClassTrainerFrame.rows[3]):GetText()
+        assert(l3:find("Überspringen", 1, true) and not l3:find("Stufe", 1, true), "Status-Wort Überspringen: " .. tostring(l3))
       end)
       step("Rahmen doppelt so groß wie das Symbol", function()
         local m = NS.TrainerAdvisor.Mark(ClassTrainerFrame.rows[1])
@@ -191,6 +200,10 @@ def test_window(lua):
         local text = table.concat(MOCK.tooltip, "\n")
         assert(text:find("Nachholen", 1, true), "Status fehlt: " .. text)
         assert(text:find("Stufe 10", 1, true), "Guide-Stufe fehlt: " .. text)
+        GameTooltip:SetTrainerService(3)
+        text = table.concat(MOCK.tooltip, "\n")
+        assert(text:find("lässt das aus", 1, true) and not text:find("Stufe 12", 1, true), "Überspringen ohne widersprüchliche Stufe: " .. text)
+        assert(text:find("Gruppen", 1, true), "Begründung aus dem Guide fehlt: " .. text)
         GameTooltip:SetTrainerService(7)
         assert(#MOCK.tooltip == 0, "Zeile ohne Guide-Eintrag bekommt keinen Tooltip-Zusatz")
       end)
@@ -231,7 +244,7 @@ def test_window(lua):
         MOCK.bought, MOCK.printed = {}, {}
         ClassTrainerFrame_Update()
         local m = marks()
-        assert(m == "empfohlen nachholen gesperrt gelernt - - - -", "Rahmen beim Tierlehrer: " .. m)
+        assert(m == "empfohlen nachholen optional gelernt - - - -", "Rahmen beim Tierlehrer: " .. m)
         assert(NS.Game.PetAbilityKnown(2649) == true, "Erlerntes beim Tierlehrer gemerkt")
         assert(NS.Game.PetAbilityKnown(4188) == nil, "Nicht Erlerntes bleibt ohne Auskunft")
         -- 6 freie Punkte: erst Nachholen (5), Rang 2 (10) reicht nicht mehr, es fehlen 9.
@@ -240,6 +253,32 @@ def test_window(lua):
         local chat = table.concat(MOCK.printed, "\n")
         assert(chat:find("Ausbildungspunkte", 1, true) and chat:find("9", 1, true), "Meldung: " .. chat)
         MOCK.services, MOCK.trainerType, MOCK.petLevel = classServices, 0, nil
+        MOCK.bought, MOCK.printed = {}, {}
+      end)
+      step("Tierausbilder-NPC in Forever: Geld, Begleiter-Fähigkeiten, Voraussetzungen", function()
+        -- Silvaria (Darnassus): normaler Lehrer (Typ 0), Kosten in Geld. Rang 1 ist ausgeblendet (schon gekauft),
+        -- Rang 2 nennt ihn als erfüllte Voraussetzung. Natürliche Rüstung 3 nennt Rang 2 als nicht erfüllt.
+        local classServices = MOCK.services
+        MOCK.services = {
+          { id = 4188, type = "unavailable", cost = 120, req = { { "Zauber4187 (Rang 1)", true } } },
+          { id = 24549, type = "available", cost = 120, req = { { "Zauber24545 (Rang 1)", true } } },
+          { id = 24550, type = "unavailable", cost = 400, req = { { "Zauber24549 (Rang 1)", false } } },
+        }
+        MOCK.trainerType, MOCK.level, MOCK.money = 0, 12, 1000
+        MentorForeverCharDB.petBought = nil
+        MOCK.bought, MOCK.printed = {}, {}
+        ClassTrainerFrame_Update()
+        local m = marks()
+        assert(m == "empfohlen empfohlen empfohlen - - - - -", "Rahmen beim Tierausbilder: " .. m)
+        local svc = NS.TrainerAdvisor.Service(2)
+        assert(svc and svc.pet and svc.shop, "Begleiter-Fähigkeit beim Tierausbilder nicht erkannt")
+        assert(NS.Game.PetAbilityBought(4187) == true and NS.Game.PetAbilityBought(24545) == true, "erfüllte Voraussetzung nicht als gekauft gemerkt")
+        assert(NS.Game.PetAbilityBought(24549) == nil, "nicht erfüllte Voraussetzung als gekauft gemerkt")
+        NS.TrainerAdvisor.LearnRecommended()
+        assert(table.concat(MOCK.bought, ",") == "2", "Gekauft: " .. table.concat(MOCK.bought, ","))
+        local chat = table.concat(MOCK.printed, "\n")
+        assert(not chat:find("Ausbildungspunkte", 1, true), "Tierausbilder rechnet mit Ausbildungspunkten: " .. chat)
+        MOCK.services, MOCK.trainerType, MOCK.level, MOCK.money = classServices, 0, 13, 250
         MOCK.bought, MOCK.printed = {}, {}
       end)
       step("Berufslehrer bleibt unberührt", function()

@@ -44,7 +44,7 @@ function Trainers.List(kind, class)
         -- Im Spiel gesehen: Ort und Name von dort übernehmen
         e.map, e.x, e.y, e.seen = s.map, s.x, s.y, true
         if s.name then e.localName = s.name end
-      elseif not known[npc] and kind == "class" and s.class == class and (s.kind or "class") == "class" then
+      elseif not known[npc] and (s.kind or "class") == kind and (kind ~= "class" or s.class == class) then
         list[#list + 1] = { npc = npc, map = s.map, x = s.x, y = s.y, faction = s.faction, localName = s.name, seen = true }
       end
     end

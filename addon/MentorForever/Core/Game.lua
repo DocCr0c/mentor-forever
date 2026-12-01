@@ -364,12 +364,29 @@ function Game.RememberPetAbility(id)
   MentorForeverCharDB.petLearned[id] = true
 end
 
+-- Hat der Jäger diese Begleiter-Fähigkeit schon beim Tierausbilder gekauft (oder beim Zähmen gelernt)?
+-- true oder nil. Quelle: was Mentor beim Tierausbilder gesehen hat (erlernt oder als erfüllte Voraussetzung eines
+-- höheren Rangs). Kann der Begleiter sie schon, ist sie erst recht gekauft.
+function Game.PetAbilityBought(id)
+  local seen = MentorForeverCharDB and MentorForeverCharDB.petBought
+  if type(seen) == "table" and seen[id] then return true end
+  if Game.PetAbilityKnown(id) then return true end
+  return nil
+end
+
+function Game.RememberPetBought(id)
+  if not (MentorForeverCharDB and type(id) == "number") then return end
+  if type(MentorForeverCharDB.petBought) ~= "table" then MentorForeverCharDB.petBought = {} end
+  MentorForeverCharDB.petBought[id] = true
+end
+
 -- Gesamtzustand für die Aufgaben (siehe Tasks.Status)
 function Game.State()
   return {
     level = Game.Level(),
     spellKnown = Game.SpellKnown,
     petKnown = Game.PetAbilityKnown,
+    petBought = Game.PetAbilityBought,
     talentRank = Game.TalentRank,
     macroExists = Game.MacroExists,
     macroOnBar = Game.MacroOnBar,
