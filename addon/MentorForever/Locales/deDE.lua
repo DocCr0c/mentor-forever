@@ -199,7 +199,7 @@ L.COPY_TITLE = "Text kopieren"  -- Begriffe: MENU_EDIT_COPY
 L.COPY_HINT = "Der Text ist markiert. Strg+C kopiert ihn (am Mac Cmd+C)."  -- Begriffe: MENU_EDIT_COPY
 L.DEBUG_TITLE = "Mentor Forever – Fehlersuche"
 L.SPELL_LOADING = "Zauber %d (lädt)"  -- Begriffe: SPELLS
-L.SLASH_HELP = "Befehle: /mentor (Fenster), /mentor import, /mentor optionen, /mentor talente, /mentor lehrer, /mentor tierlehrer, /mentor zaehmen, /mentor debug, /mentor reset. Kurzform: /mf"  -- Begriffe: COMMAND
+L.SLASH_HELP = "Befehle: /mentor (Fenster), /mentor import, /mentor optionen, /mentor talente, /mentor lehrer, /mentor tierlehrer, /mentor zaehmen, /mentor feedback, /mentor debug, /mentor reset. Kurzform: /mf"  -- Begriffe: COMMAND
 
 -- Kern: Stufe und Aufgaben
 L.LEVEL_HEADER = "Stufe %d"  -- GlobalStrings UNIT_LEVEL_TEMPLATE
@@ -351,3 +351,15 @@ L.IMPORT_ERR_link_data = "Die Talentdaten fehlen. Ist das Addon „Mentor Foreve
 L.IMPORT_ERR_link_noTalents = "Für diese Klasse fehlen im Datenmodul die Talentbäume. Bitte Mentor Forever aktualisieren."
 L.IMPORT_ERR_race = "%s: unbekanntes Volk „%s“ (erlaubt: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE). Der Eintrag wird bei keinem Volk gezeigt."
 L.IMPORT_ERR_wowhead = "„wowhead“ ist kein Wowhead-Link (wird ignoriert)."
+
+-- Kern: Feedback (Core/Feedback.lua, UI/Feedback.lua)
+L.FEEDBACK_BUTTON = "Feedback"  -- Begriffe: HELPFRAME_SUGGESTION_BUTTON_DESCRIPTION
+L.FEEDBACK_TITLE = "Mentor Forever – Feedback"
+L.FEEDBACK_TOOLTIP = "Fehler melden, Ideen oder Lob schicken."  -- Begriffe: BUG_BUTTON, HELPFRAME_BUG_BUTTON_DESCRIPTION
+L.FEEDBACK_INTRO = "Das Spiel kann keine Links öffnen. Markiere einen Link, kopiere ihn mit Strg+C (am Mac Cmd+C) und füge ihn im Browser ein."  -- Begriffe: MENU_EDIT_COPY
+L.FEEDBACK_FORM = "Formular (ohne Anmeldung)"
+L.FEEDBACK_FORM_MISSING = "Das Formular ist noch nicht eingerichtet. Nutze bis dahin bitte GitHub."
+L.FEEDBACK_GITHUB = "GitHub (mit GitHub-Konto)"
+L.FEEDBACK_INFO = "Infoblock: Version, Klasse, Stufe, Volk, Sprache und Guide, keine Charakternamen"  -- Begriffe: VERSION, CLASS, GUILD_RECRUITMENT_LEVEL, RACE, LANGUAGE
+L.FEEDBACK_INFO_PASTE = "Füge ihn bei einem Fehler ins Formular oder Issue ein. So können wir den Fehler nachvollziehen."  -- Begriffe: BUG_BUTTON
+L.FEEDBACK_INFO_IN_LINK = "Im Formular-Link steckt er schon. Für GitHub markiere und kopiere ihn hier."  -- Begriffe: MENU_EDIT_COPY

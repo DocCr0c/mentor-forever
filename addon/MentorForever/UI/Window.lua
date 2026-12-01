@@ -2,6 +2,7 @@
 -- Reiter: Jetzt (offene Aufgaben), Stufen (Stufenbuch 1–60), Makros, Tipps und für Jäger Zähmen mit zwei Ansichten:
 -- „Fähigkeiten lernen“ (welches Tier welchen Begleiter-Rang lehrt) und „Besondere Tiere“ (seltene Tiere u. a.),
 -- jeweils mit Ort, 3D-Vorschau und Ziel-Knopf. Abschaltbar über MentorForeverDB.tamingTab.
+-- Oben rechts: Feedback, Lehrer finden, Optionen.
 local _, ns = ...
 local L = ns.L
 local Util, Game, Tasks, W = ns.Util, ns.Game, ns.Tasks, ns.Widgets
@@ -708,7 +709,16 @@ local function create()
     if Game.Class() == "HUNTER" then lines[#lines + 1] = L.TRAINER_FIND_RIGHT end
     return lines
   end)
-  frame.sub:SetPoint("RIGHT", frame.trainer, "LEFT", -6, 0)
+  -- Feedback: Fenster mit Links zum Kopieren und Infoblock (UI/Feedback.lua)
+  frame.feedback = CreateFrame("Button", nil, frame)
+  frame.feedback:SetSize(20, 20)
+  frame.feedback:SetPoint("RIGHT", frame.trainer, "LEFT", -6, 0)
+  frame.feedback.icon = frame.feedback:CreateTexture(nil, "ARTWORK")
+  frame.feedback.icon:SetAllPoints()
+  frame.feedback:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+  frame.feedback:SetScript("OnClick", function() if ns.FeedbackUI then ns.FeedbackUI.Toggle() end end)
+  W.Tooltip(frame.feedback, function() return { L.FEEDBACK_BUTTON, L.FEEDBACK_TOOLTIP } end)
+  frame.sub:SetPoint("RIGHT", frame.feedback, "LEFT", -6, 0)
 
   frame.tabs = {}
   for _, t in ipairs(TABS) do
@@ -773,6 +783,7 @@ function Window.Refresh(now)
   frame.titleText:SetText(L.WINDOW_TITLE)
   frame.logo:SetTexture(ns.Media("icon", "mentor"))
   frame.trainer.icon:SetTexture(ns.Media("icon", "lehrer-finden"))
+  frame.feedback.icon:SetTexture(ns.Media("icon", "feedback"))
   for _, t in ipairs(TABS) do
     frame.tabs[t]:SetText(L[TAB_TEXT[t]])
     if t == Window.tab then frame.tabs[t]:LockHighlight() else frame.tabs[t]:UnlockHighlight() end

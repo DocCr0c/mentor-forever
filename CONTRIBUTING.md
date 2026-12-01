@@ -8,7 +8,7 @@ Danke, dass du helfen willst! Mentor Forever ist ein Guide-Addon für **World of
 
 - **Idee:** Lege ein Issue mit der Vorlage „Idee“ an. Beschreib, was du im Spiel erreichen willst, nicht nur die Lösung.
 - **Eigene Guides:** Alles, was ein vollständiger Guide abdecken muss, steht in der [Checkliste für Guides](docs/writing-guides.md#deutsch). Ein Guide für eine weitere Klasse ist als Pull Request willkommen. Die eingebauten Klassen-Guides werden erzeugt: ändere `tools/guides/classes/<klasse>.py`, nicht die Guide.lua (Anleitung in [`tools/guides/README.md`](tools/guides/README.md)).
-- **Fehler:** Lege ein Issue mit der Vorlage „Fehler“ an. Am meisten hilft die Ausgabe von `/mentor debug`, deine Spielsprache und was du vorher getan hast. Lua-Fehler bitte vollständig kopieren (z. B. mit BugSack).
+- **Fehler:** Lege ein Issue mit der Vorlage „Fehler“ an. Am meisten helfen der Infoblock aus `/mentor feedback`, die Ausgabe von `/mentor debug` und was du vorher getan hast. Ohne GitHub-Konto nimm das Formular, dessen Link `/mentor feedback` zeigt. Lua-Fehler bitte vollständig kopieren (z. B. mit BugSack).
 
 ## Pull Requests
 
@@ -36,7 +36,7 @@ Mit deinem Pull Request stimmst du zu, dass dein Beitrag unter der **GNU General
 
 Ideas, bug reports and pull requests are welcome.
 
-- **Ideas and bugs:** open an issue with the "Idee" (idea) or "Fehler" (bug) template. For bugs, include the output of `/mentor debug`, your game language and the full Lua error.
+- **Ideas and bugs:** open an issue with the "Idee" (idea) or "Fehler" (bug) template. For bugs, include the info block from `/mentor feedback`, the output of `/mentor debug` and the full Lua error. No GitHub account? Use the form linked in `/mentor feedback`.
 - **Your own guides:** everything a complete guide has to cover is in the [guide checklist](docs/writing-guides.md). A guide for another class is welcome as a pull request. The built-in class guides are generated: edit `tools/guides/classes/<class>.py`, not Guide.lua (see [`tools/guides/README.md`](tools/guides/README.md)).
 - **Pull requests:** fork, work on a branch, follow [`docs/mentor/schnittstellen.md`](docs/mentor/schnittstellen.md), run `python3 tests/run.py` (needs `pip install lupa`), and describe what changes and why.
 - **Rules:** no hard-coded game names (read them by ID at runtime), all UI text through `ns.L`, no third-party content unless its license is compatible with GPLv3 and credited, mark unverified values as "to check", and never touch protected functions in combat.

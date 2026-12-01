@@ -154,3 +154,13 @@ Liest Links von talentsforever.com im aktuellen Code-Format (Endziffer `12`) und
 - Talentdaten: `MentorForever_Data.Talents[CLASS] = { {…}, {…}, {…} }`, drei Bäume, je Talent `{ name = "<englisch>", row, col, max, spell }`, **genau in data.json-Reihenfolge, auch Talente ohne Punkte**, sonst verschieben sich die Ziffern. Die Datei erzeugt `tools/guides/build_guides.py`; die Tests nutzen sie direkt.
 - Talente, die im Grund-Guide auf demselben Feld stehen, behalten dessen Namen in allen Sprachen, Hinweis und `spell`.
 - Wowhead- und andere Rechner-Links liest Mentor nicht (Format nicht belegt).
+
+## Feedback (`Core/Feedback.lua`, `UI/Feedback.lua`)
+
+Das Spiel kann keine Links öffnen. Mentor zeigt die Adressen deshalb in Feldern zum Markieren und Kopieren.
+
+- `Feedback.FORM_URL`: Adresse des Formulars (`…/viewform`), leer = nur GitHub. `Feedback.FORM_INFO_ENTRY`: Kennung des Felds „Infoblock“ (`entry.<Zahl>`, aus dem vorausgefüllten Link des Formulars). Ist sie gesetzt, hängt `Feedback.FormLink(info)` den Infoblock prozentkodiert an (`usp=pp_url&entry.<Zahl>=…`).
+- `Feedback.ISSUES_URL`: Auswahl der Issue-Vorlagen auf GitHub.
+- `Feedback.Info()`: Infoblock auf Englisch: Addon-Version, Spielversion mit Build und Interface, Client- und Mentor-Sprache, Klasse, Stufe, Volk, Fraktion, aktiver Guide (Kennung, Stand, eingebaut oder importiert) und ein Modulproblem, falls es eins gibt. Keine Charakter-, Realm- oder Gildennamen.
+- Öffnen: Knopf oben rechts im Guide-Fenster, Knopf in den Optionen, `/mentor feedback`. Nichts davon ist im Kampf gesperrt.
+- Wer das Addon weitergibt (Fork), setzt hier die eigenen Adressen ein.

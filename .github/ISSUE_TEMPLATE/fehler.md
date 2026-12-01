@@ -14,6 +14,11 @@ labels: bug, needs triage
 1.
 2.
 
+**Infoblock aus `/mentor feedback` / Info block from `/mentor feedback`**
+```
+
+```
+
 **Ausgabe von `/mentor debug` / Output of `/mentor debug`**
 ```
 

@@ -1019,12 +1019,12 @@ T("SPELL_LOADING",
   uses=["SPELLS"])
 
 T("SLASH_HELP",
-  de="Befehle: /mentor (Fenster), /mentor import, /mentor optionen, /mentor talente, /mentor lehrer, /mentor tierlehrer, /mentor zaehmen, /mentor debug, /mentor reset. Kurzform: /mf",
-  en="Commands: /mentor (window), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Short form: /mf",
-  fr="Commandes : /mentor (fenêtre), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Forme courte : /mf",
-  es="Comandos: /mentor (ventana), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Forma corta: /mf",
-  pt="Comandos: /mentor (janela), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Forma curta: /mf",
-  ru="Команды: /mentor (окно), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor debug, /mentor reset. Коротко: /mf",
+  de="Befehle: /mentor (Fenster), /mentor import, /mentor optionen, /mentor talente, /mentor lehrer, /mentor tierlehrer, /mentor zaehmen, /mentor feedback, /mentor debug, /mentor reset. Kurzform: /mf",
+  en="Commands: /mentor (window), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Short form: /mf",
+  fr="Commandes : /mentor (fenêtre), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Forme courte : /mf",
+  es="Comandos: /mentor (ventana), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Forma corta: /mf",
+  pt="Comandos: /mentor (janela), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Forma curta: /mf",
+  ru="Команды: /mentor (окно), /mentor import, /mentor options, /mentor talents, /mentor trainer, /mentor pettrainer, /mentor tame, /mentor feedback, /mentor debug, /mentor reset. Коротко: /mf",
   uses=["COMMAND"],
   note="Der Kern versteht optionen/options und talente/talents; außer Deutsch die englischen Wörter.")
 
@@ -1911,3 +1911,77 @@ T("IMPORT_ERR_wowhead",
   es="\"wowhead\" no es un enlace de Wowhead (se ignora).",
   pt="\"wowhead\" não é um link do Wowhead (ignorado).",
   ru="«wowhead» не является ссылкой Wowhead (пропущено).")
+
+# ---------------------------------------------------------------------------
+section("Kern: Feedback (Core/Feedback.lua, UI/Feedback.lua)")
+
+T("FEEDBACK_BUTTON",
+  de="Feedback", en="Feedback", fr="Commentaires", es="Comentarios", pt="Comentários",
+  ru="Отзыв", uses=["HELPFRAME_SUGGESTION_BUTTON_DESCRIPTION"],
+  note="Knopf im Fenster und in den Optionen. Wort wie in Blizzards Beschreibung „Vorschläge sowie Feedback“.")
+
+T("FEEDBACK_TITLE",
+  de="Mentor Forever – Feedback", en="Mentor Forever – Feedback", fr="Mentor Forever – Commentaires",
+  es="Mentor Forever – Comentarios", pt="Mentor Forever – Comentários", ru="Mentor Forever – Отзыв",
+  note="Muss zu FEEDBACK_BUTTON passen.")
+
+T("FEEDBACK_TOOLTIP",
+  de="Fehler melden, Ideen oder Lob schicken.",
+  en="Report a bug, send an idea or praise.",
+  fr="Signaler un bug, envoyer une idée ou un compliment.",
+  es="Informar de un error, enviar una idea o un elogio.",
+  pt="Comunicar um erro, enviar uma ideia ou um elogio.",
+  ru="Сообщить об ошибке, предложить идею или похвалить.",
+  uses=["BUG_BUTTON", "HELPFRAME_BUG_BUTTON_DESCRIPTION"])
+
+T("FEEDBACK_INTRO",
+  de="Das Spiel kann keine Links öffnen. Markiere einen Link, kopiere ihn mit Strg+C (am Mac Cmd+C) und füge ihn im Browser ein.",
+  en="The game cannot open links. Select a link, copy it with Ctrl+C (Cmd+C on Mac) and paste it into your browser.",
+  fr="Le jeu ne peut pas ouvrir de liens. Sélectionnez un lien, copiez-le avec Ctrl+C (Cmd+C sur Mac) et collez-le dans votre navigateur.",
+  es="El juego no puede abrir enlaces. Selecciona un enlace, cópialo con Ctrl+C (Cmd+C en Mac) y pégalo en tu navegador.",
+  pt="O jogo não consegue abrir links. Selecione um link, copie-o com Ctrl+C (Cmd+C no Mac) e cole-o no seu navegador.",
+  ru="Игра не умеет открывать ссылки. Выделите ссылку, скопируйте ее (Ctrl+C, на Mac Cmd+C) и вставьте в браузер.",
+  uses=["MENU_EDIT_COPY"], note="Tastenkürzel wie COPY_HINT.")
+
+T("FEEDBACK_FORM",
+  de="Formular (ohne Anmeldung)", en="Form (no sign-in needed)", fr="Formulaire (sans connexion)",
+  es="Formulario (sin iniciar sesión)", pt="Formulário (sem login)", ru="Форма (без входа в аккаунт)")
+
+T("FEEDBACK_FORM_MISSING",
+  de="Das Formular ist noch nicht eingerichtet. Nutze bis dahin bitte GitHub.",
+  en="The form is not set up yet. Please use GitHub until then.",
+  fr="Le formulaire n’est pas encore prêt. Utilisez GitHub en attendant.",
+  es="El formulario aún no está listo. Mientras tanto, usa GitHub.",
+  pt="O formulário ainda não está pronto. Até lá, use o GitHub.",
+  ru="Форма еще не готова. Пока используйте GitHub.")
+
+T("FEEDBACK_GITHUB",
+  de="GitHub (mit GitHub-Konto)", en="GitHub (with a GitHub account)", fr="GitHub (avec un compte GitHub)",
+  es="GitHub (con una cuenta de GitHub)", pt="GitHub (com uma conta do GitHub)", ru="GitHub (нужен аккаунт GitHub)")
+
+T("FEEDBACK_INFO",
+  de="Infoblock: Version, Klasse, Stufe, Volk, Sprache und Guide, keine Charakternamen",
+  en="Info block: version, class, level, race, language and guide, no character names",
+  fr="Bloc d’infos : version, classe, niveau, race, langue et guide, sans noms de personnage",
+  es="Bloque de información: versión, clase, nivel, raza, idioma y guía, sin nombres de personaje",
+  pt="Bloco de informações: versão, classe, nível, raça, idioma e guia, sem nomes de personagem",
+  ru="Блок сведений: версия, класс, уровень, раса, язык и руководство, без имен персонажей",
+  uses=["VERSION", "CLASS", "GUILD_RECRUITMENT_LEVEL", "RACE", "LANGUAGE"])
+
+T("FEEDBACK_INFO_PASTE",
+  de="Füge ihn bei einem Fehler ins Formular oder Issue ein. So können wir den Fehler nachvollziehen.",
+  en="If you report a bug, paste it into the form or issue. It helps us reproduce the bug.",
+  fr="Si vous signalez un bug, collez-le dans le formulaire ou le ticket. Cela nous aide à reproduire le bug.",
+  es="Si informas de un error, pégalo en el formulario o en la incidencia. Así podemos reproducir el error.",
+  pt="Se for comunicar um erro, cole-o no formulário ou no issue. Assim conseguimos reproduzir o erro.",
+  ru="Если сообщаете об ошибке, вставьте его в форму или issue. Так мы сможем воспроизвести ошибку.",
+  uses=["BUG_BUTTON"])
+
+T("FEEDBACK_INFO_IN_LINK",
+  de="Im Formular-Link steckt er schon. Für GitHub markiere und kopiere ihn hier.",
+  en="The form link already contains it. For GitHub, select and copy it here.",
+  fr="Le lien du formulaire le contient déjà. Pour GitHub, sélectionnez-le et copiez-le ici.",
+  es="El enlace del formulario ya lo incluye. Para GitHub, selecciónalo y cópialo aquí.",
+  pt="O link do formulário já o inclui. Para o GitHub, selecione e copie-o aqui.",
+  ru="Ссылка на форму уже содержит его. Для GitHub выделите и скопируйте его здесь.",
+  uses=["MENU_EDIT_COPY"])
