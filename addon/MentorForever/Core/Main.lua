@@ -69,9 +69,10 @@ end
 local function talentScan()
   local list = Game.ReadTalents()
   if not list then Util.Print(L.TALENTS_SCAN_NONE); return end
-  local lines = { "nodeID;treeID;spellID;rank;max;posX;posY;name" }
+  Game.MarkOddTalentNodes(list)
+  local lines = { "nodeID;treeID;spellID;rank;max;posX;posY;name;odd" }
   for _, t in ipairs(list) do
-    lines[#lines + 1] = table.concat({ t.nodeID, t.treeID or "", t.spellID or "", t.rank or 0, t.max or 0, t.posX or "", t.posY or "", t.name or "" }, ";")
+    lines[#lines + 1] = table.concat({ t.nodeID, t.treeID or "", t.spellID or "", t.rank or 0, t.max or 0, t.posX or "", t.posY or "", t.name or "", t.odd and "odd" or "" }, ";")
   end
   local g = ns.activeGuide
   if g then

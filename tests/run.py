@@ -177,6 +177,44 @@ def test_hunter(lua):
     print("  Import-Text des Jäger-Guides: %d Zeichen" % size)
 
 
+TALENT_CSV = ROOT / "tests" / "data" / "talents-hunter-forever-1.60.1.csv"
+
+
+def talent_rows():
+    rows = []
+    for line in TALENT_CSV.read_text(encoding="utf-8").splitlines()[1:]:
+        node, tree, spell, rank, mx, x, y, name = line.split(";")
+        rows.append(dict(node=int(node), tree=int(tree), spell=int(spell), max=int(mx), x=int(x), y=int(y), name=name))
+    return rows
+
+
+def test_talent_positions(lua):
+    """Jäger-Guide gegen den Talentbaum aus dem Spiel (/mentor talente von Sean, Forever 1.60.1, 2026-12-01):
+    Zauber-ID, Maximalrang, Baum, Reihe und Spalte jedes Guide-Talents stimmen mit dem Knoten überein."""
+    print("Talente gegen den Baum aus dem Spiel")
+    rows = [r for r in talent_rows() if r["x"] < 20000 and r["y"] < 20000]
+    by_spell = {r["spell"]: r for r in rows}
+    talents = lua.eval("""function()
+      local out = {}
+      for _, t in ipairs(MOCK_NS.Guides.builtin[1].talents) do
+        out[#out+1] = table.concat({ t.key, t.spell or 0, t.max, t.tree, t.row, t.col }, ';')
+      end
+      return table.concat(out, '|')
+    end""")()
+    bases = {1: 1020, 2: 5020, 3: 9080}
+    for item in talents.split("|"):
+        key, spell, mx, tree, row, col = item.split(";")
+        r = by_spell.get(int(spell))
+        if not r:
+            check(False, "Talent %s: Zauber %s nicht im Baum aus dem Spiel" % (key, spell))
+            continue
+        want = (int(mx), int(tree), int(row), int(col))
+        # Bäume liegen nebeneinander (linke Spalte bei x = 1020, 5020, 9080), Raster 600, erste Reihe y = 2130
+        t = max(n for n, b in bases.items() if r["x"] >= b)
+        got = (r["max"], t, (r["y"] - 2130) // 600 + 1, (r["x"] - bases[t]) // 600 + 1)
+        check(want == got, "Talent %s (%s): Guide %s, Spiel %s" % (key, r["name"], want, got))
+
+
 def test_tasks(lua):
     print("Aufgaben je Stufe")
     if not (ADDON / "Core" / "Tasks.lua").exists():
@@ -305,6 +343,7 @@ def smoke():
             loader(hunter, "Guide.lua", name, lua.eval("{}"))
         return True
     lua.globals().MOCK.loadModule = load_module
+    lua.globals().MOCK.talentCsv = TALENT_CSV.read_text(encoding="utf-8")
     steps = lua.eval(r"""function(importText)
       local errors = {}
       local function step(name, f)
@@ -333,6 +372,45 @@ def smoke():
         MOCK.actions[61] = nil
         table.remove(MOCK.macros, idx)
         NS.Game.InvalidateActionBars()
+      end)
+      step('Talentbaum aus dem Spiel mit verwaisten Knoten', function()
+        -- Echte Daten (tests/data): 104982 und 110859 haben dieselbe Zauber-ID 19168, 104982 mit posX 102800.
+        -- Reihenfolge umgedreht, damit der verwaiste Knoten zuletzt kommt.
+        local rows = {}
+        for line in (MOCK.talentCsv):gmatch("[^\n]+") do
+          local node, tree, spell, rank, mx, x, y, name = line:match("^(%d+);(%d+);(%d+);(%d+);(%d+);(%d+);(%d+);(.+)$")
+          if node then table.insert(rows, 1, { ID = tonumber(node), spell = tonumber(spell), rank = tonumber(rank), max = tonumber(mx), x = tonumber(x), y = tonumber(y), name = name }) end
+        end
+        local byID = {}
+        for _, r in ipairs(rows) do byID[r.ID] = r end
+        local saved = C_Traits
+        C_Traits = {
+          GetConfigInfo = function() return { treeIDs = { 1091 } } end,
+          GetTreeNodes = function() local ids = {} for _, r in ipairs(rows) do ids[#ids + 1] = r.ID end return ids end,
+          GetNodeInfo = function(_, id) local r = byID[id] return { ID = id, entryIDs = { id }, activeRank = r.rank, maxRanks = r.max, posX = r.x, posY = r.y } end,
+          GetEntryInfo = function(_, e) return { definitionID = e } end,
+          GetDefinitionInfo = function(d) return { spellID = byID[d].spell, overrideName = byID[d].name } end,
+        }
+        NS.Game.InvalidateTalents()
+        local ok, err = pcall(function()
+          local n = NS.Game.TalentNode({ key = 'lr', tree = 3, row = 6, col = 3, spell = 19168 })
+          assert(n and n.nodeID == 110859, 'falscher Knoten für 19168: ' .. tostring(n and n.nodeID))
+          local n2 = NS.Game.TalentNode({ key = 'lr2', tree = 3, row = 6, col = 3, name = { de = 'Blitzartige Reflexe' } })
+          assert(n2 and n2.nodeID == 110859, 'falscher Knoten über den Namen: ' .. tostring(n2 and n2.nodeID))
+          local list = NS.Game.MarkOddTalentNodes(NS.Game.ReadTalents())
+          local o = {}
+          for _, t in ipairs(list) do if t.odd then o[#o + 1] = t.nodeID end end
+          table.sort(o)
+          assert(table.concat(o, ',') == '104982,105003', 'verwaiste Knoten: ' .. table.concat(o, ','))
+          for _, t in ipairs(NS.activeGuide.talents) do
+            local hit = NS.Game.TalentNode(t)
+            assert(hit and not hit.odd, 'Guide-Talent ohne gültigen Knoten: ' .. t.key)
+          end
+        end)
+        C_Traits = saved
+        if MentorForeverDB then MentorForeverDB.talentMap = {} end
+        NS.Game.InvalidateTalents()
+        assert(ok, err)
       end)
       step('Volk', function() assert(NS.Game.Race() == 'DWARF', 'Volk nicht erkannt'); MOCK.race = 'Scourge'; local r = NS.Game.Race(); MOCK.race = nil; assert(r == 'UNDEAD', 'Untote nicht als UNDEAD'); MOCK.race = 'Skyborne'; r = NS.Game.Race(); MOCK.race = nil; assert(r == 'SKYBORNE' and NS.Format.RACES[r], 'Skyborne nicht erkannt') end)
       step('Fenster', function() SlashCmdList.MENTORFOREVER(''); MOCK.runTimers(); assert(NS.Window.IsShown(), 'Fenster nicht offen') end)
@@ -801,6 +879,7 @@ def main():
     test_json(lua)
     test_format(lua)
     test_hunter(lua)
+    test_talent_positions(lua)
     test_tasks(lua)
     test_prompt(lua)
     test_pkgmeta()

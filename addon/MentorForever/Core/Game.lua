@@ -144,7 +144,34 @@ function Game.ReadTalents()
 end
 
 local cache = { time = 0 }
-function Game.InvalidateTalents() cache.time = 0 end
+function Game.InvalidateTalents() cache.time = 0; cache.list = nil end
+
+-- Die Spieldaten von Forever enthalten einzelne Knoten mit unmöglicher Position (z. B. posX 102800 statt 10280,
+-- verwaiste Doppel mit derselben Zauber-ID). Solche Knoten bekommen odd = true: Position mehr als dreimal so groß
+-- wie der Median ihres Baums.
+local function median(list)
+  if #list == 0 then return nil end
+  table.sort(list)
+  return list[math.floor((#list + 1) / 2)]
+end
+function Game.MarkOddTalentNodes(list)
+  local xs, ys = {}, {}
+  for _, t in ipairs(list) do
+    local tree = t.treeID or 0
+    xs[tree], ys[tree] = xs[tree] or {}, ys[tree] or {}
+    if type(t.posX) == "number" then table.insert(xs[tree], t.posX) end
+    if type(t.posY) == "number" then table.insert(ys[tree], t.posY) end
+  end
+  local mx, my = {}, {}
+  for tree in pairs(xs) do mx[tree], my[tree] = median(xs[tree]), median(ys[tree]) end
+  for _, t in ipairs(list) do
+    local tree = t.treeID or 0
+    local x, y = t.posX, t.posY
+    t.odd = (type(x) == "number" and mx[tree] and mx[tree] > 0 and x > 3 * mx[tree])
+      or (type(y) == "number" and my[tree] and my[tree] > 0 and y > 3 * my[tree]) or nil
+  end
+  return list
+end
 
 local function talentList()
   local now = GetTime and GetTime() or 0
@@ -154,10 +181,16 @@ local function talentList()
   cache.byNode = {}
   cache.byName = {}
   cache.bySpell = {}
+  Game.MarkOddTalentNodes(cache.list or {})
+  -- Bei doppelter Zauber-ID oder doppeltem Namen gewinnt der Knoten mit gültiger Position.
+  local function put(tbl, k, t)
+    local old = tbl[k]
+    if not old or (old.odd and not t.odd) then tbl[k] = t end
+  end
   for _, t in ipairs(cache.list or {}) do
     cache.byNode[t.nodeID] = t
-    if t.spellID then cache.bySpell[t.spellID] = t end
-    if t.name then cache.byName[norm(t.name)] = t end
+    if t.spellID then put(cache.bySpell, t.spellID, t) end
+    if t.name then put(cache.byName, norm(t.name), t) end
   end
   return cache.list
 end
