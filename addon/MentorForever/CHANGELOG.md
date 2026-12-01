@@ -22,6 +22,34 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.0.0 (2026-12-01)
+
+First release. Tested in game with a level 12 hunter.
+
+### New
+
+- Guide window that knows your class and level: what to do now, a catch-up list for anything you missed, the whole guide by level, macros and tips. Done tasks disappear on their own.
+- Class guides from level 1 to 60 for Hunter (Beast Mastery), Warrior (Arms), Paladin (Retribution), Priest (Shadow) and Rogue (Combat), the last four with an endgame part.
+- Talent advisor in the talent window and trainer advisor at the class trainer and pet trainer, in the guide's colours.
+- Find trainer with a waypoint, including the boat, zeppelin, portal or tram to take.
+- Hunters: taming spots on the world map, special beasts to tame, and pet ability ranks with the beasts that teach them.
+- Macros with one click, import and export of guides, your own guide with an AI prompt, talent links from talentsforever.com.
+- Seven languages: English, German, French, Spanish (EU and Latin America), Brazilian Portuguese and Russian.
+- Feedback from the game: `/mentor feedback` with a short form and a link to GitHub issues.
+
+### Deutsch
+
+Erste Veröffentlichung, im Spiel getestet mit einem Jäger auf Stufe 12.
+
+- Guide-Fenster, das Klasse und Stufe kennt: was jetzt dran ist, eine Nachhol-Liste für Verpasstes, der ganze Guide nach Stufen, Makros und Tipps. Erledigtes verschwindet von selbst.
+- Klassen-Guides von Stufe 1 bis 60 für Jäger (Tierherrschaft), Krieger (Waffen), Paladin (Vergeltung), Priester (Schatten) und Schurke (Kampf), die letzten vier mit Endgame-Teil.
+- Talent-Ratgeber im Talentfenster und Lehrer-Ratgeber beim Klassenlehrer und Tierausbilder, in den Farben des Guides.
+- Lehrer finden mit Wegmarke, auch mit Schiff, Zeppelin, Portal oder Tiefenbahn.
+- Jäger: Zähm-Orte auf der Weltkarte, besondere Tiere zum Zähmen und Ränge der Begleiter-Fähigkeiten mit den Tieren, die sie lehren.
+- Makros mit einem Klick, Import und Export von Guides, eigener Guide per KI-Prompt, Talent-Links von talentsforever.com.
+- Sieben Sprachen: Englisch, Deutsch, Französisch, Spanisch (EU und Lateinamerika), brasilianisches Portugiesisch und Russisch.
+- Feedback aus dem Spiel: `/mentor feedback` mit kurzem Formular und Link zu den GitHub-Issues.
+
 ## 0.3.2 (test build, 2026-12-01)
 
 ### Fixed
@@ -190,7 +218,7 @@ Der Kern des Addons, in jeder Version enthalten.
 <!--
 Template for later versions (copy, fill in, delete empty groups) / Muster für spätere Versionen:
 
-## 0.3.2 (YYYY-MM-DD)
+## 1.0.1 (YYYY-MM-DD)
 
 ### New
 - …

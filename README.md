@@ -6,7 +6,7 @@
 
 Mentor Forever knows your class and level and tells you what to do next: which talent point to spend, what to learn at the trainer, and which macros to set up. Anything you missed on earlier levels shows up in a catch-up list. Guides are plain text, so you can import your own or write one together with an AI.
 
-> Status: early development (0.3.2). Test builds are being played in game. Expect changes.
+> Version 1.0.0, the first release. Feedback and bug reports are very welcome.
 
 ## Screenshots
 
@@ -53,7 +53,7 @@ Mentor Forever consists of several folders that belong together:
 | `MentorForever_<Class>` | Guide for one class (e.g. `MentorForever_Hunter`, `MentorForever_Warrior`), loads only for that class |
 | `MentorForever_Data` | Trainer and tame spot data and the talent trees of all classes, loads on demand |
 
-1. Download the latest zip (CurseForge release is planned).
+1. Download `MentorForever-<version>.zip` from the [latest release](https://github.com/DocCr0c/mentor-forever/releases/latest) (CurseForge page coming soon).
 2. Unpack it into the `Interface/AddOns` folder of your WoW Forever client, so all `MentorForever…` folders sit directly inside `AddOns`.
 3. Start the game and make sure *Mentor Forever* is enabled in the addon list.
 
@@ -123,7 +123,7 @@ World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertai
 
 Mentor Forever kennt deine Klasse und Stufe und sagt dir, was als Nächstes dran ist: welcher Talentpunkt, was beim Lehrer zu lernen ist und welche Makros du anlegen solltest. Was du auf früheren Stufen verpasst hast, steht in einer Nachhol-Liste. Guides sind reiner Text, du kannst eigene importieren oder dir mit einer KI einen schreiben lassen.
 
-> Stand: frühe Entwicklung (0.3.2). Testversionen werden gerade im Spiel gespielt. Änderungen sind zu erwarten.
+> Version 1.0.0, die erste Veröffentlichung. Rückmeldungen und Fehlermeldungen sind sehr willkommen.
 
 Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 
@@ -164,7 +164,7 @@ Mentor Forever besteht aus mehreren Ordnern, die zusammengehören:
 | `MentorForever_<Klasse>` | Guide für eine Klasse (z. B. `MentorForever_Hunter`, `MentorForever_Warrior`), wird nur für diese Klasse geladen |
 | `MentorForever_Data` | Daten zu Lehrern und Zähm-Orten und die Talentbäume aller Klassen, wird bei Bedarf geladen |
 
-1. Die neueste Zip-Datei herunterladen (Veröffentlichung auf CurseForge ist geplant).
+1. `MentorForever-<Version>.zip` aus der [neuesten Version](https://github.com/DocCr0c/mentor-forever/releases/latest) herunterladen (CurseForge-Seite folgt).
 2. In den Ordner `Interface/AddOns` deines WoW-Forever-Clients entpacken, sodass alle `MentorForever…`-Ordner direkt in `AddOns` liegen.
 3. Spiel starten und in der Addon-Liste prüfen, dass *Mentor Forever* aktiv ist.
 
