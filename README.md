@@ -8,13 +8,21 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 
 > Status: early development (0.3.2). Test builds are being played in game. Expect changes.
 
+## Screenshots
+
+| Guide window, *Levels* tab | Talent window: the next point by the guide |
+|---|---|
+| ![Mentor Forever guide window with the Levels tab](docs/images/levels.jpg) | ![Talent window with the next talent marked and the guide's note in the tooltip](docs/images/talents.jpg) |
+| **At the class trainer** | **Taming spots on the world map (hunters)** |
+| ![Class trainer window with Mentor's frames and status words](docs/images/trainer.jpg) | ![World map with paw pins for tameable beasts](docs/images/taming-map.jpg) |
+
 ## Features
 
 **Available now**
 
 - **Guide window** that detects your class and level automatically. Tabs: *Now*, *Levels*, *Macros*, *Tips*. Movable and resizable.
 - **Catch-up list.** Everything open up to your level, oldest first: talent points, trainer visits, macros.
-- **Ticks itself off.** Mentor reads the game: talents you spent, spells you learned and macros you created are marked as done.
+- **Done tasks disappear on their own.** Mentor reads the game: talents you spent, spells you learned and macros you created drop off the list.
 - **Macros with one click.** Creates or updates the macro for your character and lets you drag it to your action bar. Spell names come from the game in your language.
 - **Mentor tools on your action bar.** In the Macros tab, under *Mentor tools*, you can drag the guide window, Find trainer and (hunters) Find pet trainer and the Taming tab onto your action bar as macros.
 - **Import and export.** Guides are text starting with `!MENTOR1!`. The import checks everything and points to the exact line if something is wrong, including spells that don't exist in the game.
@@ -28,7 +36,6 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 - **Talent advisor.** In the talent window, the talent your guide wants next gets a green frame and the word "Next", missed points an orange frame, finished talents a gold frame, and later talents show the level they are due. The tooltip says which rank comes next and shows the guide's note. Can be switched off in the settings.
 - **Trainer advisor.** At your class trainer (and the pet trainer for hunters), every spell gets a frame in the guide's colours: green learn now, orange catch up, silver optional, red skip, gold learned, grey not yet available, with the status as a word on each spell. The tooltip says what to do and why, with the guide's note, and one button learns everything recommended that you can afford. Can be switched off in the settings.
 - **Pet abilities for hunters.** The hunter guide lists the pet trainer ranks (Growl, Great Stamina, Natural Armor, resistances) and Bite and Claw. The level book shows for every rank whether it comes from the pet trainer or from taming, which beasts teach it, the pet level and training points it needs, and which families can learn it.
-
 - **Feedback from the game.** The letter button at the top right of the guide window, the *Feedback* button in the settings and `/mentor feedback` show a link to a short form (no account needed), a link to GitHub issues and an info block with version, class, level, race, language and guide, but no character names. Copy a link with Ctrl+C and open it in your browser; the form link already carries the info block.
 - **Talent builds from talentsforever.com.** Paste a talent link into the import window: Mentor takes the talents and their order from it and keeps the trainer, macros and tips of your guide. Links without an order get one from top to bottom, which you can check on the *Levels* tab.
 
@@ -118,13 +125,15 @@ Mentor Forever kennt deine Klasse und Stufe und sagt dir, was als Nächstes dran
 
 > Stand: frühe Entwicklung (0.3.2). Testversionen werden gerade im Spiel gespielt. Änderungen sind zu erwarten.
 
+Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
+
 ## Funktionen
 
 **Schon da**
 
 - **Guide-Fenster**, das Klasse und Stufe selbst erkennt. Reiter: *Jetzt*, *Stufen*, *Makros*, *Tipps*. Verschiebbar und in der Größe änderbar. Rahmen in den Guide-Farben (Grün jetzt, Orange nachholen, Grau noch nicht verfügbar, Gold erlernt), der nächste Schritt pulsiert.
 - **Nachhol-Liste.** Alles Offene bis zu deiner Stufe, das Älteste zuerst: Talentpunkte, Lehrerbesuche, Makros.
-- **Hakt selbst ab.** Mentor liest aus dem Spiel, welche Talente verteilt, welche Zauber gelernt und welche Makros angelegt sind.
+- **Erledigtes verschwindet von selbst.** Mentor liest aus dem Spiel, welche Talente verteilt, welche Zauber gelernt und welche Makros angelegt sind, und nimmt sie aus der Liste.
 - **Makros mit einem Klick.** Legt das Makro für deinen Charakter an oder aktualisiert es, und du ziehst es auf die Aktionsleiste. Zaubernamen kommen in deiner Sprache aus dem Spiel.
 - **Mentor-Werkzeuge in der Aktionsleiste.** Im Reiter Makros, Abschnitt *Mentor-Werkzeuge*, ziehst du das Guide-Fenster, Lehrer finden und (Jäger) Tierausbilder finden und den Reiter Zähmen als Makro in deine Aktionsleiste.
 - **Import und Export.** Guides sind Text, der mit `!MENTOR1!` beginnt. Der Import prüft alles und nennt bei Fehlern die genaue Zeile, auch wenn es einen Zauber im Spiel nicht gibt.
@@ -138,7 +147,6 @@ Mentor Forever kennt deine Klasse und Stufe und sagt dir, was als Nächstes dran
 - **Talent-Ratgeber.** Im Talentfenster bekommt das Talent, das dein Guide als Nächstes will, einen grünen Rahmen und das Wort „Jetzt“, verpasste Punkte einen orangen Rahmen, fertige Talente einen goldenen, und spätere Talente zeigen die Stufe, ab der sie dran sind. Der Tooltip nennt den nächsten Rang und zeigt den Hinweis aus dem Guide. Lässt sich in den Einstellungen abschalten.
 - **Lehrer-Ratgeber.** Beim Klassenlehrer (und beim Tierausbilder für Jäger) bekommt jeder Zauber einen Rahmen in den Farben des Guides: Grün jetzt erlernen, Orange nachholen, Silber optional, Rot überspringen, Gold erlernt, Grau noch nicht verfügbar, dazu der Status als Wort an jedem Zauber. Der Tooltip sagt, was zu tun ist und warum, mit dem Hinweis aus dem Guide, und ein Knopf erlernt alles Empfohlene, was dein Geld hergibt. Lässt sich in den Einstellungen abschalten.
 - **Begleiter-Fähigkeiten für Jäger.** Der Jäger-Guide führt die Ränge vom Tierausbilder (Knurren, Große Ausdauer, Natürliche Rüstung, Widerstände) sowie Biss und Klaue. Das Stufenbuch zeigt zu jedem Rang, ob es ihn beim Tierausbilder oder durch Zähmen gibt, welche Tiere ihn lehren, welche Begleiterstufe und wie viele Ausbildungspunkte er braucht und welche Familien ihn lernen können.
-
 - **Feedback aus dem Spiel.** Der Brief-Knopf oben rechts im Guide-Fenster, der Knopf *Feedback* in den Einstellungen und `/mentor feedback` zeigen einen Link zu einem kurzen Formular (ohne Konto), einen Link zu den GitHub-Issues und einen Infoblock mit Version, Klasse, Stufe, Volk, Sprache und Guide, aber ohne Charakternamen. Link mit Strg+C kopieren und im Browser öffnen; der Formular-Link bringt den Infoblock schon mit.
 - **Talentverteilung von talentsforever.com.** Talent-Link ins Import-Fenster einfügen: Mentor übernimmt Talente und Reihenfolge daraus, Lehrer, Makros und Tipps deines Guides bleiben. Links ohne Reihenfolge bekommen eine von oben nach unten, die du im Reiter *Stufen* prüfen kannst.
 
