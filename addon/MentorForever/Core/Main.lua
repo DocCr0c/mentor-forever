@@ -191,6 +191,9 @@ events:SetScript("OnEvent", function(self, event, arg1)
   elseif event == "ACTIONBAR_SLOT_CHANGED" or event == "UPDATE_MACROS" then
     Game.InvalidateActionBars()
     refreshSoon()
+  elseif event == "ZONE_CHANGED_NEW_AREA" or event == "ZONE_CHANGED" or event == "ZONE_CHANGED_INDOORS" then
+    -- Wegbeschreibung zum Lehrer: nach Schiff, Zeppelin oder Portal die Markierung weitersetzen
+    if ns.Travel and ns.Travel.active then pcall(ns.Travel.Update) end
   elseif event == "SPELL_DATA_LOAD_RESULT" then
     if Game.SpellDataArrived(arg1) then refreshSoon() end
   else
@@ -211,3 +214,6 @@ on("UPDATE_MACROS")
 on("ACTIONBAR_SLOT_CHANGED")
 on("SPELL_DATA_LOAD_RESULT")
 on("TRAINER_SHOW")
+on("ZONE_CHANGED_NEW_AREA")
+on("ZONE_CHANGED")
+on("ZONE_CHANGED_INDOORS")

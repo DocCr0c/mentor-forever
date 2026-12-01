@@ -16,4 +16,5 @@ TamingRanks.lua
 TamingSpecial.lua
 PetAbilities.lua
 Families.lua
+Travel.lua
 Talents.lua

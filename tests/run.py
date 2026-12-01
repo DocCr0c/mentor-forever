@@ -631,7 +631,47 @@ def smoke():
         MOCK.playerMap = 1438
         local e, dist, note = NS.Trainers.Nearest('class', { faction = 'Alliance', level = 20 })
         MOCK.playerMap = 1429
-        assert(e and (dist or note == 'continent'), 'Kontinent-Suche kaputt')
+        assert(e and (dist or note == 'continent' or note == 'route'), 'Kontinent-Suche kaputt')
+      end)
+      step('Lehrer mit Wegbeschreibung', function()
+        -- Spieltest 2026-12-01: Nachtelf Stufe 11 in Auberdine bekam Kaerbrus im Teufelswald (Stufe 48+).
+        -- Jetzt: Lehrer in Darnassus mit Schiff nach Rut'theran und Portal, die Markierung rückt nach jeder Fahrt weiter.
+        -- Kalimdor grob nachgebaut (Yards): Dunkelküste, Teldrassil, Darnassus, Teufelswald, Eschental.
+        local saved = {}
+        for _, m in ipairs({ 1439, 1440, 1448 }) do saved[m] = MOCK.continent[m]; MOCK.continent[m] = 2 end
+        MOCK.worldOffset = { [1439] = { 0, 0, 6000 }, [1438] = { -3000, -2000, 5000 }, [1457] = { -2600, -600, 1500 },
+          [1448] = { 3000, 1500, 5000 }, [1440] = { 0, 5500, 6000 } }
+        NS.Travel.Reset()
+        MOCK.playerMap, MOCK.playerX, MOCK.playerY, MOCK.level = 1439, 0.37, 0.441, 11
+        local ok, err = pcall(function()
+          local e, dist, note, steps = NS.Trainers.Nearest('class', { faction = 'Alliance' })
+          assert(e and e.npc ~= 5501, 'Kaerbrus im Teufelswald statt Darnassus')
+          assert(e.map == 1457 and note == 'route' and #steps == 2, 'kein Weg nach Darnassus: ' .. tostring(e and e.map) .. ' ' .. tostring(note))
+          assert(steps[1].kind == 'boat' and steps[1].map == 1439 and steps[1].to == 1438, 'erster Schritt nicht das Schiff nach Rut\'theran')
+          assert(steps[2].kind == 'portal' and steps[2].map == 1438 and steps[2].to == 1457, 'zweiter Schritt nicht das Portal')
+          assert(NS.Travel.LevelPenalty(1448, 11) > 0 and NS.Travel.LevelPenalty(1457, 11) == 0, 'Stufenaufschlag falsch')
+          MOCK.printed = {}; MOCK.waypoint = nil
+          local e2, how = NS.Trainers.FindAndMark('class')
+          assert(e2 and how == 'map' and MOCK.waypoint.uiMapID == 1439, 'Markierung nicht am Anleger')
+          local text = table.concat(MOCK.printed, '\n')
+          assert(text:find('Karte1438', 1, true) and text:find('Portal', 1, true), 'Wegbeschreibung fehlt im Chat: ' .. text)
+          -- Ankunft in Rut'theran: Markierung springt zum Portal
+          MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1438, 0.55, 0.95
+          MOCK.fire('ZONE_CHANGED_NEW_AREA')
+          assert(MOCK.waypoint.uiMapID == 1438 and NS.Travel.active.i == 2, 'Schritt 2 nicht erreicht')
+          -- Durch das Portal: Markierung auf dem Lehrer
+          MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1457, 0.5, 0.5
+          MOCK.fire('ZONE_CHANGED')
+          assert(MOCK.waypoint.uiMapID == 1457 and math.abs(MOCK.waypoint.position.x - e2.x) < 1e-6, 'Markierung nicht beim Lehrer')
+          -- Ohne Wasser dazwischen bleibt es beim Fußweg
+          MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1457, 0.5, 0.2
+          local e3, d3, n3, s3 = NS.Trainers.Nearest('class', { faction = 'Alliance' })
+          assert(e3 and e3.map == 1457 and d3 and not n3 and #s3 == 0, 'Fußweg in Darnassus falsch')
+        end)
+        for m, v in pairs(saved) do MOCK.continent[m] = v end
+        MOCK.worldOffset = nil; NS.Travel.Reset(); NS.Travel.Stop()
+        MOCK.playerMap, MOCK.playerX, MOCK.playerY, MOCK.level = 1429, 0.5, 0.4, 13
+        assert(ok, err)
       end)
       step('Ohne Ort', function() MOCK.playerMap = nil; local e, dist, note = NS.Trainers.Nearest('class'); MOCK.playerMap = 1429; assert(e and not dist and note == 'position') end)
       step('Lehrer selbst gelernt', function()

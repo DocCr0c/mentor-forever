@@ -34,6 +34,7 @@ Core\Tasks.lua
 Core\Game.lua
 Core\Data.lua
 Core\Waypoint.lua
+Core\Travel.lua
 Core\Trainers.lua
 Core\TalentLink.lua
 Core\ToolMacros.lua

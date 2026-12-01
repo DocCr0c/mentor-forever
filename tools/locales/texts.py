@@ -459,6 +459,62 @@ T("TRAINER_FOUND",
   note="%s = NPC-Name, %s = Zone und Koordinaten, %d = Entfernung. Entfernungen nennt der Client "
        "in Yards (en) bzw. Metern (de, fr, es, pt, ru).")
 
+T("ROUTE_FOUND",
+  de="Nächster Lehrer: %s, %s.", en="Nearest trainer: %s, %s.", fr="Maître le plus proche : %s, %s.",
+  es="Instructor más cercano: %s, %s.", pt="Instrutor mais próximo: %s, %s.", ru="Ближайший учитель: %s, %s.",
+  note="%s = NPC-Name, %s = Zone und Koordinaten. Danach folgt die Wegbeschreibung (ROUTE_HEADER).")
+
+T("ROUTE_HEADER",
+  de="So kommst du hin (die Markierung zeigt immer auf den nächsten Schritt):",
+  en="How to get there (the waypoint always points to the next step):",
+  fr="Comment y aller (le repère indique toujours l’étape suivante) :",
+  es="Cómo llegar (la marca siempre señala el siguiente paso):",
+  pt="Como chegar (a marcação sempre aponta para o próximo passo):",
+  ru="Как добраться (метка всегда указывает на следующий шаг):",
+  uses=["MAP_PIN"])
+
+T("ROUTE_BOAT",
+  de="%s: Schiff nach %s nehmen.", en="%s: take the boat to %s.", fr="%s : prendre le bateau pour %s.",
+  es="%s: tomar el barco a %s.", pt="%s: pegar o barco para %s.", ru="%s: сесть на корабль до %s.",
+  note="%s = Zone und Koordinaten der Anlegestelle, %s = Zone am Ziel (Namen aus dem Spiel).")
+
+T("ROUTE_ZEPPELIN",
+  de="%s: Zeppelin nach %s nehmen.", en="%s: take the zeppelin to %s.", fr="%s : prendre le zeppelin pour %s.",
+  es="%s: tomar el zepelín a %s.", pt="%s: pegar o zepelim para %s.", ru="%s: сесть на дирижабль до %s.",
+  note="Wie ROUTE_BOAT, Abfahrt am Zeppelinturm.")
+
+T("ROUTE_SKYCUTTER",
+  de="%s: mit dem Luftschiff nach %s fliegen.", en="%s: take the skycutter to %s.",
+  fr="%s : prendre l’aéronef pour %s.", es="%s: tomar la aeronave a %s.", pt="%s: pegar a aeronave para %s.",
+  ru="%s: лететь на воздушном судне до %s.",
+  check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Forever: Himmelsschneider-Verbindung Valanaar (Zephras) – Dalaran (Alteracgebirge). Name im Spiel ablesen.")
+
+T("ROUTE_TRAM",
+  de="%s: Tiefenbahn nach %s nehmen.", en="%s: take the Deeprun Tram to %s.",
+  fr="%s : prendre le tram des profondeurs pour %s.", es="%s: tomar el tranvía subterráneo a %s.",
+  pt="%s: pegar o metrô subterrâneo para %s.", ru="%s: сесть на подземный поезд до %s.",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Bahn Sturmwind – Eisenschmiede. Name im Spiel ablesen.")
+
+T("ROUTE_PORTAL",
+  de="%s: in den großen Baum gehen und das leuchtende Portal nach %s nehmen.",
+  en="%s: go into the great tree and take the glowing portal to %s.",
+  fr="%s : entrer dans le grand arbre et prendre le portail lumineux pour %s.",
+  es="%s: entrar en el gran árbol y tomar el portal luminoso a %s.",
+  pt="%s: entrar na grande árvore e pegar o portal brilhante para %s.",
+  ru="%s: войти в большое дерево и шагнуть в сияющий портал в %s.",
+  note="Bisher nur das Portal in Rut'theran nach Darnassus.")
+
+T("ROUTE_LAST",
+  de="Zum Lehrer gehen: %s", en="Walk to the trainer: %s", fr="Rejoindre le maître : %s",
+  es="Ir al instructor: %s", pt="Ir até o instrutor: %s", ru="Идти к учителю: %s",
+  note="%s = NPC-Name.")
+
+T("ROUTE_NEXT",
+  de="Nächster Schritt: %s", en="Next step: %s", fr="Étape suivante : %s",
+  es="Siguiente paso: %s", pt="Próximo passo: %s", ru="Следующий шаг: %s")
+
 T("TRAINER_NONE_PET",
   de="Für deine Fraktion ist noch kein Tierausbilder bekannt.",
   en="No pet trainer is known yet for your faction.",

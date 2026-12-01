@@ -127,7 +127,8 @@ C_SpellBook = {
   IsSpellInSpellBook = function(id, bank, includeOverrides) return bankOf(bank)[id] or false end,
 }
 C_CurrencyInfo = { GetCoinTextureString = function(m) return tostring(m) .. "c" end }
--- Karten: Weltposition = Kartenpunkt * 1000 Yards, Kontinent aus MOCK.continent (Standard 1)
+-- Karten: Weltposition = Kartenpunkt * 1000 Yards, Kontinent aus MOCK.continent (Standard 1).
+-- MOCK.worldOffset[map] = { ox, oy, Größe } legt eine Karte für Wegtests an eine eigene Stelle.
 MOCK.continent = { [1411] = 2, [1412] = 2, [1413] = 2, [1438] = 2, [1454] = 2, [1456] = 2, [1457] = 2 }
 MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1429, 0.5, 0.4
 function CreateVector2D(x, y) return { x = x, y = y, GetXY = function(self) return self.x, self.y end } end
@@ -135,7 +136,11 @@ UiMapPoint = { CreateFromCoordinates = function(map, x, y) return { uiMapID = ma
 C_Map = {
   GetBestMapForUnit = function() return MOCK.playerMap end,
   GetPlayerMapPosition = function() if not MOCK.playerMap then return nil end return CreateVector2D(MOCK.playerX, MOCK.playerY) end,
-  GetWorldPosFromMapPos = function(map, pos) return MOCK.continent[map] or 1, CreateVector2D(pos.x * 1000, pos.y * 1000) end,
+  GetWorldPosFromMapPos = function(map, pos)
+    local o = MOCK.worldOffset and MOCK.worldOffset[map]
+    if o then return MOCK.continent[map] or 1, CreateVector2D(o[1] + pos.x * o[3], o[2] + pos.y * o[3]) end
+    return MOCK.continent[map] or 1, CreateVector2D(pos.x * 1000, pos.y * 1000)
+  end,
   GetMapInfo = function(map) return { mapID = map, name = "Karte" .. map } end,
   CanSetUserWaypointOnMap = function(map) return map ~= 9999 end,
   SetUserWaypoint = function(point) MOCK.waypoint = point end,
