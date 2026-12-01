@@ -1,13 +1,13 @@
 ## Interface: 16001
 ## Title: Mentor Forever – Paladin
-## Title-enUS: Mentor Forever – Paladin
+## Title-deDE: Mentor Forever – Paladin
 ## Title-frFR: Mentor Forever – Paladin
 ## Title-esES: Mentor Forever – Paladín
 ## Title-esMX: Mentor Forever – Paladín
 ## Title-ptBR: Mentor Forever – Paladino
 ## Title-ruRU: Mentor Forever – Паладин
-## Notes: Paladin-Guide für Mentor Forever. Wird bei Bedarf geladen.
-## Notes-enUS: Paladin guide for Mentor Forever. Loaded when needed.
+## Notes: Paladin guide for Mentor Forever. Loaded when needed.
+## Notes-deDE: Paladin-Guide für Mentor Forever. Wird bei Bedarf geladen.
 ## Author: DocCr0c
 ## X-License: GPL-3.0-only
 ## Version: 0.1.0

@@ -1,8 +1,42 @@
+# Contributing to Mentor Forever
+
+Thanks for wanting to help! Mentor Forever is a guide addon for **World of Warcraft: Forever** (patch 1.60.1, interface 16001). Ideas, bug reports and pull requests are welcome.
+
+*Deutsche Fassung weiter unten.*
+
+## Ideas and bugs
+
+- **Idea:** open an issue with the "Idea" template. Describe what you want to achieve in the game, not only the solution.
+- **Your own guides:** everything a complete guide has to cover is in the [guide checklist](docs/writing-guides.md#english). A guide for another class is welcome as a pull request. The built-in class guides are generated: edit `tools/guides/classes/<class>.py`, not Guide.lua (see [`tools/guides/README.md`](tools/guides/README.md)).
+- **Bug:** open an issue with the "Bug" template. The most helpful things are the info block from `/mentor feedback`, the output of `/mentor debug` and what you did before. No GitHub account? Use the form linked in `/mentor feedback`. Please copy Lua errors in full (e.g. with BugSack).
+
+## Pull requests
+
+1. Fork the repository and work on a branch of your own.
+2. Follow the layout in [`docs/mentor/schnittstellen.md`](docs/mentor/schnittstellen.md): core in `addon/MentorForever`, texts in `Locales/`, graphics in `Media/`, class guides as separate modules.
+3. Check outside the game: `pip install lupa`, then `python3 tests/run.py`. All checks must pass.
+4. Test in the game if you can, and write in the PR what you tested.
+5. Describe in the PR **what** changes and **why**.
+
+### Rules
+
+- **No game names hard-coded.** Mentor reads spells, talents, items and classes by their ID from the game at runtime, so they are right in every language.
+- **Texts only through `ns.L`** with a fixed key. New keys get at least an English and a German text.
+- **No third-party content without a license.** Code, texts, graphics or data from other addons or websites only if their license is compatible with the GPLv3, and always credited in `LICENSE.txt`.
+- **Invent nothing.** Values without a source (e.g. coordinates, spell IDs) are marked "to check".
+- **Respect combat.** Nothing that calls protected functions in combat or changes Blizzard frames (taint). Only add to Blizzard frames, e.g. with `hooksecurefunc`.
+- **Current game API only.** No global variables except the ones the game requires (prefix `MentorForever`), and no deprecated functions. `tests/run.py` checks both.
+
+### License
+
+By submitting a pull request you agree that your contribution is licensed under the **GNU General Public License v3**, like the rest of the addon.
+
+---
+
 # Mitmachen bei Mentor Forever
 
 Danke, dass du helfen willst! Mentor Forever ist ein Guide-Addon für **World of Warcraft: Forever** (Patch 1.60.1, Interface 16001). Ideen, Fehlermeldungen und Pull Requests sind willkommen.
 
-*English below.*
 
 ## Ideen und Fehler
 
@@ -21,23 +55,12 @@ Danke, dass du helfen willst! Mentor Forever ist ein Guide-Addon für **World of
 ### Regeln
 
 - **Keine Spielnamen fest im Code.** Zauber, Talente, Gegenstände und Klassen holt Mentor zur Laufzeit über ihre ID aus dem Spiel, damit sie in jeder Sprache stimmen.
-- **Texte nur über `ns.L`** mit festem Schlüssel. Neue Schlüssel bekommen mindestens einen deutschen und einen englischen Text.
+- **Texte nur über `ns.L`** mit festem Schlüssel. Neue Schlüssel bekommen mindestens einen englischen und einen deutschen Text.
 - **Keine fremden Inhalte ohne Lizenz.** Code, Texte, Grafiken oder Daten aus anderen Addons oder Webseiten nur, wenn ihre Lizenz zur GPLv3 passt, und immer mit Quellenangabe in `LICENSE.txt`.
 - **Nichts erfinden.** Werte, die nicht belegt sind (z. B. Koordinaten, Zauber-IDs), werden als „zu prüfen“ markiert.
 - **Kampf respektieren.** Nichts, was im Kampf geschützte Funktionen aufruft oder Blizzard-Fenster verändert (Taint). Blizzard-Fenster nur ergänzen, z. B. mit `hooksecurefunc`.
+- **Nur aktuelle Spiel-API.** Keine globalen Variablen außer denen, die das Spiel verlangt (Präfix `MentorForever`), und keine veralteten Funktionen. `tests/run.py` prüft beides.
 
 ### Lizenz
 
 Mit deinem Pull Request stimmst du zu, dass dein Beitrag unter der **GNU General Public License v3** steht, wie der Rest des Addons.
-
----
-
-## Contributing (English)
-
-Ideas, bug reports and pull requests are welcome.
-
-- **Ideas and bugs:** open an issue with the "Idee" (idea) or "Fehler" (bug) template. For bugs, include the info block from `/mentor feedback`, the output of `/mentor debug` and the full Lua error. No GitHub account? Use the form linked in `/mentor feedback`.
-- **Your own guides:** everything a complete guide has to cover is in the [guide checklist](docs/writing-guides.md). A guide for another class is welcome as a pull request. The built-in class guides are generated: edit `tools/guides/classes/<class>.py`, not Guide.lua (see [`tools/guides/README.md`](tools/guides/README.md)).
-- **Pull requests:** fork, work on a branch, follow [`docs/mentor/schnittstellen.md`](docs/mentor/schnittstellen.md), run `python3 tests/run.py` (needs `pip install lupa`), and describe what changes and why.
-- **Rules:** no hard-coded game names (read them by ID at runtime), all UI text through `ns.L`, no third-party content unless its license is compatible with GPLv3 and credited, mark unverified values as "to check", and never touch protected functions in combat.
-- **License:** by submitting a pull request you agree that your contribution is licensed under the GNU GPL v3, like the rest of the addon.

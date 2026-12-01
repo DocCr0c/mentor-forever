@@ -1,4 +1,60 @@
-# Klassen-Guides erzeugen
+# Generating class guides
+
+*Deutsche Fassung weiter unten: [Deutsch](#deutsch).*
+
+The built-in standard guides of the classes (`addon/MentorForever_<Class>/Guide.lua`) are generated from a short source per class: `tools/guides/classes/<class>.py`. The generator takes position, ranks, spell IDs, training levels and the official names in all languages from the game data and checks everything that the import in the game cannot check. The hunter guide is still maintained by hand.
+
+| File | Purpose |
+|---|---|
+| `fetch_gamedata.py` | Fetches the game data into `gamedata.json` (needs internet; run again after a Forever patch). |
+| `gamedata.json` | Extract: talent trees (talentsforever.com, CC BY 4.0) with spell ID and names from the client, trainer spells per rank with ID and level, races and racial abilities. No tooltip texts. |
+| `build_guides.py` | Generates Guide.lua, TOC and license for each class, plus `addon/MentorForever_Data/Talents.lua` for the talent link import. |
+| `classes/<class>.py` | The actual work: talent path, trainer decisions, macros, tips, notes in six languages. |
+
+Steps (same on Mac and Windows, Python 3.9+; on Windows use `python` instead of `python3` if needed):
+
+```
+python3 tools/guides/fetch_gamedata.py     # only after a patch
+python3 tools/guides/build_guides.py       # all classes, or e.g. build_guides.py warrior
+pip install lupa                           # once
+python3 tests/run.py
+```
+
+`tests/test_guides.py` (runs as part of `run.py`) checks every class module against the import rules and the game data, and fails if a Guide.lua was changed by hand or not regenerated.
+
+## Structure of a source
+
+Use `classes/warrior.py` as the model. A source is a Python module with `GUIDE = {...}`:
+
+- **Header:** `id`, `class` (WARRIOR, PALADIN, …), `updated`, `title`. `author` is "Mentor Forever" if not set.
+- **Texts:** `T(de=…, en=…, fr=…, es=…, pt=…, ru=…)`; de and en are required, a standard guide has all six. `es` covers esES and esMX, `pt` covers ptBR.
+- **Never translate game names yourself:** `{Heroic Strike}` in a text is replaced per language by the official name from the client. This works for the class's spells and talents, racial abilities (`{Stoneform}`) and races (`{NIGHTELF}`). An unknown name stops the build. Write stat terms (Strength, Hit rating, …) as in the client's GlobalStrings.
+- **talents:** `key: (English talent name, reason)`. The generator sets position, ranks, `spell` and names. Every talent needs at least one point.
+- **order:** 51 points as `key:count`, first point at level 10. It is checked as in the game: 5 points per row in the same tree, prerequisite fully ranked, never above the maximum rank.
+- **trainer.spells:** exceptions to the default "learn", per spell (`"Shield Bash": ("skip", T(...))`) or per rank (`("Frostbolt", 1): ...`). `skip` and `optional` need a reason. All other ranks the class trainer offers are in the guide as "learn" automatically. Ranks of talent spells only appear if the talent is in the path. Anything not sold by the class trainer (portal trainer, book, quest) automatically becomes a note with its name. If the game data does not know the source, the rule sets `"quest"`, `"tome"` or `"portal"` (`("Instant Poison", 1): ("quest", T(...))`, with the evidence in the reason).
+- **trainer.info:** extra notes `(level, text)` or `(level, text, [races])`, e.g. class quests.
+- **macros:** `key`, `level`, `name`, `body`, `note`, optional `replaces`, `icon`, `races`. In the text use `{spell:Name}` instead of a spell ID. Checked: the level is high enough for all spells, name at most 16 bytes, text at most 255 bytes after inserting, in every language.
+- **tips:** `(level, text)` or `(level, text, [races])`. **notes:** `(title, text)` or `(title, text, [races])`; `RACE_TITLE("TROLL")` gives "Race: Troll" in all languages.
+- **Places and items:** `{place:Westfall}` inserts the official name of an instance or zone (English name as in `gamedata.json` under `places`), `{item:12345}` that of an item. Items are in `items.json`; after adding new `{item:ID}` run `python3 tools/guides/fetch_gamedata.py --items` once. NPC and quest names are not in the client: only with evidence for the language in question (e.g. a localized database page), otherwise the English name and "to verify".
+- **Races:** HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. The generator rejects a race that cannot play the class in Forever. Every race of the class should get a note on its racial abilities.
+
+## Evidence
+
+Every statement in a guide needs evidence: game data, Blizzard (developer notes, class deep dives, hotfixes) or at least two Forever guides to compare; Classic sources only where Forever is shown to be the same. If sources disagree, game data comes before Blizzard, which comes before newer guides. Anything not verified is marked in the text ("(to verify)", "(zu prüfen)", "(à vérifier)", "(por comprobar)", "(a verificar)", "(требует проверки)") or left out. The author keeps the list of sources per class outside the repository.
+
+The endgame part is in the same guide: notes titled "Endgame: …" (raids, raid talents, stats, rotation, preparation, role in the group) and tips at levels 58–60.
+
+## Sources and rights
+
+Talent trees, spell IDs and training levels: talentsforever.com (CC BY 4.0, credited in every LICENSE.txt). Names: client tables of WoW Forever via wago.tools (product `wowf`); they belong to Blizzard Entertainment. The guide texts are our own; do not copy texts from other guide sites.
+
+`fetch_gamedata.py` reports known differences as "ABWEICHUNG" (difference). As of 1.60.1.71139: three talents in the druid Balance tree only exist through a server hotfix; they have no `spell` ID and only the English name.
+
+---
+
+<a id="deutsch"></a>
+
+# Klassen-Guides erzeugen (Deutsch)
 
 Die eingebauten Standard-Guides der Klassen (`addon/MentorForever_<Klasse>/Guide.lua`) werden aus einer kurzen Quelle je Klasse erzeugt: `tools/guides/classes/<klasse>.py`. Der Generator holt Lage, Ränge, Zauber-IDs, Lernstufen und die offiziellen Namen in allen Sprachen aus den Spieldaten und prüft alles, was der Import im Spiel nicht prüfen kann. Der Jäger-Guide ist noch von Hand gepflegt.
 

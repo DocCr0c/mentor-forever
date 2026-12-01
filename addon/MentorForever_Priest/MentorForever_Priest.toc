@@ -1,13 +1,13 @@
 ## Interface: 16001
-## Title: Mentor Forever – Priester
-## Title-enUS: Mentor Forever – Priest
+## Title: Mentor Forever – Priest
+## Title-deDE: Mentor Forever – Priester
 ## Title-frFR: Mentor Forever – Prêtre
 ## Title-esES: Mentor Forever – Sacerdote
 ## Title-esMX: Mentor Forever – Sacerdote
 ## Title-ptBR: Mentor Forever – Sacerdote
 ## Title-ruRU: Mentor Forever – Жрец
-## Notes: Priester-Guide für Mentor Forever. Wird bei Bedarf geladen.
-## Notes-enUS: Priest guide for Mentor Forever. Loaded when needed.
+## Notes: Priest guide for Mentor Forever. Loaded when needed.
+## Notes-deDE: Priester-Guide für Mentor Forever. Wird bei Bedarf geladen.
 ## Author: DocCr0c
 ## X-License: GPL-3.0-only
 ## Version: 0.1.0

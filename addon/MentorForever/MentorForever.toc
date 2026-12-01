@@ -1,8 +1,7 @@
 ## Interface: 16001
 ## Title: Mentor Forever
-## Notes: Dein Guide im Spiel: Stufe, Lehrer, Talente und Makros
+## Notes: Your guide in the game: level, trainers, talents and macros
 ## Notes-deDE: Dein Guide im Spiel: Stufe, Lehrer, Talente und Makros
-## Notes-enUS: Your guide in the game: level, trainers, talents and macros
 ## Notes-frFR: Votre guide en jeu : niveau, maîtres, talents et macros
 ## Notes-esES: Tu guía en el juego: nivel, instructores, talentos y macros
 ## Notes-esMX: Tu guía en el juego: nivel, instructores, talentos y macros

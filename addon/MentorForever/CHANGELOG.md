@@ -1,13 +1,19 @@
 <!--
-Änderungsliste von Mentor Forever (liest der Packager über .pkgmeta, markup-type markdown).
-So pflegen:
-- Neueste Version oben. Überschrift: ## <Version> (<JJJJ-MM-TT>), dieselbe Version wie in MentorForever.toc.
-- Je Version erst Englisch (CurseForge verlangt Englisch zuerst), dann Deutsch. Nach Sinn übersetzen, nicht Wort für Wort.
-- Nur Gruppen nutzen, die etwas enthalten: New / Changed / Fixed / Removed.
-- Eine Zeile pro Änderung, aus Sicht der Spielerin oder des Spielers: was ist anders, nicht welche Datei.
-- Zauber- und Talentnamen so, wie sie im englischen bzw. deutschen Client heißen.
-- Beim Hochladen auf CurseForge den Block der neuen Version ins Feld „Changelog“ kopieren (Format Markdown).
-Dieser Kommentar kann in der echten CHANGELOG.md stehen bleiben; CurseForge zeigt HTML-Kommentare nicht an.
+Changelog of Mentor Forever (read by the packager via .pkgmeta, markup-type markdown).
+How to maintain it:
+- Newest version on top. Heading: ## <version> (<YYYY-MM-DD>), the same version as in MentorForever.toc.
+- Each version in English first (CurseForge wants English first), then German. Translate the meaning, not word for word.
+- Only use groups that have entries: New / Changed / Fixed / Removed.
+- One line per change, from the player's point of view: what is different, not which file.
+- Spell and talent names as they appear in the English and German client.
+- When uploading to CurseForge, copy the block of the new version into the "Changelog" field (Markdown format).
+This comment can stay in the real CHANGELOG.md; CurseForge does not show HTML comments.
+
+Deutsch: Änderungsliste von Mentor Forever (liest der Packager über .pkgmeta). Neueste Version oben, Überschrift
+## <Version> (<JJJJ-MM-TT>) wie in MentorForever.toc. Je Version erst Englisch, dann Deutsch, nach Sinn übersetzt.
+Nur Gruppen mit Inhalt (New / Changed / Fixed / Removed), eine Zeile pro Änderung aus Sicht der Spielenden.
+Zauber- und Talentnamen wie im englischen bzw. deutschen Client. Beim Hochladen den Block der neuen Version ins
+Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleiben; CurseForge zeigt ihn nicht an.
 -->
 
 # Mentor Forever
@@ -39,6 +45,7 @@ Dieser Kommentar kann in der echten CHANGELOG.md stehen bleiben; CurseForge zeig
 - Guide window frames follow the guide colours everywhere: under "Next" only the first task is the pulsing next step, further tasks of your level are green instead of orange. In the level book, entries above your level are grey (not yet available), open entries below your level orange (catch up), your own level green.
 - The next step, recommended and catch-up frames are now animated in the guide window.
 - Code clean-up for current API rules: Mentor uses only the current game functions (C_SpellBook, C_Spell, C_AddOns, Settings, C_CurrencyInfo, SetResizeBounds) and no deprecated ones. The only global table is now `MentorForever` (was `Mentor`, which another addon could also use). Mentor no longer redraws when other addons load or request spell data.
+- The addon list shows the English names and descriptions of the Mentor modules by default; German and the other languages appear in their own clients.
 
 ### Fixed
 
@@ -66,6 +73,7 @@ Dieser Kommentar kann in der echten CHANGELOG.md stehen bleiben; CurseForge zeig
 - Geändert: Die Rahmen im Guide-Fenster folgen überall den Guide-Farben. Unter „Als Nächstes“ pulsiert nur die erste Aufgabe als nächster Schritt, weitere Aufgaben deiner Stufe sind grün statt orange. Im Stufenbuch ist alles über deiner Stufe grau (noch nicht verfügbar), Offenes unter deiner Stufe orange (nachholen), deine Stufe grün.
 - Geändert: Die Rahmen für nächsten Schritt, Empfohlenes und Nachholen sind im Guide-Fenster jetzt bewegt.
 - Geändert: Code nach aktuellen API-Regeln aufgeräumt. Mentor nutzt nur noch die aktuellen Spielfunktionen (C_SpellBook, C_Spell, C_AddOns, Settings, C_CurrencyInfo, SetResizeBounds) und keine veralteten mehr. Die einzige globale Tabelle heißt jetzt `MentorForever` (vorher `Mentor`, das auch ein anderes Addon nutzen könnte). Mentor zeichnet nicht mehr neu, wenn andere Addons laden oder Zauberdaten anfordern.
+- Geändert: Die Addon-Liste zeigt Namen und Beschreibungen der Mentor-Module standardmäßig auf Englisch; Deutsch und die anderen Sprachen erscheinen im jeweiligen Client.
 - Behoben: Knopftexte ragen nicht mehr über den Knopf hinaus. Knöpfe wachsen mit dem Text, nehmen bei Bedarf eine kleinere Schrift und kürzen erst zuletzt. Das betraf etwa die Sprachknöpfe in den Optionen und „Tierausbilder finden“ auf Französisch, Spanisch, Portugiesisch und Russisch.
 
 ## 0.1.0 (unreleased)
@@ -101,9 +109,9 @@ Erste öffentliche Version für WoW Forever 1.60.1.
 - 7 Sprachen: Englisch, Deutsch, Französisch, Spanisch (Europa, Lateinamerika), Portugiesisch (Brasilien), Russisch.
 
 <!--
-Muster für spätere Versionen (zum Kopieren, dann ausfüllen und Leeres löschen):
+Template for later versions (copy, fill in, delete empty groups) / Muster für spätere Versionen:
 
-## 0.2.0 (JJJJ-MM-TT)
+## 0.2.0 (YYYY-MM-DD)
 
 ### New
 - …

@@ -1,8 +1,8 @@
 ## Interface: 16001
-## Title: Mentor Forever – Jäger
-## Title-enUS: Mentor Forever – Hunter
-## Notes: Jäger-Guide für Mentor Forever. Wird bei Bedarf geladen.
-## Notes-enUS: Hunter guide for Mentor Forever. Loaded when needed.
+## Title: Mentor Forever – Hunter
+## Title-deDE: Mentor Forever – Jäger
+## Notes: Hunter guide for Mentor Forever. Loaded when needed.
+## Notes-deDE: Jäger-Guide für Mentor Forever. Wird bei Bedarf geladen.
 ## Author: DocCr0c
 ## X-License: GPL-3.0-only
 ## Version: 0.1.0
