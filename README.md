@@ -85,7 +85,7 @@ Mentor follows your game language. You can override it in the settings. Spell, t
 
 ## Contributing
 
-Ideas, bug reports and pull requests are welcome. Without a GitHub account, use the feedback form from `/mentor feedback`. Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. The interfaces between the parts are described in [docs/mentor/schnittstellen.md](docs/mentor/schnittstellen.md).
+Ideas, bug reports and pull requests are welcome. Without a GitHub account, use the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSfcNUWUXN-MdAI8t14Nvf9e949K8x4NzOGU659ZVoz_pIS9Cg/viewform) (also linked in game via `/mentor feedback`, which adds an info block with version, class and language). Please read [CONTRIBUTING.md](CONTRIBUTING.md) first. The interfaces between the parts are described in [docs/mentor/schnittstellen.md](docs/mentor/schnittstellen.md).
 
 Tests run outside the game with Lua 5.1 through Python:
 
@@ -196,7 +196,7 @@ Mentor richtet sich nach deiner Spielsprache, in den Einstellungen lässt sie si
 
 ## Mitmachen
 
-Ideen, Fehlermeldungen und Pull Requests sind willkommen. Ohne GitHub-Konto geht es über das Feedback-Formular aus `/mentor feedback`. Bitte vorher [CONTRIBUTING.md](CONTRIBUTING.md) lesen. Die Schnittstellen zwischen den Teilen stehen in [docs/mentor/schnittstellen.md](docs/mentor/schnittstellen.md).
+Ideen, Fehlermeldungen und Pull Requests sind willkommen. Ohne GitHub-Konto geht es über das [Feedback-Formular](https://docs.google.com/forms/d/e/1FAIpQLSfcNUWUXN-MdAI8t14Nvf9e949K8x4NzOGU659ZVoz_pIS9Cg/viewform) (auch im Spiel über `/mentor feedback`, dort mit Infoblock zu Version, Klasse und Sprache). Bitte vorher [CONTRIBUTING.md](CONTRIBUTING.md) lesen. Die Schnittstellen zwischen den Teilen stehen in [docs/mentor/schnittstellen.md](docs/mentor/schnittstellen.md).
 
 Die Tests laufen außerhalb des Spiels mit Lua 5.1 über Python:
 

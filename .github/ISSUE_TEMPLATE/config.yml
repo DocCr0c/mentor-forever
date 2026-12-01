@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Feedback without a GitHub account / Feedback ohne GitHub-Konto
+    url: https://docs.google.com/forms/d/e/1FAIpQLSfcNUWUXN-MdAI8t14Nvf9e949K8x4NzOGU659ZVoz_pIS9Cg/viewform
+    about: Short form, no account needed. In game, /mentor feedback opens it with an info block. / Kurzes Formular, ohne Konto. Im Spiel öffnet /mentor feedback es mit Infoblock.
