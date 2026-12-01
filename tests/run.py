@@ -409,6 +409,7 @@ def smoke():
         end
         assert(F.Encode('a b\n&=?ä~') == 'a%20b%0A%26%3D%3F%C3%A4~', 'Kodierung: ' .. F.Encode('a b\n&=?ä~'))
         local keepU, keepE = F.FORM_URL, F.FORM_INFO_ENTRY
+        assert(F.HasForm() and F.Prefilled() and F.FormLink('x'):find('/viewform?usp=pp_url&entry.', 1, true), 'Formular-Adresse oder Feldkennung fehlt')
         F.FORM_URL, F.FORM_INFO_ENTRY = '', ''
         assert(F.FormLink() == nil and not F.Prefilled(), 'ohne Formular kein Link')
         NS.FeedbackUI.Open()

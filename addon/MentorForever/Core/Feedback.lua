@@ -9,8 +9,8 @@ ns.Feedback = Feedback
 
 -- Formular ohne Anmeldung (Google Forms). FORM_URL ist die Adresse „…/viewform“, FORM_INFO_ENTRY die Kennung
 -- des Felds „Infoblock“ (aus dem vorausgefüllten Link, z. B. "entry.123456789"). Leer: Mentor zeigt nur GitHub.
-Feedback.FORM_URL = ""
-Feedback.FORM_INFO_ENTRY = ""
+Feedback.FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfcNUWUXN-MdAI8t14Nvf9e949K8x4NzOGU659ZVoz_pIS9Cg/viewform"
+Feedback.FORM_INFO_ENTRY = "entry.22048560"
 -- Für alle mit GitHub-Konto
 Feedback.ISSUES_URL = "https://github.com/DocCr0c/mentor-forever/issues/new/choose"
 
