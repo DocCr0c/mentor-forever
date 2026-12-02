@@ -9,6 +9,22 @@
    "pt": "Manto do Mestre",
    "ru": "Плащ наставника"
   },
+  "10502": {
+   "de": "Zaubermachtschutzbrille Xtrem",
+   "en": "Spellpower Goggles Xtreme",
+   "es": "Gafas extremas de hechizo de poder",
+   "fr": "Lunettes de fortification des sorts",
+   "pt": "Óculos de Poder Mágico Xtremo",
+   "ru": "Экстремальные очки силы заклинаний"
+  },
+  "11263": {
+   "de": "Zauberstab der Netherkraft",
+   "en": "Nether Force Wand",
+   "es": "Varita de potencia abisal",
+   "fr": "Baguette de force du Néant",
+   "pt": "Varinha da Força Etérea",
+   "ru": "Жезл силы Пустоты"
+  },
   "11287": {
    "de": "Geringer Magiezauberstab",
    "en": "Lesser Magic Wand",
@@ -49,6 +65,46 @@
    "pt": "Elmo Coração de Leão",
    "ru": "Шлем Львиного Сердца"
   },
+  "13454": {
+   "de": "Großes Arkanelixier",
+   "en": "Greater Arcane Elixir",
+   "es": "Elixir superior arcano",
+   "fr": "Elixir des arcanes supérieur",
+   "pt": "Elixir Arcano Maior",
+   "ru": "Сильный чародейский эликсир"
+  },
+  "13603": {
+   "de": "Erheblicher Zauberstein",
+   "en": "Major Spellstone",
+   "es": "Piedra de hechizo sublime",
+   "fr": "Pierre de sort majeure",
+   "pt": "Pedra Mágica Elevada",
+   "ru": "Крупный камень чар"
+  },
+  "14107": {
+   "de": "Teufelsstoffhose",
+   "en": "Felcloth Pants",
+   "es": "Pantalones de tela de inferi",
+   "fr": "Pantalon en gangrétoffe",
+   "pt": "Calças de Tecido Vil",
+   "ru": "Штаны из ткани Скверны"
+  },
+  "14111": {
+   "de": "Teufelsstoffkapuze",
+   "en": "Felcloth Hood",
+   "es": "Caperuza de tela de inferi",
+   "fr": "Chaperon en gangrétoffe",
+   "pt": "Capuz de Tecido Vil",
+   "ru": "Капюшон из ткани Скверны"
+  },
+  "14112": {
+   "de": "Teufelsstoffschultern",
+   "en": "Felcloth Shoulders",
+   "es": "Hombreras de tela de inferi",
+   "fr": "Epaulières en gangrétoffe",
+   "pt": "Omoplatas de Tecido Vil",
+   "ru": "Наплечники из ткани Скверны"
+  },
   "14136": {
    "de": "Robe der Winternacht",
    "en": "Robe of Winter Night",
@@ -80,6 +136,22 @@
    "fr": "Gants de maîtrise magique",
    "pt": "Luvas de Maestria em Feitiçaria",
    "ru": "Перчатки волшебства"
+  },
+  "14152": {
+   "de": "Robe des Erzmagiers",
+   "en": "Robe of the Archmage",
+   "es": "Toga del Archimago",
+   "fr": "Robe de l'archimage",
+   "pt": "Veste do Arquimago",
+   "ru": "Одеяние верховного мага"
+  },
+  "14153": {
+   "de": "Robe der Leere",
+   "en": "Robe of the Void",
+   "es": "Toga del Vacío",
+   "fr": "Robe du Vide",
+   "pt": "Veste do Caos",
+   "ru": "Одеяние Бездны"
   },
   "14154": {
    "de": "Trachten des wahren Glaubens",
@@ -121,13 +193,45 @@
    "pt": "Manoplas de Demossauro",
    "ru": "Рукавицы девизавра"
   },
-  "15995": {
-   "de": "Thoriumgewehr",
-   "en": "Thorium Rifle",
-   "es": "Rifle de torio",
-   "fr": "Carabine en thorium",
-   "pt": "Rifle de Tório",
-   "ru": "Ториевая винтовка"
+  "15107": {
+   "de": "Kugel von Noh'Orahil",
+   "en": "Orb of Noh'Orahil",
+   "es": "Orbe de Noh'Orahil",
+   "fr": "Orbe de Noh'Orahil",
+   "pt": "Orbe de Nor'Orahil",
+   "ru": "Сфера Нох-Орахила"
+  },
+  "15108": {
+   "de": "Kugel von Dar'Orahil",
+   "en": "Orb of Dar'Orahil",
+   "es": "Orbe de Dar'Orahil",
+   "fr": "Orbe de Dar'Orahil",
+   "pt": "Orbe de Dar'Orathil",
+   "ru": "Сфера Дар'орахила"
+  },
+  "15109": {
+   "de": "Stab von Soran'ruk",
+   "en": "Staff of Soran'ruk",
+   "es": "Bastón de Soran'ruk",
+   "fr": "Bâton de Soran'ruk",
+   "pt": "Cajado de Soran'ruk",
+   "ru": "Посох Соран'рука"
+  },
+  "15397": {
+   "de": "Eichendrosselstab",
+   "en": "Oakthrush Staff",
+   "es": "Bastón de roble",
+   "fr": "Bâton d'Oakthrush",
+   "pt": "Cajado de Tordo do Carvalho",
+   "ru": "Дубовый посох с символом дрозда"
+  },
+  "15455": {
+   "de": "Dustfall-Roben",
+   "en": "Dustfall Robes",
+   "es": "Togas guardapolvo",
+   "fr": "Robe Poussière-d'automne",
+   "pt": "Vestes Quedapó",
+   "ru": "Пыльные одеяния"
   },
   "16004": {
    "de": "Dunkeleisengewehr",
@@ -160,6 +264,14 @@
    "fr": "Ceinture de général en plaques",
    "pt": "Cinturão de Placa do General",
    "ru": "Латный ремень генерала"
+  },
+  "16975": {
+   "de": "Warsongschärpe",
+   "en": "Warsong Sash",
+   "es": "Fajín Grito de Guerra",
+   "fr": "Echarpe chanteguerre",
+   "pt": "Faixa do Brado Guerreiro",
+   "ru": "Кушак Песни Войны"
   },
   "17029": {
    "de": "Hochheilige Kerze",
@@ -257,6 +369,14 @@
    "pt": "Sanguinário",
    "ru": "Кровоискатель"
   },
+  "19108": {
+   "de": "Zauberstab der beißenden Kälte",
+   "en": "Wand of Biting Cold",
+   "es": "Varita de Frío cortante",
+   "fr": "Baguette du froid mordant",
+   "pt": "Varinha do Frio Penetrante",
+   "ru": "Жезл Лютого холода"
+  },
   "19289": {
    "de": "Dunkelmond-Karte: Maelstrom",
    "en": "Darkmoon Card: Maelstrom",
@@ -272,6 +392,14 @@
    "fr": "Tome de force d'ombre",
    "pt": "Tomo do Poder da Sombra",
    "ru": "Фолиант Силы тени"
+  },
+  "19310": {
+   "de": "Foliant des Eislords",
+   "en": "Tome of the Ice Lord",
+   "es": "Escrito del Señor del Hielo",
+   "fr": "Tome du Seigneur de glace",
+   "pt": "Tomo do Senhor do Gelo",
+   "ru": "Фолиант Ледяного лорда"
   },
   "19312": {
    "de": "Kranz des Lebensspenders",
@@ -361,6 +489,14 @@
    "pt": "Presa da Mente",
    "ru": "Мозгоклык"
   },
+  "2043": {
+   "de": "Ring der unglückseligen Geister",
+   "en": "Ring of Forlorn Spirits",
+   "es": "Anillo de espíritus desapacibles",
+   "fr": "Anneau des Esprits glacés",
+   "pt": "Anel dos Espíritos Desamparados",
+   "ru": "Кольцо Неприкаянных духов"
+  },
   "21278": {
    "de": "Sturmschleierhandschuhe",
    "en": "Stormshroud Gloves",
@@ -393,6 +529,46 @@
    "pt": "Túnica do Senhor das Feras",
    "ru": "Мундир повелителя зверей"
   },
+  "22063": {
+   "de": "Bindungen der Zauberkünste",
+   "en": "Sorcerer's Bindings",
+   "es": "Ataduras de hechicero",
+   "fr": "Manchettes du sorcier",
+   "pt": "Braçadeiras do Feiticeiro",
+   "ru": "Наручники волшебника"
+  },
+  "22065": {
+   "de": "Krone der Zauberkünste",
+   "en": "Sorcerer's Crown",
+   "es": "Corona de hechicero",
+   "fr": "Couronne du sorcier",
+   "pt": "Coroa do Feiticeiro",
+   "ru": "Корона волшебника"
+  },
+  "22067": {
+   "de": "Gamaschen der Zauberkünste",
+   "en": "Sorcerer's Leggings",
+   "es": "Leotardos de hechicero",
+   "fr": "Jambières du sorcier",
+   "pt": "Perneiras do Feiticeiro",
+   "ru": "Поножи волшебника"
+  },
+  "22068": {
+   "de": "Mantel der Zauberkünste",
+   "en": "Sorcerer's Mantle",
+   "es": "Manto de hechicero",
+   "fr": "Mantelet du sorcier",
+   "pt": "Dragonas do Feiticeiro",
+   "ru": "Мантия волшебника"
+  },
+  "22149": {
+   "de": "Perlen des Ogermojo",
+   "en": "Beads of Ogre Mojo",
+   "es": "Cuentas de Mojo de ogro",
+   "fr": "Perles de mojo ogre",
+   "pt": "Contas de Mojo Ogro",
+   "ru": "Бусы Огрского Колдовства"
+  },
   "22150": {
    "de": "Perlen der Ogermacht",
    "en": "Beads of Ogre Might",
@@ -400,6 +576,14 @@
    "fr": "Perles de puissance ogre",
    "pt": "Contas de Poder Ogro",
    "ru": "Бусы Огрской Мощи"
+  },
+  "22383": {
+   "de": "Weisenklinge",
+   "en": "Sageblade",
+   "es": "Hoja sabia",
+   "fr": "Lame feuille-de-saule",
+   "pt": "Lâmina do Sábio",
+   "ru": "Клинок мудреца"
   },
   "22384": {
    "de": "Willensbrecher",
@@ -440,6 +624,54 @@
    "fr": "Libram de ferveur",
    "pt": "Incunábulo do Fervor",
    "ru": "Манускрипт Страсти"
+  },
+  "247789": {
+   "de": "Übungszauberstab des Novizen",
+   "en": "Novice's Practice Wand",
+   "es": "Varita de prácticas de novicio",
+   "fr": "Baguette d’entraînement de novice",
+   "pt": "Varinha de Treino do Noviço",
+   "ru": "Тренировочный жезл новобранца"
+  },
+  "248008": {
+   "de": "Magierstab des Lehrlings",
+   "en": "Apprentice's Spellstaff",
+   "es": "Bastón de hechizos de aprendiz",
+   "fr": "Bâton magique d’apprenti",
+   "pt": "Cajado Mágico do Aprendiz",
+   "ru": "Магический посох ученика"
+  },
+  "249144": {
+   "de": "Verwirbelter Netherzauberstab",
+   "en": "Twisted Nether Wand",
+   "es": "Varita del Vacío Abisal",
+   "fr": "Baguette du Néant distordue",
+   "pt": "Varinha de Éter Retorcida",
+   "ru": "Жезл Круговерти Пустоты"
+  },
+  "249232": {
+   "de": "Kleiner ewiger Zauberstab",
+   "en": "Lesser Eternal Wand",
+   "es": "Varita eterna inferior",
+   "fr": "Baguette éternelle inférieure",
+   "pt": "Varinha Eterna Inferior",
+   "ru": "Малый извечный жезл"
+  },
+  "249234": {
+   "de": "Traumzweigzauberstab",
+   "en": "Dreambough Wand",
+   "es": "Varita de Ramaoniria",
+   "fr": "Baguette branchonirique",
+   "pt": "Varinha de Ramonírico",
+   "ru": "Жезл из ветви грез"
+  },
+  "249237": {
+   "de": "Großer ewiger Zauberstab",
+   "en": "Greater Eternal Wand",
+   "es": "Varita eterna superior",
+   "fr": "Baguette éternelle supérieure",
+   "pt": "Varinha Eterna Maior",
+   "ru": "Большой извечный жезл"
   },
   "249392": {
    "de": "Schimmernder Stab",
@@ -601,6 +833,22 @@
    "pt": "Faixa do Arcanista Aprendiz",
    "ru": "Кушак начинающего чародея"
   },
+  "253905": {
+   "de": "Filigrane Flammenrobe",
+   "en": "Filigreed Flame Gown",
+   "es": "Gonela de llamas de filigrana",
+   "fr": "Robe des flammes filigranée",
+   "pt": "Toga da Chama Filigranada",
+   "ru": "Расшитое пламенное одеяние"
+  },
+  "253907": {
+   "de": "Filigrane Schattenrobe",
+   "en": "Filigreed Shadow Gown",
+   "es": "Gonela de las Sombras de filigrana",
+   "fr": "Robe ombreuse filigranée",
+   "pt": "Toga Sombria Filigranada",
+   "ru": "Расшитое теневое одеяние"
+  },
   "253919": {
    "de": "Schattenhandschuhe",
    "en": "Shadow Gloves",
@@ -617,6 +865,14 @@
    "pt": "Faixa Sombria",
    "ru": "Теневой кушак"
   },
+  "253939": {
+   "de": "Filigrane Seidengamaschen",
+   "en": "Filigreed Silky Leggings",
+   "es": "Leotardos sedosos de filigrana",
+   "fr": "Jambières soyeuses filigranées",
+   "pt": "Perneiras Sedosas Filigranadas",
+   "ru": "Расшитые шелковые поножи"
+  },
   "253967": {
    "de": "Schattenrobe",
    "en": "Shadow Gown",
@@ -624,6 +880,14 @@
    "fr": "Robe ombreuse",
    "pt": "Toga Sombria",
    "ru": "Теневое одеяние"
+  },
+  "253977": {
+   "de": "Filigraner Seidenreif",
+   "en": "Filigreed Silky Circlet",
+   "es": "Diadema sedosa de filigrana",
+   "fr": "Diadème soyeux filigrané",
+   "pt": "Diadema Sedoso Filigranado",
+   "ru": "Расшитый шелковый венец"
   },
   "253981": {
    "de": "Filigraner Schattenreif",
@@ -648,6 +912,14 @@
    "fr": "Mules noires",
    "pt": "Sapatilhas Pretas",
    "ru": "Черные туфли"
+  },
+  "254123": {
+   "de": "Runenstoffmanschetten",
+   "en": "Runecloth Cuffs",
+   "es": "Puños de paño rúnico",
+   "fr": "Crispins en étoffe runique",
+   "pt": "Manilhas de Runatrama",
+   "ru": "Манжеты из рунной ткани"
   },
   "2545": {
    "de": "Formbare Kettengamaschen",
@@ -697,6 +969,22 @@
    "pt": "Chapéu Ruim",
    "ru": "Дурная шляпа"
   },
+  "263430": {
+   "de": "Windgebundener Zauberstab",
+   "en": "Windbough Wand",
+   "es": "Varita de ramaviento",
+   "fr": "Baguette de soufflebranche",
+   "pt": "Varinha de Ventarbusto",
+   "ru": "Жезл из ветроветви"
+  },
+  "270084": {
+   "de": "Zauberstab des Meisterjägers",
+   "en": "Master Hunter's Wand",
+   "es": "Varita de maestro cazador",
+   "fr": "Baguette de maître-chasseur",
+   "pt": "Varinha do Mestre Caçador",
+   "ru": "Жезл опытного охотника"
+  },
   "271670": {
    "de": "Kringel des Lebens",
    "en": "Curl of Life",
@@ -728,6 +1016,14 @@
    "fr": "Ceinturon de Daewyn",
    "pt": "Cinturão de Daewyn",
    "ru": "Ремень Дэвина"
+  },
+  "271803": {
+   "de": "Großstab des Nekrokhans",
+   "en": "Greatstaff of the Necrokhans",
+   "es": "Gran bastón de los necrokhanes",
+   "fr": "Grand bâton des nécrokhans",
+   "pt": "Grande Cajado dos Necrokhans",
+   "ru": "Великий посох некроханов"
   },
   "272095": {
    "de": "Räuberstulpen",
@@ -873,6 +1169,14 @@
    "pt": "Bruxuleador de Fogo de Bruxuvil",
    "ru": "Искра Сквернопыха"
   },
+  "277206": {
+   "de": "Brillanter Umhang",
+   "en": "Brilliant Cloak",
+   "es": "Capa brillante",
+   "fr": "Cape brillante",
+   "pt": "Manto Brilhante",
+   "ru": "Блистающий плащ"
+  },
   "277246": {
    "de": "Rubingeschmückte Klinge",
    "en": "Ruby-Adorned Blade",
@@ -889,6 +1193,14 @@
    "pt": "Arco Pegaverdade",
    "ru": "Лук искателя истины"
   },
+  "279246": {
+   "de": "Fackel des Lichts",
+   "en": "Torch of Light",
+   "es": "Antorcha de luz",
+   "fr": "Torche de lumière",
+   "pt": "Tocha de Luz",
+   "ru": "Факел Света"
+  },
   "279248": {
    "de": "Buchband der Infusion",
    "en": "Libram of Infusion",
@@ -896,6 +1208,22 @@
    "fr": "Libram d’imprégnation",
    "pt": "Incunábulo de Infusão",
    "ru": "Манускрипт вливания"
+  },
+  "281274": {
+   "de": "Behelfsmäßiger Sturmrufer",
+   "en": "Makeshift Stormcaller",
+   "es": "Clamatormentas improvisado",
+   "fr": "Mande-foudre improvisé",
+   "pt": "Tempestário Improvisado",
+   "ru": "Самодельный призыватель бури"
+  },
+  "281312": {
+   "de": "Szepter des gefallenen Drachen",
+   "en": "Fallen Dragon's Scepter",
+   "es": "Cetro de dragón caído",
+   "fr": "Sceptre de Dragon déchu",
+   "pt": "Cetro do Dragão Caído",
+   "ru": "Скипетр павшего дракона"
   },
   "281314": {
    "de": "Zahn des unterjochten Drachen",
@@ -928,6 +1256,22 @@
    "fr": "Vietérule",
    "pt": "Raiz-da-vida",
    "ru": "Жизнекорень"
+  },
+  "3387": {
+   "de": "Begrenzter Unverwundbarkeitstrank",
+   "en": "Limited Invulnerability Potion",
+   "es": "Poción de invulnerabilidad limitada",
+   "fr": "Potion d'invulnérabilité limitée",
+   "pt": "Poção de Invulnerabilidade Limitada",
+   "ru": "Слабое зелье неуязвимости"
+  },
+  "3446": {
+   "de": "Dunkelholzstab",
+   "en": "Darkwood Staff",
+   "es": "Bastón Leñoscuro",
+   "fr": "Bâton de sombrebois",
+   "pt": "Cajado Lenhanegra",
+   "ru": "Посох Темнолесья"
   },
   "3572": {
    "de": "Daryls Kurzschwert",
@@ -985,6 +1329,14 @@
    "pt": "Cano de Atirar Rudimentar",
    "ru": "Грубый громобой"
   },
+  "4381": {
+   "de": "Schwacher Rekombobulator",
+   "en": "Minor Recombobulator",
+   "es": "Recombobulador menor",
+   "fr": "Recombobulateur mineur",
+   "pt": "Rebotocador Menor",
+   "ru": "Малый атомарный перенаправлятор"
+  },
   "4479": {
    "de": "Brennender Glücksbringer",
    "en": "Burning Charm",
@@ -1009,6 +1361,14 @@
    "pt": "Patuá Pontudo",
    "ru": "Оберег Гребня"
   },
+  "4744": {
+   "de": "Arkane runenverzierte Armschienen",
+   "en": "Arcane Runed Bracers",
+   "es": "Brazaletes rúnicos Arcanos",
+   "fr": "Brassards runiques des arcanes",
+   "pt": "Braçadeiras Arcanas com Runas",
+   "ru": "Чародейские рунические наручи"
+  },
   "5060": {
    "de": "Diebeswerkzeug",
    "en": "Thieves' Tools",
@@ -1025,6 +1385,14 @@
    "pt": "Pó de Clarão",
    "ru": "Воспламеняющийся порошок"
   },
+  "5249": {
+   "de": "Brennender Span",
+   "en": "Burning Sliver",
+   "es": "Plata ardiente",
+   "fr": "Branchette ardente",
+   "pt": "Lasca Ardente",
+   "ru": "Горящая щепка"
+  },
   "5250": {
    "de": "Verkohlter Zauberstab",
    "en": "Charred Wand",
@@ -1032,6 +1400,14 @@
    "fr": "Baguette carbonisée",
    "pt": "Varinha Carbonizada",
    "ru": "Обгоревший жезл"
+  },
+  "5356": {
+   "de": "Brandzeichenrute",
+   "en": "Branding Rod",
+   "es": "Vara para marcar",
+   "fr": "Bâtonnet de flétrissure",
+   "pt": "Bastão de Marcar",
+   "ru": "Обжигающий жезл"
   },
   "5542": {
    "de": "Perlenschnallenumhang",
@@ -1048,6 +1424,22 @@
    "fr": "Essence d'exil",
    "pt": "Essência dos Exilados",
    "ru": "Субстанция Изгнанников"
+  },
+  "6898": {
+   "de": "Kugel von Soran'ruk",
+   "en": "Orb of Soran'ruk",
+   "es": "Orbe de Soran'ruk",
+   "fr": "Orbe de Soran'ruk",
+   "pt": "Orbe de Soran'ruk",
+   "ru": "Сфера Соран'рука"
+  },
+  "6900": {
+   "de": "Verzauberte Goldblutrobe",
+   "en": "Enchanted Gold Bloodrobe",
+   "es": "Toga de sangre dorada encantada",
+   "fr": "Robe sanglante dorée enchantée",
+   "pt": "Robessangre Dourado Encantado",
+   "ru": "Зачарованная золотая кроводежда"
   },
   "6953": {
    "de": "Verigans Faust",
@@ -1089,6 +1481,14 @@
    "pt": "Espada Redemoinho",
    "ru": "Меч Смерча"
   },
+  "7047": {
+   "de": "Hände der Dunkelheit",
+   "en": "Hands of Darkness",
+   "es": "Manos de Oscuridad",
+   "fr": "Mains des ténèbres",
+   "pt": "Mãos das Trevas",
+   "ru": "Краги Тьмы"
+  },
   "7133": {
    "de": "Brutale Halsberge",
    "en": "Brutal Hauberk",
@@ -1113,6 +1513,78 @@
    "pt": "Lâmina da Astúcia",
    "ru": "Клинок хитрости"
   },
+  "7507": {
+   "de": "Arkane Kugel",
+   "en": "Arcane Orb",
+   "es": "Orbe Arcano",
+   "fr": "Orbe des arcanes",
+   "pt": "Orbe Arcano",
+   "ru": "Чародейский шар"
+  },
+  "7508": {
+   "de": "Leykugel",
+   "en": "Ley Orb",
+   "es": "Orbe Ley",
+   "fr": "Orbe de Ley",
+   "pt": "Orbe Meridiano",
+   "ru": "Сфера Залога"
+  },
+  "7509": {
+   "de": "Managewirkte Robe",
+   "en": "Manaweave Robe",
+   "es": "Toga Tejemaná",
+   "fr": "Robe en tisse-mana",
+   "pt": "Veste de Fios de Mana",
+   "ru": "Одеяние из ткани маны"
+  },
+  "7510": {
+   "de": "Roben des geringen Zauberfeuers",
+   "en": "Lesser Spellfire Robes",
+   "es": "Togas inferiores del fuegohechizo",
+   "fr": "Robe du feu-sorcier mineur",
+   "pt": "Vestes de Fogo Místico Inferior",
+   "ru": "Простые одеяния из чароткани"
+  },
+  "7511": {
+   "de": "Astralknotenrobe",
+   "en": "Astral Knot Robe",
+   "es": "Toga de nudos astral",
+   "fr": "Robe du noeud astral",
+   "pt": "Veste do Nó Astral",
+   "ru": "Одеяние волшебного плетения"
+  },
+  "7512": {
+   "de": "Netherspitzenrobe",
+   "en": "Nether-lace Robe",
+   "es": "Toga abisal",
+   "fr": "Robe du Néant",
+   "pt": "Veste de Renda Etérea",
+   "ru": "Одеяние из кружева Пустоты"
+  },
+  "7513": {
+   "de": "Zauberstab des Wutfeuers",
+   "en": "Ragefire Wand",
+   "es": "Varita Ira Ardiente",
+   "fr": "Baguette de Ragefire",
+   "pt": "Varinha Iraflama",
+   "ru": "Жезл Бущующего пламени"
+  },
+  "7514": {
+   "de": "Zauberstab des Eisfurors",
+   "en": "Icefury Wand",
+   "es": "Varita Furia de Hielo",
+   "fr": "Baguette d'Icefury",
+   "pt": "Varinha da Fúria Glacial",
+   "ru": "Жезл Ледяной ярости"
+  },
+  "7515": {
+   "de": "Himmlische Kugel",
+   "en": "Celestial Orb",
+   "es": "Orbe celestial",
+   "fr": "Orbe céleste",
+   "pt": "Orbe Celestial",
+   "ru": "Небесная сфера"
+  },
   "7676": {
    "de": "Disteltee",
    "en": "Thistle Tea",
@@ -1120,32 +1592,116 @@
    "fr": "Thé de chardon",
    "pt": "Chá de Cardo",
    "ru": "Артишоковый чай"
+  },
+  "9264": {
+   "de": "Elixier der Schattenmacht",
+   "en": "Elixir of Shadow Power",
+   "es": "Elixir de poder de las Sombras",
+   "fr": "Elixir de Puissance de l'ombre",
+   "pt": "Elixir de Poder Sombrio",
+   "ru": "Эликсир силы тьмы"
+  },
+  "9513": {
+   "de": "Leystab",
+   "en": "Ley Staff",
+   "es": "Bastón Ley",
+   "fr": "Bâton de Ley",
+   "pt": "Cajado Meridiano",
+   "ru": "Посох залога"
+  },
+  "9514": {
+   "de": "Arkaner Stab",
+   "en": "Arcane Staff",
+   "es": "Bastón Arcano",
+   "fr": "Bâton des arcanes",
+   "pt": "Cajado Arcano",
+   "ru": "Чародейский посох"
+  },
+  "9515": {
+   "de": "Netherspitzentunika",
+   "en": "Nether-lace Tunic",
+   "es": "Túnica abisal",
+   "fr": "Tunique du Néant",
+   "pt": "Túnica do Laço Etéreo",
+   "ru": "Мундир из кружева Пустоты"
+  },
+  "9516": {
+   "de": "Astralknotenbluse",
+   "en": "Astral Knot Blouse",
+   "es": "Blusa de nudos astral",
+   "fr": "Chemisette du noeud astral",
+   "pt": "Bata do Nó Astral",
+   "ru": "Рубашка волшебного плетения"
+  },
+  "9517": {
+   "de": "Himmlischer Stock",
+   "en": "Celestial Stave",
+   "es": "Bastón celestial",
+   "fr": "Bâton céleste",
+   "pt": "Báculo Celestial",
+   "ru": "Небесный посох"
+  },
+  "9622": {
+   "de": "Schilfknotenring",
+   "en": "Reedknot Ring",
+   "es": "Anillo Nudo de Junco",
+   "fr": "Anneau Reedknot",
+   "pt": "Anel de Nó de Bambu",
+   "ru": "Кольцо Спутанного тростника"
   }
  },
  "known": [
   647,
   812,
+  862,
   871,
   872,
+  873,
+  944,
+  1155,
   1443,
   1728,
   2816,
+  3456,
   5187,
+  5198,
+  5201,
+  6392,
   6414,
   6460,
   6627,
   6685,
   6686,
+  6691,
+  6695,
   6830,
   7001,
+  7353,
+  7436,
+  7684,
+  7685,
+  7708,
+  7709,
+  7713,
+  7714,
   7717,
   7718,
   7719,
+  9448,
+  9452,
+  10141,
   10247,
+  10250,
+  10251,
   10252,
+  10253,
+  11662,
   11684,
   11815,
   11819,
+  11822,
+  11904,
+  12083,
   12543,
   12545,
   12554,
@@ -1154,8 +1710,11 @@
   12592,
   12651,
   12895,
+  12930,
   12936,
   13023,
+  13170,
+  13253,
   13282,
   13340,
   13346,
@@ -1164,33 +1723,54 @@
   13396,
   13409,
   13498,
+  13937,
   13938,
   13954,
+  13964,
   13965,
   13967,
   13968,
   13969,
+  14201,
+  14203,
+  14211,
   14555,
   15411,
+  15444,
   15805,
   16058,
+  16682,
+  16683,
+  16687,
   17694,
+  18082,
   18296,
   18323,
   18327,
+  18353,
+  18372,
   18375,
   18386,
   18392,
   18421,
   18466,
+  18467,
   18469,
+  18534,
+  18691,
   18717,
   18723,
   18742,
+  20035,
+  20036,
+  20037,
+  20534,
+  20536,
   22232,
   22241,
   22254,
   22267,
+  22268,
   22313,
   22321,
   22334,
@@ -1211,6 +1791,9 @@
   226867,
   226870,
   226881,
+  226931,
+  226933,
+  226936,
   226945,
   226946,
   226947,
@@ -1234,18 +1817,26 @@
   267369,
   270018,
   271208,
+  271215,
   271956,
   272106,
   272411,
   272414,
   272415,
   273023,
+  273040,
+  273043,
+  279843,
   279865,
   279895,
+  279896,
+  280023,
   280027,
   280057,
   280071,
   286613,
-  287033
+  286995,
+  287033,
+  287034
  ]
 }

@@ -40,7 +40,7 @@ DECISIONS = ("learn", "optional", "skip")
 SOURCES = ("quest", "tome", "portal")  # rule decisions for ranks the class trainer does not sell
 MODULE = {"WARRIOR": "Warrior", "PALADIN": "Paladin", "HUNTER": "Hunter", "ROGUE": "Rogue", "PRIEST": "Priest",
           "SHAMAN": "Shaman", "MAGE": "Mage", "WARLOCK": "Warlock", "DRUID": "Druid"}
-VERSION = "1.7.0"
+VERSION = "1.8.0"
 
 
 class GuideError(Exception):
@@ -109,7 +109,7 @@ class ClassData:
         for s in self.spells:
             self.spell_by_en.setdefault(s["en"], []).append(s)
         for lst in self.spell_by_en.values():
-            lst.sort(key=lambda s: s["rank"])
+            lst.sort(key=lambda s: (s["rank"] == 0, s["rank"]))  # rank 0 (cosmetic variants) last
         self.talent_spells = set(c.get("talentSpells", []))
         self.races = game["races"]
         self.places = game.get("places", {})
@@ -174,6 +174,11 @@ class ClassData:
         raise GuideError("No spell ID for {spell:%s}" % en)
 
 
+# {Name} of a spell, talent, race or racial; names may contain a colon ({Shadow Word: Pain}).
+# Typed placeholders ({spell:…}, {place:…}, {item:…}) are handled separately.
+NAME = re.compile(r"\{(?!(?:spell|place|item):)([^{}]+)\}")
+
+
 def fill(text, cd, where):
     """Replaces {Name} per language with the official name."""
     if text is None:
@@ -192,7 +197,7 @@ def fill(text, cd, where):
             names = cd.place(m.group(2)) if m.group(1) == "place" else cd.item(m.group(2))
             return names.get(code) or names.get("en")
         t = re.sub(r"\{(place|item):([^{}]+)\}", rep_typed, text[code])
-        out[code] = re.sub(r"\{([^{}:]+)\}", rep, t)
+        out[code] = NAME.sub(rep, t)
     return out
 
 
@@ -413,7 +418,7 @@ SOURCE_NAME = re.compile(r"^[A-Za-z0-9 .'&()-]{2,40}$")
 def spell_ids_in(text, cd):
     """IDs of the spells a text names as {Name}, in order, for the icons of a rotation entry."""
     ids = []
-    for en in re.findall(r"\{([^{}:]+)\}", text.get("en", "")):
+    for en in NAME.findall(text.get("en", "")):
         try:
             sid = cd.first_id(en)
         except GuideError:

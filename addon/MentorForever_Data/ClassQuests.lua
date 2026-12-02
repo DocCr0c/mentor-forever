@@ -10,6 +10,13 @@ D.Sources.fc = { name = "ForeverChanges: Hunter quests", url = "https://foreverc
 D.Sources.cc = { name = "Conquest Capped: WoW Forever Hunter Class Quests", url = "https://www.conquestcapped.com/guides/wow-forever/hunter-class-quests/", date = "2026-12-02", note = "NPC IDs of quest givers and beasts to tame" }
 D.Sources.roadmap = { name = "ForeverChanges: road to launch (Blizzard's 2026-2027 roadmap)", url = "https://foreverchanges.pro/beta", date = "2026-12-02", note = "Raids open on 2026-12-09: Barrow Deeps, Hyjal Summit, Onyxia's Lair; no Molten Core" }
 
+D.Sources.fcwl = { name = "ForeverChanges: Warlock quests", url = "https://foreverchanges.pro/quests/warlock", date = "2026-12-02", note = "Quest IDs, chains, givers, places and objectives read from the Forever client 1.60.1.71139; facts only" }
+D.Sources.ccwl = { name = "Conquest Capped: WoW Forever Warlock Quests", url = "https://conquestcapped.com/guides/wow-forever/wow-forever-warlock-quests/", date = "2026-11-27", note = "NPC, quest and item IDs of the warlock chains; playable in the beta up to level 30" }
+
+D.Sources.fcmage = { name = "ForeverChanges: Mage quests", url = "https://foreverchanges.pro/quests/mage", date = "2026-12-02", note = "Quest IDs, chains, givers, positions and objectives read from the Forever client 1.60.1.71139; facts only" }
+D.Sources.ccmage = { name = "Conquest Capped: WoW Forever Mage Class Quests", url = "https://conquestcapped.com/guides/wow-forever/mage-class-quests/", date = "2026-11-26", note = "Quest, NPC and item IDs; only source for A Lesson in Literacy (82084) and Scalebeard (90789)" }
+D.Sources.ivmage = { name = "Icy Veins: WoW Forever Mage Class Quests", url = "https://www.icy-veins.com/wow-forever/mage-class-quests", date = "2026-10-27", note = "Order of the chains, places of quest items, rewards" }
+
 D.ClassQuests = {
   -- NPCs that are not in Trainers.lua: quest givers and beasts to tame. A step refers to them by key.
   -- Without map, x, y there is no waypoint; with map alone the zone is shown.
@@ -45,6 +52,54 @@ D.ClassQuests = {
     windsongCrawler = { npc = 254588, name = { enUS = "Windsong Crawler" }, src = "cc", check = true },
     orneryGalestrider = { npc = 251707, name = { enUS = "Ornery Galestrider" }, src = "cc", check = true },
     vuldrenAlpha = { npc = 250874, name = { enUS = "Vuldren Alpha" }, src = "cc", check = true },
+    -- Warlock quest givers (NPC IDs: Conquest Capped, positions: ForeverChanges). No position where the sources
+    -- disagree (Gakin: Classic 39.2/85.2 against 25.4/78.4 seen in Forever) or name none (Lago, Krom).
+    mcbride = { npc = 197, map = 1429, x = 0.489, y = 0.416, name = { enUS = "Marshal McBride" }, src = "ccwl", loc = "fcwl" },
+    sarvis = { npc = 1569, map = 1420, x = 0.308, y = 0.662, name = { enUS = "Shadow Priest Sarvis" }, src = "ccwl", loc = "fcwl" },
+    venya = { npc = 5667, map = 1420, x = 0.310, y = 0.664, name = { enUS = "Venya Marthand" }, src = "ccwl", loc = "fcwl" },
+    ruzan = { npc = 5765, map = 1411, x = 0.426, y = 0.690, name = { enUS = "Ruzan" }, src = "ccwl", loc = "fcwl" },
+    zureetha = { map = 1411, x = 0.428, y = 0.691, name = { enUS = "Zureetha Fargaze" }, src = "fcwl" },
+    remen = { npc = 6121, map = 1429, x = 0.445, y = 0.663, name = { enUS = "Remen Marcot" }, src = "ccwl", loc = "fcwl" },
+    lago = { npc = 6120, map = 1455, name = { enUS = "Lago Blackwrench" }, src = "ccwl", check = true },
+    gakin = { npc = 6122, map = 1453, name = { enUS = "Gakin the Darkbinder" }, src = "ccwl", check = true },
+    ophek = { npc = 3294, map = 1411, x = 0.544, y = 0.413, name = { enUS = "Ophek" }, src = "ccwl", loc = "fcwl" },
+    ganrul = { npc = 5875, map = 1454, x = 0.482, y = 0.453, name = { enUS = "Gan'rul Bloodeye" }, src = "ccwl", loc = "fcwl" },
+    ageron = { npc = 5724, map = 1420, x = 0.616, y = 0.527, name = { enUS = "Ageron Kargal" }, src = "ccwl", loc = "fcwl" },
+    carendin = { npc = 5675, map = 1458, x = 0.851, y = 0.260, name = { enUS = "Carendin Halgar" }, src = "ccwl", loc = "fcwl" },
+    takar = { npc = 6244, map = 1413, x = 0.493, y = 0.571, name = { enUS = "Takar the Seer" }, src = "ccwl", loc = "fcwl" },
+    cazul = { npc = 5909, map = 1454, x = 0.471, y = 0.464, name = { enUS = "Cazul" }, src = "ccwl", loc = "fcwl" },
+    zankaja = { npc = 5910, map = 1454, x = 0.370, y = 0.594, name = { enUS = "Zankaja" }, src = "ccwl", loc = "fcwl" },
+    gazrog = { npc = 3464, map = 1413, x = 0.519, y = 0.303, name = { enUS = "Gazrog" }, src = "ccwl", loc = "fcwl" },
+    kenzigla = { npc = 4197, map = 1442, x = 0.732, y = 0.951, name = { enUS = "Ken'zigla" }, src = "ccwl", loc = "fcwl" },
+    logmar = { npc = 5911, map = 1413, x = 0.446, y = 0.593, name = { enUS = "Grunt Logmar" }, src = "ccwl", loc = "fcwl" },
+    dogran = { npc = 5908, map = 1413, x = 0.433, y = 0.479, name = { enUS = "Grunt Dogran" }, src = "ccwl", loc = "fcwl" },
+    godrick = { npc = 5693, map = 1458, x = 0.848, y = 0.148, name = { enUS = "Godrick Farsan" }, src = "ccwl", loc = "fcwl" },
+    magar = { npc = 3363, map = 1454, x = 0.634, y = 0.502, name = { enUS = "Magar" }, src = "ccwl", loc = "fcwl" },
+    doan = { npc = 6247, map = 1413, x = 0.493, y = 0.572, name = { enUS = "Doan Karhan" }, src = "ccwl", loc = "fcwl" },
+    strahad = { npc = 6251, map = 1413, x = 0.626, y = 0.355, name = { enUS = "Strahad Farsan" }, src = "ccwl", loc = "fcwl" },
+    krom = { npc = 6294, map = 1455, name = { enUS = "Krom Stoutarm" }, src = "ccwl", check = true },
+    jorah = { npc = 6293, map = 1458, x = 0.759, y = 0.379, name = { enUS = "Jorah Annison" }, src = "ccwl", loc = "fcwl" },
+    impsy = { npc = 14470, map = 1448, x = 0.415, y = 0.450, name = { enUS = "Impsy" }, src = "fcwl" },
+    niby = { npc = 14469, map = 1448, x = 0.416, y = 0.451, name = { enUS = "Niby the Almighty" }, src = "fcwl" },
+    daio = { npc = 14463, map = 1419, x = 0.341, y = 0.501, name = { enUS = "Daio the Decrepit" }, src = "fcwl" },
+    morzul = { npc = 14436, map = 1428, x = 0.127, y = 0.316, name = { enUS = "Mor'zul Bloodbringer" }, src = "fcwl" },
+    gorzeeki = { npc = 14437, map = 1428, x = 0.124, y = 0.316, name = { enUS = "Gorzeeki Wildeyes" }, src = "fcwl" },
+    banehollow = { npc = 9516, map = 1448, x = 0.359, y = 0.444, name = { enUS = "Lord Banehollow" }, src = "fcwl" },
+    -- Mage (1.8.0)
+    -- Mage quest givers that are not mage trainers
+    -- mcbride = { npc = 197, map = 1429, x = 0.489, y = 0.416, name = { enUS = "Marshal McBride" }, src = "fcmage" },
+    -- sarvis = { npc = 1569, map = 1420, x = 0.308, y = 0.662, name = { enUS = "Shadow Priest Sarvis" }, src = "fcmage" },
+    belann = { npc = 256507, map = 2521, x = 0.629, y = 0.774, name = { enUS = "Belann Windwood" }, src = "ccmage", loc = "fcmage" },
+    wynne = { npc = 1309, map = 1453, x = 0.518, y = 0.835, name = { enUS = "Wynne Larson" }, src = "ccmage", loc = "fcmage" },
+    josef = { npc = 4576, map = 1458, x = 0.708, y = 0.307, name = { enUS = "Josef Gregorian" }, src = "ccmage", loc = "fcmage" },
+    garion = { npc = 211033, map = 1453, x = 0.378, y = 0.802, name = { enUS = "Garion Wendell" }, src = "ccmage", loc = "fcmage" },
+    owen = { npc = 211022, map = 1458, name = { enUS = "Owen Thadd" }, src = "ccmage", check = true }, -- no position in the sources
+    andromath = { npc = 5694, map = 1453, x = 0.487, y = 0.876, name = { enUS = "High Sorcerer Andromath" }, src = "ccmage", loc = "fcmage" },
+    kilhala = { npc = 3484, map = 1413, x = 0.522, y = 0.317, name = { enUS = "Kil'hala" }, src = "ccmage", loc = "fcmage" },
+    tabetha = { npc = 6546, name = { enUS = "Tabetha" }, src = "ccmage", check = true }, -- Dustwallow Marsh 46.1, 57.1 (fcmage); uiMapID to check
+    tirth = { npc = 6548, name = { enUS = "Magus Tirth" }, src = "ccmage", check = true }, -- Thousand Needles 78.3, 75.7 (fcmage); uiMapID to check
+    sanath = { npc = 8395, map = 1447, x = 0.281, y = 0.501, name = { enUS = "Sanath Lim-yo" }, src = "ccmage", loc = "fcmage" },
+    xylem = { npc = 8379, map = 1447, x = 0.292, y = 0.402, name = { enUS = "Archmage Xylem" }, src = "ccmage", loc = "fcmage" },
   },
 
   -- One chain per quest line. races: only these races (nil = all). title: quest whose name heads the chain.
@@ -135,5 +190,283 @@ D.ClassQuests = {
       { quest = 7635, giver = "stoma", items = { { id = 18705, count = 1 } }, name = { enUS = "A Proper String" } },
       { quest = 7636, giver = "vartrus", kill = 4, name = { enUS = "Stave of the Ancients" } },
     } },
+    -- Warlock (sources: ForeverChanges client data, Conquest Capped IDs). Demons from quests at 1, 10, 20 and 30.
+    -- A quest ID may appear only once: shared steps of two races are one chain with alternatives in "quests".
+    { key = "warlock-imp-human", class = "WARLOCK", races = { "HUMAN" }, level = 1, title = 1598, src = "fcwl", steps = {
+      { quest = 3105, giver = "mcbride", turnin = 459, name = { enUS = "Tainted Letter" } },
+      { quest = 1598, giver = 459, items = { { id = 6785, count = 1 } }, name = { enUS = "The Stolen Tome" } },
+    } },
+    { key = "warlock-imp-gnome", class = "WARLOCK", races = { "GNOME" }, level = 1, title = 1599, src = "fcwl", steps = {
+      { quest = 3115, giver = "sten", turnin = 460, name = { enUS = "Tainted Memorandum" } },
+      { quest = 1599, giver = 460, items = { { id = 6753, count = 3 } }, name = { enUS = "Beginnings" } },
+    } },
+    -- Trolls start with the new Tainted Tablet (98575), orcs with Tainted Parchment; the rest is shared.
+    { key = "warlock-imp-orc-troll", class = "WARLOCK", races = { "ORC", "TROLL" }, level = 1, title = 1485, src = "fcwl", steps = {
+      { quests = { 3090, 98575 }, giver = "gornek", turnin = 3156, name = { enUS = "Tainted Parchment" } },
+      { quest = 1485, giver = "ruzan", items = { { id = 6487, count = 6 } }, name = { enUS = "Vile Familiars" } },
+      { quest = 1499, giver = "zureetha", rewards = { 4925, 5778 }, name = { enUS = "Vile Familiars" } },
+    } },
+    { key = "warlock-imp-undead", class = "WARLOCK", races = { "UNDEAD" }, level = 1, title = 1470, src = "fcwl", steps = {
+      { quest = 3099, giver = "sarvis", turnin = 2126, name = { enUS = "Tainted Scroll" } },
+      { quest = 1470, giver = "venya", items = { { id = 6281, count = 3 } }, name = { enUS = "Piercing the Veil" } },
+    } },
+
+    -- Level 10: Voidwalker. Humans get the summons from Remen Marcot, gnomes from Lago Blackwrench.
+    { key = "warlock-voidwalker-human-gnome", class = "WARLOCK", races = { "HUMAN", "GNOME" }, level = 10, title = 1689, src = "fcwl", steps = {
+      { quests = { 1685, 1715 }, turnin = "gakin", name = { enUS = "Gakin's Summons" } },
+      { quest = 1688, giver = "gakin", items = { { id = 6810, count = 1 } }, name = { enUS = "Surena Caledon" } },
+      { quest = 1689, giver = "gakin", kill = 1, name = { enUS = "The Binding" } },
+    } },
+    { key = "warlock-voidwalker-orc-troll", class = "WARLOCK", races = { "ORC", "TROLL" }, level = 10, title = 1504, src = "fcwl", steps = {
+      { quest = 1506, giver = "ophek", turnin = "ganrul", name = { enUS = "Gan'rul's Summons" } },
+      { quest = 1501, giver = "ganrul", items = { { id = 6535, count = 1 } }, name = { enUS = "Creature of the Void" } },
+      { quest = 1504, giver = "ganrul", kill = 1, name = { enUS = "The Binding" } },
+    } },
+    -- The guides send all Horde warlocks here; the quest data lists only undead (to check for orcs and trolls).
+    { key = "warlock-voidwalker-undead", class = "WARLOCK", races = { "UNDEAD" }, level = 10, title = 1471, src = "fcwl", steps = {
+      { quest = 1478, giver = "ageron", turnin = "carendin", name = { enUS = "Halgar's Summons" } },
+      { quest = 1473, giver = "carendin", items = { { id = 6285, count = 1 } }, name = { enUS = "Creature of the Void" } },
+      { quest = 1471, giver = "carendin", kill = 1, name = { enUS = "The Binding" } },
+    } },
+
+    -- Level 20: Succubus. Gnomes first get a breadcrumb from Lago Blackwrench (own chain, quest IDs are unique).
+    { key = "warlock-succubus-gnome-summons", class = "WARLOCK", races = { "GNOME" }, level = 20, title = 1717, src = "fcwl", steps = {
+      { quest = 1717, giver = "lago", turnin = "gakin", name = { enUS = "Gakin's Summons" } },
+    } },
+    { key = "warlock-succubus-human-gnome", class = "WARLOCK", races = { "HUMAN", "GNOME" }, level = 20, title = 1739, src = "fcwl", steps = {
+      { quest = 1716, giver = "gakin", turnin = "takar", name = { enUS = "Devourer of Souls" } },
+      { quest = 1738, giver = "takar", items = { { id = 6912, count = 1 } }, name = { enUS = "Heartswood" } },
+      { quest = 1739, giver = "gakin", kill = 1, name = { enUS = "The Binding" } },
+    } },
+    -- Eight quests; the source lists the stations in order, which NPC gives and which takes each quest is checked.
+    { key = "warlock-succubus-orc-troll", class = "WARLOCK", races = { "ORC", "TROLL" }, level = 20, title = 1513, src = "fcwl", steps = {
+      { quest = 1507, giver = "ganrul", name = { enUS = "Devourer of Souls" } },
+      { quest = 1508, giver = "cazul", check = true, name = { enUS = "Blind Cazul" } },
+      { quest = 1509, giver = "zankaja", check = true, name = { enUS = "News of Dogran" } },
+      { quest = 1510, giver = "gazrog", check = true, name = { enUS = "News of Dogran" } },
+      { quest = 1511, giver = "kenzigla", check = true, name = { enUS = "Ken'zigla's Draught" } },
+      { quest = 1515, giver = "logmar", check = true, name = { enUS = "Dogran's Captivity" } },
+      { quest = 1512, giver = "dogran", check = true, name = { enUS = "Love's Gift" } },
+      { quest = 1513, giver = "ganrul", kill = 1, name = { enUS = "The Binding" } },
+    } },
+    { key = "warlock-succubus-undead", class = "WARLOCK", races = { "UNDEAD" }, level = 20, title = 1474, src = "fcwl", steps = {
+      { quest = 1472, giver = "carendin", turnin = "godrick", name = { enUS = "Devourer of Souls" } },
+      { quest = 1476, giver = "godrick", items = { { id = 6312, count = 1 }, { id = 6313, count = 1 } }, name = { enUS = "Hearts of the Pure" } },
+      { quest = 1474, giver = "carendin", kill = 1, name = { enUS = "The Binding" } },
+    } },
+
+    -- Level 20: Incubus, new against 1.12. Humans, gnomes and undead first take Devourer of Souls from the Succubus
+    -- chain. Whether both Sayaad can be learned or only one is still to check.
+    { key = "warlock-incubus-human-gnome", class = "WARLOCK", races = { "HUMAN", "GNOME" }, level = 20, title = 65603, src = "fcwl", check = true, steps = {
+      { quest = 65602, giver = "takar", items = { { id = 190309, count = 1 } }, name = { enUS = "What Is Love?" } },
+      { quest = 65603, giver = "gakin", kill = 1, name = { enUS = "The Binding" } },
+    } },
+    { key = "warlock-incubus-orc-troll", class = "WARLOCK", races = { "ORC", "TROLL" }, level = 20, title = 65604, src = "fcwl", check = true, steps = {
+      { quest = 65601, giver = "cazul", turnin = "magar", name = { enUS = "Love Hurts" } },
+      { quest = 65610, giver = "magar", items = { { id = 190232, count = 1 } }, name = { enUS = "Wish You Were Here" } },
+      { quest = 65604, giver = "ganrul", kill = 1, name = { enUS = "The Binding" } },
+    } },
+    { key = "warlock-incubus-undead", class = "WARLOCK", races = { "UNDEAD" }, level = 20, title = 65597, src = "fcwl", check = true, steps = {
+      { quest = 65593, giver = "godrick", items = { { id = 190179, count = 1 }, { id = 190180, count = 1 } }, name = { enUS = "Hearts of the Lovers" } },
+      { quest = 65597, giver = "carendin", kill = 1, name = { enUS = "The Binding" } },
+    } },
+
+    -- Level 20 (quest level 25), both factions: fragments from Blackfathom Deeps and Shadowfang Keep.
+    { key = "warlock-soranruk", class = "WARLOCK", level = 20, title = 1740, src = "fcwl", steps = {
+      { quest = 1740, giver = "doan", items = { { id = 6914, count = 3 }, { id = 6915, count = 1 } }, dungeon = true,
+        rewards = { 6898, 15109 }, name = { enUS = "The Orb of Soran'ruk" } },
+    } },
+
+    -- Level 30: Felhunter. The middle steps differ by faction (Krom Stoutarm / Jorah Annison), so the chain is split;
+    -- the shared last quest is a chain of its own. Playable in Forever and open to trolls: still to check.
+    { key = "warlock-felhunter-alliance", class = "WARLOCK", races = { "HUMAN", "GNOME" }, level = 30, title = 1802, src = "fcwl", check = true, steps = {
+      { quest = 1798, giver = "gakin", turnin = "strahad", name = { enUS = "Seeking Strahad" } },
+      { quest = 1758, giver = "strahad", turnin = "krom", name = { enUS = "Tome of the Cabal" } },
+      { quest = 1802, giver = "krom", items = { { id = 6931, count = 1 }, { id = 6997, count = 1 } }, name = { enUS = "Tome of the Cabal" } },
+      { quest = 1804, giver = "krom", turnin = "strahad", items = { { id = 6930, count = 3 } }, name = { enUS = "Tome of the Cabal" } },
+    } },
+    { key = "warlock-felhunter-horde", class = "WARLOCK", races = { "ORC", "TROLL", "UNDEAD" }, level = 30, title = 1803, src = "fcwl", check = true, steps = {
+      { quests = { 2996, 3001 }, turnin = "strahad", name = { enUS = "Seeking Strahad" } },
+      { quest = 1801, giver = "strahad", turnin = "jorah", name = { enUS = "Tome of the Cabal" } },
+      { quest = 1803, giver = "jorah", items = { { id = 6931, count = 1 }, { id = 6997, count = 1 } }, name = { enUS = "Tome of the Cabal" } },
+      { quest = 1805, giver = "jorah", turnin = "strahad", items = { { id = 6930, count = 3 } }, name = { enUS = "Tome of the Cabal" } },
+    } },
+    { key = "warlock-felhunter-the-binding", class = "WARLOCK", level = 30, title = 1795, src = "fcwl", check = true, steps = {
+      { quest = 1795, giver = "strahad", items = { { id = 6999, count = 1 } }, kill = 1, name = { enUS = "The Binding" } },
+    } },
+
+    -- Level 40: Felsteed, playable since the hotfix of 2026-11-09 (also grants the riding skill).
+    { key = "warlock-felsteed", class = "WARLOCK", level = 40, title = 4490, src = "fcwl", steps = {
+      { quests = { 3631, 4487, 4488, 4489 }, turnin = "strahad", fromTrainer = true, name = { enUS = "Summon Felsteed" } },
+      { quest = 4490, giver = "strahad", name = { enUS = "Summon Felsteed" } },
+    } },
+
+    -- Level 50 (quest level 52): Impsy, the last step in the Sunken Temple.
+    { key = "warlock-impsy", class = "WARLOCK", level = 50, title = 8422, src = "fcwl", steps = {
+      -- Two ways in: An Imp's Request from the warlock trainers or Hot and Itchy from Impsy (Felcloth to Impsy).
+      { quests = { 8419, 8420 }, turnin = "impsy", check = true, name = { enUS = "An Imp's Request" } },
+      { quest = 8421, giver = "impsy", items = { { id = 20613, count = 10 }, { id = 20614, count = 4 } }, name = { enUS = "The Wrong Stuff" } },
+      { quest = 8422, giver = "impsy", items = { { id = 20606, count = 2 }, { id = 20607, count = 2 }, { id = 20608, count = 2 } },
+        dungeon = true, rewards = { 20536, 20534, 20530 }, name = { enUS = "Trolls of a Feather" } },
+    } },
+    -- Level 50: Inferno. The game data lists Inferno as a trainer spell; quest data names this chain (to check).
+    { key = "warlock-inferno", class = "WARLOCK", level = 50, title = 7603, src = "fcwl", check = true, steps = {
+      { quest = 7601, giver = "niby", turnin = "impsy", name = { enUS = "What Niby Commands" } },
+      { quest = 7602, giver = "impsy", name = { enUS = "Flawless Fel Essence" } },
+      { quest = 7603, turnin = "niby", items = { { id = 18625, count = 1 } }, name = { enUS = "Kroshius' Infernal Core" } },
+    } },
+
+    -- Level 60: Ritual of Doom. Trainer spell in the game data, this chain in the quest data (to check).
+    { key = "warlock-ritual-of-doom", class = "WARLOCK", level = 60, title = 7583, src = "fcwl", check = true, steps = {
+      { quest = 7581, giver = "daio", items = { { id = 18603, count = 15 } }, dungeon = true, name = { enUS = "The Prison's Bindings" } },
+      { quest = 7582, giver = "daio", items = { { id = 18604, count = 5 } }, name = { enUS = "The Prison's Casing" } },
+      { quest = 7583, giver = "daio", name = { enUS = "Suppression" } },
+    } },
+    -- Level 60 (quest level 58): Dreadsteed, playable since the hotfix of 2026-11-25. The first quest comes from
+    -- demon trainers; steps without a named NPC in the source carry check.
+    { key = "warlock-dreadsteed", class = "WARLOCK", level = 60, title = 7631, src = "fcwl", steps = {
+      { quest = 7562, turnin = "morzul", name = { enUS = "Mor'zul Bloodbringer" } },
+      { quest = 7563, giver = "morzul", items = { { id = 18590, count = 30 } }, name = { enUS = "Rage of Blood" } },
+      { quest = 7564, giver = "morzul", turnin = "gorzeeki", items = { { id = 18591, count = 1 } }, name = { enUS = "Wildeyes" } },
+      { quest = 7623, giver = "gorzeeki", turnin = "banehollow", name = { enUS = "Lord Banehollow" } },
+      { quest = 7624, giver = "banehollow", items = { { id = 18719, count = 1 } }, check = true, name = { enUS = "Ulathek the Traitor" } },
+      { quest = 7625, giver = "banehollow", items = { { id = 18687, count = 1 } }, check = true, name = { enUS = "Xorothian Stardust" } },
+      { quest = 7629, turnin = "gorzeeki", items = { { id = 18688, count = 1 } }, dungeon = true, check = true, name = { enUS = "Imp Delivery" } },
+      { quest = 7626, giver = "gorzeeki", items = { { id = 9264, count = 10 } }, name = { enUS = "Bell of Dethmoora" } },
+      { quest = 7627, giver = "gorzeeki", items = { { id = 14344, count = 6 }, { id = 11370, count = 25 } }, name = { enUS = "Wheel of the Black March" } },
+      { quest = 7628, giver = "gorzeeki", items = { { id = 15416, count = 35 } }, name = { enUS = "Doomsday Candle" } },
+      { quest = 7630, giver = "gorzeeki", items = { { id = 12360, count = 3 } }, name = { enUS = "Arcanite" } },
+      { quest = 7631, giver = "morzul", dungeon = true, check = true, name = { enUS = "Dreadsteed of Xoroth" } },
+    } },
+    -- Mage (1.8.0)
+    -- Mage, level 1: class letter in the starting area (no dungeon)
+    { key = "mage-intro-human", class = "MAGE", races = { "HUMAN" }, level = 1, title = 3104, src = "fcmage", steps = {
+      { quest = 3104, giver = "mcbride", turnin = 198, name = { enUS = "Glyphic Letter" } },
+    } },
+    { key = "mage-intro-gnome", class = "MAGE", races = { "GNOME" }, level = 1, title = 3114, src = "fcmage", steps = {
+      { quest = 3114, giver = "sten", turnin = 944, name = { enUS = "Glyphic Memorandum" } },
+    } },
+    { key = "mage-intro-undead", class = "MAGE", races = { "UNDEAD" }, level = 1, title = 3098, src = "fcmage", steps = {
+      { quest = 3098, giver = "sarvis", turnin = 2124, name = { enUS = "Glyphic Scroll" } },
+    } },
+    { key = "mage-intro-troll", class = "MAGE", races = { "TROLL" }, level = 1, title = 3086, src = "fcmage", steps = {
+      { quest = 3086, giver = "gornek", turnin = 5884, name = { enUS = "Glyphic Tablet" } },
+    } },
+    -- new in Forever; the source only says "Horde", the race is probably Orc (dossier 14.4)
+    { key = "mage-intro-orc", class = "MAGE", races = { "ORC" }, level = 1, title = 98576, src = "fcmage", check = true, steps = {
+      { quest = 98576, giver = "gornek", turnin = 5884, name = { enUS = "Glyphic Parchment" } },
+    } },
+    -- new in Forever, level 2; the Glowing Recall Crystal (282416) is handed to you
+    { key = "mage-intro-skyborne", class = "MAGE", races = { "SKYBORNE" }, level = 2, title = 92481, src = "fcmage", steps = {
+      { quest = 92481, giver = "rorian", turnin = 251379, name = { enUS = "A Student of the Arcane" } },
+    } },
+
+    -- Mage, level 10: staff or orb (Skyborne: wand); no dungeon
+    { key = "mage-10-human", class = "MAGE", races = { "HUMAN" }, level = 10, title = 1861, src = "fcmage", steps = {
+      { quest = 1860, giver = 328, turnin = 5497, name = { enUS = "Speak with Jennea" } },
+      { quest = 1861, giver = 5497, items = { { id = 7206, count = 1 } }, rewards = { 7508, 9513 }, name = { enUS = "Mirror Lake" } },
+    } },
+    { key = "mage-10-gnome", class = "MAGE", races = { "GNOME" }, level = 10, title = 1880, src = "fcmage", steps = {
+      { quest = 1879, giver = 1228, turnin = 5144, name = { enUS = "Speak with Bink" } },
+      { quest = 1880, giver = 5144, items = { { id = 7226, count = 1 } }, rewards = { 7507, 9514 }, name = { enUS = "Mage-tastic Gizmonitor" } },
+    } },
+    { key = "mage-10-undead", class = "MAGE", races = { "UNDEAD" }, level = 10, title = 1882, src = "fcmage", steps = {
+      { quest = 1881, giver = 2128, turnin = 4568, name = { enUS = "Speak with Anastasia" } },
+      { quest = 1882, giver = 4568, items = { { id = 7227, count = 1 } }, rewards = { 7507, 9514 }, name = { enUS = "The Balnir Farmstead" } },
+    } },
+    { key = "mage-10-orc-troll", class = "MAGE", races = { "ORC", "TROLL" }, level = 10, title = 1884, src = "fcmage", steps = {
+      { quest = 1883, giver = 7311, turnin = 5880, name = { enUS = "Speak with Un'thuwa" } },
+      { quest = 1884, giver = 5880, kill = 4, rewards = { 7508, 9513 }, name = { enUS = "Ju-Ju Heaps" } },
+    } },
+    { key = "mage-10-skyborne", class = "MAGE", races = { "SKYBORNE" }, level = 10, title = 93797, src = "fcmage", steps = {
+      { quest = 93791, giver = 252373, turnin = "belann", name = { enUS = "Speak with Belann" } },
+      { quest = 93797, giver = "belann", items = { { id = 262668, count = 1 } }, rewards = { 263430 }, name = { enUS = "Boughs in the Wind" } },
+    } },
+
+    -- Mage, level 15: robe (Skyborne take the Alliance chain, Orcs the Horde chain); no dungeon
+    { key = "mage-15-alliance", class = "MAGE", races = { "HUMAN", "GNOME", "SKYBORNE" }, level = 15, title = 1941, src = "fcmage", steps = {
+      { quest = 1919, turnin = 5497, fromTrainer = true, name = { enUS = "Report to Jennea" } }, -- optional breadcrumb
+      { quest = 1920, giver = 5497, items = { { id = 7292, count = 3 } }, name = { enUS = "Investigate the Blue Recluse" } },
+      { quest = 1921, giver = 5497, items = { { id = 2589, count = 10 }, { id = 7249, count = 6 } }, name = { enUS = "Gathering Materials" } },
+      { quest = 1941, turnin = "wynne", rewards = { 7509 }, name = { enUS = "Manaweave Robe" } },
+    } },
+    { key = "mage-15-horde", class = "MAGE", races = { "ORC", "TROLL", "UNDEAD" }, level = 15, title = 1962, src = "fcmage", steps = {
+      { quest = 1959, giver = 7311, turnin = 4568, name = { enUS = "Report to Anastasia" } },
+      { quest = 1960, giver = 4568, items = { { id = 7292, count = 3 } }, name = { enUS = "Investigate the Alchemist Shop" } },
+      { quest = 1961, giver = 4568, items = { { id = 2589, count = 10 }, { id = 7293, count = 6 } }, name = { enUS = "Gathering Materials" } },
+      { quest = 1962, turnin = "josef", rewards = { 7510 }, name = { enUS = "Spellfire Robes" } },
+    } },
+
+    -- Mage, level 20 (available from 1): Research Access, new in Forever; reward is the ability Study (1302508).
+    -- A quest ID may appear in one chain only, so only the Alliance giver is listed; the Horde giver is Owen Thadd
+    -- (211022, Undercity, no position in the sources, NPC entry "owen" above).
+    { key = "mage-research", class = "MAGE", races = { "HUMAN", "GNOME", "SKYBORNE" }, level = 20, title = 97286, src = "ccmage", steps = {
+      { quest = 97286, giver = "garion", name = { enUS = "Research Access" } }, -- hand-in at Stormwind 49.0, 86.5 (fcmage), NPC not named
+    } },
+
+    -- Mage, level 26: second robe; no dungeon
+    { key = "mage-26-alliance", class = "MAGE", races = { "HUMAN", "GNOME", "SKYBORNE" }, level = 26, title = 1942, src = "fcmage", steps = {
+      { quest = 1939, giver = 5497, turnin = "andromath", name = { enUS = "High Sorcerer Andromath" } },
+      { quest = 1938, giver = "andromath", items = { { id = 7266, count = 1 } }, name = { enUS = "Ur's Treatise on Shadow Magic" } },
+      { quest = 1940, giver = "andromath", items = { { id = 7267, count = 8 } }, name = { enUS = "Pristine Spider Silk" } },
+      { quest = 1942, turnin = "wynne", rewards = { 7511, 9516 }, name = { enUS = "Astral Knot Garment" } },
+    } },
+    { key = "mage-26-horde", class = "MAGE", races = { "ORC", "TROLL", "UNDEAD" }, level = 26, title = 1946, src = "fcmage", steps = {
+      { quest = 1943, giver = 4568, turnin = 5885, name = { enUS = "Speak with Deino" } },
+      { quest = 1944, giver = 5885, items = { { id = 7268, count = 1 } }, name = { enUS = "Waters of Xavian" } }, -- Deino's Flask 7269 is handed to you
+      { quest = 1945, giver = 5885, items = { { id = 7270, count = 12 } }, name = { enUS = "Laughing Sisters" } },
+      { quest = 1946, turnin = "kilhala", rewards = { 7512, 9515 }, name = { enUS = "Nether-lace Garment" } },
+    } },
+
+    -- Mage, level 30 (quest level 38-40): Mage's Wand; with the dungeon Scarlet Monastery
+    -- Givers from step 3 on are not named by the sources; they follow from the chain order (the previous hand-in,
+    -- and Tabetha hands out her instructions in 1948), hence check = true.
+    { key = "mage-wand", class = "MAGE", level = 30, title = 1952, src = "fcmage", check = true, steps = {
+      { quest = 1947, turnin = "tabetha", fromTrainer = true, name = { enUS = "Journey to the Marsh" } }, -- from Jennea Cannon or Deino
+      { quest = 1949, giver = "tabetha", turnin = "tirth", name = { enUS = "Hidden Secrets" } },
+      { quest = 1950, giver = "tirth", name = { enUS = "Get the Scoop" } },
+      { quest = 1951, giver = "tirth", turnin = "tabetha", items = { { id = 7274, count = 1 } }, dungeon = true, name = { enUS = "Rituals of Power" } },
+      { quest = 1948, giver = "tabetha", items = { { id = 1529, count = 1 }, { id = 7272, count = 1 } }, name = { enUS = "Items of Power" } }, -- 7272 from 10x 7273
+      { quest = 1952, giver = "tabetha", rewards = { 7514, 11263, 7513 }, name = { enUS = "Mage's Wand" } },
+    } },
+
+    -- Mage, level 35 (quest level 40): Celestial; elite demon and the dungeon Uldaman
+    -- Givers from step 2 on are not named by the sources; the chain continues at Tabetha, hence check = true.
+    { key = "mage-celestial", class = "MAGE", level = 35, title = 1958, src = "fcmage", check = true, steps = {
+      { quest = 1953, turnin = "tabetha", fromTrainer = true, name = { enUS = "Return to the Marsh" } }, -- from Anastasia, Bink, Jennea or Uthel'nay
+      { quest = 1954, giver = "tabetha", items = { { id = 7291, count = 1 } }, name = { enUS = "The Infernal Orb" } },
+      { quest = 1955, giver = "tabetha", kill = 1, name = { enUS = "The Exorcism" } }, -- elite Demon of the Orb, 3 min
+      { quest = 1956, giver = "tabetha", items = { { id = 8053, count = 1 } }, dungeon = true, name = { enUS = "Power in Uldaman" } },
+      { quest = 1957, giver = "tabetha", kill = 12, name = { enUS = "Mana Surges" } }, -- 12 mana surges within 10 min
+      { quest = 1958, giver = "tabetha", rewards = { 7515, 9517 }, name = { enUS = "Celestial Power" } },
+    } },
+
+    -- NOT ACTIVE: no source names a giver or a hand-in NPC, and every step needs one (tests/test_data.py).
+    -- Insert once giver/turnin are confirmed.
+    -- Mage, level 42: reworked in Forever according to Conquest Capped only; not listed at ForeverChanges
+    -- { key = "mage-literacy", class = "MAGE", level = 42, title = 82084, src = "ccmage", check = true, steps = {
+    --   { quest = 82084, items = { { id = 221359, count = 1 }, { id = 221361, count = 5 }, { id = 221360, count = 8 } },
+    --     rewards = { 221344 }, name = { enUS = "A Lesson in Literacy" } },
+    -- } },
+
+    -- Mage, level 50 (quest level 52): Destroy Morphaz; Magecraft teaches the teleport to the Azshara tower;
+    -- the breadcrumb comes from Thurston Xane, Pierce Shackleton, Juli Stormkettle, Elsharin or Enyo
+    -- givers of steps 3 and 4 follow from step 2 (Archmage Xylem), not named by the sources, hence check = true
+    { key = "mage-morphaz", class = "MAGE", level = 50, title = 8253, src = "fcmage", check = true, steps = {
+      { quest = 8250, turnin = "sanath", fromTrainer = true, name = { enUS = "Magecraft" } },
+      { quest = 8251, giver = "xylem", items = { { id = 20028, count = 10 } }, name = { enUS = "Magic Dust" } },
+      { quest = 8252, giver = "xylem", items = { { id = 20029, count = 6 } }, name = { enUS = "The Siren's Coral" } },
+      { quest = 8253, giver = "xylem", items = { { id = 20085, count = 1 } }, dungeon = true, rewards = { 20035, 20037, 20036 }, name = { enUS = "Destroy Morphaz" } },
+    } },
+
+    -- NOT ACTIVE: no source names a giver or a hand-in NPC, and every step needs one (tests/test_data.py).
+    -- Insert once giver/turnin are confirmed.
+    -- Mage, level 60: cosmetic Polymorph variant (which animal is to check, dossier 14.3); start either with
+    -- Warlord Krellian (9362, ForeverChanges) or with Scalebeard (90789, only Conquest Capped); no dungeon
+    -- { key = "mage-polymorph", class = "MAGE", level = 60, title = 9364, src = "fcmage", check = true, steps = {
+      -- 9362 needs the Prismatic Shell (23250) from Warlord Krellian; the objective of 90789 is to check
+    --   { quests = { 9362, 90789 }, name = { enUS = "Warlord Krellian" } },
+    --   { quest = 9364, kill = 50, name = { enUS = "Fragmented Magic" } },
+    -- } },
   },
 }
