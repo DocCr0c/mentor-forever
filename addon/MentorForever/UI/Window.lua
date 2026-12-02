@@ -224,6 +224,11 @@ local function currentTip(g, level)
 end
 
 function build.now(g, out)
+  -- Guide possibly out of date, newer edition, missing pinned edition: one hint each, at the very top.
+  for _, text in ipairs(ns.Guides.Notices(g)) do
+    out[#out + 1] = { icon = ns.Media("icon", "tipp"), detail = "|cffffd100" .. text .. "|r",
+      action = { L.WINDOW_SETTINGS, function() ns.Settings.Open() end } }
+  end
   local state = Game.State()
   local level = state.level
   local open = Tasks.Open(g, tasksFor(g), state)
@@ -749,8 +754,9 @@ function Window.Refresh(now)
     if t == Window.tab then b:LockHighlight() else b:UnlockHighlight() end
   end
   local g = guide()
+  local stamp = g and ns.Guides.StampText(g)
   frame.sub:SetText(L.WINDOW_HEADER:format(Game.Level(), Game.ClassName() or "")
-    .. (g and ("  ·  " .. Util.Text(g.title)) or ""))
+    .. (g and ("  ·  " .. Util.Text(g.title)) or "") .. (stamp and ("  |cffaaaaaa(" .. stamp .. ")|r") or ""))
   local scrollTo = render(Window.Entries(Window.tab))
   if Window.tab == "levels" and Window.jumpToLevel and scrollTo then
     Window.jumpToLevel = false

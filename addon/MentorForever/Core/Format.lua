@@ -20,8 +20,9 @@ local LIMITS = { talents = 120, order = 51, trainerLevels = 60, items = 30, spel
 Format.LIMITS = LIMITS
 
 local KNOWN = {
-  root = { format = 1, version = 1, id = 1, class = 1, title = 1, author = 1, updated = 1, talents = 1,
-    talentOrder = 1, trainer = 1, petAbilities = 1, macros = 1, tips = 1, notes = 1, wowhead = 1, spec = 1 },
+  root = { format = 1, version = 1, id = 1, class = 1, title = 1, author = 1, updated = 1, game = 1, edition = 1,
+    talents = 1, talentOrder = 1, trainer = 1, petAbilities = 1, macros = 1, tips = 1, notes = 1, wowhead = 1,
+    spec = 1 },
   talent = { key = 1, tree = 1, row = 1, col = 1, max = 1, name = 1, note = 1, spell = 1 },
   trainerLevel = { level = 1, items = 1 },
   item = { ["do"] = 1, spells = 1, note = 1, races = 1 },
@@ -145,6 +146,12 @@ function Format.Validate(g, lines)
   if g.updated ~= nil and (type(g.updated) ~= "string" or not g.updated:match("^%d%d%d%d%-%d%d%-%d%d$")) then
     rep:add("warn", g, "date", "updated")
   end
+  -- Game version the guide is based on, "1.60.1.71139" (patch and build); shown with the date.
+  if g.game ~= nil and (type(g.game) ~= "string" or not g.game:match("^%d+%.%d+%.%d+%.%d+$")) then
+    rep:add("warn", g, "game", "game")
+  end
+  -- Edition: a new edition never replaces an older one, both stay selectable (Guides.Store).
+  if g.edition ~= nil and not isInt(g.edition, 1, 999) then rep:add("error", g, "range", "edition", 1, 999) end
   if g.wowhead ~= nil and (type(g.wowhead) ~= "string" or not g.wowhead:match("^https://www%.wowhead%.com/")) then
     rep:add("warn", g, "wowhead")
   end
