@@ -11,6 +11,7 @@ file must match exactly what the generator writes today.
 """
 import json
 import pathlib
+import re
 import sys
 
 from lupa.lua51 import LuaRuntime
@@ -121,6 +122,9 @@ def main_part(check):
             body = text[text.index("MentorForever.RegisterGuide("):]
             check(body == build_guides.guide_body(built),
                   "%s: Guide.lua is up to date (python3 tools/guides/build_guides.py)" % folder.name)
+            # Every {Name} is replaced, also names with a colon ({Shadow Word: Pain}); only {spell:ID} stays.
+            left = sorted(set(re.findall(r"\{(?!spell:\d+\})[A-Za-z][^{}\"\n]*\}", body)))
+            check(not left, "%s: no placeholder left in the texts: %s" % (folder.name, ", ".join(left[:5])))
         print("  %s: %d trainer levels, import text %d characters" % (folder.name, len(g["trainer"]), size))
 
     smoke(check, game)
