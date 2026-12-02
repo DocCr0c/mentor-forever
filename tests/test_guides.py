@@ -124,6 +124,7 @@ def main_part(check):
         print("  %s: %d trainer levels, import text %d characters" % (folder.name, len(g["trainer"]), size))
 
     smoke(check, game)
+    playstyle_lists(check, build_guides)
 
     # Talents.lua for the talent link import
     lua, loader = runtime()
@@ -142,6 +143,31 @@ def main_part(check):
         n = [sum(1 for t in c["talents"] if t["tree"] == i) for i in (1, 2, 3)]
         want.append("%s=%d/%d/%d" % (cls, n[0], n[1], n[2]))
     check(counts == " ".join(want), "Talents.lua has all talents for every class: %s" % counts)
+
+
+def playstyle_lists(check, build_guides):
+    """The generator's stat keys, gear slots and source kinds match Core/Format.lua (1.7.0); every gear ID of a
+    shipped guide is in items.json (names or the complete client table Item)."""
+    lua, _ = runtime()
+    for name, py in (("PLAYSTYLE_STATS", build_guides.STAT_KEYS), ("GEAR_SLOTS", build_guides.GEAR_SLOTS),
+                     ("GEAR_HOW", build_guides.GEAR_HOW)):
+        keys = lua.eval("function(n) local t = {} for k in pairs(NS.Format[n]) do t[#t+1] = k end "
+                        "table.sort(t) return table.concat(t, ' ') end")(name)
+        check(keys == " ".join(sorted(py)), "Format.%s matches build_guides.py" % name)
+    data = json.loads((GUIDES / "items.json").read_text(encoding="utf-8"))
+    known = set(data["items"]) | {str(i) for i in data.get("known", [])}
+    for folder in class_modules():
+        lua, loader = runtime()
+        loader((folder / "Guide.lua").read_text(encoding="utf-8"), "Guide.lua", folder.name)
+        ids = lua.eval("""function() local g = NS.Guides and NS.Guides.builtin[1] local out = {}
+          local ps = g and g.playstyle
+          for _, grp in ipairs(ps and ps.gear or {}) do for _, it in ipairs(grp.items or {}) do
+            out[#out+1] = tostring(it.item)
+            for _, a in ipairs(it.alt or {}) do out[#out+1] = tostring(a) end
+          end end
+          return table.concat(out, ' ') end""")()
+        bad = [i for i in ids.split() if i not in known]
+        check(not bad, "%s: every gear item is in items.json: %s" % (folder.name, ", ".join(bad)))
 
 
 CLIENT_RACE = {"HUMAN": "Human", "DWARF": "Dwarf", "NIGHTELF": "NightElf", "GNOME": "Gnome", "ORC": "Orc",

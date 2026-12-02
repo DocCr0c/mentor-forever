@@ -119,12 +119,15 @@ class ClassData:
             if sid and x.get("icon"):
                 self.icons.setdefault(sid, x["icon"])
         self.items = game.get("items")
+        self.known_items = set(game.get("known_items", []))
         if self.items is None:
             path = os.path.join(HERE, "items.json")
             self.items = {}
             if os.path.exists(path):
                 with open(path, encoding="utf-8") as f:
-                    self.items = json.load(f)["items"]
+                    data = json.load(f)
+                self.items = data["items"]
+                self.known_items = {str(i) for i in data.get("known", [])}
 
     def place(self, en):
         if en not in self.places:
@@ -137,6 +140,13 @@ class ClassData:
             raise GuideError("Item {item:%s} missing from items.json: python3 tools/guides/fetch_gamedata.py --items"
                              % iid)
         return self.items[iid]
+
+    def item_exists(self, iid):
+        """Gear needs only the ID: the client table Item lists every item, ItemSparse (names) only some; the
+        game shows the name itself (C_Item.GetItemNameByID)."""
+        if iid not in self.items and iid not in self.known_items:
+            raise GuideError("Item %s is not in the Forever client (Item table): python3 tools/guides/fetch_gamedata.py"
+                             " --items" % iid)
 
     def names(self, en):
         """Official names per language for an English name (spell, talent, race, racial ability)."""
@@ -458,7 +468,7 @@ def build_playstyle(ps, cd):
             if it.get("how") and it["how"] not in GEAR_HOW:
                 raise GuideError("%s: unknown source kind %s" % (w, it["how"]))
             for iid in [it["item"]] + list(it.get("alt", [])):
-                cd.item(str(iid))  # must exist in the Forever client (items.json)
+                cd.item_exists(str(iid))  # must exist in the Forever client (items.json)
             item = {"slot": it["slot"], "item": it["item"]}
             if it.get("alt"):
                 item["alt"] = list(it["alt"])

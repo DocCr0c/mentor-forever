@@ -108,11 +108,15 @@ def fetch_items(build):
             iid = int(r["ID"])
             if iid in ids:
                 items.setdefault(str(iid), {})[code] = r["Display_lang"]
-    missing = sorted(ids - {int(k) for k in items})
+    # ItemSparse holds names only for part of the items (the rest reaches the client by hotfix); the table Item
+    # lists every item. Gear entries need only the ID, the game shows the name; {item:ID} in texts needs names.
+    all_ids = {int(r["ID"]) for r in table("Item", build)}
+    known = sorted(i for i in ids if i in all_ids and str(i) not in items)
+    missing = sorted(i for i in ids if i not in all_ids)
     with open(ITEMS, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"build": build, "items": items}, f, ensure_ascii=False, indent=1, sort_keys=True)
+        json.dump({"build": build, "items": items, "known": known}, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    print("Saved: %s (%d items)" % (os.path.relpath(ITEMS, ROOT), len(items)))
+    print("Saved: %s (%d items with names, %d without)" % (os.path.relpath(ITEMS, ROOT), len(items), len(known)))
     for m in missing:
         print("MISMATCH: item %d not in the client" % m)
 

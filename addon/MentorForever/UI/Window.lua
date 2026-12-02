@@ -14,6 +14,7 @@ local TABS = { "now", "levels", "playstyle", "macros", "tips" }
 local TAB_TEXT = { now = "WINDOW_TAB_NOW", levels = "WINDOW_TAB_LEVELS", playstyle = "WINDOW_TAB_PLAYSTYLE",
   macros = "WINDOW_TAB_MACROS", tips = "WINDOW_TAB_TIPS" }
 local TAB_WIDTH, TAB_GAP = 92, 4
+local TAB_MIN_WIDTH, TAB_ROW_HEIGHT = 72, 26
 local ICON = 28
 local PAD = 8
 
@@ -708,17 +709,25 @@ local function layoutTabs()
     if tabVisible(t) then shown[#shown + 1] = t else tabButton(t):Hide() end
   end
   local avail = (frame:GetWidth() or DEFAULT.w) - 24
-  local w = math.min(TAB_WIDTH, math.floor((avail - TAB_GAP * (#shown - 1)) / #shown))
-  local prev
-  for _, t in ipairs(shown) do
+  -- Too many tabs for one row (e.g. hunters with Taming and Pets): two rows, the list moves down.
+  local perRow = #shown
+  if #shown > 1 and (avail - TAB_GAP * (#shown - 1)) / #shown < TAB_MIN_WIDTH then perRow = math.ceil(#shown / 2) end
+  local w = math.min(TAB_WIDTH, math.floor((avail - TAB_GAP * (perRow - 1)) / perRow))
+  local prev, rowStart
+  for i, t in ipairs(shown) do
     local b = tabButton(t)
     b:ClearAllPoints()
     -- Fixed width for W.Button: the text gets smaller or truncated if needed, the button does not get wider.
     b.minWidth, b.maxWidth = w, w
     W.FitButton(b)
-    if prev then b:SetPoint("LEFT", prev, "RIGHT", TAB_GAP, 0) else b:SetPoint("TOPLEFT", 12, -54) end
+    if i == 1 then b:SetPoint("TOPLEFT", 12, -54); rowStart = b
+    elseif (i - 1) % perRow == 0 then b:SetPoint("TOPLEFT", rowStart, "BOTTOMLEFT", 0, -2); rowStart = b
+    else b:SetPoint("LEFT", prev, "RIGHT", TAB_GAP, 0) end
     b:Show()
     prev = b
+  end
+  if scroll then
+    scroll:SetPoint("TOPLEFT", 10, perRow < #shown and -82 - TAB_ROW_HEIGHT or -82)
   end
 end
 
