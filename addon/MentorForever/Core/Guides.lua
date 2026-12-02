@@ -20,7 +20,9 @@ Guides.MODULES = {
 
 -- Classes whose module is part of the download. If one of these is missing, the window says so
 -- (WINDOW_MODULE_MISSING); for the other classes there is simply no built-in guide yet.
-Guides.SHIPPED = { WARRIOR = true, PALADIN = true, HUNTER = true, ROGUE = true, PRIEST = true }
+Guides.SHIPPED = {
+  WARRIOR = true, PALADIN = true, HUNTER = true, ROGUE = true, PRIEST = true, MAGE = true, WARLOCK = true,
+}
 
 -- Called from a class module. The guide is checked; a faulty guide is rejected.
 function ns.RegisterGuide(g)

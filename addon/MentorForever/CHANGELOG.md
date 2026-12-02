@@ -22,6 +22,31 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.8.0 (2026-12-02)
+
+Two new standard guides: Mage (Frost) and Warlock (Affliction), level 1 to 60 with endgame part, playstyle tab and class quests.
+
+### New
+
+- Mage guide (Frost), level 1 to 60: talent path, trainer visits, teleports and portals from the portal trainers, macros, tips, a note for every mage race and an endgame part. Researched from known guide sites for WoW Forever; anything not confirmed is marked "to verify".
+- Warlock guide (Affliction), level 1 to 60: talent path, trainer visits, demons from their class quests, macros, tips, a note for every warlock race and an endgame part, researched the same way.
+- Both guides fill the "Playstyle" tab: how the class plays, rotation per level range, stat priority and recommended gear.
+- "Quests" tab: the class quests of mages (letters, wand, Celestial, Morphaz and more) and warlocks (Imp, Voidwalker, Succubus, Incubus, Felhunter, Felsteed, Dreadsteed and more), with steps, quest givers and waypoints where the sources give a position.
+
+### Fixed
+
+- Spell names with a colon (for example Shadow Word: Pain) were shown as {Shadow Word: Pain} in some notes of the priest guide; they now show the name from the game.
+
+### Deutsch
+
+Zwei neue Standard-Guides: Magier (Frost) und Hexenmeister (Gebrechen), Stufe 1 bis 60 mit Endgame-Teil, Reiter „Spielweise“ und Klassenquests.
+
+- Magier-Guide (Frost), Stufe 1 bis 60: Talentpfad, Lehrerbesuche, Teleports und Portale vom Portallehrer, Makros, Tipps, eine Notiz für jedes Magier-Volk und ein Endgame-Teil. Recherchiert auf bekannten Guide-Seiten für WoW Forever; was nicht bestätigt ist, ist mit „zu prüfen“ markiert.
+- Hexenmeister-Guide (Gebrechen), Stufe 1 bis 60: Talentpfad, Lehrerbesuche, Dämonen aus ihren Klassenquests, Makros, Tipps, eine Notiz für jedes Hexenmeister-Volk und ein Endgame-Teil, genauso recherchiert.
+- Beide Guides füllen den Reiter „Spielweise“: wie die Klasse spielt, Rotation je Stufenabschnitt, Werte-Priorität und empfohlene Ausrüstung.
+- Reiter „Quests“: die Klassenquests der Magier (Briefe, Zauberstab, Celestial, Morphaz und mehr) und Hexenmeister (Wichtel, Leerwandler, Sukkubus, Inkubus, Teufelsjäger, Teufelsross, Schreckensross und mehr), mit Schritten, Questgebern und Wegmarken, wo die Quellen einen Ort nennen.
+- Behoben: Zaubernamen mit Doppelpunkt (z. B. Schattenwort: Schmerz) standen in einigen Notizen des Priester-Guides als {Shadow Word: Pain}; jetzt steht dort der Name aus dem Spiel.
+
 ## 1.7.0 (2026-12-02)
 
 Every standard guide gets a "Playstyle" tab: how the class plays, rotation per level range, stat priority and the recommended gear, compared with what you already have.

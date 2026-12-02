@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: Mentor Forever – Mage
+## Title-deDE: Mentor Forever – Magier
+## Title-frFR: Mentor Forever – Mage
+## Title-esES: Mentor Forever – Mago
+## Title-esMX: Mentor Forever – Mago
+## Title-ptBR: Mentor Forever – Mago
+## Title-ruRU: Mentor Forever – Маг
+## Notes: Mage guide for Mentor Forever. Loaded when needed.
+## Notes-deDE: Magier-Guide für Mentor Forever. Wird bei Bedarf geladen.
+## Author: DocCr0c
+## X-License: GPL-3.0-only
+## Version: 1.8.0
+## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
+## Dependencies: MentorForever
+## LoadOnDemand: 1
+
+Guide.lua

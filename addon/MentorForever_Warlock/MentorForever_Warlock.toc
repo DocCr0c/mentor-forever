@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: Mentor Forever – Warlock
+## Title-deDE: Mentor Forever – Hexenmeister
+## Title-frFR: Mentor Forever – Démoniste
+## Title-esES: Mentor Forever – Brujo
+## Title-esMX: Mentor Forever – Brujo
+## Title-ptBR: Mentor Forever – Bruxo
+## Title-ruRU: Mentor Forever – Чернокнижник
+## Notes: Warlock guide for Mentor Forever. Loaded when needed.
+## Notes-deDE: Hexenmeister-Guide für Mentor Forever. Wird bei Bedarf geladen.
+## Author: DocCr0c
+## X-License: GPL-3.0-only
+## Version: 1.8.0
+## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
+## Dependencies: MentorForever
+## LoadOnDemand: 1
+
+Guide.lua
