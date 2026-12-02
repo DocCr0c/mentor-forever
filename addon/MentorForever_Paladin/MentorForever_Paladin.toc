@@ -10,7 +10,7 @@
 ## Notes-deDE: Paladin-Guide für Mentor Forever. Wird bei Bedarf geladen.
 ## Author: DocCr0c
 ## X-License: GPL-3.0-only
-## Version: 1.3.0
+## Version: 1.4.0
 ## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
 ## Dependencies: MentorForever
 ## LoadOnDemand: 1

@@ -339,6 +339,33 @@ L.SETTINGS_OLD_EDITION = "older edition"
 L.IMPORT_KEEPS_EDITION = "New edition. Your previous edition %d is kept as an older edition."
 L.IMPORT_OLDER_EDITION = "This is an older edition (%d). It is kept as an older edition; the current edition %d stays."
 
+-- Core: switch preview, trainer gold, key items (Core/Switch.lua)
+L.TRAINER_GOLD_ABOUT = "About %s (prices from your trainer visits), you have %s."
+L.TRAINER_GOLD_SOME_UNKNOWN = "%d prices not known yet."
+L.SWITCH_PRICES_UNKNOWN = "Prices not known yet: Mentor remembers them on your next trainer visit."
+L.TRAINER_NEXT_VISIT = "Next trainer visit at level %d"
+L.TASK_ITEM = "Get: %s"
+L.SWITCH_ITEM_ID = "Item %d"
+L.SWITCH_ITEM_MISSING = "Missing: %s"
+L.SWITCH_TALENTS_OFF = "%d talent points differ from the guide"
+L.SWITCH_RESET = "Reset: %s"
+L.SWITCH_GUIDE_WANTS = "Per the guide: %s"
+L.SWITCH_RANK_CHANGE = "%s %d → %d"
+L.SWITCH_MORE = "+ %d more"
+L.SWITCH_TALENTS_UNKNOWN = "Mentor cannot find %d of the guide's talents in the game."
+L.SWITCH_TALENTS_NO_DATA = "Talents: the game gives no answer right now."
+L.SWITCH_TALENTS = "Talents: reset %d points, spend %d points anew."
+L.SWITCH_RESPEC = "Resetting talents costs: %s"
+L.SWITCH_RESPEC_UNKNOWN = "unknown (to verify)"
+L.SWITCH_TALENTS_SAME = "Talents: already match the guide."
+L.SWITCH_SPELLS = "Trainer: %d spells missing,"
+L.SWITCH_GOLD = "about %s."
+L.SWITCH_SPELLS_NONE = "Trainer: no spell missing."
+L.SWITCH_CONFIRM = "Switch to \"%s\"?\n\n%s"
+L.TALENT_WORD_OFF = "Differs"
+L.TALENT_STATUS_OFF = "Differs from the guide"
+L.TALENT_TIP_OFF = "%d points here; up to level %d the guide has %d here."
+
 -- Core: import errors (Core/Format.lua, Core/Json.lua)
 L.IMPORT_ERR_empty = "The field is empty."
 L.IMPORT_ERR_header = "The !MENTOR1! marker is missing. Copy the whole text."
@@ -385,6 +412,7 @@ L.IMPORT_ERR_do = "%s: \"do\" must be learn, skip, optional or info, not \"%s\".
 L.IMPORT_ERR_needsSpells = "%s: learning or skipping needs spell IDs. Otherwise use \"do\": \"info\" with a text."  -- terms: LEARN, RENOWN_LEVEL_UP_SKIP_BUTTON, SPELLS
 L.IMPORT_ERR_spellId = "%s: \"%s\" is not a spell ID."  -- terms: SPELLS
 L.IMPORT_ERR_noSuchSpell = "%s: spell ID %s does not exist in the game."  -- terms: SPELLS
+L.IMPORT_ERR_noSuchItem = "%s: item ID %s does not exist in the game."
 L.IMPORT_ERR_token = "%s: placeholder {%s} is invalid. Only {spell:ID} is allowed."
 L.IMPORT_ERR_replaces = "%s: replaces a macro that does not exist (\"%s\")."  -- terms: MACRO, REPLACE
 L.IMPORT_ERR_icon = "%s: invalid icon (ignored)."

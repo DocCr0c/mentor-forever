@@ -8,9 +8,26 @@ local L, Util, Game = ns.L, ns.Util, ns.Game
 local TA = {}
 ns.TalentAdvisor = TA
 
--- Colours and borders as in the trainer window (TrainerAdvisor.STATUS).
+-- Colours and borders as in the trainer window (TrainerAdvisor.STATUS). "off" (points spent differently from
+-- the guide, 1.4.0) looks like "skip": red.
 local function statusInfo(key)
+  if key == "off" then key = "skip" end
   return ns.TrainerAdvisor and ns.TrainerAdvisor.STATUS[key]
+end
+
+-- Nodes with more points than the guide has there at this level (Core/Switch.lua).
+-- nodes: { nodeID, rank }; guideOf(nodeID) -> guide talent or nil; returns { [nodeID] = entry }.
+function TA.Off(g, level, nodes, guideOf)
+  local out = {}
+  local targets = ns.Switch.TalentTargets(g, level)
+  for _, nd in ipairs(nodes or {}) do
+    local t = guideOf(nd.nodeID)
+    local target = t and targets[t.key] or 0
+    if (nd.rank or 0) > target then
+      out[nd.nodeID] = { status = "off", rank = nd.rank, target = target, level = level, inGuide = t ~= nil }
+    end
+  end
+  return out
 end
 
 -- Plan for all talents of the guide.
@@ -73,7 +90,7 @@ local function call(obj, method, ...)
 end
 
 -- Maps node -> guide talent, plus the plan; recomputed on every refresh.
-local state = { byNode = {}, plan = {} }
+local state = { byNode = {}, plan = {}, off = {} }
 
 -- Rank of a node in the window, including points not yet committed (currentRank).
 local function nodeRank(nodeID)
@@ -85,7 +102,7 @@ local function nodeRank(nodeID)
 end
 
 function TA.Compute()
-  state.byNode, state.plan = {}, {}
+  state.byNode, state.plan, state.off = {}, {}, {}
   local g = ns.activeGuide
   if not (enabled() and g and g.talents and g.talentOrder) then return state end
   Game.InvalidateTalents()
@@ -100,12 +117,20 @@ function TA.Compute()
     if not nodeID then return nil end
     return nodeRank(nodeID) or Game.TalentRank(t)
   end)
+  local nodes = {}
+  for _, n in ipairs(Game.TalentNodes() or {}) do
+    nodes[#nodes + 1] = { nodeID = n.nodeID, rank = nodeRank(n.nodeID) or n.rank }
+  end
+  state.off = TA.Off(g, Game.Level() or 1, nodes, function(nodeID) return state.byNode[nodeID] end)
   return state
 end
 
 -- Status of a node: plan entry and guide talent, or nil.
+-- A node with points beyond the guide gets the entry "off" (also nodes the guide does not use).
 function TA.ForNode(nodeID)
-  local t = nodeID and state.byNode[nodeID]
+  if not nodeID then return nil end
+  local t = state.byNode[nodeID]
+  if state.off[nodeID] then return state.off[nodeID], t end
   if not t then return nil end
   return state.plan[t.key], t
 end
@@ -120,6 +145,7 @@ function TA.Word(e)
   if e.status == "learn" then return L.TALENT_WORD_NEXT end
   if e.status == "catchup" then return L.STATUS_CATCHUP end
   if e.status == "locked" then return L.TRAINER_LEVEL_SHORT:format(e.level) end
+  if e.status == "off" then return L.TALENT_WORD_OFF end
   return nil
 end
 
@@ -149,7 +175,7 @@ local function decorate(button)
   end
   local st = statusInfo(e.status)
   -- Border only for now, catch up and done; later points only get the level as a word.
-  local framed = st and (e.status == "learn" or e.status == "catchup" or e.status == "learned")
+  local framed = st and (e.status == "learn" or e.status == "catchup" or e.status == "learned" or e.status == "off")
   local path = framed and ns.Media("frame", st.frame)
   local icon = type(button.Icon) == "table" and button.Icon or nil
   local size = (icon and icon:GetWidth() or button:GetWidth() or 40) * 2
@@ -162,7 +188,7 @@ local function decorate(button)
     mark.frame:SetTexture(path)
     mark.frame:SetAlpha(e.status == "learned" and 0.8 or 1)
     mark.frame:Show()
-    local glow = e.status ~= "learned" and ns.Media("glow", "schein")
+    local glow = e.status ~= "learned" and e.status ~= "off" and ns.Media("glow", "schein")
     if glow then
       mark.glow:SetTexture(glow)
       mark.glow:SetVertexColor(rgb(st.color))
@@ -189,6 +215,13 @@ TA.Decorate = decorate
 -- Lines in a talent's tooltip: status, one sentence about it and the note from the guide.
 function TA.TooltipLines(e, t)
   local lines = {}
+  if e and e.status == "off" then
+    local st = statusInfo("off")
+    lines[1] = { L.ADDON_NAME .. ": |c" .. st.color .. L.TALENT_STATUS_OFF .. "|r" }
+    lines[2] = { L.TALENT_TIP_OFF:format(e.rank, e.level, e.target), 1, 1, 1 }
+    if not t then lines[3] = { L.TALENT_TIP_NOT_IN_GUIDE, 0.7, 0.7, 0.7 } end
+    return lines
+  end
   if not t then
     lines[1] = { L.TALENT_TIP_NOT_IN_GUIDE, 0.7, 0.7, 0.7 }
     return lines

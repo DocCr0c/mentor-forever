@@ -5,7 +5,7 @@ local _, ns = ...
 local Tasks = {}
 ns.Tasks = Tasks
 
--- Keys: p:<level> talent point, t:<level> trainer, a:<level> pet abilities, m:<macro>
+-- Keys: p:<level> talent point, t:<level> trainer, a:<level> pet abilities, m:<macro>, i:<item ID> key item
 function Tasks.Build(g)
   local out = {}
   local byKey = {}
@@ -23,6 +23,11 @@ function Tasks.Build(g)
     macrosAt[m.level] = macrosAt[m.level] or {}
     table.insert(macrosAt[m.level], m)
   end
+  local itemsAt = {}
+  for _, k in ipairs(g.keyItems or {}) do
+    itemsAt[k.level] = itemsAt[k.level] or {}
+    table.insert(itemsAt[k.level], k)
+  end
   local counts = {}
   for level = 1, 60 do
     local key = level >= 10 and g.talentOrder and g.talentOrder[level - 9]
@@ -36,6 +41,9 @@ function Tasks.Build(g)
     if #learn > 0 then out[#out + 1] = { key = "a:" .. level, level = level, kind = "pet", items = learn } end
     for _, m in ipairs(macrosAt[level] or {}) do
       out[#out + 1] = { key = "m:" .. m.key, level = level, kind = "macro", macro = m }
+    end
+    for _, k in ipairs(itemsAt[level] or {}) do
+      out[#out + 1] = { key = "i:" .. k.item, level = level, kind = "item", keyItem = k }
     end
   end
   return out
@@ -101,6 +109,10 @@ function Tasks.Status(t, state)
       end
     end
     return unknown and "unknown" or "done"
+  elseif t.kind == "item" then
+    local have = state.hasItem and state.hasItem(t.keyItem.item)
+    if have == nil then return "unknown" end
+    return have and "done" or "open"
   elseif t.kind == "macro" then
     local e = state.macroExists and state.macroExists(t.macro)
     if e == nil then return "unknown" end
@@ -182,7 +194,7 @@ end
 
 -- Everything the guide says about one level (for the level book).
 function Tasks.Level(g, level)
-  local res = { level = level, trainer = {}, pet = {}, macros = {}, tips = {} }
+  local res = { level = level, trainer = {}, pet = {}, macros = {}, tips = {}, items = {} }
   local key = level >= 10 and g.talentOrder and g.talentOrder[level - 9]
   if key then
     local n = 0
@@ -193,5 +205,6 @@ function Tasks.Level(g, level)
   for _, lv in ipairs(g.petAbilities or {}) do if lv.level == level then res.pet = lv.items end end
   for _, m in ipairs(g.macros or {}) do if m.level == level then res.macros[#res.macros + 1] = m end end
   for _, tp in ipairs(g.tips or {}) do if tp.level == level then res.tips[#res.tips + 1] = tp end end
+  for _, k in ipairs(g.keyItems or {}) do if k.level == level then res.items[#res.items + 1] = k end end
   return res
 end

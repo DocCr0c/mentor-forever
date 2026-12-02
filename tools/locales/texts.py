@@ -1819,6 +1819,149 @@ T("IMPORT_OLDER_EDITION",
 
 
 # ---------------------------------------------------------------------------
+section("Core: switch preview, trainer gold, key items (Core/Switch.lua)")
+# 1.4.0: preview before "Use", gold for the next trainer visit, talents spent differently from the guide.
+# Prices come from the player's own trainer visits; until then they are "unknown".
+
+T("TRAINER_GOLD_ABOUT",
+  de="Etwa %s (Preise von deinen Lehrerbesuchen), du hast %s.",
+  en="About %s (prices from your trainer visits), you have %s.",
+  fr="Environ %s (prix relevés chez vos maîtres), vous avez %s.",
+  es="Unos %s (precios de tus visitas al instructor), tienes %s.",
+  pt="Cerca de %s (preços das suas visitas ao instrutor), você tem %s.",
+  ru="Около %s (цены с ваших визитов к наставнику), у вас %s.",
+  note="First %s = estimated cost as coins, second %s = the player's money as coins.")
+
+T("TRAINER_GOLD_SOME_UNKNOWN",
+  de="%d Preise noch unbekannt.", en="%d prices not known yet.", fr="%d prix encore inconnus.",
+  es="%d precios aún desconocidos.", pt="%d preços ainda desconhecidos.", ru="Неизвестно цен: %d.",
+  note="%d = number of spells whose price Mentor has not seen yet.")
+
+T("SWITCH_PRICES_UNKNOWN",
+  de="Preise noch unbekannt: Mentor merkt sie sich bei deinem nächsten Lehrerbesuch.",
+  en="Prices not known yet: Mentor remembers them on your next trainer visit.",
+  fr="Prix encore inconnus : Mentor les retiendra lors de votre prochaine visite chez le maître.",
+  es="Precios aún desconocidos: Mentor los recordará en tu próxima visita al instructor.",
+  pt="Preços ainda desconhecidos: o Mentor vai guardá-los na sua próxima visita ao instrutor.",
+  ru="Цены пока неизвестны: Mentor запомнит их при следующем визите к наставнику.")
+
+T("TRAINER_NEXT_VISIT",
+  de="Nächster Lehrerbesuch auf Stufe %d", en="Next trainer visit at level %d",
+  fr="Prochaine visite chez le maître au niveau %d", es="Próxima visita al instructor en el nivel %d",
+  pt="Próxima visita ao instrutor no nível %d", ru="Следующий визит к наставнику на уровне %d",
+  note="%d = level.")
+
+T("TASK_ITEM",
+  de="Besorgen: %s", en="Get: %s", fr="À obtenir : %s", es="Conseguir: %s", pt="Obter: %s",
+  ru="Добыть: %s", note="Key item of the guide. %s = item name from the game.")
+
+T("SWITCH_ITEM_ID",
+  de="Gegenstand %d", en="Item %d", fr="Objet %d", es="Objeto %d", pt="Item %d", ru="Предмет %d",
+  note="Shown until the game has loaded the item name. %d = item ID.")
+
+T("SWITCH_ITEM_MISSING",
+  de="Fehlt: %s", en="Missing: %s", fr="Manquant : %s", es="Falta: %s", pt="Falta: %s", ru="Нет: %s",
+  note="Key item the character does not have. %s = item name.")
+
+T("SWITCH_TALENTS_OFF",
+  de="%d Talentpunkte liegen anders als im Guide", en="%d talent points differ from the guide",
+  fr="%d points de talent diffèrent du guide", es="%d puntos de talento difieren de la guía",
+  pt="%d pontos de talento diferem do guia", ru="Очков талантов не по руководству: %d",
+  note="%d = points spent beyond the guide.")
+
+T("SWITCH_RESET",
+  de="Zurücksetzen: %s", en="Reset: %s", fr="À réinitialiser : %s", es="Restablecer: %s",
+  pt="Redefinir: %s", ru="Сбросить: %s", note="%s = list like \"Talent 3 → 0, Talent 2 → 1\".")
+
+T("SWITCH_GUIDE_WANTS",
+  de="Laut Guide: %s", en="Per the guide: %s", fr="Selon le guide : %s", es="Según la guía: %s",
+  pt="Segundo o guia: %s", ru="По руководству: %s", note="%s = list like \"Talent 0 → 2\".")
+
+T("SWITCH_RANK_CHANGE",
+  de="%s %d → %d", en="%s %d → %d", fr="%s %d → %d", es="%s %d → %d", pt="%s %d → %d", ru="%s %d → %d",
+  note="%s = talent name, first %d = current rank, second %d = rank per the guide.")
+
+T("SWITCH_MORE",
+  de="+ %d weitere", en="+ %d more", fr="+ %d autres", es="+ %d más", pt="+ %d outros", ru="+ ещё %d",
+  note="%d = entries not listed.")
+
+T("SWITCH_TALENTS_UNKNOWN",
+  de="%d Talente des Guides findet Mentor im Spiel nicht.",
+  en="Mentor cannot find %d of the guide's talents in the game.",
+  fr="Mentor ne trouve pas %d talents du guide dans le jeu.",
+  es="Mentor no encuentra en el juego %d talentos de la guía.",
+  pt="O Mentor não encontra %d talentos do guia no jogo.",
+  ru="Mentor не находит в игре талантов руководства: %d.")
+
+T("SWITCH_TALENTS_NO_DATA",
+  de="Talente: Das Spiel gibt gerade keine Auskunft.",
+  en="Talents: the game gives no answer right now.",
+  fr="Talents : le jeu ne répond pas pour le moment.",
+  es="Talentos: el juego no da respuesta ahora mismo.",
+  pt="Talentos: o jogo não responde no momento.",
+  ru="Таланты: игра сейчас не отвечает.")
+
+T("SWITCH_TALENTS",
+  de="Talente: %d Punkte zurücksetzen, %d Punkte neu verteilen.",
+  en="Talents: reset %d points, spend %d points anew.",
+  fr="Talents : réinitialiser %d points, en répartir %d de nouveau.",
+  es="Talentos: restablecer %d puntos, repartir %d puntos de nuevo.",
+  pt="Talentos: redefinir %d pontos, distribuir %d pontos de novo.",
+  ru="Таланты: сбросить очков — %d, распределить заново — %d.",
+  note="First %d = points to reset, second %d = points the guide has that are not spent.")
+
+T("SWITCH_RESPEC",
+  de="Umskillen kostet: %s", en="Resetting talents costs: %s", fr="Réinitialiser les talents coûte : %s",
+  es="Restablecer talentos cuesta: %s", pt="Redefinir talentos custa: %s", ru="Сброс талантов стоит: %s",
+  note="%s = coins (last price the game asked for) or SWITCH_RESPEC_UNKNOWN.")
+
+T("SWITCH_RESPEC_UNKNOWN",
+  de="unbekannt (zu prüfen)", en="unknown (to verify)", fr="inconnu (à vérifier)",
+  es="desconocido (por comprobar)", pt="desconhecido (a verificar)", ru="неизвестно (требует проверки)")
+
+T("SWITCH_TALENTS_SAME",
+  de="Talente: passen schon zum Guide.", en="Talents: already match the guide.",
+  fr="Talents : déjà conformes au guide.", es="Talentos: ya coinciden con la guía.",
+  pt="Talentos: já combinam com o guia.", ru="Таланты: уже соответствуют руководству.")
+
+T("SWITCH_SPELLS",
+  de="Lehrer: %d Zauber fehlen,", en="Trainer: %d spells missing,", fr="Maître : %d sorts manquants,",
+  es="Instructor: faltan %d hechizos,", pt="Instrutor: faltam %d feitiços,", ru="Наставник: не хватает заклинаний — %d,",
+  note="Followed by SWITCH_GOLD or SWITCH_PRICES_UNKNOWN. %d = number of spells.")
+
+T("SWITCH_GOLD",
+  de="etwa %s.", en="about %s.", fr="environ %s.", es="unos %s.", pt="cerca de %s.", ru="около %s.",
+  note="%s = coins.")
+
+T("SWITCH_SPELLS_NONE",
+  de="Lehrer: Es fehlt kein Zauber.", en="Trainer: no spell missing.", fr="Maître : aucun sort manquant.",
+  es="Instructor: no falta ningún hechizo.", pt="Instrutor: não falta nenhum feitiço.",
+  ru="Наставник: все заклинания изучены.")
+
+T("SWITCH_CONFIRM",
+  de="Zu „%s“ wechseln?\n\n%s", en="Switch to \"%s\"?\n\n%s", fr="Passer à « %s » ?\n\n%s",
+  es="¿Cambiar a «%s»?\n\n%s", pt="Mudar para \"%s\"?\n\n%s", ru="Перейти на «%s»?\n\n%s",
+  note="Dialog before using a guide. First %s = guide title, second %s = the preview lines.")
+
+T("TALENT_WORD_OFF",
+  de="Anders", en="Differs", fr="Diffère", es="Distinto", pt="Diferente", ru="Иначе",
+  note="Short word above a talent button whose points differ from the guide.")
+
+T("TALENT_STATUS_OFF",
+  de="Anders als der Guide", en="Differs from the guide", fr="Différent du guide", es="Distinto de la guía",
+  pt="Diferente do guia", ru="Не по руководству")
+
+T("TALENT_TIP_OFF",
+  de="%d Punkte hier, der Guide hat bis Stufe %d hier %d.",
+  en="%d points here; up to level %d the guide has %d here.",
+  fr="%d points ici ; jusqu’au niveau %d, le guide en prévoit %d ici.",
+  es="%d puntos aquí; hasta el nivel %d la guía tiene %d aquí.",
+  pt="%d pontos aqui; até o nível %d o guia tem %d aqui.",
+  ru="Здесь очков: %d; до уровня %d по руководству здесь %d.",
+  note="First %d = points spent, second %d = player level, third %d = points per the guide.")
+
+
+# ---------------------------------------------------------------------------
 section("Core: import errors (Core/Format.lua, Core/Json.lua)")
 # Field names in quotes ("do", "key", "format", "talents" ...) and values such as
 # learn/skip/optional/info belong to the import format and stay the same in all languages.
@@ -2110,6 +2253,11 @@ T("IMPORT_ERR_noSuchSpell",
   es="%s: el ID de hechizo %s no existe en el juego.",
   pt="%s: o ID de feitiço %s não existe no jogo.", ru="%s: заклинания с ID %s нет в игре.",
   uses=["SPELLS"])
+
+T("IMPORT_ERR_noSuchItem",
+  de="%s: Gegenstand-ID %s gibt es im Spiel nicht.", en="%s: item ID %s does not exist in the game.",
+  fr="%s : l’ID d’objet %s n’existe pas dans le jeu.", es="%s: el ID de objeto %s no existe en el juego.",
+  pt="%s: o ID de item %s não existe no jogo.", ru="%s: предмета с ID %s нет в игре.")
 
 T("IMPORT_ERR_token",
   de="%s: Platzhalter {%s} ist ungültig. Erlaubt ist nur {spell:ID}.",

@@ -225,6 +225,11 @@ function Game.TalentNode(talent, class)
   return nil
 end
 
+-- All talent nodes of the character { nodeID, name, spellID, rank, ... } or nil (game gives no answer).
+function Game.TalentNodes()
+  return talentList()
+end
+
 -- Rank of a guide talent; nil if the game or the match gives no answer.
 function Game.TalentRank(talent)
   local n = Game.TalentNode(talent)
@@ -507,6 +512,38 @@ function Game.RememberPetBought(id)
 end
 
 -- Overall state for the tasks (see Tasks.Status)
+-- Items (key items of a guide) ---------------------------------------------------
+
+-- Does the character carry the item in the bags or wear it? true/false, nil without an answer from the game.
+function Game.HasItem(id)
+  if type(id) ~= "number" or not (C_Item and C_Item.GetItemCount) then return nil end
+  local n = Try(C_Item.GetItemCount, id)
+  if type(n) ~= "number" then return nil end
+  if n > 0 then return true end
+  if C_Item.IsEquippedItem and Try(C_Item.IsEquippedItem, id) then return true end
+  return false
+end
+
+-- Does the item exist in the game? true/false, nil without an answer.
+function Game.ItemExists(id)
+  if not (C_Item and C_Item.DoesItemExistByID) then return nil end
+  local ok, v = pcall(C_Item.DoesItemExistByID, id)
+  if not ok then return nil end
+  return v and true or false
+end
+
+-- Name in the client language (nil until the game has loaded the item; it is requested then).
+function Game.ItemName(id)
+  if not (C_Item and C_Item.GetItemNameByID) then return nil end
+  local name = Try(C_Item.GetItemNameByID, id)
+  if not name and C_Item.RequestLoadItemDataByID then Try(C_Item.RequestLoadItemDataByID, id) end
+  return name
+end
+
+function Game.ItemIcon(id)
+  return C_Item and C_Item.GetItemIconByID and Try(C_Item.GetItemIconByID, id) or nil
+end
+
 function Game.State()
   return {
     level = Game.Level(),
@@ -518,5 +555,6 @@ function Game.State()
     talentRank = Game.TalentRank,
     macroExists = Game.MacroExists,
     macroOnBar = Game.MacroOnBar,
+    hasItem = Game.HasItem,
   }
 end

@@ -163,7 +163,19 @@ C_Map = {
 }
 -- Game confirmations (StaticPopup): remembers the last one; the test accepts it by hand.
 StaticPopupDialogs = {}
-function StaticPopup_Show(which, a1, a2, data) MOCK.popup = { which = which, text_arg1 = a1, data = data }; return {} end
+function StaticPopup_Show(which, a1, a2, data)
+  MOCK.popup = { which = which, text_arg1 = a1, text_arg2 = a2, data = data }; return {}
+end
+-- Items: MOCK.bags[id] = count, MOCK.equipped[id] = true (key items, 1.4.0)
+MOCK.bags, MOCK.equipped = {}, {}
+C_Item = {
+  GetItemCount = function(id) return MOCK.bags[id] or 0 end,
+  IsEquippedItem = function(id) return MOCK.equipped[id] == true end,
+  GetItemNameByID = function(id) return "Gegenstand Nr. " .. id end,
+  GetItemIconByID = function() return 134400 end,
+  DoesItemExistByID = function(id) return id < 900000 end,
+  RequestLoadItemDataByID = function() end,
+}
 C_SuperTrack = { SetSuperTrackedUserWaypoint = function(v) MOCK.superTrack = v end }
 -- Talent tree: two nodes with names as in the German client
 C_ClassTalents = { GetActiveConfigID = function() return 1 end }

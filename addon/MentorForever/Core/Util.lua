@@ -44,6 +44,21 @@ function Util.Try(fn, ...)
   return unpack(res, 2, table.maxn(res))
 end
 
+-- Amount of money in copper as coins (game function), otherwise as "1g 20s 5c".
+function Util.Money(copper)
+  copper = math.floor(tonumber(copper) or 0)
+  if C_CurrencyInfo and C_CurrencyInfo.GetCoinTextureString then
+    local s = Util.Try(C_CurrencyInfo.GetCoinTextureString, copper)
+    if s then return s end
+  end
+  local g, s, c = math.floor(copper / 10000), math.floor(copper / 100) % 100, copper % 100
+  local parts = {}
+  if g > 0 then parts[#parts + 1] = g .. "g" end
+  if s > 0 then parts[#parts + 1] = s .. "s" end
+  if c > 0 or #parts == 0 then parts[#parts + 1] = c .. "c" end
+  return table.concat(parts, " ")
+end
+
 function Util.Clamp(v, lo, hi)
   if v < lo then return lo elseif v > hi then return hi end
   return v
