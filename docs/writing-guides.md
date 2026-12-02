@@ -76,7 +76,7 @@ You can write a guide by hand or with an AI. The ready-made AI prompt is in the 
 
 ### Pet abilities (hunters only)
 
-`petAbilities` has the same shape as `trainer`: levels with items (`learn`, `optional`, `skip`, `info`). `level` is the level from which the pet can learn the rank. The data module (`MentorForever_Data/PetAbilities.lua`) knows all 153 ranks with spell ID, pet level, training points, families and where they come from. Mentor shows that on its own, including which beast teaches a rank (taming spots).
+`petAbilities` has the same shape as `trainer`: levels with items (`learn`, `optional`, `skip`, `info`). `level` is the level from which the pet can learn the rank. The data module (`MentorForever_Data/PetAbilities.lua`) knows all 153 ranks with spell ID, pet level, training points, families and where they come from. Mentor shows that on its own, including which beast teaches a rank (taming spots). A rank only counts as due once both your level and your pet's level (from the data module) are high enough; until then Mentor shows it greyed out with the pet level it needs.
 
 - [ ] Every pet trainer rank the guide wants has an item: Growl, Great Stamina, Natural Armor, the five resistances.
 - [ ] Abilities that only some families learn (Bite, Claw, Dash and so on) are `optional`; Mentor names the families.
@@ -239,7 +239,7 @@ Du kannst einen Guide von Hand oder mit einer KI schreiben. Den fertigen KI-Prom
 
 ### Begleiter-Fähigkeiten (nur Jäger)
 
-`petAbilities` ist genauso aufgebaut wie `trainer`: Stufen mit Einträgen (`learn`, `optional`, `skip`, `info`). `level` ist die Stufe, ab der der Begleiter den Rang lernen kann. Das Datenmodul (`MentorForever_Data/PetAbilities.lua`) kennt alle 153 Ränge mit Zauber-ID, Begleiterstufe, Ausbildungspunkten, Familien und Herkunft. Mentor zeigt das selbst an, auch welches Tier einen Rang lehrt (Zähm-Orte).
+`petAbilities` ist genauso aufgebaut wie `trainer`: Stufen mit Einträgen (`learn`, `optional`, `skip`, `info`). `level` ist die Stufe, ab der der Begleiter den Rang lernen kann. Das Datenmodul (`MentorForever_Data/PetAbilities.lua`) kennt alle 153 Ränge mit Zauber-ID, Begleiterstufe, Ausbildungspunkten, Familien und Herkunft. Mentor zeigt das selbst an, auch welches Tier einen Rang lehrt (Zähm-Orte). Fällig ist ein Rang erst, wenn deine Stufe und die Stufe deines Begleiters (aus dem Datenmodul) reichen; bis dahin zeigt Mentor ihn grau mit der nötigen Begleiterstufe.
 
 - [ ] Jeder Rang vom Tierausbilder, den der Guide will, hat einen Eintrag: Knurren, Große Ausdauer, Natürliche Rüstung, die fünf Widerstände.
 - [ ] Fähigkeiten, die nur manche Familien lernen (Biss, Klaue, Spurt usw.), sind `optional`; Mentor nennt die Familien.

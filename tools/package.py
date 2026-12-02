@@ -22,13 +22,13 @@ SKIP = {".DS_Store", "Thumbs.db"}
 
 
 def check_public():
-    """Kein Paket, solange interne Unterlagen im Repo liegen (tests/test_public.py)."""
+    """No package while internal notes are in the repository (tests/test_public.py)."""
     sys.path.insert(0, str(ROOT / "tests"))
     import test_public
     found = test_public.scan_repo(test_public.private_terms())
     if found:
         print("\n".join(found))
-        sys.exit("Abbruch: %d interne Fundstelle(n) im Repo, siehe tests/test_public.py." % len(found))
+        sys.exit(f"Stopped: {len(found)} internal finding(s) in the repository, see tests/test_public.py.")
 
 
 def main():

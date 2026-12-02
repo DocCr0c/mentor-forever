@@ -273,6 +273,48 @@ def test_tasks(lua):
     check(tuple(r) == ("open", "open", "done", "done"), "Makro erst erledigt, wenn es auf der Leiste liegt: %s" % (tuple(r),))
     n, open30 = f(30)
     check("m:M06" not in open30.split() and "m:M08" in open30.split(), "M06 entfällt, sobald M08 fällig ist")
+    # 1.0.1: „Jetzt“ zeigt nur, was zur eigenen Stufe passt, auch unter Stufe 10 (vorher alles bis 9).
+    n, open4 = f(4)
+    keys4 = open4.split()
+    check(not any(k[:2] in ("t:", "a:", "p:") and k[2:].isdigit() and int(k[2:]) > 4 for k in keys4),
+          "unter Stufe 10 nichts über der eigenen Stufe: " + open4)
+    due = lua.eval("function(a, b) return MOCK_NS.Tasks.IsDue(a, b) end")
+    check(due(4, 4) and due(2, 4) and not due(6, 4) and not due(9, 8), "Tasks.IsDue nur bis zur eigenen Stufe")
+    # 1.0.1: Begleiter-Fähigkeiten erst fällig, wenn auch die Begleiterstufe reicht (Spieltest: Jäger 12, Tier 11).
+    petlv = lua.eval("""function()
+      local t = { kind = 'pet', level = 12, items = { { ['do'] = 'learn', spells = { 4188 } } } }
+      local need = { [4188] = 12, [4187] = 1 }
+      local bought = {}
+      local function state(petLevel)
+        return { level = 12, petLevel = petLevel, petNeed = function(id) return need[id] end,
+          spellKnown = function() return false end, petKnown = function() return nil end,
+          petBought = function(id) return bought[id] end }
+      end
+      local r = {}
+      r[1] = MOCK_NS.Tasks.Status(t, state(11))
+      local w, n = MOCK_NS.Tasks.PetWaiting(t, state(11))
+      r[2] = #w .. ':' .. tostring(n) .. ':' .. #MOCK_NS.Tasks.MissingSpells(t, state(11))
+      r[3] = MOCK_NS.Tasks.Status(t, state(12))
+      r[4] = MOCK_NS.Tasks.Status(t, state(nil))
+      bought[4188] = true
+      r[5] = MOCK_NS.Tasks.Status(t, state(11))
+      r[6] = MOCK_NS.Tasks.Status(t, state(12))
+      -- Gemischt: Rang 1 geht schon, Rang 2 wartet
+      local t2 = { kind = 'pet', level = 12, items = { { ['do'] = 'learn', spells = { 4187, 4188 } } } }
+      bought = {}
+      r[7] = MOCK_NS.Tasks.Status(t2, state(11)) .. ':' .. table.concat(MOCK_NS.Tasks.MissingSpells(t2, state(11)), ',')
+      -- Ohne petNeed (ältere Aufrufer) wie bisher
+      r[8] = MOCK_NS.Tasks.Status(t, { level = 12, spellKnown = function() return false end, petKnown = function() return nil end })
+      return r
+    end""")
+    r = list(petlv().values())
+    check(r[0] == "petlevel", "Tier 11, Rang braucht 12: wartet (%s)" % r[0])
+    check(r[1] == "1:12:0", "PetWaiting nennt Rang und Stufe 12, nichts zu kaufen (%s)" % r[1])
+    check(r[2] == "unknown", "Tier 12: kaufen ist dran (%s)" % r[2])
+    check(r[3] == "nopet", "ohne Begleiter: Hinweis zum Rufen (%s)" % r[3])
+    check(r[4] == "petlevel" and r[5] == "teach", "gekauft: beibringen erst ab Tierstufe 12 (%s, %s)" % (r[4], r[5]))
+    check(r[6] == "unknown:4187", "gemischt: nur Rang 1 zum Kaufen (%s)" % r[6])
+    check(r[7] == "unknown", "ohne Stufenangabe unverändert (%s)" % r[7])
 
 
 def test_prompt(lua):
@@ -512,7 +554,8 @@ def smoke():
       end)
       step('Rahmenwahl', function()
         local F = NS.Window.LevelFrame
-        assert(F(5, 8, false, 'learn') == 'empfohlen' and F(9, 8, false, 'learn') == 'empfohlen' and F(10, 8, false, 'learn') == 'gesperrt')
+        -- Seit 1.0.1 auch unter Stufe 10 nur bis zur eigenen Stufe; Früheres ist nachzuholen.
+        assert(F(5, 8, false, 'learn') == 'nachholen' and F(8, 8, false, 'learn') == 'empfohlen' and F(9, 8, false, 'learn') == 'gesperrt')
         assert(F(11, 12, false, 'learn') == 'nachholen' and F(12, 12, false, 'learn') == 'empfohlen' and F(13, 12, false, 'learn') == 'gesperrt')
         assert(F(5, 20, true, 'learn') == 'gelernt' and F(30, 20, true, 'optional') == 'gelernt' and F(30, 20, false, 'optional') == 'optional')
         assert(F(5, 20, true, 'skip') == 'ueberspringen' and F(5, 20, false, 'info') == nil)
@@ -568,6 +611,118 @@ def smoke():
         local n = #MOCK.macros
         local i8 = NS.Game.EnsureMacro(m8, g)
         assert(i6 == i8 and #MOCK.macros == n, 'M08 hat kein M06 ersetzt')
+      end)
+      step('Eigenes Makro gleichen Namens bleibt', function()
+        -- 1.0.1: Guide-Makros überschrieben gleichnamige eigene Makros; ein eigenes Makro ohne Zauber galt als erledigt.
+        local g = NS.activeGuide
+        local m
+        for _, x in ipairs(g.macros) do
+          if x ~= g.macros[1] and x.key ~= 'M06' and x.key ~= 'M08' and not x.replaces and not NS.Game.FindMacro(x) then m = x; break end
+        end
+        assert(m, 'kein freies Guide-Makro für den Test')
+        local name = NS.Game.MacroName(m)
+        table.insert(MOCK.macros, { name = name, icon = 1, body = '/petattack' })
+        local own, n = #MOCK.macros, #MOCK.macros
+        local idx, why = NS.Game.EnsureMacro(m, g)
+        assert(not idx and why == 'taken', 'eigenes Makro nicht geschützt: ' .. tostring(why))
+        assert(MOCK.macros[own].body == '/petattack' and #MOCK.macros == n, 'eigenes Makro verändert oder zweites angelegt')
+        assert(NS.Game.MacroExists(m) == false and NS.Game.MacroTaken(m, g), 'eigenes Makro zählt als Guide-Makro')
+        local p, whyp = NS.Game.PickupMacro(m, g)
+        assert(not p and whyp == 'taken' and MOCK.macros[own].body == '/petattack', 'Klick auf die Zeile überschreibt')
+        -- Makro aus 1.0.0 (von Mentor angelegt, aber nicht gemerkt): gleicher Text, wird übernommen
+        MOCK.macros[own].body = NS.Game.MacroBody(m)
+        MentorForeverCharDB.guideMacros = {}
+        assert(NS.Game.MacroExists(m) == true and not NS.Game.MacroTaken(m, g), 'Mentor-Makro aus 1.0.0 nicht erkannt')
+        assert(NS.Game.EnsureMacro(m, g) == own and #MOCK.macros == n, 'Mentor-Makro aus 1.0.0 nicht aktualisiert')
+        assert(MentorForeverCharDB.guideMacros[m.key] == name, 'Makro nicht gemerkt')
+        -- Selbst angelegt und später vom Spieler verändert: bleibt Mentors Makro
+        MOCK.macros[own].body = MOCK.macros[own].body .. '\n/say hallo'
+        assert(not NS.Game.MacroTaken(m, g), 'verändertes Mentor-Makro gilt als fremd')
+        table.remove(MOCK.macros, own)
+      end)
+      step('Begleiter-Fähigkeiten je Tier', function()
+        local savedName, savedLevel = UnitName, MOCK.petLevel
+        UnitName = function(u) if u == 'pet' then return MOCK.petName end return 'Testlehrer' end
+        MOCK.petFamily = 'Wolf'
+        local ok, err = pcall(function()
+          MentorForeverCharDB.petsLearned = nil
+          MentorForeverCharDB.petLearned = { [2649] = true } -- Stand 1.0.0: je Charakter
+          MOCK.petLevel, MOCK.petName = 12, 'Wolfi'
+          assert(NS.Game.PetAbilityKnown(2649) == true, 'alte Liste nicht übernommen')
+          assert(MentorForeverCharDB.petLearned == nil, 'alte Liste nicht entfernt')
+          MOCK.petName = 'Grauer'
+          assert(NS.Game.PetAbilityKnown(2649) == nil, 'neues Tier kennt Knurren des alten')
+          NS.Game.RememberPetAbility(17253)
+          MOCK.petName = 'Wolfi'
+          assert(NS.Game.PetAbilityKnown(17253) == nil and NS.Game.PetAbilityKnown(2649) == true, 'Fähigkeiten vermischt')
+          MOCK.petLevel = nil
+          assert(NS.Game.PetAbilityKnown(2649) == nil, 'ohne Begleiter keine Auskunft')
+        end)
+        UnitName, MOCK.petLevel, MOCK.petName, MOCK.petFamily = savedName, savedLevel, nil, nil
+        MentorForeverCharDB.petsLearned = nil
+        assert(ok, err)
+      end)
+      step('Begleiter zu jung: grau im Reiter Jetzt', function()
+        -- Spieltest 2026-12-02: Jäger 12, Tier 11, Mentor schickte zum Tierausbilder.
+        local savedLevel, savedPet = MOCK.level, MOCK.petLevel
+        MOCK.level, MOCK.petLevel = 12, 11
+        local ok, err = pcall(function()
+          local sec, waitSeen
+          for _, x in ipairs(NS.Window.Entries('now')) do
+            if x.header then sec = x.header
+            elseif sec == NS.L.WINDOW_PET_WAITING then
+              waitSeen = true
+              assert(x.frame == 'gesperrt' and not x.action, 'wartende Begleiter-Aufgabe nicht grau oder mit Knopf')
+              assert(x.detail:find('12', 1, true) and x.detail:find('11', 1, true), 'Hinweis ohne Stufen: ' .. tostring(x.detail))
+            elseif sec == NS.L.WINDOW_NEXT and x.action and x.action[1] == NS.L.BTN_FIND_PET_TRAINER then
+              assert(not x.detail:find('Zauber4188', 1, true), 'Großer Ausdauer Rang 2 trotz Tierstufe 11 zum Kaufen')
+            end
+          end
+          assert(waitSeen, 'kein Abschnitt für wartende Begleiter-Fähigkeiten')
+        end)
+        MOCK.level, MOCK.petLevel = savedLevel, savedPet
+        assert(ok, err)
+      end)
+      step('Importierte Kopie: neuere Fassung gewinnt', function()
+        local id = NS.activeGuide.source and NS.activeGuide.source.id or NS.activeGuide.id
+        local b = NS.Guides.Builtin(id)
+        local copy = {}
+        for k, v in pairs(b) do copy[k] = v end
+        MentorForeverDB.guides[id] = copy
+        copy.updated = b.updated
+        assert(NS.Guides.Get(id) == b, 'gleich alte Import-Kopie verdeckt den eingebauten Guide')
+        copy.updated = '2020-01-01'
+        assert(NS.Guides.Get(id) == b, 'ältere Import-Kopie verdeckt den eingebauten Guide')
+        copy.updated = '2099-01-01'
+        assert(NS.Guides.Get(id) == copy, 'neuere Import-Kopie wird nicht verwendet')
+        MentorForeverDB.guides[id] = nil
+      end)
+      step('Löschen erst nach Rückfrage', function()
+        local g = { id = 'test-delete', class = 'HUNTER', title = { de = 'Zum Löschen' } }
+        MentorForeverDB.guides[g.id] = g
+        MOCK.popup = nil
+        NS.Settings.ConfirmDelete(g)
+        assert(MentorForeverDB.guides[g.id] == g, 'ohne Bestätigung gelöscht')
+        assert(MOCK.popup and MOCK.popup.text_arg1 == 'Zum Löschen', 'keine Rückfrage gezeigt')
+        local dlg = StaticPopupDialogs[MOCK.popup.which]
+        assert(dlg.text:find('%s', 1, true), 'Rückfrage ohne Platz für den Titel')
+        dlg.OnAccept(nil, MOCK.popup.data)
+        assert(MentorForeverDB.guides[g.id] == nil, 'nach Bestätigung nicht gelöscht')
+      end)
+      step('Markierung verschwindet beim Ziel-Lehrer', function()
+        local savedTom = MentorForeverDB.useTomTom
+        MentorForeverDB.useTomTom = false
+        NS.Travel.Start(nil, 1429, 0.5, 0.4, 'Testlehrer', { npc = 3352, kind = 'class' })
+        assert(MOCK.waypoint and NS.Travel.active, 'Markierung nicht gesetzt')
+        MOCK.fire('TRAINER_SHOW')
+        assert(MOCK.waypoint == nil and NS.Travel.active == nil, 'Markierung bleibt nach dem Ansprechen stehen')
+        -- Eigene Markierung des Spielers bleibt
+        NS.Travel.Start(nil, 1429, 0.5, 0.4, 'Testlehrer', { npc = 1, kind = 'pet' })
+        C_Map.SetUserWaypoint(UiMapPoint.CreateFromCoordinates(1429, 0.2, 0.2))
+        NS.Waypoint.Clear()
+        assert(MOCK.waypoint and MOCK.waypoint.position.x == 0.2, 'Markierung des Spielers entfernt')
+        MOCK.waypoint = nil; NS.Travel.Stop()
+        MentorForeverDB.useTomTom = savedTom
       end)
       step('Werkzeug-Makros', function()
         local TM = NS.ToolMacros

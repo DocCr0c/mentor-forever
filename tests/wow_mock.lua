@@ -102,6 +102,7 @@ function UnitExists(unit) if unit == "pet" then return MOCK.petLevel ~= nil end 
 function UnitClass() return "Jäger", MOCK.class end
 function UnitRace() return "Zwerg", MOCK.race or "Dwarf" end
 function UnitName() return "Testlehrer" end
+function UnitCreatureFamily(unit) if unit == "pet" then return MOCK.petFamily end end
 function UnitGUID() return "Creature-0-0-0-0-3352-0" end
 function UnitFactionGroup() return "Alliance" end
 function GetCursorPosition() return 120, 130 end
@@ -145,7 +146,11 @@ C_Map = {
   CanSetUserWaypointOnMap = function(map) return map ~= 9999 end,
   SetUserWaypoint = function(point) MOCK.waypoint = point end,
   ClearUserWaypoint = function() MOCK.waypoint = nil end,
+  GetUserWaypoint = function() return MOCK.waypoint end,
 }
+-- Rückfragen des Spiels (StaticPopup): merkt sich die letzte, angenommen wird im Test von Hand.
+StaticPopupDialogs = {}
+function StaticPopup_Show(which, a1, a2, data) MOCK.popup = { which = which, text_arg1 = a1, data = data }; return {} end
 C_SuperTrack = { SetSuperTrackedUserWaypoint = function(v) MOCK.superTrack = v end }
 -- Talentbaum: zwei Knoten mit Namen wie im deutschen Client
 C_ClassTalents = { GetActiveConfigID = function() return 1 end }

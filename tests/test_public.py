@@ -1,22 +1,21 @@
 #!/usr/bin/env python3
-"""Hält interne Unterlagen aus dem öffentlichen Repository fern.
+"""Keeps internal notes out of the public repository.
 
-Aufruf:
-  python3 tests/test_public.py                 prüft alle Dateien, die git verwaltet (sonst alle Dateien)
-  python3 tests/test_public.py --text DATEI    prüft einen Text, z. B. eine PR- oder Issue-Beschreibung
-                                               vor dem Absenden ("-" liest von stdin)
+Usage:
+  python3 tests/test_public.py                 checks every file tracked by git (all files without git)
+  python3 tests/test_public.py --text FILE     checks a text, e.g. a PR or issue description before
+                                               sending it ("-" reads stdin)
 
-Läuft auch in tests/run.py und vor tools/package.py.
+Also runs in tests/run.py and before tools/package.py.
 
-Ins Repo gehört nur, was Spieler und Mitwirkende brauchen: Addon, Werkzeuge, Tests, öffentliche Doku.
-Nicht ins Repo gehören Testpläne, Screenshot-Listen, Upload- und Veröffentlichungshilfen,
-Arbeitsanweisungen, Unterlagen für CurseForge (außer Bildern in docs/images/), Spiel-Einstellungen,
-Pakete und Verweise auf private Ablagen.
+The repository holds what players and contributors need: addon, tools, tests, public docs. It does
+not hold test plans, screenshot lists, upload or release notes, working instructions, CurseForge
+material (images go to docs/images/), game settings, packages or links to private storage.
 
-Private Begriffe (Namen, Rechnernamen, Adressen) stehen nie im Repo, auch nicht in dieser Datei.
-Sie kommen aus einer Datei außerhalb des Repos: Pfad in der Umgebungsvariablen MENTOR_PRIVATE_TERMS
-oder ~/.config/mentor-forever/private-terms.txt. Ein regulärer Ausdruck je Zeile, Groß- und
-Kleinschreibung zählt, Zeilen mit # sind Kommentare.
+Private terms (names, computer names, addresses) never appear in the repository, not even here.
+They come from a file outside it: the path in MENTOR_PRIVATE_TERMS, or
+~/.config/mentor-forever/private-terms.txt. One regular expression per line, case-sensitive,
+lines starting with # are comments.
 """
 import os
 import pathlib
@@ -27,36 +26,36 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SELF = pathlib.Path(__file__).resolve().relative_to(ROOT).as_posix()
 
-# Verbotene Pfade (Groß-/Kleinschreibung egal), geprüft am Pfad relativ zum Repo
+# Forbidden paths (case-insensitive), matched against the path relative to the repository
 FORBIDDEN_PATHS = [
-    (r"(^|/)curseforge/", "Ordner curseforge/ (Unterlagen für CurseForge sind intern; Bilder nach docs/images/)"),
-    (r"(^|/)(intern|internal)/", "Ordner intern/"),
-    (r"(^|/)dist/", "Paket-Ausgabe dist/"),
-    (r"test-?plan", "Testplan"),
-    (r"screenshots?\.md$|screenshot-?(liste|list|anleitung|anweisung)", "Screenshot-Liste oder -Anleitung"),
-    (r"upload", "Upload-Hilfe"),
-    (r"ver(oe|ö)ffentlichung|release-?checklist", "Veröffentlichungshilfe"),
-    (r"github-?pflege", "Pflege-Checkliste"),
-    (r"anleitung|anweisung|instructions", "Anleitung oder Arbeitsanweisung"),
-    (r"(^|/)[^/]*thread[^/]*$", "Thread-Unterlage"),
-    (r"\.(wtf|patch|zip)$", "Spiel-Einstellungen, Patch oder Paket"),
+    (r"(^|/)curseforge/", "folder curseforge/ (CurseForge material is internal; images go to docs/images/)"),
+    (r"(^|/)(intern|internal)/", "folder intern/"),
+    (r"(^|/)dist/", "package output dist/"),
+    (r"test-?plan", "test plan"),
+    (r"screenshots?\.md$|screenshot-?(liste|list|anleitung|anweisung)", "screenshot list or instructions"),
+    (r"upload", "upload notes"),
+    (r"ver(oe|ö)ffentlichung|release-?checklist", "release notes for publishing"),
+    (r"github-?pflege", "maintenance checklist"),
+    (r"anleitung|anweisung|instructions", "working instructions"),
+    (r"(^|/)[^/]*thread[^/]*$", "thread notes"),
+    (r"\.(wtf|patch|zip)$", "game settings, patch or package"),
 ]
 
-# Verbotene Textstellen (Groß-/Kleinschreibung egal)
+# Forbidden text (case-insensitive)
 FORBIDDEN_TEXT = [
-    (r"/mnt/", "Pfad /mnt/ (private Ablage)"),
-    (r"project-files|projektdateien", "Verweis auf private Projektdateien"),
-    (r"mentor-forever-(intern|alt)\b", "Verweis auf das private Archiv-Repo"),
-    (r"web-?guide", "Verweis auf den Web-Guide"),
-    (r"/home/[a-z]", "privater Pfad /home/…"),
-    (r"\b[a-z]:\\+(users|battle\.net)", "privater Windows-Pfad"),
-    (r"drive\.google\.com|docs\.google\.com/(document|spreadsheets|presentation)", "Link auf private Google-Dateien"),
-    (r"claude\.ai/(public/)?artifacts?/", "Link auf ein privates Artefakt"),
-    (r"(?<![\w./-])curseforge/", "Verweis auf den internen Ordner curseforge/"),
-    (r"test-?plan", "Testplan"),
-    (r"screenshot-?(liste|list|anleitung|anweisung)|screenshot instructions", "Screenshot-Anleitung"),
-    (r"upload-?(anleitung|hilfe)|upload instructions", "Upload-Anleitung"),
-    (r"arbeitsanweisung|thread-?anweisung", "Arbeitsanweisung"),
+    (r"/mnt/", "path /mnt/ (private storage)"),
+    (r"project-files|projektdateien", "reference to private project files"),
+    (r"mentor-forever-(intern|alt)\b", "reference to the private archive repository"),
+    (r"web-?guide", "reference to the web guide"),
+    (r"/home/[a-z]", "private path /home/…"),
+    (r"\b[a-z]:\\+(users|battle\.net)", "private Windows path"),
+    (r"drive\.google\.com|docs\.google\.com/(document|spreadsheets|presentation)", "link to private Google files"),
+    (r"claude\.ai/(public/)?artifacts?/", "link to a private artifact"),
+    (r"(?<![\w./-])curseforge/", "reference to the internal folder curseforge/"),
+    (r"test-?plan", "test plan"),
+    (r"screenshot-?(liste|list|anleitung|anweisung)|screenshot instructions", "screenshot instructions"),
+    (r"upload-?(anleitung|hilfe)|upload instructions", "upload instructions"),
+    (r"arbeitsanweisung|thread-?anweisung", "working instructions"),
 ]
 
 
@@ -69,7 +68,7 @@ def private_terms():
     for line in p.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line and not line.startswith("#"):
-            terms.append((re.compile(line), "privater Begriff"))
+            terms.append((re.compile(line), "private term"))
     return terms
 
 
@@ -86,7 +85,7 @@ def tracked_files():
 def read_text(path):
     data = path.read_bytes()
     if b"\0" in data[:8192]:
-        return None  # Binärdatei
+        return None  # binary file
     return data.decode("utf-8", errors="replace")
 
 
@@ -96,12 +95,12 @@ def scan_text(text, where, patterns):
         for rx, why in patterns:
             m = rx.search(line)
             if m:
-                found.append("%s:%d: %s („%s“)" % (where, no, why, m.group(0)))
+                found.append(f'{where}:{no}: {why} ("{m.group(0)}")')
     return found
 
 
 def compiled(rules):
-    return [(re.compile(rx, re.I), why) for rx, why in rules]
+    return [(re.compile(rx, re.IGNORECASE), why) for rx, why in rules]
 
 
 def scan_repo(extra):
@@ -111,9 +110,9 @@ def scan_repo(extra):
     for name in tracked_files():
         for rx, why in paths:
             if rx.search(name):
-                found.append("%s: %s" % (name, why))
+                found.append(f"{name}: {why}")
         if name == SELF:
-            continue  # die Muster selbst
+            continue  # holds the patterns themselves
         text = read_text(ROOT / name)
         if text is not None:
             found += scan_text(text, name, texts)
@@ -121,14 +120,14 @@ def scan_repo(extra):
 
 
 def main_part(check):
-    """Einbindung in tests/run.py."""
+    """Hook for tests/run.py."""
     extra = private_terms()
     found = scan_repo(extra)
     for f in found:
-        print("  intern:", f)
-    check(not found, "Interne Inhalte im Repo: %d Fundstelle(n), siehe oben" % len(found))
+        print("  internal:", f)
+    check(not found, f"Internal content in the repository: {len(found)} finding(s), see above")
     if extra is None:
-        print("  Hinweis: private Begriffe nicht geprüft (MENTOR_PRIVATE_TERMS nicht gesetzt).")
+        print("  Note: private terms not checked (MENTOR_PRIVATE_TERMS not set).")
 
 
 def main():
@@ -143,11 +142,11 @@ def main():
     for f in found:
         print(f)
     if extra is None:
-        print("Hinweis: private Begriffe nicht geprüft (MENTOR_PRIVATE_TERMS nicht gesetzt).")
+        print("Note: private terms not checked (MENTOR_PRIVATE_TERMS not set).")
     if found:
-        print("%d Fundstelle(n). Interne Inhalte gehören nicht ins öffentliche Repo." % len(found))
+        print(f"{len(found)} finding(s). Internal content does not belong in the public repository.")
         sys.exit(1)
-    print("Keine internen Inhalte gefunden.")
+    print("No internal content found.")
 
 
 if __name__ == "__main__":

@@ -55,14 +55,17 @@ local function rememberTrainer()
   if not guid then return end
   local npc = tonumber(select(6, strsplit("-", guid)) or "")
   if not npc then return end
+  local trade = (IsTradeskillTrainer and IsTradeskillTrainer()) and true or nil
+  local kind = (Advisor and Advisor.IsPetShop()) and "pet" or "class"
+  -- Angekommen: Markierung von „Lehrer finden“ entfernen.
+  if ns.Travel and ns.Travel.active then ns.Travel.Arrived(npc, (not trade) and kind or nil) end
   local map = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
   local pos = map and C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(map, "player")
   local x, y
   if pos and pos.GetXY then x, y = pos:GetXY() end
   MentorForeverDB.trainersSeen[npc] = { name = UnitName("npc"), map = map, x = x, y = y,
     faction = UnitFactionGroup and UnitFactionGroup("player"), class = Game.Class(), seen = date and date("%Y-%m-%d") or nil,
-    trade = (IsTradeskillTrainer and IsTradeskillTrainer()) and true or nil,
-    kind = (Advisor and Advisor.IsPetShop()) and "pet" or "class" }
+    trade = trade, kind = kind }
 end
 
 -- Ausgabe des Talentbaums aus dem Spiel, um Guides zuzuordnen
@@ -100,7 +103,8 @@ local function debugInfo()
     "Media ready: " .. tostring(ns.MediaReady ~= nil),
     "Trainer: " .. tostring(ns.TrainerAdvisor and ns.TrainerAdvisor.DebugLine() or "-"),
     "Pet bought: " .. tostring((function() local n = 0 for _ in pairs(MentorForeverCharDB.petBought or {}) do n = n + 1 end return n end)())
-      .. ", pet known: " .. tostring((function() local n = 0 for _ in pairs(MentorForeverCharDB.petLearned or {}) do n = n + 1 end return n end)()),
+      .. ", pet known: " .. tostring((function() local n = 0 for _ in pairs(Game.PetLearnedList(false) or {}) do n = n + 1 end return n end)())
+      .. ", pet level: " .. tostring(Game.PetLevel() or "-"),
   }
   if ns.GetMissingTexts then
     local ok, missing = pcall(ns.GetMissingTexts)
@@ -195,6 +199,9 @@ events:SetScript("OnEvent", function(self, event, arg1)
   elseif event == "ZONE_CHANGED_NEW_AREA" or event == "ZONE_CHANGED" or event == "ZONE_CHANGED_INDOORS" then
     -- Wegbeschreibung zum Lehrer: nach Schiff, Zeppelin oder Portal die Markierung weitersetzen
     if ns.Travel and ns.Travel.active then pcall(ns.Travel.Update) end
+  elseif event == "UNIT_LEVEL" or event == "UNIT_PET" then
+    -- Begleiter gerufen, weggeschickt oder aufgestiegen: Begleiter-Aufgaben hängen an seiner Stufe.
+    if arg1 == "pet" or arg1 == "player" then refreshSoon() end
   elseif event == "SPELL_DATA_LOAD_RESULT" then
     if Game.SpellDataArrived(arg1) then refreshSoon() end
   else
@@ -218,3 +225,5 @@ on("TRAINER_SHOW")
 on("ZONE_CHANGED_NEW_AREA")
 on("ZONE_CHANGED")
 on("ZONE_CHANGED_INDOORS")
+on("UNIT_PET")
+on("UNIT_LEVEL")
