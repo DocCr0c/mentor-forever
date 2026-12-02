@@ -33,6 +33,14 @@
    "pt": "Varinha Mística Inferior",
    "ru": "Малый мистический жезл"
   },
+  "12633": {
+   "de": "Helm der weißen Seele",
+   "en": "Whitesoul Helm",
+   "es": "Yelmo de alma blanca",
+   "fr": "Heaume d'âme blanche",
+   "pt": "Elmo da Alma Alva",
+   "ru": "Шлем чистой души"
+  },
   "12640": {
    "de": "Löwenherzhelm",
    "en": "Lionheart Helm",
@@ -249,6 +257,14 @@
    "pt": "Sanguinário",
    "ru": "Кровоискатель"
   },
+  "19289": {
+   "de": "Dunkelmond-Karte: Maelstrom",
+   "en": "Darkmoon Card: Maelstrom",
+   "es": "Carta de la Luna Negra: La Vorágine",
+   "fr": "Carte de Sombrelune : Maelström",
+   "pt": "Carta de Negraluna: Voragem",
+   "ru": "Карта Новолуния: Мальстрим"
+  },
   "19309": {
    "de": "Foliant der Schattengewalt",
    "en": "Tome of Shadow Force",
@@ -256,6 +272,14 @@
    "fr": "Tome de force d'ombre",
    "pt": "Tomo do Poder da Sombra",
    "ru": "Фолиант Силы тени"
+  },
+  "19312": {
+   "de": "Kranz des Lebensspenders",
+   "en": "Lei of the Lifegiver",
+   "es": "Leu del Vivificador",
+   "fr": "Lei du Donneur de vie",
+   "pt": "Flores do Vivificador",
+   "ru": "Гирлянда Жизнедателя"
   },
   "19321": {
    "de": "Das unbewegliche Objekt",
@@ -409,6 +433,14 @@
    "pt": "Guarda-pernas de Placa da Sentinela",
    "ru": "Латные набедренники часового"
   },
+  "23203": {
+   "de": "Buchband der Inbrunst",
+   "en": "Libram of Fervor",
+   "es": "Tratado sobre Fervor",
+   "fr": "Libram de ferveur",
+   "pt": "Incunábulo do Fervor",
+   "ru": "Манускрипт Страсти"
+  },
   "249392": {
    "de": "Schimmernder Stab",
    "en": "Glimmering Staff",
@@ -449,6 +481,14 @@
    "pt": "Elmo Encadeado Prateado do Veterano",
    "ru": "Посеребренный плетеный шлем ветерана"
   },
+  "250531": {
+   "de": "Versilberter Kettenhelm des Akolythen",
+   "en": "Acolyte's Silvered Chain Helm",
+   "es": "Yelmo de anillas bañado en plata de acólito",
+   "fr": "Heaume d’acolyte en anneaux argentés",
+   "pt": "Elmo Encadeado Prateado do Acólito",
+   "ru": "Посеребренный плетеный шлем послушника"
+  },
   "250556": {
    "de": "Gürtel des Offiziers",
    "en": "Officer's Belt",
@@ -456,6 +496,30 @@
    "fr": "Ceinture d’officier",
    "pt": "Cinto do Oficial",
    "ru": "Пояс офицера"
+  },
+  "250599": {
+   "de": "Bruchfester Helm",
+   "en": "Stalwart Helm",
+   "es": "Yelmo incondicional",
+   "fr": "Heaume infrangible",
+   "pt": "Elmo Impávido",
+   "ru": "Стойкий шлем"
+  },
+  "250600": {
+   "de": "Märtyrerbeinplatten",
+   "en": "Martyr's Legplates",
+   "es": "Quijotes de mártir",
+   "fr": "Cuissards de martyr",
+   "pt": "Coxotes do Mártir",
+   "ru": "Ножные латы мученика"
+  },
+  "250601": {
+   "de": "Erretterbrustplatte",
+   "en": "Breastplate of Salvation",
+   "es": "Coraza de salvación",
+   "fr": "Cuirasse du salut",
+   "pt": "Peitoral da Salvação",
+   "ru": "Кираса спасения"
   },
   "250619": {
    "de": "Gleve des Legioniten",
@@ -505,6 +569,14 @@
    "pt": "Cinto de Couro do Espreitador",
    "ru": "Кожаный пояс ловчего"
   },
+  "252561": {
+   "de": "Lebendige Krone",
+   "en": "Living Crown",
+   "es": "Corona viva",
+   "fr": "Couronne vivante",
+   "pt": "Coroa Viva",
+   "ru": "Живая корона"
+  },
   "252605": {
    "de": "Schwarzer Drachenschuppenhelm",
    "en": "Black Dragonscale Helm",
@@ -512,6 +584,14 @@
    "fr": "Heaume en écailles de dragon noir",
    "pt": "Elmo de Escama de Dragão Negro",
    "ru": "Шлем из чешуи черного дракона"
+  },
+  "252606": {
+   "de": "Makellose Skorpidgamaschen",
+   "en": "Pristine Scorpid Leggings",
+   "es": "Leotardos de escórpido prístinos",
+   "fr": "Jambières en écailles de scorpide immaculées",
+   "pt": "Perneiras Escorpídeas Imaculadas",
+   "ru": "Безупречные поножи из чешуи скорпида"
   },
   "253885": {
    "de": "Schärpe des Novizenarkanisten",
@@ -633,6 +713,14 @@
    "pt": "Pano de Polir Facas",
    "ru": "Тряпочка для полировки ножей"
   },
+  "271766": {
+   "de": "Wuchthammer",
+   "en": "Heavehammer",
+   "es": "Martillo arrojadizo",
+   "fr": "Marteau de soulèvement",
+   "pt": "Martelavanca",
+   "ru": "Тяжелая кувалда"
+  },
   "271769": {
    "de": "Daewyns Gurt",
    "en": "Daewyn's Girdle",
@@ -681,6 +769,22 @@
    "pt": "Cinta do Valente",
    "ru": "Воинский пояс искателя славы"
   },
+  "272404": {
+   "de": "Gürtel des Verteidigers",
+   "en": "Vindicator's Belt",
+   "es": "Cinturón de vindicador",
+   "fr": "Ceinture de redresseur de torts",
+   "pt": "Cinto do Vindicante",
+   "ru": "Пояс воздаятеля"
+  },
+  "272406": {
+   "de": "Ring des Kanalisierers",
+   "en": "Channeler's Ring",
+   "es": "Anillo de canalizador",
+   "fr": "Anneau de canaliste",
+   "pt": "Anel do Canalizador",
+   "ru": "Кольцо направителя"
+  },
   "272407": {
    "de": "Gesegnetes Band des Lichts",
    "en": "Blessed Band of Light",
@@ -704,6 +808,22 @@
    "fr": "Drapé de récupération",
    "pt": "Clâmide da Recuperação",
    "ru": "Пелерина восстановления"
+  },
+  "272435": {
+   "de": "Buchband des Gesetzes",
+   "en": "Libram of Law",
+   "es": "Tratado sobre derecho",
+   "fr": "Libram de législation",
+   "pt": "Incunábulo da Lei",
+   "ru": "Манускрипт закона"
+  },
+  "272436": {
+   "de": "Buchband der Wirtschaft",
+   "en": "Libram of Economy",
+   "es": "Tratado sobre economía",
+   "fr": "Libram d’économie",
+   "pt": "Incunábulo de Economia",
+   "ru": "Манускрипт экономики"
   },
   "272437": {
    "de": "Adaptiver Kampfassistent",
@@ -729,6 +849,22 @@
    "pt": "Campo da Serenidade",
    "ru": "Поле безмятежности"
   },
+  "272855": {
+   "de": "Erstklassige glänzende Schultern",
+   "en": "Premier Luminous Shoulders",
+   "es": "Hombreras luminosas de gran calidad",
+   "fr": "Épaulières de qualité lumineuses",
+   "pt": "Omoplatas Luminosas de Primeira",
+   "ru": "Первоклассные светящиеся наплечники"
+  },
+  "273363": {
+   "de": "Erstklassige glänzende Stulpen",
+   "en": "Premier Luminous Gauntlets",
+   "es": "Guanteletes luminosos de gran calidad",
+   "fr": "Gantelets de qualité lumineux",
+   "pt": "Manoplas Luminosas de Primeira",
+   "ru": "Первоклассные светящиеся рукавицы"
+  },
   "275837": {
    "de": "Felflicks Feuerflackern",
    "en": "Felflick's Fire Flicker",
@@ -753,6 +889,14 @@
    "pt": "Arco Pegaverdade",
    "ru": "Лук искателя истины"
   },
+  "279248": {
+   "de": "Buchband der Infusion",
+   "en": "Libram of Infusion",
+   "es": "Tratado sobre infusión",
+   "fr": "Libram d’imprégnation",
+   "pt": "Incunábulo de Infusão",
+   "ru": "Манускрипт вливания"
+  },
   "281314": {
    "de": "Zahn des unterjochten Drachen",
    "en": "Subdued Dragon's Fang",
@@ -768,6 +912,14 @@
    "fr": "Anneau de philanthrope",
    "pt": "Anel do Filantropo",
    "ru": "Кольцо филантропа"
+  },
+  "282283": {
+   "de": "Heimtückische Wurzel",
+   "en": "Malignant Root",
+   "es": "Raíz maligna",
+   "fr": "Racine malveillante",
+   "pt": "Raiz Maligna",
+   "ru": "Болезнетворный корень"
   },
   "3357": {
    "de": "Lebenswurz",
@@ -978,19 +1130,26 @@
   1443,
   1728,
   2816,
+  5187,
   6414,
   6460,
   6627,
   6685,
   6686,
+  6830,
   7001,
+  7717,
+  7718,
+  7719,
   10247,
   10252,
   11684,
   11815,
+  11819,
   12543,
   12545,
   12554,
+  12583,
   12590,
   12592,
   12651,
@@ -1006,9 +1165,11 @@
   13409,
   13498,
   13938,
+  13954,
   13965,
   13967,
   13968,
+  13969,
   14555,
   15411,
   15805,
@@ -1016,12 +1177,14 @@
   17694,
   18296,
   18323,
+  18327,
   18375,
   18386,
   18392,
   18421,
   18466,
   18469,
+  18717,
   18723,
   18742,
   22232,
@@ -1030,6 +1193,7 @@
   22267,
   22313,
   22321,
+  22334,
   22339,
   22340,
   22342,
@@ -1060,7 +1224,14 @@
   226957,
   226958,
   226959,
+  226969,
+  226970,
+  226971,
+  226973,
+  226974,
+  226975,
   251533,
+  267369,
   270018,
   271208,
   271956,
@@ -1070,6 +1241,8 @@
   272415,
   273023,
   279865,
+  279895,
+  280027,
   280057,
   280071,
   286613,
