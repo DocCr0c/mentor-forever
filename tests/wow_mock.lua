@@ -105,6 +105,7 @@ function UnitName() return "Testlehrer" end
 function UnitCreatureFamily(unit) if unit == "pet" then return MOCK.petFamily end end
 function UnitGUID() return "Creature-0-0-0-0-3352-0" end
 function UnitFactionGroup() return "Alliance" end
+AddonCompartmentFrame = { RegisterAddon = function(self, data) MOCK.compartment = data end }
 function GetCursorPosition() return 120, 130 end
 function date(f) return "2026-12-01" end
 C_Timer = { After = function(_, f) table.insert(MOCK.timers, f) end }
@@ -144,7 +145,14 @@ C_Map = {
     if o then return MOCK.continent[map] or 1, CreateVector2D(o[1] + pos.x * o[3], o[2] + pos.y * o[3]) end
     return MOCK.continent[map] or 1, CreateVector2D(pos.x * 1000, pos.y * 1000)
   end,
-  GetMapInfo = function(map) return { mapID = map, name = "Karte" .. map } end,
+  GetMapPosFromWorldPos = function(continent, pos, map)
+    local o = MOCK.worldOffset and MOCK.worldOffset[map]
+    if o then return map, CreateVector2D((pos.x - o[1]) / o[3], (pos.y - o[2]) / o[3]) end
+    return map, CreateVector2D(pos.x / 1000, pos.y / 1000)
+  end,
+  GetMapInfo = function(map)
+    return { mapID = map, name = "Karte" .. map, parentMapID = MOCK.parents and MOCK.parents[map] or 0 }
+  end,
   CanSetUserWaypointOnMap = function(map) return map ~= 9999 end,
   SetUserWaypoint = function(point) MOCK.waypoint = point end,
   ClearUserWaypoint = function() MOCK.waypoint = nil end,

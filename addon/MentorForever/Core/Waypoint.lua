@@ -10,7 +10,8 @@ local lastTomTom
 local lastMap
 
 -- Sets a waypoint on map at x, y (0 to 1). Returns "tomtom" or "map",
--- otherwise nil and a reason: "place" (invalid location), "map" (map does not allow a pin), "api".
+-- otherwise nil and a reason: "place" (invalid location), "map" (neither the map nor a parent map allows a pin),
+-- "api". If the map forbids a pin (some capitals), the pin goes on the zone map around it.
 function Waypoint.Set(map, x, y, title)
   if not ns.Data.ValidPlace(map, x, y) then return nil, "place" end
   local useTomTom = not (MentorForeverDB and MentorForeverDB.useTomTom == false)
@@ -23,7 +24,10 @@ function Waypoint.Set(map, x, y, title)
   if not (C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates) then
     return nil, "api"
   end
-  if C_Map.CanSetUserWaypointOnMap and not C_Map.CanSetUserWaypointOnMap(map) then return nil, "map" end
+  if C_Map.CanSetUserWaypointOnMap and not C_Map.CanSetUserWaypointOnMap(map) then
+    map, x, y = ns.Data.ParentPlace(map, x, y)
+    if not map then return nil, "map" end
+  end
   local ok = pcall(C_Map.SetUserWaypoint, UiMapPoint.CreateFromCoordinates(map, x, y))
   if not ok then return nil, "api" end
   lastMap = { map = map, x = x, y = y }

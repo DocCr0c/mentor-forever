@@ -38,6 +38,29 @@ function Data.WorldPos(map, x, y)
   return continent, wx, wy
 end
 
+-- The same point on the nearest parent map that allows a map pin (e.g. the zone around a capital whose own map
+-- forbids one): map, x, y, or nil. Walks up at most four levels.
+function Data.ParentPlace(map, x, y)
+  if not (C_Map and C_Map.GetMapInfo and C_Map.GetMapPosFromWorldPos and CreateVector2D) then return nil end
+  local continent, wx, wy = Data.WorldPos(map, x, y)
+  if not continent then return nil end
+  local current = map
+  for _ = 1, 4 do
+    local info = C_Map.GetMapInfo(current)
+    local parent = info and info.parentMapID
+    if type(parent) ~= "number" or parent == 0 then return nil end
+    local ok, _, pos = pcall(C_Map.GetMapPosFromWorldPos, continent, CreateVector2D(wx, wy), parent)
+    local px, py
+    if ok and pos then
+      if pos.GetXY then px, py = pos:GetXY() else px, py = pos.x, pos.y end
+    end
+    local allowed = not C_Map.CanSetUserWaypointOnMap or C_Map.CanSetUserWaypointOnMap(parent)
+    if allowed and Data.ValidPlace(parent, px, py) then return parent, px, py end
+    current = parent
+  end
+  return nil
+end
+
 -- Player position: map, x, y (0 to 1), or nil (e.g. in instances).
 function Data.PlayerPlace()
   if not (C_Map and C_Map.GetBestMapForUnit) then return nil end

@@ -300,6 +300,7 @@ L.SETTINGS_BUILTIN = "built in"
 L.SETTINGS_IMPORTED = "imported"
 L.SETTINGS_USE = "Use"
 L.SETTINGS_EXPORT = "As text"
+L.EXPORT_ONE_LANGUAGE = "Only my language (much shorter)"
 L.SETTINGS_DELETE = "Delete"  -- terms: DELETE
 L.SETTINGS_DELETE_CONFIRM = "Delete the guide \"%s\"? This cannot be undone."  -- terms: DELETE
 L.SETTINGS_IMPORT = "Import guide …"  -- terms: HUD_EDIT_MODE_IMPORT_LAYOUT
