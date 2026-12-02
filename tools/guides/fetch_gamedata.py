@@ -90,18 +90,33 @@ def fetch_items(build):
     for fn in sorted(os.listdir(cdir)):
         if fn.endswith(".py"):
             with open(os.path.join(cdir, fn), encoding="utf-8") as f:
-                ids |= {int(x) for x in re.findall(r"\{item:(\d+)\}", f.read())}
+                text = f.read()
+            ids |= {int(x) for x in re.findall(r"\{item:(\d+)\}", text)}
+            # playstyle gear (1.7.0): "item": 12640, "alt": [13340, ...]
+            ids |= {int(x) for x in re.findall(r'"item":\s*(\d+)', text)}
+            for alt in re.findall(r'"alt":\s*\[([\d,\s]*)\]', text):
+                ids |= {int(x) for x in re.findall(r"\d+", alt)}
+    # the hunter guide is maintained by hand in Lua: gear entries "item = 12640, alt = { ... }"
+    with open(os.path.join(ROOT, "addon", "MentorForever_Hunter", "Guide.lua"), encoding="utf-8") as f:
+        text = f.read()
+    ids |= {int(x) for x in re.findall(r"\bitem = (\d+)", text)}
+    for alt in re.findall(r"\balt = \{([\d,\s]*)\}", text):
+        ids |= {int(x) for x in re.findall(r"\d+", alt)}
     items = {}
     for code, loc in LANG.items():
         for r in table("ItemSparse", build, loc):
             iid = int(r["ID"])
             if iid in ids:
                 items.setdefault(str(iid), {})[code] = r["Display_lang"]
-    missing = sorted(ids - {int(k) for k in items})
+    # ItemSparse holds names only for part of the items (the rest reaches the client by hotfix); the table Item
+    # lists every item. Gear entries need only the ID, the game shows the name; {item:ID} in texts needs names.
+    all_ids = {int(r["ID"]) for r in table("Item", build)}
+    known = sorted(i for i in ids if i in all_ids and str(i) not in items)
+    missing = sorted(i for i in ids if i not in all_ids)
     with open(ITEMS, "w", encoding="utf-8", newline="\n") as f:
-        json.dump({"build": build, "items": items}, f, ensure_ascii=False, indent=1, sort_keys=True)
+        json.dump({"build": build, "items": items, "known": known}, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    print("Saved: %s (%d items)" % (os.path.relpath(ITEMS, ROOT), len(items)))
+    print("Saved: %s (%d items with names, %d without)" % (os.path.relpath(ITEMS, ROOT), len(items), len(known)))
     for m in missing:
         print("MISMATCH: item %d not in the client" % m)
 

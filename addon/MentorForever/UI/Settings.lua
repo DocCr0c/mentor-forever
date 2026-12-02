@@ -116,10 +116,14 @@ local function create()
   panel.talentAdvisor = checkbox("SETTINGS_TALENT_COLORS", panel.trainerAdvisor,
     function() return MentorForeverDB.talentAdvisor ~= false end,
     function(v) MentorForeverDB.talentAdvisor = v; if ns.TalentAdvisor then ns.TalentAdvisor.Refresh() end end)
+  -- Recommended gear in the character frame, item tooltips and chat (UI/Playstyle.lua); nil counts as on
+  panel.gearHints = checkbox("SETTINGS_GEAR_HINTS", panel.talentAdvisor,
+    function() return MentorForeverDB.gearHints ~= false end,
+    function(v) MentorForeverDB.gearHints = v; if ns.PlaystyleTab then ns.PlaystyleTab.Refresh() end end)
 
   -- Guides
-  panel.guideHeader = header("", panel.talentAdvisor, 20)
-  panel.guideHeader:SetPoint("TOPLEFT", panel.talentAdvisor, "BOTTOMLEFT", 2, -20)
+  panel.guideHeader = header("", panel.gearHints, 20)
+  panel.guideHeader:SetPoint("TOPLEFT", panel.gearHints, "BOTTOMLEFT", 2, -20)
   panel.guideList = CreateFrame("Frame", nil, inner)
   panel.guideList:SetPoint("TOPLEFT", panel.guideHeader, "BOTTOMLEFT", 0, -8)
   panel.guideList:SetPoint("RIGHT", inner, "RIGHT", -12, 0)
@@ -232,8 +236,12 @@ function Settings_.Refresh()
   panel.talentAdvisor:SetChecked(MentorForeverDB.talentAdvisor ~= false)
   panel.talentAdvisor:ClearAllPoints()
   panel.talentAdvisor:SetPoint("TOPLEFT", panel.trainerAdvisor, "BOTTOMLEFT", 0, -6)
+  panel.gearHints.text:SetText(L.SETTINGS_GEAR_HINTS)
+  panel.gearHints:SetChecked(MentorForeverDB.gearHints ~= false)
+  panel.gearHints:ClearAllPoints()
+  panel.gearHints:SetPoint("TOPLEFT", panel.talentAdvisor, "BOTTOMLEFT", 0, -6)
   panel.guideHeader:ClearAllPoints()
-  panel.guideHeader:SetPoint("TOPLEFT", panel.talentAdvisor, "BOTTOMLEFT", 2, -20)
+  panel.guideHeader:SetPoint("TOPLEFT", panel.gearHints, "BOTTOMLEFT", 2, -20)
 
   -- Guides of the player's class
   panel.guideHeader:SetText(L.SETTINGS_GUIDES)

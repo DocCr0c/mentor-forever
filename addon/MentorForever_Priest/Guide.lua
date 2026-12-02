@@ -8,8 +8,9 @@ MentorForever.RegisterGuide({
   class = "PRIEST",
   title = { de = "Priester: Schatten 1–60", en = "Priest: Shadow 1–60", fr = "Prêtre : Ombre 1–60", es = "Sacerdote: Sombra 1–60", pt = "Sacerdote: Sombra 1–60", ru = "Жрец: Тьма 1–60" },
   author = "Mentor Forever",
-  updated = "2026-12-01",
+  updated = "2026-12-02",
   game = "1.60.1.71139", -- rule W2: game version this guide is based on
+  edition = 2,
   talents = {
     {
       key = "st",
@@ -1452,10 +1453,6 @@ MentorForever.RegisterGuide({
       text = { de = "Allein levelt ein Priester am schnellsten mit Schattentalenten: Schaden über Zeit, Gedankenschlag, ab 20 Gedankenschinden und ab 40 Schattengestalt. Bis 40 macht der Zauberstab einen großen Teil deines Schadens, Willensentzug hält dein Mana oben. Ab 25 heilt dich Vampirumarmung nebenbei, in Dungeons auch die Gruppe.", en = "Solo, a priest levels fastest with Shadow talents: damage over time, Mind Blast, Mind Flay from 20 and Shadowform from 40. Until 40 the wand does a large share of your damage and Spirit Tap keeps your Mana up. From 25 Vampiric Embrace heals you on the side, and your party in dungeons.", fr = "En solo, un prêtre monte le plus vite avec les talents Ombre : dégâts sur la durée, Attaque mentale, Fouet mental dès 20 et Forme d'Ombre dès 40. Jusqu’à 40, la baguette fait une grande part des dégâts et Connexion spirituelle entretient votre mana. Dès 25, Etreinte vampirique vous soigne en passant, et le groupe en donjon.", es = "En solitario, un sacerdote sube más rápido con talentos de Sombra: daño en el tiempo, Explosión mental, Despelleje mental desde el 20 y Forma de las Sombras desde el 40. Hasta el 40 la varita hace gran parte del daño y Transfusión de espíritu mantiene tu maná. Desde el 25 Unirse a vampírica te sana de paso, y al grupo en mazmorras.", pt = "Sozinho, um sacerdote sobe mais rápido com talentos de Sombra: dano ao longo do tempo, Impacto Mental, Açoite Mental a partir do 20 e Forma de Sombra a partir do 40. Até o 40 a varinha faz boa parte do dano e Transfusão de Espírito mantém sua mana. A partir do 25 Abraço Vampírico cura você de quebra, e o grupo em masmorras.", ru = "В одиночку жрец быстрее всего качается с талантами Тьмы: периодический урон, «Взрыв разума», с 20-го «Пытка разума», с 40-го «Облик Тьмы». До 40-го жезл дает большую часть урона, а «Захват духа» поддерживает ману. С 25-го «Объятия вампира» попутно лечит вас, а в подземельях и группу." }
     },
     {
-      title = { de = "Rotation beim Leveln", en = "Levelling rotation", fr = "Rotation en montée de niveau", es = "Rotación al subir de nivel", pt = "Rotação ao subir de nível", ru = "Ротация при прокачке" },
-      text = { de = "Vor dem Kampf {Power Word: Fortitude} und Inneres Feuer, beim Zug {Power Word: Shield} auf dich. 10–19: Gedankenschlag, {Shadow Word: Pain}, Zauberstab. 20–39: dazu Verschlingende Seuche gegen zähe Gegner und Gedankenschinden als Füller, zum Schluss Zauberstab. Ab 40 in Schattengestalt: {Shadow Word: Pain}, Gedankenschlag und {Shadow Word: Death} wenn bereit, sonst Gedankenschinden. Wird das Mana knapp, lass Verschlingende Seuche und Gedankenschinden weg.", en = "Before the fight {Power Word: Fortitude} and Inner Fire, on the pull {Power Word: Shield} on yourself. 10–19: Mind Blast, {Shadow Word: Pain}, wand. 20–39: add Devouring Plague on tough enemies and Mind Flay as filler, wand to finish. From 40 in Shadowform: {Shadow Word: Pain}, Mind Blast and {Shadow Word: Death} when ready, otherwise Mind Flay. Short on Mana: drop Devouring Plague and Mind Flay.", fr = "Avant le combat {Power Word: Fortitude} et Feu intérieur, à l’engagement {Power Word: Shield} sur vous. 10–19 : Attaque mentale, {Shadow Word: Pain}, baguette. 20–39 : ajoutez Peste dévorante contre les ennemis coriaces et Fouet mental en remplissage, baguette pour finir. Dès 40 en Forme d'Ombre : {Shadow Word: Pain}, Attaque mentale et {Shadow Word: Death} dès qu’ils sont prêts, sinon Fouet mental. À court de mana, laissez tomber Peste dévorante et Fouet mental.", es = "Antes del combate {Power Word: Fortitude} e Fuego interno, al atraer {Power Word: Shield} sobre ti. 10–19: Explosión mental, {Shadow Word: Pain}, varita. 20–39: añade Peste devoradora contra enemigos duros y Despelleje mental de relleno, remata con la varita. Desde el 40 en Forma de las Sombras: {Shadow Word: Pain}, Explosión mental y {Shadow Word: Death} cuando estén listos, si no Despelleje mental. Con poco maná, quita Peste devoradora y Despelleje mental.", pt = "Antes do combate {Power Word: Fortitude} e Fogo Interior, ao puxar {Power Word: Shield} em você. 10–19: Impacto Mental, {Shadow Word: Pain}, varinha. 20–39: acrescente Peste Devoradora contra inimigos difíceis e Açoite Mental de preenchimento, finalize com a varinha. A partir do 40 em Forma de Sombra: {Shadow Word: Pain}, Impacto Mental e {Shadow Word: Death} quando prontos, senão Açoite Mental. Com pouca mana, deixe de lado Peste Devoradora e Açoite Mental.", ru = "Перед боем «{Power Word: Fortitude}» и «Внутренний огонь», в начале боя «{Power Word: Shield}» на себя. 10–19: «Взрыв разума», «{Shadow Word: Pain}», жезл. 20–39: плюс «Всепожирающая чума» на крепких врагов и «Пытка разума» между ними, добивание жезлом. С 40-го в «Облик Тьмы»: «{Shadow Word: Pain}», «Взрыв разума» и «{Shadow Word: Death}» по готовности, иначе «Пытка разума». Мало маны — пропускайте «Всепожирающая чума» и «Пытка разума»." }
-    },
-    {
       title = { de = "Mana und Willenskraft", en = "Mana and Spirit", fr = "Mana et Esprit", es = "Maná y Espíritu", pt = "Mana e Espírito", ru = "Мана и дух" },
       text = { de = "Dein Mana kommt beim Leveln aus Willenskraft: Willensentzug verdoppelt sie nach jedem Kill, Dunkle Inspiration legt nach Gedankenschlag und Gedankenschinden etwas drauf, Meditation lässt die Regeneration beim Zaubern weiterlaufen. Hör rechtzeitig auf zu zaubern und erledige Gegner mit dem Zauberstab.", en = "While levelling your Mana comes from Spirit: Spirit Tap doubles it after every kill, Dark Inspiration adds some after Mind Blast and Mind Flay, and Meditation keeps regeneration going while casting. Stop casting in time and finish enemies with the wand.", fr = "En montée de niveau, votre mana vient de l’Esprit : Connexion spirituelle le double après chaque victime, Sombre inspiration en ajoute après Attaque mentale et Fouet mental, Méditation maintient la régénération pendant les incantations. Arrêtez les sorts à temps et achevez à la baguette.", es = "Al subir de nivel tu maná viene del Espíritu: Transfusión de espíritu lo duplica tras cada muerte, Inspiración macabra añade algo tras Explosión mental y Despelleje mental, y Meditación mantiene la regeneración al lanzar. Deja de lanzar a tiempo y remata con la varita.", pt = "Ao subir de nível sua mana vem do Espírito: Transfusão de Espírito o dobra após cada abate, Inspiração Sombria soma um pouco após Impacto Mental e Açoite Mental, e Meditação mantém a regeneração ao lançar. Pare de lançar na hora certa e finalize com a varinha.", ru = "При прокачке мана идет от духа: «Захват духа» удваивает его после каждого убийства, «Темное воодушевление» добавляет после «Взрыв разума» и «Пытка разума», «Медитация» сохраняет восполнение во время применения. Вовремя прекращайте применять заклинания и добивайте жезлом." }
     },
@@ -1466,10 +1463,6 @@ MentorForever.RegisterGuide({
     {
       title = { de = "Talentpfad und Alternative", en = "Talent path and alternative", fr = "Voie de talents et variante", es = "Ruta de talentos y alternativa", pt = "Rota de talentos e alternativa", ru = "Путь талантов и вариант" },
       text = { de = "Bis 40 gehen alle Punkte in Schatten, damit Schattengestalt auf 40 kommt; danach Disziplin für Zauberstab, Spontanzauber und Mana. Manche Guides nehmen Zauberstab-Spezialisierung gleich auf 10 und 11: dann trifft der Zauberstab früher stärker, Schattengestalt kommt aber erst auf 42.", en = "Until 40 every point goes into Shadow so Shadowform arrives at 40; after that Discipline for wand, instant spells and Mana. Some guides take Wand Specialization right at 10 and 11: the wand hits harder earlier, but Shadowform only comes at 42.", fr = "Jusqu’à 40, tous les points vont en Ombre pour obtenir Forme d'Ombre à 40 ; ensuite Discipline pour la baguette, les sorts instantanés et le mana. Certains guides prennent Spécialisation Baguette dès 10 et 11 : la baguette frappe plus fort plus tôt, mais Forme d'Ombre n’arrive qu’à 42.", es = "Hasta el 40 todos los puntos van a Sombra para tener Forma de las Sombras en el 40; después Disciplina para varita, instantáneos y maná. Algunas guías toman Especialización en varitas ya en el 10 y 11: la varita pega más antes, pero Forma de las Sombras llega en el 42.", pt = "Até o 40 todos os pontos vão para Sombra para ter Forma de Sombra no 40; depois Disciplina para varinha, instantâneos e mana. Alguns guias pegam Especialização em Varinha já no 10 e 11: a varinha bate mais forte antes, mas Forma de Sombra só vem no 42.", ru = "До 40-го все очки идут в Тьму, чтобы получить «Облик Тьмы» на 40-м; затем Послушание для жезла, мгновенных заклинаний и маны. Некоторые гайды берут «Специализация на жезлах» сразу на 10-м и 11-м: жезл раньше бьет сильнее, но «Облик Тьмы» придет лишь на 42-м." }
-    },
-    {
-      title = { de = "Werte beim Leveln", en = "Stats while levelling", fr = "Caractéristiques en montée de niveau", es = "Atributos al subir de nivel", pt = "Atributos ao subir de nível", ru = "Характеристики при прокачке" },
-      text = { de = "Wichtigstes Teil ist der Zauberstab. Bei Stoffrüstung: Zaubermacht und Schattenschaden, dann Kritischer Trefferwert, Trefferchance, Intelligenz und Ausdauer; Manaregeneration pro 5 Sek. zuletzt.", en = "Your most important item is the wand. On cloth: Spell Power and Shadow damage, then Critical Strike, Hit Chance, Intellect and Stamina; Mana Regeneration per 5 sec last.", fr = "Votre pièce la plus importante est la baguette. Sur le tissu : Puissance des sorts et dégâts d’Ombre, puis Score de crit., Chances de toucher, Intelligence et Endurance ; Régénération de mana toutes les 5 s en dernier.", es = "Tu pieza más importante es la varita. En tela: poder con hechizos y daño de Sombras, luego golpe crítico, probabilidad de golpe, Inteligencia y Aguante; regeneración de maná cada 5 s al final.", pt = "Seu item mais importante é a varinha. Em tecido: Poder mágico e dano de Sombra, depois Acerto Crítico, Chance de acerto, Intelecto e Vigor; Regeneração de mana a cada 5 s por último.", ru = "Главный предмет — жезл. На ткани: сила заклинаний и урон от тьмы, затем критический удар, меткость, интеллект и выносливость; восполнение маны раз в 5 сек. в последнюю очередь." }
     },
     {
       title = { de = "Heilen als Schattenpriester", en = "Healing as a Shadow priest", fr = "Soigner en prêtre Ombre", es = "Sanar como sacerdote de Sombra", pt = "Curar como sacerdote de Sombra", ru = "Лечение в облике Тьмы" },
@@ -1522,18 +1515,6 @@ MentorForever.RegisterGuide({
       text = { de = "Disziplin (31/20/0) ist ein starker Tankheiler: Schlüsseltalente Meditation, Seelenwehr, Sühne, Erneuerte Hoffnung, Göttliche Aegis, Seele der Macht und aus Heilig Inspiration. Schatten (14/3/34) macht Schaden und heilt über Vampirumarmung die eigene Gruppe: Pflicht sind Gedankenschinden, Verbessertes Gedankenschinden, Vampirumarmung, Schattenwirken, Schattengestalt; Willensentzug bringt im Schlachtzug kaum etwas.", en = "Discipline (31/20/0) is a strong tank healer: key talents Meditation, Soul Warding, Penance, Renewed Hope, Divine Aegis, Power Infusion and Inspiration from Holy. Shadow (14/3/34) deals damage and heals its own party through Vampiric Embrace: Mind Flay, Improved Mind Flay, Vampiric Embrace, Shadow Weaving and Shadowform are a must; Spirit Tap does little in raids.", fr = "Discipline (31/20/0) est un excellent soigneur de tank : talents clés Méditation, Protection de l’âme, Pénitence, Regain d’espoir, Égide divine, Infusion de puissance et Inspiration en Sacré. Ombre (14/3/34) inflige des dégâts et soigne son groupe via Etreinte vampirique : Fouet mental, Fouet mental amélioré, Etreinte vampirique, Tissage de l'ombre et Forme d'Ombre sont indispensables ; Connexion spirituelle sert peu en raid.", es = "Disciplina (31/20/0) es un gran sanador de tanques: talentos clave Meditación, Amparo de alma, Penitencia, Esperanza renovada, Égida divina, Infusión de poder e Inspiración de Sagrado. Sombra (14/3/34) hace daño y sana a su grupo con Unirse a vampírica: Despelleje mental, Tortura mental mejorada, Unirse a vampírica, Tejido de las Sombras y Forma de las Sombras son obligatorios; Transfusión de espíritu aporta poco en banda.", pt = "Disciplina (31/20/0) é um ótimo curador de tanque: talentos-chave Meditação, Proteção Anímica, Penitência, Esperança Renovada, Égide Divina, Infusão de Poder e Inspiração de Sagrado. Sombra (14/3/34) causa dano e cura o próprio grupo com Abraço Vampírico: Açoite Mental, Açoite Mental Aprimorado, Abraço Vampírico, Trama Sombria e Forma de Sombra são obrigatórios; Transfusão de Espírito rende pouco em raide.", ru = "Послушание (31/20/0) — сильный лекарь танка: ключевые таланты «Медитация», «Оберег души», «Исповедь», «Новая надежда», «Божественное покровительство», «Придание сил» и «Вдохновение» из Света. Тьма (14/3/34) наносит урон и лечит свою группу через «Объятия вампира»: обязательны «Пытка разума», «Улучшенная пытка разума», «Объятия вампира», «Плетение Тьмы» и «Облик Тьмы»; «Захват духа» в рейде почти бесполезен." }
     },
     {
-      title = { de = "Endgame: Werte", en = "Endgame: stats", fr = "Endgame : caractéristiques", es = "Endgame: atributos", pt = "Endgame: atributos", ru = "Endgame: характеристики" },
-      text = { de = "Heiler: Zauberheilung, dann Intelligenz, Manaregeneration pro 5 Sek., Willenskraft, Kritischer Trefferwert; ein Guide stellt Manaregeneration und Willenskraft vor Intelligenz. Schatten: Trefferchance zuerst, dann Zaubermacht und Schattenschaden, Kritischer Trefferwert, Intelligenz, Willenskraft. Die nötige Trefferchance gegen Bosse nennt ein Guide-Autor mit 17 % (zu prüfen).", en = "Healers: Spell Healing, then Intellect, Mana Regeneration per 5 sec, Spirit, Critical Strike; one guide ranks Mana regeneration and Spirit above Intellect. Shadow: Hit Chance first, then Spell Power and Shadow damage, Critical Strike, Intellect, Spirit. One guide author puts the hit needed against bosses at 17% (to verify).", fr = "Soigneurs : Soins des sorts, puis Intelligence, Régénération de mana toutes les 5 s, Esprit, Score de crit. ; un guide place la régénération de mana et l’Esprit avant l’Intelligence. Ombre : Chances de toucher d’abord, puis Puissance des sorts et dégâts d’Ombre, Score de crit., Intelligence, Esprit. Un auteur de guide estime le toucher nécessaire contre les boss à 17 % (à vérifier).", es = "Sanadores: sanación con hechizos, luego Inteligencia, regeneración de maná cada 5 s, Espíritu, golpe crítico; una guía pone regeneración de maná y Espíritu por delante de la Inteligencia. Sombra: probabilidad de golpe primero, luego poder con hechizos y daño de Sombras, golpe crítico, Inteligencia, Espíritu. Un autor de guía cifra el golpe necesario contra jefes en el 17 % (por comprobar).", pt = "Curadores: Cura por feitiço, depois Intelecto, Regeneração de mana a cada 5 s, Espírito, Acerto Crítico; um guia coloca regeneração de mana e Espírito à frente do Intelecto. Sombra: Chance de acerto primeiro, depois Poder mágico e dano de Sombra, Acerto Crítico, Intelecto, Espírito. Um autor de guia fala em 17% de acerto contra chefes (a verificar).", ru = "Лекари: магическое лечение, затем интеллект, восполнение маны раз в 5 сек., дух, критический удар; один гайд ставит восполнение маны и дух выше интеллекта. Тьма: сначала меткость, затем сила заклинаний и урон от тьмы, критический удар, интеллект, дух. Автор одного гайда называет нужную против боссов меткость 17% (требует проверки)." }
-    },
-    {
-      title = { de = "Endgame: Heilen auf 60", en = "Endgame: healing at 60", fr = "Endgame : soigner au niveau 60", es = "Endgame: sanar en el 60", pt = "Endgame: curar no 60", ru = "Endgame: лечение на 60-м" },
-      text = { de = "Erneuerung auf alle, die dauerhaft Schaden nehmen; {Power Word: Shield} gegen harte Treffer; Gebet der Besserung immer unterwegs halten (10 Sek. Abklingzeit); Blitzheilung für schnelle Hilfe, Große Heilung mit Innerer Fokus für große, absehbare Treffer; Heilige Nova und Gebet der Heilung gegen Gruppenschaden. Wechsle die Heilzauber ab, dann gibt Litanei des Lichts Mana zurück. Verblassen vor dem Aggroverlust.", en = "Renew on everyone taking steady damage; {Power Word: Shield} against hard hits; keep Prayer of Mending bouncing (10 sec cooldown); Flash Heal for quick help, Greater Heal with Inner Focus for big, expected hits; Holy Nova and Prayer of Healing for group damage. Alternate your heals so Litany of Light refunds Mana. Fade before you pull aggro.", fr = "Rénovation sur tous ceux qui subissent des dégâts constants ; {Power Word: Shield} contre les gros coups ; gardez Prière de guérison en circulation (recharge de 10 s) ; Soins rapides pour l’aide rapide, Soins supérieurs avec Focalisation améliorée pour les gros coups prévisibles ; Nova sacrée et Prière de soins contre les dégâts de groupe. Alternez les soins pour que Litanie de Lumière rende du mana. Oubli avant de prendre l’aggro.", es = "Renovar en todos los que reciben daño constante; {Power Word: Shield} contra golpes duros; mantén Rezo de alivio saltando (10 s de reutilización); Destello curativo para ayuda rápida, Curación superior con Enfoque interno para golpes grandes y previsibles; Nova Sagrada y Rezo de curación contra daño de grupo. Alterna sanaciones para que Letanía de la Luz devuelva maná. Desvanecer antes de robar la amenaza.", pt = "Renovar em todos que sofrem dano constante; {Power Word: Shield} contra golpes fortes; mantenha Prece da Recomposição saltando (recarga de 10 s); Cura Célere para ajuda rápida, Cura Maior com Concentração Interior para golpes grandes e previsíveis; Nova Sagrada e Prece de Cura contra dano em grupo. Alterne as curas para que Litania da Luz devolva mana. Desvanecer antes de puxar a ameaça.", ru = "«Обновление» на всех, кто постоянно получает урон; «{Power Word: Shield}» против сильных ударов; держите «Молитва восстановления» в движении (восстановление 10 сек.); «Быстрое исцеление» для быстрой помощи, «Великое исцеление» с «Внутреннее сосредоточение» для больших предсказуемых ударов; «Кольцо Света» и «Молитва исцеления» против урона по группе. Чередуйте исцеления, чтобы «Литания Света» возвращала ману. «Уход в тень» до того, как сорвете агрессию." }
-    },
-    {
-      title = { de = "Endgame: Schatten auf 60", en = "Endgame: Shadow at 60", fr = "Endgame : Ombre au niveau 60", es = "Endgame: Sombra en el 60", pt = "Endgame: Sombra no 60", ru = "Endgame: Тьма на 60-м" },
-      text = { de = "Ein Ziel: {Shadow Word: Pain} und Verschlingende Seuche aufrechterhalten, Gedankenschlag und {Shadow Word: Death} sobald bereit, Vampirumarmung aktiv halten, sonst Gedankenschinden. Eröffnung: Verblassen, dann Gedankenschlag. Mehrere Ziele: Verschlingende Seuche aufs Hauptziel, {Shadow Word: Pain} auf alle; ab vier Zielen Gedankenschlag und {Shadow Word: Death} weglassen.", en = "Single target: keep {Shadow Word: Pain} and Devouring Plague up, Mind Blast and {Shadow Word: Death} as soon as ready, keep Vampiric Embrace active, otherwise Mind Flay. Opener: Fade, then Mind Blast. Several targets: Devouring Plague on the main target, {Shadow Word: Pain} on all; from four targets drop Mind Blast and {Shadow Word: Death}.", fr = "Cible unique : maintenez {Shadow Word: Pain} et Peste dévorante, Attaque mentale et {Shadow Word: Death} dès qu’ils sont prêts, gardez Etreinte vampirique actif, sinon Fouet mental. Ouverture : Oubli, puis Attaque mentale. Plusieurs cibles : Peste dévorante sur la cible principale, {Shadow Word: Pain} sur toutes ; à partir de quatre cibles, laissez Attaque mentale et {Shadow Word: Death}.", es = "Un objetivo: mantén {Shadow Word: Pain} y Peste devoradora, Explosión mental y {Shadow Word: Death} en cuanto estén listos, mantén Unirse a vampírica activo y si no Despelleje mental. Apertura: Desvanecer, luego Explosión mental. Varios objetivos: Peste devoradora en el principal, {Shadow Word: Pain} en todos; desde cuatro objetivos quita Explosión mental y {Shadow Word: Death}.", pt = "Alvo único: mantenha {Shadow Word: Pain} e Peste Devoradora, Impacto Mental e {Shadow Word: Death} assim que prontos, mantenha Abraço Vampírico ativo, senão Açoite Mental. Abertura: Desvanecer, depois Impacto Mental. Vários alvos: Peste Devoradora no principal, {Shadow Word: Pain} em todos; a partir de quatro alvos, deixe de lado Impacto Mental e {Shadow Word: Death}.", ru = "Одна цель: поддерживайте «{Shadow Word: Pain}» и «Всепожирающая чума», «Взрыв разума» и «{Shadow Word: Death}» по готовности, держите «Объятия вампира», в остальное время «Пытка разума». Начало: «Уход в тень», затем «Взрыв разума». Несколько целей: «Всепожирающая чума» на основную, «{Shadow Word: Pain}» на все; с четырех целей пропускайте «Взрыв разума» и «{Shadow Word: Death}»." }
-    },
-    {
       title = { de = "Endgame: Vorbereitung", en = "Endgame: preparation", fr = "Endgame : préparation", es = "Endgame: preparación", pt = "Endgame: preparação", ru = "Endgame: подготовка" },
       text = { de = "Farme Die Schwarzschlundfeste und Die Terrasse des Formers, die beiden Dungeons für die Höchststufe. Starte früh die Onyxia-Questreihe (Brennende Steppe für die Allianz, Ödland für die Horde, Ende in Blackrockspitze); einige Schritte sind Elitequests. Halte Manatränke bereit (gleiche Abklingzeit wie Heiltränke), Essen und Wasser, für Onyxia Feuerwiderstand. Die höchsten Ränge von Große Heilung, Erneuerung und Gebet der Heilung kommen aus Büchern (Fundort zu prüfen). Ausrüstungssets der neuen Schlachtzüge sind noch nicht bekannt.", en = "Farm Blackmaw Hold and The Shaper's Terrace, the two dungeons for the level cap. Start the Onyxia quest chain early (Burning Steppes for the Alliance, Badlands for the Horde, ending in Blackrock Spire); some steps are elite quests. Keep Mana potions ready (same cooldown as healing potions), food and water, and Fire resistance for Onyxia. The top ranks of Greater Heal, Renew and Prayer of Healing come from books (source to verify). Gear sets of the new raids are not known yet.", fr = "Farmez Repaire des Noiregueules et La terrasse du Façonneur, les deux donjons du niveau maximum. Commencez tôt la suite de quêtes d’Onyxia (Steppes ardentes pour l’Alliance, Terres ingrates (Badlands) pour la Horde, fin à Pic Rochenoire) ; certaines étapes sont élites. Prévoyez des potions de mana (même recharge que les potions de soins), nourriture et eau, et de la résistance au Feu pour Onyxia. Les rangs les plus élevés de Soins supérieurs, Rénovation et Prière de soins viennent de livres (source à vérifier). Les ensembles des nouveaux raids ne sont pas encore connus.", es = "Farmea Bastión Faucenegra y El Bancal del Creador, las dos mazmorras de nivel máximo. Empieza pronto la cadena de Onyxia (Las Estepas Ardientes para la Alianza, Tierras Inhóspitas para la Horda, final en Cumbre de Roca Negra); algunos pasos son élite. Ten pociones de maná (misma reutilización que las de sanación), comida y agua, y resistencia al Fuego para Onyxia. Los rangos más altos de Curación superior, Renovar y Rezo de curación vienen de libros (origen por comprobar). Los conjuntos de las bandas nuevas aún no se conocen.", pt = "Farme Gruta Bocanera e O Terraço do Moldador, as duas masmorras do nível máximo. Comece cedo a série de Onyxia (Estepes Ardentes para a Aliança, Ermos para a Horda, fim em Pico da Rocha Negra); algumas etapas são de elite. Tenha poções de mana (mesma recarga das de cura), comida e água, e resistência a Fogo para Onyxia. Os graus mais altos de Cura Maior, Renovar e Prece de Cura vêm de livros (origem a verificar). Os conjuntos das raides novas ainda não são conhecidos.", ru = "Фармите Крепость Черночревов и Терраса Создателя — два подземелья максимального уровня. Заранее начните цепочку Ониксии (Пылающие степи для Альянса, Бесплодные земли для Орды, финал в Вершина Черной горы); часть шагов — элитные задания. Держите зелья маны (общее восстановление с зельями лечения), еду и воду, для Ониксии — сопротивление огню. Высшие ранги «Великое исцеление», «Обновление» и «Молитва исцеления» дают книги (источник требует проверки). Комплекты новых рейдов пока неизвестны." }
     },
@@ -1541,5 +1522,484 @@ MentorForever.RegisterGuide({
       title = { de = "Endgame: Umskillen", en = "Endgame: respeccing", fr = "Endgame : changer de talents", es = "Endgame: reasignar talentos", pt = "Endgame: redistribuir talentos", ru = "Endgame: смена талантов" },
       text = { de = "Talente setzt du beim Klassenlehrer einer Hauptstadt zurück; die Gebühr sinkt mit der Zeit langsam auf 1 Gold. Mit der zweiten Talentverteilung (ab 40, 50 Gold) hast du Heilig für den Schlachtzug und Schatten zum Questen und Farmen und wechselst außerhalb des Kampfes.", en = "You reset talents at a class trainer in a capital; the fee slowly drops back to 1 gold over time. With the second spec (from 40, 50 gold) you keep Holy for raids and Shadow for questing and farming and switch out of combat.", fr = "Vous réinitialisez vos talents chez un maître de classe d’une capitale ; le tarif redescend lentement à 1 pièce d’or. Avec la seconde spécialisation (dès 40, 50 pièces d’or), vous gardez Sacré pour les raids et Ombre pour les quêtes et le farm, et changez hors combat.", es = "Reasignas talentos con un instructor de clase de una capital; el precio baja poco a poco hasta 1 de oro. Con la segunda especialización (desde el 40, 50 de oro) tienes Sagrado para bandas y Sombra para misiones y farmeo, y cambias fuera de combate.", pt = "Você redistribui talentos com um instrutor de classe de uma capital; a taxa cai aos poucos até 1 de ouro. Com a segunda especialização (a partir do 40, 50 de ouro) você fica com Sagrado para raides e Sombra para missões e farm, trocando fora de combate.", ru = "Таланты сбрасываются у учителя класса в столице; плата со временем снижается до 1 золотого. Со второй специализацией (с 40-го, 50 золотых) у вас Свет для рейдов и Тьма для заданий и фарма, переключение вне боя." }
     }
+  },
+  playstyle = {
+    about = { de = "Dieser Guide levelt dich als Schattenpriester: Schaden über Zeit mit {Shadow Word: Pain}, dazu Gedankenschlag, ab 20 Gedankenschinden und ab 40 Schattengestalt. Bis 40 trägt der Zauberstab einen großen Teil deines Schadens. Bring Gegner mit Zaubern fast um und erledige sie selbst, am besten mit dem Stab: Dann füllt Willensentzug dein Mana über Willenskraft schnell wieder auf. {Power Word: Shield} vor dem Zug schützt deine Zauber vor Verzögerung, ab 25 heilt dich Vampirumarmung nebenbei, in Gruppen auch die anderen. Schatten hat keine eigenen Abklingzeiten zum Zünden und wird gegen mehr als vier Ziele schwach. Auf 60 heilen die meisten Priester im Schlachtzug: Mit der zweiten Talentverteilung (ab 40) nimmst du Heilig dafür und behältst Schatten zum Farmen oder als Schadensrolle.", en = "This guide levels you as a Shadow priest: damage over time with {Shadow Word: Pain}, plus Mind Blast, Mind Flay from 20 and Shadowform from 40. Until 40 the wand does a large share of your damage. Bring enemies close to death with spells and finish them yourself, ideally with the wand: Spirit Tap then refills your Mana quickly through Spirit. {Power Word: Shield} before the pull keeps damage from delaying your casts, and from 25 Vampiric Embrace heals you on the side, and your party in groups. Shadow has no damage cooldowns of its own and gets weak against more than four targets. At 60 most priests heal in raids: with the second spec (from 40) you take Holy for that and keep Shadow for farming or as a damage role.", fr = "Ce guide vous fait monter en prêtre Ombre : dégâts sur la durée avec {Shadow Word: Pain}, plus Attaque mentale, Fouet mental dès 20 et Forme d'Ombre dès 40. Jusqu’à 40, la baguette fait une grande part de vos dégâts. Amenez les ennemis presque à la mort avec vos sorts et achevez-les vous-même, idéalement à la baguette : Connexion spirituelle recharge alors vite votre mana grâce à l’Esprit. {Power Word: Shield} avant l’engagement empêche les dégâts de retarder vos sorts, et dès 25 Etreinte vampirique vous soigne au passage, ainsi que votre groupe. Ombre n’a pas de techniques de dégâts à déclencher et faiblit au-delà de quatre cibles. Au niveau 60, la plupart des prêtres soignent en raid : avec la seconde spécialisation (dès 40), prenez Sacré pour cela et gardez Ombre pour farmer ou comme rôle de dégâts.", es = "Esta guía te sube como sacerdote de Sombra: daño en el tiempo con {Shadow Word: Pain}, además de Explosión mental, Despelleje mental desde el 20 y Forma de las Sombras desde el 40. Hasta el 40 la varita hace gran parte de tu daño. Deja a los enemigos casi muertos con hechizos y remátalos tú, mejor con la varita: así Transfusión de espíritu recarga rápido tu maná a través del Espíritu. {Power Word: Shield} antes del pull evita que el daño retrase tus hechizos, y desde el 25 Unirse a vampírica te sana de paso, y a tu grupo en mazmorras. Sombra no tiene reutilizaciones de daño propias y flojea contra más de cuatro objetivos. En el 60 la mayoría de sacerdotes sana en banda: con la segunda especialización (desde el 40) tomas Sagrado para eso y guardas Sombra para farmear o como rol de daño.", pt = "Este guia leva você ao 60 como sacerdote de Sombra: dano ao longo do tempo com {Shadow Word: Pain}, mais Impacto Mental, Açoite Mental a partir do 20 e Forma de Sombra a partir do 40. Até o 40 a varinha faz boa parte do seu dano. Deixe os inimigos quase mortos com feitiços e finalize você mesmo, de preferência com a varinha: assim Transfusão de Espírito recarrega rápido sua mana pelo Espírito. {Power Word: Shield} antes do pull impede que o dano atrase seus feitiços, e a partir do 25 Abraço Vampírico cura você de quebra, e o grupo em masmorras. Sombra não tem recargas de dano próprias e fica fraca contra mais de quatro alvos. No 60 a maioria dos sacerdotes cura em raides: com a segunda especialização (a partir do 40) você usa Sagrado para isso e mantém Sombra para farmar ou como função de dano.", ru = "Этот гайд ведет вас до 60-го жрецом Тьмы: периодический урон с «{Shadow Word: Pain}», плюс «Взрыв разума», с 20-го «Пытка разума» и с 40-го «Облик Тьмы». До 40-го большую часть урона наносит жезл. Доводите врагов заклинаниями почти до смерти и добивайте сами, лучше жезлом: тогда «Захват духа» быстро восполняет ману через дух. «{Power Word: Shield}» перед боем не дает урону задерживать заклинания, а с 25-го «Объятия вампира» попутно лечит вас, а в группе и остальных. У Тьмы нет собственных боевых восстановлений, и против более чем четырех целей она слабеет. На 60-м большинство жрецов лечит в рейдах: второй специализацией (с 40-го) возьмите Свет, а Тьму оставьте для фарма или как роль бойца." },
+    phases = {
+      {
+        level = 1,
+        title = { de = "Stufe 1–9", en = "Levels 1–9", fr = "Niveaux 1–9", es = "Niveles 1–9", pt = "Níveis 1–9", ru = "Уровни 1–9" },
+        text = { de = "1. {Power Word: Fortitude} immer aktiv halten.\n2. Heilige Pein vorzaubern, ab 4 dann {Shadow Word: Pain}, danach weiter Heilige Pein.\n3. Ist der Gegner fast tot oder das Mana leer: ab 5 Zauberstab, vorher Nahkampf.\n4. Ab 6 {Power Word: Shield} vor dem Zug, wenn das Mana reicht.", en = "1. Keep {Power Word: Fortitude} up at all times.\n2. Pre-cast Smite, from 4 follow with {Shadow Word: Pain}, then more Smite.\n3. Enemy nearly dead or Mana empty: wand from 5, melee before that.\n4. From 6 {Power Word: Shield} before the pull when Mana allows.", fr = "1. Gardez toujours {Power Word: Fortitude}.\n2. Pré-incantez Châtiment, dès 4 enchaînez {Shadow Word: Pain}, puis encore Châtiment.\n3. Ennemi presque mort ou mana vide : baguette dès 5, mêlée avant.\n4. Dès 6, {Power Word: Shield} avant l’engagement si le mana le permet.", es = "1. Mantén siempre {Power Word: Fortitude}.\n2. Precanaliza Acometida, desde el 4 sigue con {Shadow Word: Pain} y luego más Acometida.\n3. Enemigo casi muerto o sin maná: varita desde el 5, cuerpo a cuerpo antes.\n4. Desde el 6, {Power Word: Shield} antes del pull si el maná alcanza.", pt = "1. Mantenha sempre {Power Word: Fortitude}.\n2. Pré-lance Punição, a partir do 4 siga com {Shadow Word: Pain} e depois mais Punição.\n3. Inimigo quase morto ou sem mana: varinha a partir do 5, corpo a corpo antes.\n4. A partir do 6, {Power Word: Shield} antes do pull se a mana permitir.", ru = "1. Всегда держите «{Power Word: Fortitude}».\n2. Начинайте с «Кара», с 4-го затем «{Shadow Word: Pain}», дальше снова «Кара».\n3. Враг почти мертв или мана кончилась: с 5-го жезл, до того ближний бой.\n4. С 6-го «{Power Word: Shield}» перед боем, если хватает маны." },
+        spells = { 585 }
+      },
+      {
+        level = 10,
+        title = { de = "Stufe 10–19", en = "Levels 10–19", fr = "Niveaux 10–19", es = "Niveles 10–19", pt = "Níveis 10–19", ru = "Уровни 10–19" },
+        text = { de = "1. {Power Word: Fortitude} und ab 12 Inneres Feuer vor dem Kampf.\n2. {Power Word: Shield} auf dich vor dem Zug.\n3. Gedankenschlag vorzaubern.\n4. {Shadow Word: Pain}.\n5. Zauberstab bis zum Tod: Dein eigener Todesstoß löst Willensentzug aus.\nBei zähen Gegnern {Shadow Word: Pain} und den Schild erneuern.", en = "1. {Power Word: Fortitude} and from 12 Inner Fire before the fight.\n2. {Power Word: Shield} on yourself before the pull.\n3. Pre-cast Mind Blast.\n4. {Shadow Word: Pain}.\n5. Wand until it dies: your own killing blow triggers Spirit Tap.\nOn tough enemies refresh {Shadow Word: Pain} and the shield.", fr = "1. {Power Word: Fortitude} et dès 12 Feu intérieur avant le combat.\n2. {Power Word: Shield} sur vous avant l’engagement.\n3. Pré-incantez Attaque mentale.\n4. {Shadow Word: Pain}.\n5. Baguette jusqu’à la mort : votre propre coup fatal déclenche Connexion spirituelle.\nContre les ennemis coriaces, renouvelez {Shadow Word: Pain} et le bouclier.", es = "1. {Power Word: Fortitude} y desde el 12 Fuego interno antes del combate.\n2. {Power Word: Shield} sobre ti antes del pull.\n3. Precanaliza Explosión mental.\n4. {Shadow Word: Pain}.\n5. Varita hasta que muera: tu propio golpe de gracia activa Transfusión de espíritu.\nContra enemigos duros renueva {Shadow Word: Pain} y el escudo.", pt = "1. {Power Word: Fortitude} e a partir do 12 Fogo Interior antes do combate.\n2. {Power Word: Shield} em você antes do pull.\n3. Pré-lance Impacto Mental.\n4. {Shadow Word: Pain}.\n5. Varinha até morrer: seu próprio golpe final ativa Transfusão de Espírito.\nContra inimigos resistentes, renove {Shadow Word: Pain} e o escudo.", ru = "1. «{Power Word: Fortitude}» и с 12-го «Внутренний огонь» перед боем.\n2. «{Power Word: Shield}» на себя перед боем.\n3. Начинайте с «Взрыв разума».\n4. «{Shadow Word: Pain}».\n5. Жезл до смерти цели: ваш собственный добивающий удар запускает «Захват духа».\nНа живучих врагах обновляйте «{Shadow Word: Pain}» и щит." },
+        spells = { 588, 8092, 15270 }
+      },
+      {
+        level = 20,
+        title = { de = "Stufe 20–39", en = "Levels 20–39", fr = "Niveaux 20–39", es = "Niveles 20–39", pt = "Níveis 20–39", ru = "Уровни 20–39" },
+        text = { de = "1. Buffs und {Power Word: Shield} wie bisher.\n2. Gedankenschlag vorzaubern, dann {Shadow Word: Pain}.\n3. Gedankenschinden, solange der Gegner auf dich zuläuft; voll durchlaufen lassen.\n4. Verschlingende Seuche gegen zähe Gegner (teuer).\n5. Ab 25 Vampirumarmung aufs Ziel.\n6. Zum Schluss Zauberstab; ab 32 {Shadow Word: Death} nur als Todesstoß.\nWird das Mana knapp, lass Verschlingende Seuche und Gedankenschinden weg.", en = "1. Buffs and {Power Word: Shield} as before.\n2. Pre-cast Mind Blast, then {Shadow Word: Pain}.\n3. Mind Flay while the enemy runs at you; let it run in full.\n4. Devouring Plague on tough enemies (expensive).\n5. From 25 Vampiric Embrace on the target.\n6. Wand to finish; from 32 {Shadow Word: Death} only as a finisher.\nShort on Mana: drop Devouring Plague and Mind Flay.", fr = "1. Buffs et {Power Word: Shield} comme avant.\n2. Pré-incantez Attaque mentale, puis {Shadow Word: Pain}.\n3. Fouet mental pendant que l’ennemi court vers vous ; laissez-le aller au bout.\n4. Peste dévorante contre les ennemis coriaces (coûteux).\n5. Dès 25, Etreinte vampirique sur la cible.\n6. Baguette pour finir ; dès 32, {Shadow Word: Death} seulement pour achever.\nÀ court de mana : laissez Peste dévorante et Fouet mental.", es = "1. Bufos y {Power Word: Shield} como antes.\n2. Precanaliza Explosión mental, luego {Shadow Word: Pain}.\n3. Despelleje mental mientras el enemigo corre hacia ti; déjalo completo.\n4. Peste devoradora contra enemigos duros (caro).\n5. Desde el 25, Unirse a vampírica en el objetivo.\n6. Varita para rematar; desde el 32, {Shadow Word: Death} solo como remate.\nCon poco maná: quita Peste devoradora y Despelleje mental.", pt = "1. Bônus e {Power Word: Shield} como antes.\n2. Pré-lance Impacto Mental, depois {Shadow Word: Pain}.\n3. Açoite Mental enquanto o inimigo corre até você; deixe completar.\n4. Peste Devoradora contra inimigos resistentes (caro).\n5. A partir do 25, Abraço Vampírico no alvo.\n6. Varinha para finalizar; a partir do 32, {Shadow Word: Death} só para finalizar.\nCom pouca mana: deixe de lado Peste Devoradora e Açoite Mental.", ru = "1. Баффы и «{Power Word: Shield}», как раньше.\n2. Начинайте с «Взрыв разума», затем «{Shadow Word: Pain}».\n3. «Пытка разума», пока враг бежит к вам; не прерывайте.\n4. «Всепожирающая чума» на живучих врагах (дорого).\n5. С 25-го «Объятия вампира» на цель.\n6. Добивайте жезлом; с 32-го «{Shadow Word: Death}» только как добивание.\nМало маны: пропускайте «Всепожирающая чума» и «Пытка разума»." },
+        spells = { 8092, 15407, 2944, 15286 }
+      },
+      {
+        level = 40,
+        title = { de = "Stufe 40–59 (Schattengestalt)", en = "Levels 40–59 (Shadowform)", fr = "Niveaux 40–59 (Forme d’Ombre)", es = "Niveles 40–59 (Forma de las Sombras)", pt = "Níveis 40–59 (Forma de Sombra)", ru = "Уровни 40–59 (облик Тьмы)" },
+        text = { de = "In Schattengestalt:\n1. {Power Word: Shield} vor dem Zug.\n2. Gedankenschlag vorzaubern.\n3. {Shadow Word: Pain}.\n4. {Shadow Word: Death} und Gedankenschlag, sobald bereit.\n5. Gedankenschinden als Füller.\nSchild und {Shadow Word: Pain} bei Bedarf erneuern, der Zauberstab spart weiter Mana. Zum Heilen musst du die Form verlassen.", en = "In Shadowform:\n1. {Power Word: Shield} before the pull.\n2. Pre-cast Mind Blast.\n3. {Shadow Word: Pain}.\n4. {Shadow Word: Death} and Mind Blast as soon as ready.\n5. Mind Flay as filler.\nRefresh the shield and {Shadow Word: Pain} as needed; the wand still saves Mana. To heal you must leave the form.", fr = "En Forme d'Ombre :\n1. {Power Word: Shield} avant l’engagement.\n2. Pré-incantez Attaque mentale.\n3. {Shadow Word: Pain}.\n4. {Shadow Word: Death} et Attaque mentale dès qu’ils sont prêts.\n5. Fouet mental pour combler.\nRenouvelez le bouclier et {Shadow Word: Pain} au besoin ; la baguette économise toujours du mana. Pour soigner, quittez la forme.", es = "En Forma de las Sombras:\n1. {Power Word: Shield} antes del pull.\n2. Precanaliza Explosión mental.\n3. {Shadow Word: Pain}.\n4. {Shadow Word: Death} y Explosión mental en cuanto estén listos.\n5. Despelleje mental como relleno.\nRenueva el escudo y {Shadow Word: Pain} cuando haga falta; la varita sigue ahorrando maná. Para sanar debes salir de la forma.", pt = "Em Forma de Sombra:\n1. {Power Word: Shield} antes do pull.\n2. Pré-lance Impacto Mental.\n3. {Shadow Word: Pain}.\n4. {Shadow Word: Death} e Impacto Mental assim que prontos.\n5. Açoite Mental como preenchimento.\nRenove o escudo e {Shadow Word: Pain} quando preciso; a varinha continua poupando mana. Para curar, saia da forma.", ru = "В «Облик Тьмы»:\n1. «{Power Word: Shield}» перед боем.\n2. Начинайте с «Взрыв разума».\n3. «{Shadow Word: Pain}».\n4. «{Shadow Word: Death}» и «Взрыв разума» по готовности.\n5. «Пытка разума» как заполнитель.\nОбновляйте щит и «{Shadow Word: Pain}» по необходимости; жезл по-прежнему экономит ману. Чтобы лечить, выйдите из облика." },
+        spells = { 15473, 8092, 15407 }
+      },
+      {
+        level = 60,
+        title = { de = "Stufe 60: Schlachtzug heilen (Heilig)", en = "Level 60: raid healing (Holy)", fr = "Niveau 60 : soins en raid (Sacré)", es = "Nivel 60: sanar en banda (Sagrado)", pt = "Nível 60: cura em raide (Sagrado)", ru = "Уровень 60: лечение в рейде (Свет)" },
+        text = { de = "Kein fester Ablauf, du reagierst auf Schaden:\n1. Erneuerung auf alle, die dauerhaft Schaden nehmen.\n2. {Power Word: Shield} auf Tank und gegen harte Treffer.\n3. Gebet der Besserung immer unterwegs halten.\n4. Blitzheilung für schnelle Hilfe.\n5. Große Heilung mit Innerer Fokus für große, absehbare Treffer.\n6. Heilige Nova oder Gebet der Heilung gegen Gruppenschaden.\nMagiebannung und Krankheit aufheben nach Bedarf, Verblassen, bevor du Bedrohung ziehst.", en = "No fixed sequence, you react to damage:\n1. Renew on everyone taking steady damage.\n2. {Power Word: Shield} on the tank and against hard hits.\n3. Keep Prayer of Mending bouncing.\n4. Flash Heal for quick help.\n5. Greater Heal with Inner Focus for big, expected hits.\n6. Holy Nova or Prayer of Healing for group damage.\nDispel Magic and Abolish Disease as needed, Fade before you pull threat.", fr = "Pas d’ordre fixe, vous réagissez aux dégâts :\n1. Rénovation sur tous ceux qui subissent des dégâts constants.\n2. {Power Word: Shield} sur le tank et contre les gros coups.\n3. Gardez Prière de guérison en circulation.\n4. Soins rapides pour l’aide rapide.\n5. Soins supérieurs avec Focalisation améliorée pour les gros coups prévisibles.\n6. Nova sacrée ou Prière de soins contre les dégâts de groupe.\nDissipation de la magie et Abolir maladie au besoin, Oubli avant de prendre la menace.", es = "Sin orden fijo, reaccionas al daño:\n1. Renovar en todos los que reciben daño constante.\n2. {Power Word: Shield} en el tanque y contra golpes duros.\n3. Mantén Rezo de alivio saltando.\n4. Destello curativo para ayuda rápida.\n5. Curación superior con Enfoque interno para golpes grandes y previsibles.\n6. Nova Sagrada o Rezo de curación contra daño de grupo.\nDisipar magia y Suprimir enfermedad cuando haga falta, Desvanecer antes de robar la amenaza.", pt = "Sem ordem fixa, você reage ao dano:\n1. Renovar em todos que sofrem dano constante.\n2. {Power Word: Shield} no tanque e contra golpes fortes.\n3. Mantenha Prece da Recomposição saltando.\n4. Cura Célere para ajuda rápida.\n5. Cura Maior com Concentração Interior para golpes grandes e previsíveis.\n6. Nova Sagrada ou Prece de Cura contra dano em grupo.\nDissipar Magia e Abolir Doença quando preciso, Desvanecer antes de puxar a ameaça.", ru = "Жесткого порядка нет, вы реагируете на урон:\n1. «Обновление» на всех, кто постоянно получает урон.\n2. «{Power Word: Shield}» на танка и против сильных ударов.\n3. Держите «Молитва восстановления» в движении.\n4. «Быстрое исцеление» для быстрой помощи.\n5. «Великое исцеление» с «Внутреннее сосредоточение» для больших предсказуемых ударов.\n6. «Кольцо Света» или «Молитва исцеления» против урона по группе.\n«Рассеивание заклинаний» и «Снятие болезни» по необходимости, «Уход в тень» до того, как сорвете угрозу." },
+        spells = { 139, 401859, 2061, 2060, 14751, 15237, 596, 527 }
+      },
+      {
+        level = 60,
+        title = { de = "Stufe 60: Schaden und Farmen (Schatten)", en = "Level 60: damage and farming (Shadow)", fr = "Niveau 60 : dégâts et farm (Ombre)", es = "Nivel 60: daño y farmeo (Sombra)", pt = "Nível 60: dano e farm (Sombra)", ru = "Уровень 60: урон и фарм (Тьма)" },
+        text = { de = "Eröffnung: Verblassen, Gedankenschlag vorzaubern, {Shadow Word: Pain}, Verschlingende Seuche, {Shadow Word: Death}, Vampirumarmung, Gedankenschlag, Gedankenschinden.\nDanach:\n1. {Shadow Word: Pain} erneuern.\n2. Verschlingende Seuche erneuern.\n3. Gedankenschlag sobald bereit.\n4. {Shadow Word: Death} sobald bereit.\n5. Vampirumarmung aktiv halten.\n6. Gedankenschinden als Füller, nicht abbrechen.\nAb vier Zielen: {Shadow Word: Pain} auf alle, Gedankenschlag und {Shadow Word: Death} weglassen.", en = "Opener: Fade, pre-cast Mind Blast, {Shadow Word: Pain}, Devouring Plague, {Shadow Word: Death}, Vampiric Embrace, Mind Blast, Mind Flay.\nThen:\n1. Refresh {Shadow Word: Pain}.\n2. Refresh Devouring Plague.\n3. Mind Blast when ready.\n4. {Shadow Word: Death} when ready.\n5. Keep Vampiric Embrace active.\n6. Mind Flay as filler, do not clip it.\nFrom four targets: {Shadow Word: Pain} on all, drop Mind Blast and {Shadow Word: Death}.", fr = "Ouverture : Oubli, pré-incantez Attaque mentale, {Shadow Word: Pain}, Peste dévorante, {Shadow Word: Death}, Etreinte vampirique, Attaque mentale, Fouet mental.\nEnsuite :\n1. Renouvelez {Shadow Word: Pain}.\n2. Renouvelez Peste dévorante.\n3. Attaque mentale dès qu’il est prêt.\n4. {Shadow Word: Death} dès qu’il est prêt.\n5. Gardez Etreinte vampirique actif.\n6. Fouet mental pour combler, sans l’interrompre.\nÀ partir de quatre cibles : {Shadow Word: Pain} sur toutes, laissez Attaque mentale et {Shadow Word: Death}.", es = "Apertura: Desvanecer, precanaliza Explosión mental, {Shadow Word: Pain}, Peste devoradora, {Shadow Word: Death}, Unirse a vampírica, Explosión mental, Despelleje mental.\nDespués:\n1. Renueva {Shadow Word: Pain}.\n2. Renueva Peste devoradora.\n3. Explosión mental en cuanto esté listo.\n4. {Shadow Word: Death} en cuanto esté listo.\n5. Mantén Unirse a vampírica activo.\n6. Despelleje mental como relleno, sin cortarlo.\nDesde cuatro objetivos: {Shadow Word: Pain} en todos, quita Explosión mental y {Shadow Word: Death}.", pt = "Abertura: Desvanecer, pré-lance Impacto Mental, {Shadow Word: Pain}, Peste Devoradora, {Shadow Word: Death}, Abraço Vampírico, Impacto Mental, Açoite Mental.\nDepois:\n1. Renove {Shadow Word: Pain}.\n2. Renove Peste Devoradora.\n3. Impacto Mental assim que pronto.\n4. {Shadow Word: Death} assim que pronto.\n5. Mantenha Abraço Vampírico ativo.\n6. Açoite Mental como preenchimento, sem interromper.\nA partir de quatro alvos: {Shadow Word: Pain} em todos, deixe de lado Impacto Mental e {Shadow Word: Death}.", ru = "Начало: «Уход в тень», заранее «Взрыв разума», «{Shadow Word: Pain}», «Всепожирающая чума», «{Shadow Word: Death}», «Объятия вампира», «Взрыв разума», «Пытка разума».\nДалее:\n1. Обновляйте «{Shadow Word: Pain}».\n2. Обновляйте «Всепожирающая чума».\n3. «Взрыв разума» по готовности.\n4. «{Shadow Word: Death}» по готовности.\n5. Держите «Объятия вампира».\n6. «Пытка разума» как заполнитель, не прерывайте.\nС четырех целей: «{Shadow Word: Pain}» на всех, «Взрыв разума» и «{Shadow Word: Death}» пропускайте." },
+        spells = { 586, 8092, 2944, 15286, 15407 }
+      }
+    },
+    stats = {
+      {
+        level = 1,
+        order = { "SPELLDMG", "INT", "SPI", "STA" },
+        note = { de = "Wichtigstes Teil ist der Zauberstab. Willenskraft lohnt beim Leveln, weil Willensentzug sie nach jedem Kill verdoppelt; Stärke und Beweglichkeit bringen dir nichts.", en = "Your most important item is the wand. Spirit pays off while levelling because Spirit Tap doubles it after every kill; Strength and Agility do nothing for you.", fr = "Votre pièce la plus importante est la baguette. L’Esprit est rentable en montée de niveau, car Connexion spirituelle le double après chaque victime ; la Force et l’Agilité ne vous servent à rien.", es = "Tu pieza más importante es la varita. El Espíritu compensa al subir de nivel porque Transfusión de espíritu lo duplica tras cada muerte; Fuerza y Agilidad no te sirven.", pt = "Seu item mais importante é a varinha. Espírito compensa ao subir de nível porque Transfusão de Espírito o dobra após cada abate; Força e Agilidade não servem para você.", ru = "Главный предмет — жезл. Дух при прокачке полезен, потому что «Захват духа» удваивает его после каждого убийства; сила и ловкость вам ничего не дают." }
+      },
+      {
+        level = 60,
+        order = { "HEAL", "INT", "SPI", "MP5", "SPELLCRIT" },
+        note = { de = "Heilungen verfehlen nie, es gibt also keine Trefferobergrenze. Willenskraft wird über Geistige Führung zu Heilung; Manaregeneration pro 5 Sek. zählt vor allem in langen Kämpfen, in denen du nicht trinken kannst (ein Guide stellt sie vor Willenskraft). Kritische Treffer zuletzt.", en = "Heals never miss, so there is no hit cap. Spirit turns into healing through Spiritual Guidance; Mana regeneration per 5 sec matters most in long fights where you cannot drink (one guide ranks it above Spirit). Critical strikes last.", fr = "Les soins ne ratent jamais, il n’y a donc pas de plafond de toucher. L’Esprit devient des soins grâce à Direction spirituelle ; la régénération de mana toutes les 5 s compte surtout dans les longs combats où vous ne pouvez pas boire (un guide la place avant l’Esprit). Le crit. en dernier.", es = "Las sanaciones nunca fallan, así que no hay tope de golpe. El Espíritu se convierte en sanación con Guía espiritual; la regeneración de maná cada 5 s cuenta sobre todo en combates largos en los que no puedes beber (una guía la pone por delante del Espíritu). El golpe crítico, al final.", pt = "Curas nunca erram, então não há limite de acerto. Espírito vira cura por meio de Orientação Espiritual; a regeneração de mana a cada 5 s conta sobretudo em lutas longas em que você não pode beber (um guia a coloca à frente do Espírito). Acerto crítico por último.", ru = "Исцеления не промахиваются, так что предела меткости нет. Дух превращается в лечение через «Духовное направление»; восполнение маны раз в 5 сек. важнее всего в долгих боях, где нельзя пить (один гайд ставит его выше духа). Критический удар — в последнюю очередь." },
+        title = { de = "Heilig (Schlachtzug)", en = "Holy (raid)", fr = "Sacré (raid)", es = "Sagrado (banda)", pt = "Sagrado (raide)", ru = "Свет (рейд)" }
+      },
+      {
+        level = 60,
+        order = { "SPELLHIT", "SPELLDMG", "SPELLCRIT", "INT", "SPI" },
+        note = { de = "Trefferchance gegen Bosse laut Guides bis 17 %, mit der jetzigen Ausrüstung kaum erreichbar; Schattenfokus gibt bis zu 5 %. Ein Guide setzt Zauberschaden vor Trefferchance, solange die Obergrenze fern ist. Kritische Treffer sind in Schattengestalt besonders wertvoll. Willenskraft hilft im Schlachtzug kaum.", en = "Guides put hit against bosses at up to 17%, hardly reachable with current gear; Shadow Focus gives up to 5%. One guide ranks Spell Damage above hit while the cap is far away. Critical strikes are especially valuable in Shadowform. Spirit does little in raids.", fr = "Les guides fixent le toucher contre les boss jusqu’à 17 %, à peine atteignable avec l’équipement actuel ; Focalisation de l'ombre donne jusqu’à 5 %. Un guide place les dégâts des sorts avant le toucher tant que le plafond est loin. Le crit. est particulièrement précieux en Forme d'Ombre. L’Esprit sert peu en raid.", es = "Las guías sitúan el golpe contra jefes hasta el 17 %, difícil de alcanzar con el equipo actual; Enfoque de las Sombras da hasta un 5 %. Una guía pone el daño con hechizos por delante del golpe mientras el tope quede lejos. El golpe crítico vale especialmente en Forma de las Sombras. El Espíritu apenas ayuda en banda.", pt = "Os guias colocam o acerto contra chefes em até 17%, difícil de alcançar com o equipamento atual; Concentração Sombria dá até 5%. Um guia põe dano mágico à frente do acerto enquanto o limite estiver longe. Acerto crítico vale muito em Forma de Sombra. Espírito ajuda pouco em raides.", ru = "Гайды называют меткость против боссов до 17%, с нынешней экипировкой это почти недостижимо; «Средоточие Тьмы» дает до 5%. Один гайд ставит урон от заклинаний выше меткости, пока до предела далеко. Критический удар особенно ценен в «Облик Тьмы». Дух в рейде почти бесполезен." },
+        title = { de = "Schatten (Schaden)", en = "Shadow (damage)", fr = "Ombre (dégâts)", es = "Sombra (daño)", pt = "Sombra (dano)", ru = "Тьма (урон)" }
+      }
+    },
+    gear = {
+      {
+        level = 10,
+        title = { de = "Leveln ab Stufe 10", en = "Levelling from level 10", fr = "Montée de niveau dès le niveau 10", es = "Subida desde el nivel 10", pt = "Subida a partir do nível 10", ru = "Прокачка с 10-го уровня" },
+        items = {
+          {
+            slot = "WAIST",
+            item = 253885,
+            how = "craft"
+          },
+          {
+            slot = "CHEST",
+            item = 2582,
+            how = "craft"
+          },
+          {
+            slot = "HANDS",
+            item = 4310,
+            how = "craft"
+          },
+          {
+            slot = "BACK",
+            item = 5542,
+            how = "craft"
+          },
+          {
+            slot = "FEET",
+            item = 2583,
+            how = "craft"
+          },
+          {
+            slot = "SHOULDER",
+            item = 4314,
+            how = "craft"
+          },
+          {
+            slot = "FINGER",
+            item = 281635,
+            how = "quest",
+            note = { de = "Für 20 Bibliotheksbücher aus aller Welt; ohne Stufenanforderung.", en = "For 20 library books from around the world; no level requirement.", fr = "Contre 20 livres de bibliothèque trouvés dans le monde ; sans niveau requis.", es = "A cambio de 20 libros de biblioteca de todo el mundo; sin nivel requerido.", pt = "Em troca de 20 livros de biblioteca do mundo todo; sem nível exigido.", ru = "За 20 библиотечных книг со всего мира; без требования к уровню." }
+          },
+          {
+            slot = "RANGED",
+            item = 11288,
+            how = "craft",
+            note = { de = "Verzauberkunst oder Auktionshaus, ab Stufe 13.", en = "Enchanting or the auction house, from level 13.", fr = "Enchantement ou hôtel des ventes, dès le niveau 13.", es = "Encantamiento o casa de subastas, desde el nivel 13.", pt = "Encantamento ou casa de leilões, a partir do nível 13.", ru = "Наложение чар или аукцион, с 13-го уровня." }
+          }
+        }
+      },
+      {
+        level = 20,
+        title = { de = "Leveln ab Stufe 20", en = "Levelling from level 20", fr = "Montée de niveau dès le niveau 20", es = "Subida desde el nivel 20", pt = "Subida a partir do nível 20", ru = "Прокачка с 20-го уровня" },
+        items = {
+          {
+            slot = "HANDS",
+            item = 253919,
+            how = "craft"
+          },
+          {
+            slot = "WAIST",
+            item = 253931,
+            how = "craft"
+          },
+          {
+            slot = "CHEST",
+            item = 253967,
+            how = "craft"
+          },
+          {
+            slot = "FEET",
+            item = 4320,
+            how = "craft"
+          },
+          {
+            slot = "WRIST",
+            item = 251486,
+            place = { de = "Ruinen von Lordaeron", en = "Ruins of Lordaeron", fr = "Ruines de Lordaeron", es = "Ruinas de Lordaeron", pt = "Ruínas de Lordaeron", ru = "Руины Лордерона" },
+            how = "quest"
+          },
+          {
+            slot = "RANGED",
+            item = 7001,
+            place = { de = "Blackfathom-Tiefe", en = "Blackfathom Deeps", fr = "Profondeurs de Brassenoire", es = "Cavernas de Brazanegra", pt = "Profundezas Negras", ru = "Непроглядная Пучина" },
+            how = "quest",
+            note = { de = "Questbelohnung. Bis dahin Verkohlter Zauberstab aus einer Quest im Vorgebirge von Hillsbrad (um Stufe 19).", en = "Quest reward. Until then Charred Wand from a quest in Hillsbrad Foothills (around level 19).", fr = "Récompense de quête. D’ici là, Baguette carbonisée d’une quête à Contreforts de Hautebrande (vers le niveau 19).", es = "Recompensa de misión. Hasta entonces, Varita carbonizada de una misión en Laderas de Trabalomas (hacia el nivel 19).", pt = "Recompensa de missão. Até lá, Varinha Carbonizada de uma missão em Contraforte de Eira dos Montes (por volta do nível 19).", ru = "Награда за задание. До того — «Обгоревший жезл» за задание в «Предгорья Хилсбрада» (около 19-го уровня)." }
+          }
+        }
+      },
+      {
+        level = 25,
+        title = { de = "Leveln ab Stufe 25", en = "Levelling from level 25", fr = "Montée de niveau dès le niveau 25", es = "Subida desde el nivel 25", pt = "Subida a partir do nível 25", ru = "Прокачка с 25-го уровня" },
+        items = {
+          {
+            slot = "HEAD",
+            item = 253981,
+            how = "craft"
+          },
+          {
+            slot = "LEGS",
+            item = 253993,
+            how = "craft"
+          },
+          {
+            slot = "FEET",
+            item = 254007,
+            how = "craft",
+            note = { de = "Ab Stufe 30.", en = "From level 30.", fr = "Dès le niveau 30.", es = "Desde el nivel 30.", pt = "A partir do nível 30.", ru = "С 30-го уровня." }
+          },
+          {
+            slot = "BACK",
+            item = 3719,
+            how = "craft"
+          },
+          {
+            slot = "WRIST",
+            item = 271740,
+            place = { de = "Sumpfland", en = "Wetlands", fr = "Les Paluns", es = "Los Humedales", pt = "Pantanal", ru = "Болотина" },
+            how = "quest"
+          },
+          {
+            slot = "WAIST",
+            item = 271769,
+            place = { de = "Sumpfland", en = "Wetlands", fr = "Les Paluns", es = "Los Humedales", pt = "Pantanal", ru = "Болотина" },
+            how = "quest"
+          },
+          {
+            slot = "FINGER",
+            item = 271670,
+            place = { de = "Sumpfland", en = "Wetlands", fr = "Les Paluns", es = "Los Humedales", pt = "Pantanal", ru = "Болотина" },
+            how = "quest"
+          },
+          {
+            slot = "SHOULDER",
+            item = 6685,
+            place = { de = "Kral von Razorfen", en = "Razorfen Kraul", fr = "Kraal de Tranchebauge", es = "Horado Rajacieno", pt = "Urzal dos Tuscos", ru = "Лабиринты Иглошкурых" },
+            how = "drop"
+          },
+          {
+            slot = "MAINHAND",
+            item = 2816,
+            place = { de = "Kral von Razorfen", en = "Razorfen Kraul", fr = "Kraal de Tranchebauge", es = "Horado Rajacieno", pt = "Urzal dos Tuscos", ru = "Лабиринты Иглошкурых" },
+            how = "drop"
+          },
+          {
+            slot = "TWOHAND",
+            item = 249392,
+            how = "craft",
+            note = { de = "Statt Waffe und Nebenhand.", en = "Instead of weapon and off-hand.", fr = "À la place de l’arme et de la main gauche.", es = "En lugar de arma y mano izquierda.", pt = "No lugar de arma e mão secundária.", ru = "Вместо оружия и левой руки." }
+          },
+          {
+            slot = "RANGED",
+            item = 11289,
+            alt = { 217287 },
+            how = "craft",
+            note = { de = "Verzauberkunst, ab Stufe 26 (die Alternative ab 30).", en = "Enchanting, from level 26 (the alternative from 30).", fr = "Enchantement, dès le niveau 26 (l’alternative dès 30).", es = "Encantamiento, desde el nivel 26 (la alternativa desde el 30).", pt = "Encantamento, a partir do nível 26 (a alternativa a partir do 30).", ru = "Наложение чар, с 26-го уровня (альтернатива с 30-го)." }
+          }
+        }
+      },
+      {
+        level = 60,
+        title = { de = "Vor dem Schlachtzug: Schatten (Stufe 60)", en = "Pre-raid: Shadow (level 60)", fr = "Avant le raid : Ombre (niveau 60)", es = "Antes de la banda: Sombra (nivel 60)", pt = "Antes da raide: Sombra (nível 60)", ru = "До рейда: Тьма (уровень 60)" },
+        items = {
+          {
+            slot = "HEAD",
+            item = 22267,
+            alt = { 226957 },
+            place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+            how = "drop",
+            note = { de = "Ein Guide nennt dafür die Kappe der Tier-0,5-Reihe (Alternative).", en = "One guide names the Tier 0.5 cap instead (alternative).", fr = "Un guide cite à la place la coiffe de la série Tier 0.5 (alternative).", es = "Una guía cita en su lugar la pieza de cabeza de la serie Tier 0.5 (alternativa).", pt = "Um guia cita em vez disso a peça de cabeça da linha Tier 0.5 (alternativa).", ru = "Один гайд называет вместо этого головной убор линейки Tier 0.5 (альтернатива)." }
+          },
+          {
+            slot = "NECK",
+            item = 22403,
+            alt = { 19426 },
+            place = { de = "Stratholme", en = "Stratholme", fr = "Stratholme", es = "Stratholme", pt = "Stratholme", ru = "Стратхольм" },
+            how = "drop"
+          },
+          {
+            slot = "SHOULDER",
+            item = 226955,
+            alt = { 19050 },
+            how = "quest",
+            note = { de = "Aus der Tier-0,5-Reihe; Quest oder Händler (zu prüfen).", en = "From the Tier 0.5 line; quest or vendor (to verify).", fr = "De la série Tier 0.5 ; quête ou marchand (à vérifier).", es = "De la serie Tier 0.5; misión o vendedor (por comprobar).", pt = "Da linha Tier 0.5; missão ou vendedor (a verificar).", ru = "Из линейки Tier 0.5; задание или торговец (требует проверки)." }
+          },
+          {
+            slot = "BACK",
+            item = 272411,
+            alt = { 10249 },
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Für 75 Angelaufener Real aus Undermine.", en = "For 75 Tarnished Undermine Real.", fr = "Contre 75 Réal de Terremine terni.", es = "A cambio de 75 Real deslustrado de Minahonda.", pt = "Por 75 Real da Inframina Desgastado.", ru = "За 75 шт. «Потускневший реал Нижней шахты»." }
+          },
+          {
+            slot = "CHEST",
+            item = 14136,
+            alt = { 280057 },
+            how = "craft",
+            note = { de = "Schneiderei. Alternative aus Die Schwarzschlundfeste.", en = "Tailoring. Alternative from Blackmaw Hold.", fr = "Couture. Alternative : Repaire des Noiregueules.", es = "Sastrería. Alternativa de Bastión Faucenegra.", pt = "Alfaiataria. Alternativa de Gruta Bocanera.", ru = "Портняжное дело. Альтернатива из «Крепость Черночревов»." }
+          },
+          {
+            slot = "WRIST",
+            item = 13409,
+            alt = { 226953, 19596 },
+            place = { de = "Stratholme", en = "Stratholme", fr = "Stratholme", es = "Stratholme", pt = "Stratholme", ru = "Стратхольм" },
+            how = "drop",
+            note = { de = "Mit Zufallswerten: auf Schattenschaden achten (Variante zu prüfen).", en = "Random stats: look for Shadow damage (variant to verify).", fr = "Caractéristiques aléatoires : visez les dégâts d’Ombre (variante à vérifier).", es = "Atributos aleatorios: busca daño de Sombras (variante por comprobar).", pt = "Atributos aleatórios: procure dano de Sombra (variante a verificar).", ru = "Случайные характеристики: ищите урон от тьмы (вариант требует проверки)." }
+          },
+          {
+            slot = "HANDS",
+            item = 14146,
+            alt = { 226958, 18407 },
+            how = "craft"
+          },
+          {
+            slot = "WAIST",
+            item = 18405,
+            how = "craft"
+          },
+          {
+            slot = "LEGS",
+            item = 10252,
+            alt = { 226956, 22342 },
+            how = "world",
+            note = { de = "Mit Zufallswerten: auf Schattenschaden achten (Variante zu prüfen).", en = "Random stats: look for Shadow damage (variant to verify).", fr = "Caractéristiques aléatoires : visez les dégâts d’Ombre (variante à vérifier).", es = "Atributos aleatorios: busca daño de Sombras (variante por comprobar).", pt = "Atributos aleatórios: procure dano de Sombra (variante a verificar).", ru = "Случайные характеристики: ищите урон от тьмы (вариант требует проверки)." }
+          },
+          {
+            slot = "FEET",
+            item = 10247,
+            alt = { 226959 },
+            how = "world",
+            note = { de = "Mit Zufallswerten: auf Schattenschaden achten (Variante zu prüfen).", en = "Random stats: look for Shadow damage (variant to verify).", fr = "Caractéristiques aléatoires : visez les dégâts d’Ombre (variante à vérifier).", es = "Atributos aleatorios: busca daño de Sombras (variante por comprobar).", pt = "Atributos aleatórios: procure dano de Sombra (variante a verificar).", ru = "Случайные характеристики: ищите урон от тьмы (вариант требует проверки)." }
+          },
+          {
+            slot = "FINGER",
+            item = 12543,
+            alt = { 12545 },
+            place = { de = "Blackrocktiefen", en = "Blackrock Depths", fr = "Profondeurs de Rochenoire", es = "Profundidades de Roca Negra", pt = "Abismo Rocha Negra", ru = "Глубины Черной горы" },
+            how = "quest",
+            note = { de = "Allianz-Quest; die Horde bekommt die Alternative.", en = "Alliance quest; the Horde gets the alternative.", fr = "Quête de l’Alliance ; la Horde obtient l’alternative.", es = "Misión de la Alianza; la Horda obtiene la alternativa.", pt = "Missão da Aliança; a Horda recebe a alternativa.", ru = "Задание Альянса; Орда получает альтернативу." }
+          },
+          {
+            slot = "FINGER",
+            item = 22339,
+            alt = { 22433 },
+            place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+            how = "drop",
+            note = { de = "Alternative aus Scholomance.", en = "Alternative from Scholomance.", fr = "Alternative : Scholomance.", es = "Alternativa de Scholomance.", pt = "Alternativa de Scolomântia.", ru = "Альтернатива из «Некроситет»." }
+          },
+          {
+            slot = "TRINKET",
+            item = 272438,
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Für 125 Angelaufener Real aus Undermine.", en = "For 125 Tarnished Undermine Real.", fr = "Contre 125 Réal de Terremine terni.", es = "A cambio de 125 Real deslustrado de Minahonda.", pt = "Por 125 Real da Inframina Desgastado.", ru = "За 125 шт. «Потускневший реал Нижней шахты»." }
+          },
+          {
+            slot = "TRINKET",
+            item = 13968,
+            place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+            how = "quest"
+          },
+          {
+            slot = "MAINHAND",
+            item = 20214,
+            alt = { 20070 },
+            how = "pvp",
+            note = { de = "Ruf „Ehrfürchtig“ im Arathibecken.", en = "Exalted in Arathi Basin.", fr = "Exalté au Bassin d’Arathi.", es = "Exaltado en la Cuenca de Arathi.", pt = "Exaltado na Bacia Arathi.", ru = "Превознесение в Низине Арати." }
+          },
+          {
+            slot = "HOLDABLE",
+            item = 19309,
+            how = "pvp",
+            note = { de = "Ruf „Ehrfürchtig“ im Alteractal.", en = "Exalted in Alterac Valley.", fr = "Exalté dans la Vallée d’Alterac.", es = "Exaltado en el Valle de Alterac.", pt = "Exaltado no Vale Alterac.", ru = "Превознесение в Альтеракской долине." }
+          },
+          {
+            slot = "TWOHAND",
+            item = 20069,
+            how = "pvp",
+            note = { de = "Statt Waffe und Nebenhand; Ruf „Ehrfürchtig“ im Arathibecken.", en = "Instead of weapon and off-hand; exalted in Arathi Basin.", fr = "À la place de l’arme et de la main gauche ; exalté au Bassin d’Arathi.", es = "En lugar de arma y mano izquierda; exaltado en la Cuenca de Arathi.", pt = "No lugar de arma e mão secundária; exaltado na Bacia Arathi.", ru = "Вместо оружия и левой руки; превознесение в Низине Арати." }
+          },
+          {
+            slot = "RANGED",
+            item = 13396,
+            alt = { 275837 },
+            place = { de = "Stratholme", en = "Stratholme", fr = "Stratholme", es = "Stratholme", pt = "Stratholme", ru = "Стратхольм" },
+            how = "drop"
+          }
+        }
+      },
+      {
+        level = 60,
+        title = { de = "Vor dem Schlachtzug: Heilig (Stufe 60)", en = "Pre-raid: Holy (level 60)", fr = "Avant le raid : Sacré (niveau 60)", es = "Antes de la banda: Sagrado (nivel 60)", pt = "Antes da raide: Sagrado (nível 60)", ru = "До рейда: Свет (уровень 60)" },
+        items = {
+          {
+            slot = "HEAD",
+            item = 226947,
+            alt = { 260212, 14140 },
+            how = "quest",
+            note = { de = "Aus der Tier-0,5-Reihe; Quest oder Händler (zu prüfen).", en = "From the Tier 0.5 line; quest or vendor (to verify).", fr = "De la série Tier 0.5 ; quête ou marchand (à vérifier).", es = "De la serie Tier 0.5; misión o vendedor (por comprobar).", pt = "Da linha Tier 0.5; missão ou vendedor (a verificar).", ru = "Из линейки Tier 0.5; задание или торговец (требует проверки)." }
+          },
+          {
+            slot = "NECK",
+            item = 1443,
+            alt = { 18723 },
+            how = "drop",
+            note = { de = "Fundort zu prüfen. Alternative aus Stratholme.", en = "Source to verify. Alternative from Stratholme.", fr = "Provenance à vérifier. Alternative : Stratholme.", es = "Origen por comprobar. Alternativa de Stratholme.", pt = "Origem a verificar. Alternativa de Stratholme.", ru = "Источник требует проверки. Альтернатива из «Стратхольм»." }
+          },
+          {
+            slot = "SHOULDER",
+            item = 226951,
+            alt = { 14139 },
+            how = "quest",
+            note = { de = "Aus der Tier-0,5-Reihe; Quest oder Händler (zu prüfen).", en = "From the Tier 0.5 line; quest or vendor (to verify).", fr = "De la série Tier 0.5 ; quête ou marchand (à vérifier).", es = "De la serie Tier 0.5; misión o vendedor (por comprobar).", pt = "Da linha Tier 0.5; missão ou vendedor (a verificar).", ru = "Из линейки Tier 0.5; задание или торговец (требует проверки)." }
+          },
+          {
+            slot = "BACK",
+            item = 18510,
+            alt = { 272413 },
+            how = "craft",
+            note = { de = "Lederverarbeitung. Alternative für 75 Angelaufener Real aus Undermine im Schlingendorntal.", en = "Leatherworking. Alternative for 75 Tarnished Undermine Real in Stranglethorn Vale.", fr = "Travail du cuir. Alternative contre 75 Réal de Terremine terni à Vallée de Strangleronce.", es = "Peletería. Alternativa por 75 Real deslustrado de Minahonda en Vega de Tuercespina.", pt = "Couraria. Alternativa por 75 Real da Inframina Desgastado em Selva do Espinhaço.", ru = "Кожевничество. Альтернатива за 75 шт. «Потускневший реал Нижней шахты» в «Тернистая долина»." }
+          },
+          {
+            slot = "CHEST",
+            item = 14154,
+            alt = { 13346, 226945 },
+            how = "craft"
+          },
+          {
+            slot = "WRIST",
+            item = 226949,
+            alt = { 22313 },
+            how = "quest",
+            note = { de = "Aus der Tier-0,5-Reihe; Quest oder Händler (zu prüfen).", en = "From the Tier 0.5 line; quest or vendor (to verify).", fr = "De la série Tier 0.5 ; quête ou marchand (à vérifier).", es = "De la serie Tier 0.5; misión o vendedor (por comprobar).", pt = "Da linha Tier 0.5; missão ou vendedor (a verificar).", ru = "Из линейки Tier 0.5; задание или торговец (требует проверки)." }
+          },
+          {
+            slot = "HANDS",
+            item = 226950,
+            alt = { 12554 },
+            how = "quest",
+            note = { de = "Aus der Tier-0,5-Reihe; Quest oder Händler (zu prüfen).", en = "From the Tier 0.5 line; quest or vendor (to verify).", fr = "De la série Tier 0.5 ; quête ou marchand (à vérifier).", es = "De la serie Tier 0.5; misión o vendedor (por comprobar).", pt = "Da linha Tier 0.5; missão ou vendedor (a verificar).", ru = "Из линейки Tier 0.5; задание или торговец (требует проверки)." }
+          },
+          {
+            slot = "WAIST",
+            item = 272394,
+            alt = { 19047 },
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Für 100 Angelaufener Real aus Undermine.", en = "For 100 Tarnished Undermine Real.", fr = "Contre 100 Réal de Terremine terni.", es = "A cambio de 100 Real deslustrado de Minahonda.", pt = "Por 100 Real da Inframina Desgastado.", ru = "За 100 шт. «Потускневший реал Нижней шахты»." }
+          },
+          {
+            slot = "LEGS",
+            item = 226946,
+            alt = { 18386 },
+            how = "quest",
+            note = { de = "Aus der Tier-0,5-Reihe; Quest oder Händler (zu prüfen).", en = "From the Tier 0.5 line; quest or vendor (to verify).", fr = "De la série Tier 0.5 ; quête ou marchand (à vérifier).", es = "De la serie Tier 0.5; misión o vendedor (por comprobar).", pt = "Da linha Tier 0.5; missão ou vendedor (a verificar).", ru = "Из линейки Tier 0.5; задание или торговец (требует проверки)." }
+          },
+          {
+            slot = "FEET",
+            item = 226952,
+            alt = { 13282 },
+            how = "quest",
+            note = { de = "Aus der Tier-0,5-Reihe; Quest oder Händler (zu prüfen).", en = "From the Tier 0.5 line; quest or vendor (to verify).", fr = "De la série Tier 0.5 ; quête ou marchand (à vérifier).", es = "De la serie Tier 0.5; misión o vendedor (por comprobar).", pt = "Da linha Tier 0.5; missão ou vendedor (a verificar).", ru = "Из линейки Tier 0.5; задание или торговец (требует проверки)." }
+          },
+          {
+            slot = "FINGER",
+            item = 16058,
+            place = { de = "Westliche Pestländer", en = "Western Plaguelands", fr = "Maleterres de l’ouest", es = "Tierras de la Peste del Oeste", pt = "Terras Pestilentas Ocidentais", ru = "Западные Чумные земли" },
+            how = "quest"
+          },
+          {
+            slot = "FINGER",
+            item = 272407,
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Für 75 Angelaufener Real aus Undermine.", en = "For 75 Tarnished Undermine Real.", fr = "Contre 75 Réal de Terremine terni.", es = "A cambio de 75 Real deslustrado de Minahonda.", pt = "Por 75 Real da Inframina Desgastado.", ru = "За 75 шт. «Потускневший реал Нижней шахты»." }
+          },
+          {
+            slot = "TRINKET",
+            item = 272439,
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Für 125 Angelaufener Real aus Undermine.", en = "For 125 Tarnished Undermine Real.", fr = "Contre 125 Réal de Terremine terni.", es = "A cambio de 125 Real deslustrado de Minahonda.", pt = "Por 125 Real da Inframina Desgastado.", ru = "За 125 шт. «Потускневший реал Нижней шахты»." }
+          },
+          {
+            slot = "TRINKET",
+            item = 18469,
+            place = { de = "Düsterbruch", en = "Dire Maul", fr = "Hache-tripes", es = "La Masacre", pt = "Gládio Cruel", ru = "Забытый Город" },
+            how = "quest",
+            note = { de = "Priester-Quest.", en = "Priest quest.", fr = "Quête de prêtre.", es = "Misión de sacerdote.", pt = "Missão de sacerdote.", ru = "Задание для жрецов." }
+          },
+          {
+            slot = "MAINHAND",
+            item = 13360,
+            place = { de = "Stratholme", en = "Stratholme", fr = "Stratholme", es = "Stratholme", pt = "Stratholme", ru = "Стратхольм" },
+            how = "drop"
+          },
+          {
+            slot = "HOLDABLE",
+            item = 15805,
+            place = { de = "Scholomance", en = "Scholomance", fr = "Scholomance", es = "Scholomance", pt = "Scolomântia", ru = "Некроситет" },
+            how = "quest"
+          },
+          {
+            slot = "TWOHAND",
+            item = 812,
+            how = "world",
+            note = { de = "Statt Waffe und Nebenhand.", en = "Instead of weapon and off-hand.", fr = "À la place de l’arme et de la main gauche.", es = "En lugar de arma y mano izquierda.", pt = "No lugar de arma e mão secundária.", ru = "Вместо оружия и левой руки." }
+          },
+          {
+            slot = "RANGED",
+            item = 22254,
+            alt = { 13938 },
+            place = { de = "Blackrocktiefen", en = "Blackrock Depths", fr = "Profondeurs de Rochenoire", es = "Profundidades de Roca Negra", pt = "Abismo Rocha Negra", ru = "Глубины Черной горы" },
+            how = "drop"
+          }
+        }
+      }
+    },
+    sources = { "Warcraft Tavern", "Wowhead", "Method", "Blizzard" }
   }
 })

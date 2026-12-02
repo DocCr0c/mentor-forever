@@ -203,6 +203,7 @@ ns.LDefaults = {
   IMPORT_ERR_replaces = "%s: ersetzt ein Makro, das es nicht gibt („%s“).",
   IMPORT_ERR_noSuchSpell = "%s: Zauber-ID %s gibt es im Spiel nicht.",
   IMPORT_ERR_noSuchItem = "%s: Gegenstand-ID %s gibt es im Spiel nicht.",
+  IMPORT_ERR_badValue = "%s: unbekannter Wert „%s“.",
   IMPORT_ERR_otherClass = "Der Guide ist für %s, nicht für deine Klasse. Er erscheint nur bei passenden Charakteren.",
   IMPORT_ERR_talentNotFound = "Talent „%s“ wurde im Talentbaum nicht gefunden. Es wird nicht automatisch abgehakt.",
 

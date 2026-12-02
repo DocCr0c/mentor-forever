@@ -74,6 +74,15 @@
    "ptBR": "Aplicar",
    "ruRU": "Применить"
   },
+  "BATTLE_PET_SOURCE_1": {
+   "deDE": "Beute",
+   "enUS": "Drop",
+   "esES": "Botín",
+   "esMX": "Botín",
+   "frFR": "Butin",
+   "ptBR": "Largar",
+   "ruRU": "Добыча"
+  },
   "BONUS_TALENTS": {
    "deDE": "Talentpunkte",
    "enUS": "Talent Points",
@@ -100,6 +109,15 @@
    "frFR": "Annuler",
    "ptBR": "Cancelar",
    "ruRU": "Отмена"
+  },
+  "CHARACTER_INFO": {
+   "deDE": "Charakterinfo",
+   "enUS": "Character Info",
+   "esES": "Información del personaje",
+   "esMX": "Información del personaje",
+   "frFR": "Infos personnage",
+   "ptBR": "Informações do Personagem",
+   "ruRU": "Информация о персонаже"
   },
   "CHARACTER_SPECIFIC_MACROS": {
    "deDE": "Makros von %s",
@@ -191,6 +209,15 @@
    "ptBR": "Custo:",
    "ruRU": "Цена:"
   },
+  "DAMAGE_PER_SECOND": {
+   "deDE": "Schaden pro Sekunde",
+   "enUS": "Damage per Second",
+   "esES": "Daño por segundo",
+   "esMX": "Daño por segundo",
+   "frFR": "Dégâts par seconde",
+   "ptBR": "Dano por Segundo",
+   "ruRU": "Урон в секунду"
+  },
   "DELETE": {
    "deDE": "Löschen",
    "enUS": "Delete",
@@ -218,6 +245,15 @@
    "ptBR": "Arrastar",
    "ruRU": "Перетащить"
   },
+  "DRESSUP_FRAME": {
+   "deDE": "Anprobe",
+   "enUS": "Dressing Room",
+   "esES": "Vestuario",
+   "esMX": "Probador",
+   "frFR": "Cabine d'essayage",
+   "ptBR": "Provador",
+   "ruRU": "Гардеробная"
+  },
   "DUAL_SPEC_PRIMARY": {
    "deDE": "Primär",
    "enUS": "Primary",
@@ -244,6 +280,15 @@
    "frFR": "Élite",
    "ptBR": "Elite",
    "ruRU": "элита"
+  },
+  "EQUIPPED": {
+   "deDE": "Ausgerüstet",
+   "enUS": "Equipped",
+   "esES": "Equipado",
+   "esMX": "Equipado",
+   "frFR": "Équipé",
+   "ptBR": "Equipado",
+   "ruRU": "Используется"
   },
   "ERR_NOT_ENOUGH_MONEY": {
    "deDE": "Ihr habt nicht genug Geld.",
@@ -326,6 +371,96 @@
    "ptBR": "Importar",
    "ruRU": "Импорт"
   },
+  "INVTYPE_2HWEAPON": {
+   "deDE": "Zweihändig",
+   "enUS": "Two-Hand",
+   "esES": "Dos manos",
+   "esMX": "Dos manos",
+   "frFR": "Deux mains",
+   "ptBR": "Duas mãos",
+   "ruRU": "Двуручное"
+  },
+  "INVTYPE_CHEST": {
+   "deDE": "Brust",
+   "enUS": "Chest",
+   "esES": "Pecho",
+   "esMX": "Pecho",
+   "frFR": "Torse",
+   "ptBR": "Torso",
+   "ruRU": "Грудь"
+  },
+  "INVTYPE_CLOAK": {
+   "deDE": "Rücken",
+   "enUS": "Back",
+   "esES": "Espalda",
+   "esMX": "Espalda",
+   "frFR": "Dos",
+   "ptBR": "Costas",
+   "ruRU": "Спина"
+  },
+  "INVTYPE_FEET": {
+   "deDE": "Füße",
+   "enUS": "Feet",
+   "esES": "Pies",
+   "esMX": "Pies",
+   "frFR": "Pieds",
+   "ptBR": "Pés",
+   "ruRU": "Ступни"
+  },
+  "INVTYPE_FINGER": {
+   "deDE": "Finger",
+   "enUS": "Finger",
+   "esES": "Dedo",
+   "esMX": "Dedo",
+   "frFR": "Doigt",
+   "ptBR": "Dedo",
+   "ruRU": "Палец"
+  },
+  "INVTYPE_HAND": {
+   "deDE": "Hände",
+   "enUS": "Hands",
+   "esES": "Manos",
+   "esMX": "Manos",
+   "frFR": "Mains",
+   "ptBR": "Mãos",
+   "ruRU": "Кисти рук"
+  },
+  "INVTYPE_HEAD": {
+   "deDE": "Kopf",
+   "enUS": "Head",
+   "esES": "Cabeza",
+   "esMX": "Cabeza",
+   "frFR": "Tête",
+   "ptBR": "Cabeça",
+   "ruRU": "Голова"
+  },
+  "INVTYPE_HOLDABLE": {
+   "deDE": "In Schildhand geführt",
+   "enUS": "Held In Off-hand",
+   "esES": "Sostener con la mano izquierda",
+   "esMX": "Sostener con la mano izquierda",
+   "frFR": "Tenu(e) en main gauche",
+   "ptBR": "Empunhado na mão secundária",
+   "ruRU": "Левая рука"
+  },
+  "INVTYPE_LEGS": {
+   "deDE": "Beine",
+   "enUS": "Legs",
+   "esES": "Piernas",
+   "esMX": "Piernas",
+   "frFR": "Jambes",
+   "ptBR": "Pernas",
+   "ruRU": "Ноги"
+  },
+  "INVTYPE_NECK": {
+   "deDE": "Hals",
+   "enUS": "Neck",
+   "esES": "Cuello",
+   "esMX": "Cuello",
+   "frFR": "Cou",
+   "ptBR": "Pescoço",
+   "ruRU": "Шея"
+  },
   "INVTYPE_QUIVER": {
    "deDE": "Köcher",
    "enUS": "Quiver",
@@ -334,6 +469,78 @@
    "frFR": "Carquois",
    "ptBR": "Aljava",
    "ruRU": "Колчан"
+  },
+  "INVTYPE_RANGED": {
+   "deDE": "Distanz",
+   "enUS": "Ranged",
+   "esES": "A distancia",
+   "esMX": "A distancia",
+   "frFR": "À distance",
+   "ptBR": "Longo alcance",
+   "ruRU": "Дальний бой"
+  },
+  "INVTYPE_RELIC": {
+   "deDE": "Relikt",
+   "enUS": "Relic",
+   "esES": "Reliquia",
+   "esMX": "Reliquia",
+   "frFR": "Relique",
+   "ptBR": "Relíquia",
+   "ruRU": "Реликвия"
+  },
+  "INVTYPE_SHOULDER": {
+   "deDE": "Schulter",
+   "enUS": "Shoulder",
+   "esES": "Hombro",
+   "esMX": "Hombro",
+   "frFR": "Epaule",
+   "ptBR": "Ombros",
+   "ruRU": "Плечо"
+  },
+  "INVTYPE_TRINKET": {
+   "deDE": "Schmuck",
+   "enUS": "Trinket",
+   "esES": "Alhaja",
+   "esMX": "Abalorio",
+   "frFR": "Bijou",
+   "ptBR": "Berloque",
+   "ruRU": "Аксессуар"
+  },
+  "INVTYPE_WAIST": {
+   "deDE": "Taille",
+   "enUS": "Waist",
+   "esES": "Cintura",
+   "esMX": "Cintura",
+   "frFR": "Taille",
+   "ptBR": "Cintura",
+   "ruRU": "Пояс"
+  },
+  "INVTYPE_WEAPONMAINHAND": {
+   "deDE": "Waffenhand",
+   "enUS": "Main Hand",
+   "esES": "Mano principal",
+   "esMX": "Mano derecha",
+   "frFR": "Main droite",
+   "ptBR": "Mão principal",
+   "ruRU": "Правая рука"
+  },
+  "INVTYPE_WEAPONOFFHAND": {
+   "deDE": "Schildhand",
+   "enUS": "Off Hand",
+   "esES": "Mano secundaria",
+   "esMX": "Mano izquierda",
+   "frFR": "Main gauche",
+   "ptBR": "Mão Secundária",
+   "ruRU": "Левая рука"
+  },
+  "INVTYPE_WRIST": {
+   "deDE": "Handgelenke",
+   "enUS": "Wrist",
+   "esES": "Muñeca",
+   "esMX": "Muñeca",
+   "frFR": "Poignets",
+   "ptBR": "Pulsos",
+   "ruRU": "Запястья"
   },
   "ITEMS": {
    "deDE": "Gegenstände",
@@ -352,6 +559,51 @@
    "frFR": "Niveau %d requis",
    "ptBR": "Requer o Nível %d",
    "ruRU": "Требуется %d-й уровень"
+  },
+  "ITEM_MOD_CRIT_SPELL_RATING_SHORT": {
+   "deDE": "Kritischer Trefferwert (Zauber)",
+   "enUS": "Critical Strike (Spell)",
+   "esES": "Golpe crítico (hechizo)",
+   "esMX": "Golpe crítico (hechizo)",
+   "frFR": "Score de critique (sorts)",
+   "ptBR": "Acertos Críticos (Feitiço)",
+   "ruRU": "к критическому эффекту заклинаний"
+  },
+  "ITEM_MOD_DEFENSE_SKILL_RATING_SHORT": {
+   "deDE": "Verteidigung",
+   "enUS": "Defense",
+   "esES": "Defensa",
+   "esMX": "Defensa",
+   "frFR": "Défense",
+   "ptBR": "Defesa",
+   "ruRU": "к защите"
+  },
+  "ITEM_MOD_MANA_REGENERATION_SHORT": {
+   "deDE": "Manaregeneration pro 5 Sek.",
+   "enUS": "Mana Regeneration per 5 sec",
+   "esES": "Regeneración de maná cada 5 s",
+   "esMX": "Regeneración de maná cada 5 s",
+   "frFR": "Régénération de mana toutes les 5 s",
+   "ptBR": "Regeneração de mana a cada 5 s",
+   "ruRU": "Восполнение маны раз в 5 сек."
+  },
+  "ITEM_MOD_RANGED_ATTACK_POWER_SHORT": {
+   "deDE": "Distanzangriffskraft",
+   "enUS": "Ranged Attack Power",
+   "esES": "Poder de ataque a distancia",
+   "esMX": "Poder de ataque a distancia",
+   "frFR": "Puissance d'attaque à distance",
+   "ptBR": "Poder de Ataque de Longo Alcance",
+   "ruRU": "к силе атаки дальнего боя"
+  },
+  "ITEM_MOD_SPELL_POWER_SHORT": {
+   "deDE": "Zaubermacht",
+   "enUS": "Spell Power",
+   "esES": "poder con hechizos",
+   "esMX": "Poder con hechizos",
+   "frFR": "Puissance des sorts",
+   "ptBR": "Poder mágico",
+   "ruRU": "к силе заклинаний"
   },
   "LANGUAGE": {
    "deDE": "Sprache",
@@ -659,6 +911,15 @@
    "ptBR": "Passar de nível",
    "ruRU": "Вы перешли на новый уровень"
   },
+  "PVP": {
+   "deDE": "Spieler gegen Spieler",
+   "enUS": "Player vs. Player",
+   "esES": "Jugador contra jugador",
+   "esMX": "Jugador contra Jugador",
+   "frFR": "JcJ",
+   "ptBR": "Jogador x Jogador",
+   "ruRU": "PvP"
+  },
   "QUESTS_LABEL": {
    "deDE": "Quests",
    "enUS": "Quests",
@@ -731,6 +992,15 @@
    "ptBR": "Substituir",
    "ruRU": "Замена"
   },
+  "REPUTATION": {
+   "deDE": "Ruf",
+   "enUS": "Reputation",
+   "esES": "Reputación",
+   "esMX": "Reputación",
+   "frFR": "Réputation",
+   "ptBR": "Reputação",
+   "ruRU": "Репут."
+  },
   "RESET": {
    "deDE": "Zurücksetzen",
    "enUS": "Reset",
@@ -739,6 +1009,51 @@
    "frFR": "Réinitialiser",
    "ptBR": "Reiniciar",
    "ruRU": "Сброс"
+  },
+  "RESISTANCE2_NAME": {
+   "deDE": "Feuerwiderstand",
+   "enUS": "Fire Resistance",
+   "esES": "Resistencia a Fuego",
+   "esMX": "Resistencia al Fuego",
+   "frFR": "Résistance au Feu",
+   "ptBR": "Resistência ao Fogo",
+   "ruRU": "Сопротивление огню"
+  },
+  "RESISTANCE3_NAME": {
+   "deDE": "Naturwiderstand",
+   "enUS": "Nature Resistance",
+   "esES": "Resistencia a Naturaleza",
+   "esMX": "Resistencia a la Naturaleza",
+   "frFR": "Résistance à la Nature",
+   "ptBR": "Resistência à Natureza",
+   "ruRU": "Сопротивление силам природы"
+  },
+  "RESISTANCE4_NAME": {
+   "deDE": "Frostwiderstand",
+   "enUS": "Frost Resistance",
+   "esES": "Resistencia a la Escarcha",
+   "esMX": "Resistencia a la Escarcha",
+   "frFR": "Résistance au Givre",
+   "ptBR": "Resistência ao Gelo",
+   "ruRU": "Сопротивление магии льда"
+  },
+  "RESISTANCE5_NAME": {
+   "deDE": "Schattenwiderstand",
+   "enUS": "Shadow Resistance",
+   "esES": "Resistencia a las sombras",
+   "esMX": "Resistencia a las Sombras",
+   "frFR": "Résistance à l'Ombre",
+   "ptBR": "Resistência à Sombra",
+   "ruRU": "Сопротивление темной магии"
+  },
+  "RESISTANCE6_NAME": {
+   "deDE": "Arkanwiderstand",
+   "enUS": "Arcane Resistance",
+   "esES": "Resistencia a Arcano",
+   "esMX": "Resistencia a lo Arcano",
+   "frFR": "Résistance aux Arcanes",
+   "ptBR": "Resistência ao Arcano",
+   "ruRU": "Сопротивление тайной магии"
   },
   "REWARDS": {
    "deDE": "Belohnungen",
@@ -757,6 +1072,15 @@
    "frFR": "Réglages",
    "ptBR": "Configurações",
    "ruRU": "Параметры"
+  },
+  "SHIELDSLOT": {
+   "deDE": "Schild",
+   "enUS": "Shield",
+   "esES": "Escudo",
+   "esMX": "Escudo",
+   "frFR": "Bouclier",
+   "ptBR": "Escudo",
+   "ruRU": "Щит"
   },
   "SHOW": {
    "deDE": "Anzeigen",
@@ -812,6 +1136,51 @@
    "ptBR": "Pontos de treinamento insuficientes",
    "ruRU": "Недостаточно очков обучения."
   },
+  "SPELL_STAT1_NAME": {
+   "deDE": "Stärke",
+   "enUS": "Strength",
+   "esES": "Fuerza",
+   "esMX": "Fuerza",
+   "frFR": "Force",
+   "ptBR": "Força",
+   "ruRU": "Сила"
+  },
+  "SPELL_STAT2_NAME": {
+   "deDE": "Beweglichkeit",
+   "enUS": "Agility",
+   "esES": "Agilidad",
+   "esMX": "Agilidad",
+   "frFR": "Agilité",
+   "ptBR": "Agilidade",
+   "ruRU": "Ловкость"
+  },
+  "SPELL_STAT3_NAME": {
+   "deDE": "Ausdauer",
+   "enUS": "Stamina",
+   "esES": "Aguante",
+   "esMX": "Aguante",
+   "frFR": "Endurance",
+   "ptBR": "Vigor",
+   "ruRU": "Выносливость"
+  },
+  "SPELL_STAT4_NAME": {
+   "deDE": "Intelligenz",
+   "enUS": "Intellect",
+   "esES": "Inteligencia",
+   "esMX": "Intelecto",
+   "frFR": "Intelligence",
+   "ptBR": "Intelecto",
+   "ruRU": "Интеллект"
+  },
+  "SPELL_STAT5_NAME": {
+   "deDE": "Willenskraft",
+   "enUS": "Spirit",
+   "esES": "Espíritu",
+   "esMX": "Espíritu",
+   "frFR": "Esprit",
+   "ptBR": "Espírito",
+   "ruRU": "Дух"
+  },
   "STABLED_PETS": {
    "deDE": "Tiere im Stall",
    "enUS": "Stabled Pets",
@@ -838,6 +1207,123 @@
    "frFR": "Familier actuellement invoqué",
    "ptBR": "Ajudante evocado no momento",
    "ruRU": "Призванный питомец"
+  },
+  "STAT_ARMOR": {
+   "deDE": "Rüstung",
+   "enUS": "Armor",
+   "esES": "Armadura",
+   "esMX": "Armadura",
+   "frFR": "Armure",
+   "ptBR": "Armadura",
+   "ruRU": "Броня"
+  },
+  "STAT_ATTACK_POWER": {
+   "deDE": "Angriffskraft",
+   "enUS": "Attack Power",
+   "esES": "Poder de ataque",
+   "esMX": "Poder de ataque",
+   "frFR": "Puissance d'attaque",
+   "ptBR": "Poder de ataque",
+   "ruRU": "Сила атаки"
+  },
+  "STAT_BLOCK": {
+   "deDE": "Blocken",
+   "enUS": "Block",
+   "esES": "Bloquear",
+   "esMX": "Bloquear",
+   "frFR": "Blocage",
+   "ptBR": "Bloqueio",
+   "ruRU": "Блок"
+  },
+  "STAT_CATEGORY_ATTRIBUTES": {
+   "deDE": "Attribute",
+   "enUS": "Attributes",
+   "esES": "Atributos",
+   "esMX": "Atributos",
+   "frFR": "Caractéristiques",
+   "ptBR": "Atributos",
+   "ruRU": "Характеристики"
+  },
+  "STAT_CATEGORY_WEAPON_SKILLS": {
+   "deDE": "Waffenfertigkeiten",
+   "enUS": "Weapon Skills",
+   "esES": "Habilidades con las armas",
+   "esMX": "Habilidades con armas",
+   "frFR": "Compétences d’armes",
+   "ptBR": "Perícias com armas",
+   "ruRU": "Оружейные навыки"
+  },
+  "STAT_CRITICAL_STRIKE": {
+   "deDE": "Kritischer Trefferwert",
+   "enUS": "Critical Strike",
+   "esES": "Golpe crítico",
+   "esMX": "Golpe crítico",
+   "frFR": "Coup critique",
+   "ptBR": "Acerto Crítico",
+   "ruRU": "Критический удар"
+  },
+  "STAT_DODGE": {
+   "deDE": "Ausweichen",
+   "enUS": "Dodge",
+   "esES": "Esquivar",
+   "esMX": "Esquivar",
+   "frFR": "Esquive",
+   "ptBR": "Esquiva",
+   "ruRU": "Уклонение"
+  },
+  "STAT_HASTE": {
+   "deDE": "Tempo",
+   "enUS": "Haste",
+   "esES": "Celeridad",
+   "esMX": "Celeridad",
+   "frFR": "Hâte",
+   "ptBR": "Aceleração",
+   "ruRU": "Скорость"
+  },
+  "STAT_HIT_CHANCE": {
+   "deDE": "Trefferchance",
+   "enUS": "Hit Chance",
+   "esES": "Prob. de golpe",
+   "esMX": "Probabilidad de golpe",
+   "frFR": "Chances de toucher",
+   "ptBR": "Chance de acerto",
+   "ruRU": "Меткость"
+  },
+  "STAT_PARRY": {
+   "deDE": "Parieren",
+   "enUS": "Parry",
+   "esES": "Parar",
+   "esMX": "Parar",
+   "frFR": "Parade",
+   "ptBR": "Aparo",
+   "ruRU": "Парирование"
+  },
+  "STAT_SPELLDAMAGE": {
+   "deDE": "Zauberschaden",
+   "enUS": "Spell Damage",
+   "esES": "Daño con hechizos",
+   "esMX": "Daño con hechizos",
+   "frFR": "Dégâts des sorts",
+   "ptBR": "Dano mágico",
+   "ruRU": "Урон от заклинаний"
+  },
+  "STAT_SPELLHEALING": {
+   "deDE": "Zauberheilung",
+   "enUS": "Spell Healing",
+   "esES": "Sanación con hechizos",
+   "esMX": "Sanación con hechizos",
+   "frFR": "Soins des sorts",
+   "ptBR": "Cura por feitiço",
+   "ruRU": "Магическое лечение"
+  },
+  "STAT_SPELL_HIT_CHANCE": {
+   "deDE": "Zaubertrefferchance",
+   "enUS": "Spell Hit Chance",
+   "esES": "Probabilidad de golpear con hechizos",
+   "esMX": "Probabilidad de golpe con hechizos",
+   "frFR": "Chances de toucher des sorts",
+   "ptBR": "Chance de acerto de feitiço",
+   "ruRU": "Вероятность попадания заклинаний"
   },
   "TALENT": {
    "deDE": "Talent",
@@ -910,6 +1396,42 @@
    "frFR": "Points d'entraînement",
    "ptBR": "Pontos de Treinamento",
    "ruRU": "Очки обучения"
+  },
+  "TRANSMOG_SOURCE_2": {
+   "deDE": "Quest",
+   "enUS": "Quest",
+   "esES": "Misión",
+   "esMX": "Misión",
+   "frFR": "Quête",
+   "ptBR": "Missão",
+   "ruRU": "Задания"
+  },
+  "TRANSMOG_SOURCE_3": {
+   "deDE": "Händler",
+   "enUS": "Vendor",
+   "esES": "Vendedor",
+   "esMX": "Vendedor",
+   "frFR": "Marchand",
+   "ptBR": "Comerciante",
+   "ruRU": "Торговец"
+  },
+  "TRANSMOG_SOURCE_4": {
+   "deDE": "Weltbeute",
+   "enUS": "World Drop",
+   "esES": "Objeto del mundo",
+   "esMX": "Cae en el mundo",
+   "frFR": "Butin mondial",
+   "ptBR": "Espólio do Mundo",
+   "ruRU": "Случайная добыча"
+  },
+  "TRANSMOG_SOURCE_6": {
+   "deDE": "Beruf",
+   "enUS": "Profession",
+   "esES": "Profesión",
+   "esMX": "Profesión",
+   "frFR": "Métier",
+   "ptBR": "Profissão",
+   "ruRU": "Профессия"
   },
   "TURN_IN_QUEST": {
    "deDE": "Abgeben",

@@ -9,7 +9,8 @@ MentorForever.RegisterGuide({
   class = "HUNTER",
   title = { de = "Jäger: Tierherrschaft 1–60", en = "Hunter: Beast Mastery 1–60", fr = "Chasseur : Maîtrise des bêtes 1–60", es = "Cazador: Dominio de bestias 1–60", pt = "Caçador: Domínio das Feras 1–60", ru = "Охотник: Повелитель зверей 1–60" },
   author = "DocCr0c",
-  updated = "2026-12-01",
+  updated = "2026-12-02",
+  edition = 2,
   game = "1.60.1.71139", -- rule W2: game version this guide is based on
   talents = {
     {
@@ -1374,7 +1375,7 @@ MentorForever.RegisterGuide({
     },
     {
       level = 55,
-      text = { de = "Ab 46 Intelligenz mitnehmen (Sorgfältiges Zielen) und Trefferwertung sammeln.", en = "From 46, pick up Intellect (Careful Aim) and collect hit rating.", fr = "Dès 46, prenez de l’Intelligence (Visée minutieuse) et accumulez du score de toucher.", es = "Desde 46, recoge intelecto (Afinar la puntería) y acumula índice de golpe.", pt = "A partir do 46, pegue Intelecto (Mira Cuidadosa) e acumule índice de acerto.", ru = "С 46-го собирайте интеллект («Верная цель») и меткость." }
+      text = { de = "Ab 46 Intelligenz mitnehmen (Sorgfältiges Zielen) und Trefferchance sammeln.", en = "From 46, pick up Intellect (Careful Aim) and collect Hit Chance.", fr = "Dès 46, prenez de l’Intelligence (Visée minutieuse) et accumulez des chances de toucher.", es = "Desde 46, recoge intelecto (Afinar la puntería) y acumula probabilidad de golpe.", pt = "A partir do 46, pegue Intelecto (Mira Cuidadosa) e acumule chance de acerto.", ru = "С 46-го собирайте интеллект («Верная цель») и меткость." }
     },
     {
       level = 60,
@@ -1422,5 +1423,238 @@ MentorForever.RegisterGuide({
       title = { de = "Spurt gratis", en = "Dash for free", fr = "Célérité gratuit", es = "Diligencia gratis", pt = "Arremetida de graça", ru = "«Порыв» бесплатно" },
       text = { de = "Tier mit Spurt zähmen, im Kampf nutzen bis „neuer Zauber erlernt“, dann weitergeben.", en = "Tame a beast that knows Dash, use it in combat until “new spell learned”, then pass it on.", fr = "Domptez une bête qui connaît Célérité, utilisez-la en combat jusqu’à « nouveau sort appris », puis transmettez-le.", es = "Doma una bestia que sepa Diligencia, úsala en combate hasta «nuevo hechizo aprendido» y luego enséñaselo a tu mascota.", pt = "Dome uma fera que saiba Arremetida, use-a em combate até “novo feitiço aprendido” e depois repasse.", ru = "Приручите зверя с «Порыв», используйте в бою до «изучено новое заклинание», затем передайте питомцу." }
     }
-  }
+  },
+  playstyle = {
+  about = { de = "Tierherrschaft setzt auf deinen Begleiter: Beim Leveln tankt er und macht einen großen Teil des Schadens, du schießt aus der Ferne. Du verbrauchst Mana, dein Begleiter Fokus, der von allein nachläuft. Er erbt 100 % deiner kritischen Trefferchance, 10 % deiner Angriffskraft und 30 % deiner Rüstung – jede Verbesserung an dir macht auch ihn stärker. Ab 25 rufst du mit Falke beschwören zwei Falken dazu, ab 40 kommt Zorn des Wildtiers. Danach wandern die Punkte in Treffsicherheit, vor allem Sorgfältiges Zielen (Intelligenz wird zu Angriffskraft). Auf 60 bleibt Tierherrschaft eine Schlachtzug-Spezialisierung: Icy Veins führt vor dem Schlachtzug alle drei Jäger-Spezialisierungen in der Spitzengruppe. Mobalytics sieht Überleben mit Nahkampf-Weben vorn; Treffsicherheit spielt dort meist ohne Begleiter (Einsamer Wolf). Dieser Guide bleibt bei Tierherrschaft ohne Weben.", en = "Beast Mastery is built around your pet: while levelling it tanks and deals a large share of the damage while you shoot from range. You spend mana; your pet uses focus, which refills on its own. It inherits 100% of your critical strike chance, 10% of your attack power and 30% of your armor, so every upgrade you get makes it stronger too. From 25, Summon Hawk adds two hawks; at 40 you get Bestial Wrath. After that your points go into Marksmanship, above all Careful Aim (Intellect turns into attack power). At 60 Beast Mastery remains a raid spec: Icy Veins ranks all three hunter specs in the top tier before raids. Mobalytics rates Survival with melee weaving higher; Marksmanship there usually plays without a pet (Lone Wolf). This guide stays with Beast Mastery without weaving.", fr = "La Maîtrise des bêtes repose sur votre familier : pendant la montée en niveau, il encaisse et inflige une grande partie des dégâts pendant que vous tirez à distance. Vous dépensez du mana ; votre familier utilise de la focalisation, qui se recharge seule. Il hérite de 100 % de vos chances de coup critique, de 10 % de votre puissance d’attaque et de 30 % de votre armure : chacun de vos progrès le renforce. Dès 25, Invocation de faucon ajoute deux faucons ; au niveau 40 vient Courroux bestial. Ensuite, vos points vont en Précision, surtout Visée minutieuse (l’Intelligence devient de la puissance d’attaque). Au niveau 60, la Maîtrise des bêtes reste une spécialisation de raid : Icy Veins place les trois spécialisations de chasseur au sommet avant les raids. Mobalytics place devant Survie avec alternance au corps à corps ; la Précision y joue surtout sans familier (Loup solitaire). Ce guide reste en Maîtrise des bêtes, sans alternance.", es = "Dominio de bestias se basa en tu mascota: al subir de nivel hace de tanque y causa gran parte del daño mientras tú disparas a distancia. Tú gastas maná; tu mascota usa enfoque, que se recupera solo. Hereda el 100 % de tu probabilidad de golpe crítico, el 10 % de tu poder de ataque y el 30 % de tu armadura, así que cada mejora tuya también la hace más fuerte. Desde el 25, Invocar halcón añade dos halcones; a nivel 40 llega Ira de bestias. Después tus puntos van a Puntería, sobre todo Afinar la puntería (el intelecto se convierte en poder de ataque). A nivel 60, Dominio de bestias sigue siendo una especialización de banda: Icy Veins sitúa las tres especializaciones de cazador en el nivel más alto antes de las bandas. Mobalytics pone por delante a Supervivencia alternando cuerpo a cuerpo; Puntería suele jugarse allí sin mascota (Lobo solitario). Esta guía se queda con Dominio de bestias sin alternar.", pt = "Domínio das Feras gira em torno do seu ajudante: ao subir de nível, ele tanca e causa grande parte do dano enquanto você atira de longe. Você gasta mana; seu ajudante usa foco, que se recupera sozinho. Ele herda 100% da sua chance de acerto crítico, 10% do seu poder de ataque e 30% da sua armadura, então cada melhoria sua também o fortalece. A partir do 25, Evocar Falcão adiciona dois falcões; no 40 vem Ira Bestial. Depois disso, seus pontos vão para Precisão, principalmente Mira Cuidadosa (o Intelecto vira poder de ataque). No 60, Domínio das Feras continua sendo uma especialização de raide: a Icy Veins coloca as três especializações de caçador no topo antes das raides. A Mobalytics põe Sobrevivência alternando corpo a corpo à frente; ali, Precisão costuma jogar sem ajudante (Lobo Solitário). Este guia continua com Domínio das Feras, sem alternar.", ru = "Повелитель зверей строится вокруг питомца: при прокачке он держит врагов и наносит большую часть урона, а вы стреляете издалека. Вы тратите ману, питомец — концентрацию, которая восполняется сама. Он получает 100% вашего шанса крит. удара, 10% силы атаки и 30% брони, поэтому каждое ваше улучшение усиливает и его. С 25-го Призыв ястреба добавляет двух соколов, на 40-м появляется Звериный гнев. Дальше очки идут в «Стрельбу», прежде всего Верная цель (интеллект превращается в силу атаки). На 60-м Повелитель зверей остаётся рейдовой специализацией: Icy Veins ставит все три специализации охотника в высший ранг до рейдов. Mobalytics ставит выше «Выживание» с чередованием ближнего боя; «Стрельба» там обычно играет без питомца (Одинокий волк). Этот гайд остаётся на Повелителе зверей без чередования." },
+  phases = {
+    {
+      level = 1,
+      title = { de = "Stufe 1–9", en = "Levels 1–9", fr = "Niveaux 1–9", es = "Niveles 1–9", pt = "Níveis 1–9", ru = "Уровни 1–9" },
+      text = { de = "1. Mit Automatischer Schuss aus der Ferne eröffnen, ab 4 Schlangenbiss setzen.\n2. Ab 6 Mal des Jägers vor dem Kampf, Arkaner Schuss bei freiem Mana.\n3. Ab 8 Erschütternder Schuss: Gegner verlangsamen und zwischen den Schüssen Abstand gewinnen.\n4. Raptorstoß nur, wenn ein Gegner dich im Nahkampf erreicht.", en = "1. Open with Auto Shot from range; from 4, apply Serpent Sting.\n2. From 6, Hunter's Mark before the fight and Arcane Shot when you have spare mana.\n3. From 8, Concussive Shot: slow the enemy and gain distance between shots.\n4. Raptor Strike only when an enemy reaches you in melee.", fr = "1. Ouvrez avec Tir automatique à distance ; dès 4, posez Morsure de serpent.\n2. Dès 6, Marque du chasseur avant le combat et Tir des arcanes avec le mana restant.\n3. Dès 8, Trait de choc : ralentissez l’ennemi et reprenez de la distance entre les tirs.\n4. Attaque du raptor seulement quand un ennemi vous atteint au corps à corps.", es = "1. Abre con Tiro automático a distancia; desde el 4, aplica Aguijón de serpiente.\n2. Desde el 6, Marca del cazador antes del combate y Tiro Arcano con el maná sobrante.\n3. Desde el 8, Disparo de concusión: ralentiza al enemigo y gana distancia entre disparos.\n4. Golpe de raptor solo cuando un enemigo te alcance cuerpo a cuerpo.", pt = "1. Abra com Tiro Automático à distância; a partir do 4, aplique Picada de Serpente.\n2. A partir do 6, Marca do Caçador antes do combate e Tiro Arcano com a mana que sobrar.\n3. A partir do 8, Tiro de Concussão: deixe o inimigo lento e ganhe distância entre os disparos.\n4. Golpe do Raptor só quando um inimigo alcançar você no corpo a corpo.", ru = "1. Начинайте бой с Автоматическая стрельба издалека, с 4-го ставьте Укус змеи.\n2. С 6-го Метка охотника перед боем и Чародейский выстрел, если хватает маны.\n3. С 8-го Шокирующий выстрел: замедляйте врага и разрывайте дистанцию между выстрелами.\n4. Удар ящера — только если враг добрался до вас вплотную." },
+      spells = { 75, 1978, 1130, 3044, 5116, 2973 }
+    },
+    {
+      level = 10,
+      title = { de = "Stufe 10–24", en = "Levels 10–24", fr = "Niveaux 10–24", es = "Niveles 10–24", pt = "Níveis 10–24", ru = "Уровни 10–24" },
+      text = { de = "Ab 10 tankt der Begleiter: Schick ihn zuerst, lass Knurren auf Automatik und warte 2–3 Treffer ab, bevor du schießt.\n1. Aspekt des Falken im Kampf.\n2. Schlangenbiss bei längeren Kämpfen.\n3. Ab 18 Mehrfachschuss gegen Gruppen, ab 20 Gezielter Schuss auf Einzelziele.\n4. Arkaner Schuss mit übrigem Mana.\nAb 12 Tier heilen, wenn der Begleiter wackelt. Verliert er die Aggro: Zurechtstutzen oder Erschütternder Schuss.", en = "From 10 your pet tanks: send it in first, keep Growl on autocast and wait for 2–3 hits before you shoot.\n1. Aspect of the Hawk in combat.\n2. Serpent Sting on longer fights.\n3. From 18 Multi-Shot on groups, from 20 Aimed Shot on single targets.\n4. Arcane Shot with spare mana.\nFrom 12, Mend Pet when your pet is in trouble. If it loses aggro: Wing Clip or Concussive Shot.", fr = "Dès 10, votre familier encaisse : envoyez-le en premier, laissez Grondement en automatique et attendez 2–3 coups avant de tirer.\n1. Aspect du faucon en combat.\n2. Morsure de serpent sur les combats longs.\n3. Dès 18, Flèches multiples contre les groupes ; dès 20, Visée sur une cible unique.\n4. Tir des arcanes avec le mana restant.\nDès 12, Guérison du familier quand le familier est en difficulté. S’il perd l’aggro : Coupure d'ailes ou Trait de choc.", es = "Desde el 10 tu mascota hace de tanque: envíala primero, deja Bramido en automático y espera 2–3 golpes antes de disparar.\n1. Aspecto del halcón en combate.\n2. Aguijón de serpiente en combates largos.\n3. Desde el 18 Multidisparo contra grupos; desde el 20 Tiro de puntería a un solo objetivo.\n4. Tiro Arcano con el maná sobrante.\nDesde el 12, Sanar mascota cuando la mascota esté en apuros. Si pierde la amenaza: Cortar alas o Disparo de concusión.", pt = "A partir do 10 seu ajudante tanca: mande-o primeiro, deixe Rosnar no automático e espere 2–3 golpes antes de atirar.\n1. Aspecto do Falcão em combate.\n2. Picada de Serpente em combates longos.\n3. A partir do 18 Tiro Múltiplo contra grupos; a partir do 20 Tiro Certo em alvo único.\n4. Tiro Arcano com a mana que sobrar.\nA partir do 12, Curar Ajudante quando o ajudante estiver em apuros. Se ele perder a ameaça: Cortar Asas ou Tiro de Concussão.", ru = "С 10-го питомец держит врагов: отправляйте его первым, держите Рык на автоприменении и дайте ему нанести 2–3 удара, прежде чем стрелять.\n1. Дух ястреба в бою.\n2. Укус змеи в долгих боях.\n3. С 18-го Залп против групп, с 20-го Прицельный выстрел по одной цели.\n4. Чародейский выстрел, если остаётся мана.\nС 12-го Лечение питомца, когда питомцу тяжело. Если он теряет агро: Подрезать крылья или Шокирующий выстрел." },
+      spells = { 2649, 13165, 1978, 2643, 19434, 3044, 136, 2974 }
+    },
+    {
+      level = 25,
+      title = { de = "Stufe 25–39", en = "Levels 25–39", fr = "Niveaux 25–39", es = "Niveles 25–39", pt = "Níveis 25–39", ru = "Уровни 25–39" },
+      text = { de = "Ab 25 rufst du mit Falke beschwören zwei Falken dazu: Halte beide oben und ruf erst kurz vor Ablauf neu. Arkaner Schuss teilt sich die Abklingzeit mit dem Falken – nur etwa jedes dritte Mal statt des Falken.\n1. Schlangenbiss\n2. Falke beschwören\n3. Gezielter Schuss (Einzelziel) oder Mehrfachschuss (Gruppe)\n4. Arkaner Schuss\nAb 26 Schnellfeuer auf schwere Gegner (erzeugt viel Bedrohung), ab 34 Sprengfalle gegen Gruppen. Ab 30 wirft Totstellen Bedrohung ab.", en = "From 25, Summon Hawk adds two hawks: keep both up and recast only just before one expires. Arcane Shot shares its cooldown with the hawk, so use it only about every third time instead of the hawk.\n1. Serpent Sting\n2. Summon Hawk\n3. Aimed Shot (single target) or Multi-Shot (group)\n4. Arcane Shot\nFrom 26, Rapid Fire on tough enemies (it causes a lot of threat); from 34, Explosive Trap on groups. From 30, Feign Death drops threat.", fr = "Dès 25, Invocation de faucon ajoute deux faucons : gardez-les tous les deux et ne relancez qu’au dernier moment. Tir des arcanes partage son temps de recharge avec le faucon : environ une fois sur trois seulement, à la place du faucon.\n1. Morsure de serpent\n2. Invocation de faucon\n3. Visée (cible unique) ou Flèches multiples (groupe)\n4. Tir des arcanes\nDès 26, Tir rapide sur les ennemis coriaces (génère beaucoup de menace) ; dès 34, Piège explosif contre les groupes. Dès 30, Feindre la mort efface la menace.", es = "Desde el 25, Invocar halcón añade dos halcones: mantén ambos y vuelve a invocar solo justo antes de que expire uno. Tiro Arcano comparte tiempo de reutilización con el halcón: úsalo solo una de cada tres veces en lugar del halcón.\n1. Aguijón de serpiente\n2. Invocar halcón\n3. Tiro de puntería (un objetivo) o Multidisparo (grupo)\n4. Tiro Arcano\nDesde el 26, Fuego rápido contra enemigos duros (genera mucha amenaza); desde el 34, Trampa explosiva contra grupos. Desde el 30, Fingir muerte elimina la amenaza.", pt = "A partir do 25, Evocar Falcão adiciona dois falcões: mantenha os dois e invoque de novo só pouco antes de um expirar. Tiro Arcano divide a recarga com o falcão: use só cerca de uma vez a cada três, no lugar do falcão.\n1. Picada de Serpente\n2. Evocar Falcão\n3. Tiro Certo (alvo único) ou Tiro Múltiplo (grupo)\n4. Tiro Arcano\nA partir do 26, Tiro Rápido em inimigos difíceis (gera muita ameaça); a partir do 34, Armadilha Explosiva contra grupos. A partir do 30, Fingir de Morto zera a ameaça.", ru = "С 25-го Призыв ястреба добавляет двух соколов: держите обоих и вызывайте заново только перед самым концом. Чародейский выстрел делит время восстановления с соколом — примерно каждый третий раз вместо сокола.\n1. Укус змеи\n2. Призыв ястреба\n3. Прицельный выстрел (одна цель) или Залп (группа)\n4. Чародейский выстрел\nС 26-го Быстрая стрельба против сильных врагов (создаёт много угрозы), с 34-го Взрывная ловушка против групп. С 30-го Притвориться мертвым сбрасывает угрозу." },
+      spells = { 1293241, 3044, 1978, 19434, 2643, 3045, 13813, 5384 }
+    },
+    {
+      level = 40,
+      title = { de = "Stufe 40–59", en = "Levels 40–59", fr = "Niveaux 40–59", es = "Niveles 40–59", pt = "Níveis 40–59", ru = "Уровни 40–59" },
+      text = { de = "Ab 40 Zorn des Wildtiers: zusammen mit Schnellfeuer auf schwere Gegner. Einschüchterung betäubt kurz.\nEinzelziel wie bisher: Schlangenbiss, Falke beschwören, Gezielter Schuss, jedes dritte Mal Arkaner Schuss.\nGruppen: 1. Mehrfachschuss 2. Sprengfalle 3. Salve voll kanalisieren.\nWird das Mana knapp, Sprengfalle weglassen und Schlangenbiss nur bei langen Kämpfen setzen. Ab 46 macht Sorgfältiges Zielen Intelligenz zu Angriffskraft.", en = "From 40, Bestial Wrath: use it together with Rapid Fire on tough enemies. Intimidation stuns briefly.\nSingle target as before: Serpent Sting, Summon Hawk, Aimed Shot, every third time Arcane Shot.\nGroups: 1. Multi-Shot 2. Explosive Trap 3. Volley, channelled in full.\nWhen mana runs low, skip Explosive Trap and use Serpent Sting only on long fights. From 46, Careful Aim turns Intellect into attack power.", fr = "Dès 40, Courroux bestial : avec Tir rapide sur les ennemis coriaces. Intimidation étourdit brièvement.\nCible unique comme avant : Morsure de serpent, Invocation de faucon, Visée, une fois sur trois Tir des arcanes.\nGroupes : 1. Flèches multiples 2. Piège explosif 3. Salve canalisé jusqu’au bout.\nQuand le mana manque, renoncez à Piège explosif et gardez Morsure de serpent pour les combats longs. Dès 46, Visée minutieuse transforme l’Intelligence en puissance d’attaque.", es = "Desde el 40, Ira de bestias: junto con Fuego rápido contra enemigos duros. Intimidación aturde un momento.\nUn objetivo como antes: Aguijón de serpiente, Invocar halcón, Tiro de puntería y una de cada tres veces Tiro Arcano.\nGrupos: 1. Multidisparo 2. Trampa explosiva 3. Lluvia canalizada por completo.\nSi te falta maná, omite Trampa explosiva y usa Aguijón de serpiente solo en combates largos. Desde el 46, Afinar la puntería convierte el intelecto en poder de ataque.", pt = "A partir do 40, Ira Bestial: junto com Tiro Rápido em inimigos difíceis. Intimidação atordoa por pouco tempo.\nAlvo único como antes: Picada de Serpente, Evocar Falcão, Tiro Certo e, a cada três vezes, Tiro Arcano.\nGrupos: 1. Tiro Múltiplo 2. Armadilha Explosiva 3. Salva canalizada até o fim.\nSe a mana ficar curta, deixe Armadilha Explosiva de lado e use Picada de Serpente só em combates longos. A partir do 46, Mira Cuidadosa transforma Intelecto em poder de ataque.", ru = "С 40-го Звериный гнев: вместе с Быстрая стрельба против сильных врагов. Устрашение ненадолго оглушает.\nОдна цель — как раньше: Укус змеи, Призыв ястреба, Прицельный выстрел, каждый третий раз Чародейский выстрел.\nГруппы: 1. Залп 2. Взрывная ловушка 3. Град стрел до конца канала.\nЕсли не хватает маны, пропускайте Взрывная ловушка, а Укус змеи ставьте только в долгих боях. С 46-го Верная цель превращает интеллект в силу атаки." },
+      spells = { 19574, 3045, 19577, 1978, 1293241, 19434, 3044, 2643 }
+    },
+    {
+      level = 60,
+      title = { de = "Stufe 60: Schlachtzug (Tierherrschaft)", en = "Level 60: raid (Beast Mastery)", fr = "Niveau 60 : raid (Maîtrise des bêtes)", es = "Nivel 60: banda (Dominio de bestias)", pt = "Nível 60: raide (Domínio das Feras)", ru = "60-й уровень: рейд (Повелитель зверей)" },
+      text = { de = "Vorher: Mal des Jägers, Feuerbrandfalle an den Tank legen, mit Gezielter Schuss eröffnen. Immer Aspekt des Falken.\n1. Schlangenbiss oben halten (nicht auf schnell sterbende Ziele)\n2. Falke beschwören: zwei Falken halten\n3. Gezielter Schuss\n4. Arkaner Schuss statt jedem dritten Falken\nZorn des Wildtiers und Schnellfeuer sofort, wenn bereit – am besten mit Schmuckstück oder Volksfähigkeit.\nGruppen: Mehrfachschuss bei bis zu 4 Zielen, Sprengfalle, Salve.\nEinlullender Schuss gegen Raserei, wenn du eingeteilt bist.", en = "Before the pull: Hunter's Mark, place Immolation Trap at the tank, open with Aimed Shot. Always Aspect of the Hawk.\n1. Keep Serpent Sting up (not on targets that die fast)\n2. Summon Hawk: keep two hawks\n3. Aimed Shot\n4. Arcane Shot instead of every third hawk\nBestial Wrath and Rapid Fire as soon as they are ready, ideally with a trinket or racial.\nGroups: Multi-Shot on up to 4 targets, Explosive Trap, Volley.\nTranquilizing Shot on enrage when you are assigned.", fr = "Avant le combat : Marque du chasseur, Piège d'Immolation posé au tank, ouverture avec Visée. Toujours Aspect du faucon.\n1. Maintenez Morsure de serpent (pas sur les cibles qui meurent vite)\n2. Invocation de faucon : gardez deux faucons\n3. Visée\n4. Tir des arcanes à la place d’un faucon sur trois\nCourroux bestial et Tir rapide dès qu’ils sont prêts, idéalement avec un bijou ou une technique raciale.\nGroupes : Flèches multiples jusqu’à 4 cibles, Piège explosif, Salve.\nTir tranquillisant contre l’enragement si vous êtes désigné.", es = "Antes del combate: Marca del cazador, Trampa de inmolación junto al tanque y abre con Tiro de puntería. Siempre Aspecto del halcón.\n1. Mantén Aguijón de serpiente (no en objetivos que mueren rápido)\n2. Invocar halcón: mantén dos halcones\n3. Tiro de puntería\n4. Tiro Arcano en lugar de uno de cada tres halcones\nIra de bestias y Fuego rápido en cuanto estén listos, mejor con un abalorio o habilidad racial.\nGrupos: Multidisparo hasta 4 objetivos, Trampa explosiva, Lluvia.\nDisparo tranquilizante contra enfurecimientos si te lo asignan.", pt = "Antes do combate: Marca do Caçador, Armadilha Imolante junto ao tanque e abra com Tiro Certo. Sempre Aspecto do Falcão.\n1. Mantenha Picada de Serpente (não em alvos que morrem rápido)\n2. Evocar Falcão: mantenha dois falcões\n3. Tiro Certo\n4. Tiro Arcano no lugar de um a cada três falcões\nIra Bestial e Tiro Rápido assim que estiverem prontos, de preferência com um berloque ou habilidade racial.\nGrupos: Tiro Múltiplo em até 4 alvos, Armadilha Explosiva, Salva.\nTiro Tranquilizante contra enfurecimentos quando for designado.", ru = "Перед боем: Метка охотника, Обжигающая ловушка под танком, начинайте с Прицельный выстрел. Всегда Дух ястреба.\n1. Держите Укус змеи (не на быстро умирающих целях)\n2. Призыв ястреба: держите двух соколов\n3. Прицельный выстрел\n4. Чародейский выстрел вместо каждого третьего сокола\nЗвериный гнев и Быстрая стрельба сразу, как готовы, лучше вместе с аксессуаром или расовой способностью.\nГруппы: Залп до 4 целей, Взрывная ловушка, Град стрел.\nУсмиряющий выстрел против бешенства, если вам это поручено." },
+      spells = { 1130, 13795, 19434, 13165, 1978, 1293241, 3044, 19574 }
+    }
+  },
+  stats = {
+    {
+      level = 1,
+      order = { "WEAPONDPS", "AGI", "AP", "CRIT", "INT", "SPI", "STA" },
+      note = { de = "Die Fernkampfwaffe bestimmt deinen Grundschaden: Sie zuerst verbessern. Trefferchance und kritische Trefferchance gibt es auf niedrigen Gegenständen kaum.", en = "Your ranged weapon sets your base damage, so upgrade it first. Hit and critical strike chance are rare on low-level items.", fr = "Votre arme à distance fixe vos dégâts de base : améliorez-la en premier. Les chances de toucher et de coup critique sont rares sur les objets de bas niveau.", es = "Tu arma a distancia fija tu daño base: mejórala primero. La probabilidad de golpe y de golpe crítico casi no aparece en objetos de nivel bajo.", pt = "Sua arma de longo alcance define seu dano base: melhore-a primeiro. Chance de acerto e de acerto crítico quase não aparecem em itens de nível baixo.", ru = "Оружие дальнего боя задаёт ваш базовый урон — улучшайте его в первую очередь. Меткость и шанс крит. удара на предметах низкого уровня почти не встречаются." }
+    },
+    {
+      level = 46,
+      order = { "WEAPONDPS", "AGI", "INT", "CRIT", "AP", "STA" },
+      note = { de = "Mit Sorgfältiges Zielen wird Intelligenz zu Angriffskraft und ist fast so viel wert wie Beweglichkeit. Fang schon an, Trefferchance für Stufe 60 zu sammeln.", en = "With Careful Aim, Intellect turns into attack power and is worth almost as much as Agility. Start collecting hit chance for level 60.", fr = "Avec Visée minutieuse, l’Intelligence devient de la puissance d’attaque et vaut presque autant que l’Agilité. Commencez à accumuler des chances de toucher pour le niveau 60.", es = "Con Afinar la puntería, el intelecto se convierte en poder de ataque y vale casi tanto como la agilidad. Empieza a reunir probabilidad de golpe para el nivel 60.", pt = "Com Mira Cuidadosa, o Intelecto vira poder de ataque e vale quase tanto quanto Agilidade. Comece a juntar chance de acerto para o nível 60.", ru = "С Верная цель интеллект превращается в силу атаки и стоит почти столько же, сколько ловкость. Начинайте собирать меткость к 60-му уровню." }
+    },
+    {
+      level = 60,
+      order = { "WEAPONDPS", "HIT", "CRIT", "HASTE", "AGI", "INT", "AP", "SPI", "STA" },
+      note = { de = "Trefferchance bis 8 % (Bosse der Stufe 63), gegen Gegner der Stufe 60 reichen 5 %. Danach kritische Trefferchance: Der Begleiter erbt sie zu 100 %, Angriffskraft nur zu 10 %.", en = "Hit chance up to 8% (level 63 bosses); against level 60 enemies 5% is enough. Then critical strike chance: your pet inherits 100% of it, but only 10% of your attack power.", fr = "Chances de toucher jusqu’à 8 % (boss de niveau 63) ; contre des ennemis de niveau 60, 5 % suffisent. Ensuite les chances de coup critique : le familier en hérite à 100 %, mais seulement 10 % de la puissance d’attaque.", es = "Probabilidad de golpe hasta el 8 % (jefes de nivel 63); contra enemigos de nivel 60 basta un 5 %. Después, probabilidad de golpe crítico: la mascota hereda el 100 %, pero solo el 10 % del poder de ataque.", pt = "Chance de acerto até 8% (chefes de nível 63); contra inimigos de nível 60, 5% bastam. Depois, chance de acerto crítico: o ajudante herda 100% dela, mas só 10% do poder de ataque.", ru = "Меткость до 8% (боссы 63-го уровня), против врагов 60-го уровня хватает 5%. Затем шанс крит. удара: питомец получает его на 100%, а силу атаки — только на 10%." },
+      title = { de = "Schlachtzug (Tierherrschaft)", en = "Raid (Beast Mastery)", fr = "Raid (Maîtrise des bêtes)", es = "Banda (Dominio de bestias)", pt = "Raide (Domínio das Feras)", ru = "Рейд (Повелитель зверей)" }
+    }
+  },
+  gear = {
+    {
+      level = 5,
+      title = { de = "Leveln: Stufe 5–27", en = "Levelling: levels 5–27", fr = "Montée en niveau : niveaux 5–27", es = "Subida de nivel: niveles 5–27", pt = "Subindo de nível: níveis 5–27", ru = "Прокачка: уровни 5–27" },
+      items = {
+        {
+          slot = "RANGED",
+          item = 4362,
+          how = "craft",
+          note = { de = "Ingenieurskunst (50)", en = "Engineering (50)", fr = "Ingénierie (50)", es = "Ingeniería (50)", pt = "Engenharia (50)", ru = "Инженерное дело (50)" }
+        },
+        {
+          slot = "FEET",
+          item = 252425,
+          how = "craft",
+          note = { de = "Lederverarbeitung, ab Stufe 10", en = "Leatherworking, from level 10", fr = "Travail du cuir, dès le niveau 10", es = "Peletería, desde el nivel 10", pt = "Couraria, a partir do nível 10", ru = "Кожевничество, с 10-го уровня" }
+        }
+      }
+    },
+    {
+      level = 28,
+      title = { de = "Leveln: Stufe 28–39", en = "Levelling: levels 28–39", fr = "Montée en niveau : niveaux 28–39", es = "Subida de nivel: niveles 28–39", pt = "Subindo de nível: níveis 28–39", ru = "Прокачка: уровни 28–39" },
+      items = {
+        {
+          slot = "RANGED",
+          item = 17686,
+          alt = { 17687 },
+          place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+          how = "quest",
+          note = { de = "Ende einer Elite-Questreihe", en = "End of an elite quest chain", fr = "Fin d’une suite de quêtes élites", es = "Final de una cadena de misiones élite", pt = "Fim de uma série de missões de elite", ru = "Конец цепочки элитных заданий" }
+        },
+        {
+          slot = "WAIST",
+          item = 252521,
+          how = "craft",
+          note = { de = "Lederverarbeitung, ab Stufe 30", en = "Leatherworking, from level 30", fr = "Travail du cuir, dès le niveau 30", es = "Peletería, desde el nivel 30", pt = "Couraria, a partir do nível 30", ru = "Кожевничество, с 30-го уровня" }
+        }
+      }
+    },
+    {
+      level = 40,
+      title = { de = "Leveln: Stufe 40–49", en = "Levelling: levels 40–49", fr = "Montée en niveau : niveaux 40–49", es = "Subida de nivel: niveles 40–49", pt = "Subindo de nível: níveis 40–49", ru = "Прокачка: уровни 40–49" },
+      items = {
+        {
+          slot = "RANGED",
+          item = 277254,
+          how = "quest",
+          note = { de = "25 Bibliotheksbücher in der Bibliothek deiner Fraktion abgeben", en = "Hand in 25 library books at your faction’s library", fr = "Rendez 25 livres de bibliothèque à la bibliothèque de votre faction", es = "Entrega 25 libros de biblioteca en la biblioteca de tu facción", pt = "Entregue 25 livros de biblioteca na biblioteca da sua facção", ru = "Сдайте 25 библиотечных книг в библиотеку своей фракции" }
+        }
+      }
+    },
+    {
+      level = 50,
+      title = { de = "Leveln: Stufe 50–59", en = "Levelling: levels 50–59", fr = "Montée en niveau : niveaux 50–59", es = "Subida de nivel: niveles 50–59", pt = "Subindo de nível: níveis 50–59", ru = "Прокачка: уровни 50–59" },
+      items = {
+        {
+          slot = "RANGED",
+          item = 16004,
+          how = "craft",
+          note = { de = "Ingenieurskunst (275); vorher ab 47 Thoriumgewehr (260)", en = "Engineering (275); before that, from 47, Thorium Rifle (260)", fr = "Ingénierie (275) ; avant, dès 47, Carabine en thorium (260)", es = "Ingeniería (275); antes, desde el 47, Rifle de torio (260)", pt = "Engenharia (275); antes, a partir do 47, Rifle de Tório (260)", ru = "Инженерное дело (275); до этого с 47-го Ториевая винтовка (260)" }
+        }
+      }
+    },
+    {
+      level = 60,
+      title = { de = "Vor dem Schlachtzug (Stufe 60)", en = "Pre-raid (level 60)", fr = "Avant les raids (niveau 60)", es = "Antes de las bandas (nivel 60)", pt = "Antes das raides (nível 60)", ru = "До рейдов (60-й уровень)" },
+      items = {
+        {
+          slot = "HEAD",
+          item = 252605,
+          alt = { 18421 },
+          how = "craft",
+          note = { de = "Lederverarbeitung", en = "Leatherworking", fr = "Travail du cuir", es = "Peletería", pt = "Couraria", ru = "Кожевничество" }
+        },
+        {
+          slot = "NECK",
+          item = 22340,
+          alt = { 22150, 15411 },
+          place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+          how = "drop"
+        },
+        {
+          slot = "SHOULDER",
+          item = 271956,
+          alt = { 272106, 18742 },
+          place = { de = "Brachland", en = "The Barrens", fr = "Les Tarides", es = "Los Baldíos", pt = "Sertões", ru = "Степи" },
+          how = "reputation",
+          note = { de = "Allianz: Theramore-Ruf, Horde (Alternative): Ruf der Dunkelspeer, jeweils ehrfürchtig", en = "Alliance: Theramore reputation; Horde (alternative): Darkspear reputation; both at Exalted", fr = "Alliance : réputation de Theramore ; Horde (alternative) : réputation des Sombrelances ; à exalté", es = "Alianza: reputación de Theramore; Horda (alternativa): reputación de los Lanza Negra; en exaltado", pt = "Aliança: reputação de Theramore; Horda (alternativa): reputação dos Lançanegra; em exaltado", ru = "Альянс: репутация Терамора; Орда (альтернатива): репутация Черного Копья; превознесение" }
+        },
+        {
+          slot = "BACK",
+          item = 13340,
+          alt = { 18511 },
+          place = { de = "Stratholme", en = "Stratholme", fr = "Stratholme", es = "Stratholme", pt = "Stratholme", ru = "Стратхольм" },
+          how = "drop"
+        },
+        {
+          slot = "CHEST",
+          item = 252483,
+          alt = { 22060 },
+          how = "craft",
+          note = { de = "Lederverarbeitung", en = "Leatherworking", fr = "Travail du cuir", es = "Peletería", pt = "Couraria", ru = "Кожевничество" }
+        },
+        {
+          slot = "WRIST",
+          item = 18296,
+          alt = { 22011 },
+          place = { de = "Düsterbruch", en = "Dire Maul", fr = "Hache-tripes", es = "La Masacre", pt = "Gládio Cruel", ru = "Забытый Город" },
+          how = "drop"
+        },
+        {
+          slot = "HANDS",
+          item = 15063,
+          how = "craft",
+          note = { de = "Lederverarbeitung", en = "Leatherworking", fr = "Travail du cuir", es = "Peletería", pt = "Couraria", ru = "Кожевничество" }
+        },
+        {
+          slot = "WAIST",
+          item = 22232,
+          alt = { 272397 },
+          place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+          how = "drop"
+        },
+        {
+          slot = "LEGS",
+          item = 15062,
+          how = "craft",
+          note = { de = "Lederverarbeitung; mit Teufelssaurierstulpen zusammen +2 % Trefferchance", en = "Leatherworking; together with Devilsaur Gauntlets +2% hit chance", fr = "Travail du cuir ; avec Gantelets diablosaures, +2 % de chances de toucher", es = "Peletería; junto con Guanteletes de demosaurio, +2 % de probabilidad de golpe", pt = "Couraria; junto com Manoplas de Demossauro, +2% de chance de acerto", ru = "Кожевничество; вместе с Рукавицы девизавра +2% меткости" }
+        },
+        {
+          slot = "FEET",
+          item = 226881,
+          alt = { 13967 },
+          how = "quest",
+          note = { de = "Mehr Schaden für den Begleiter", en = "Extra damage for your pet", fr = "Plus de dégâts pour le familier", es = "Más daño para la mascota", pt = "Mais dano para o ajudante", ru = "Больше урона питомцу" }
+        },
+        {
+          slot = "FINGER",
+          item = 19325,
+          how = "reputation",
+          note = { de = "Alteractal-Ruf, ehrfürchtig", en = "Alterac Valley reputation, Exalted", fr = "Réputation de la vallée d’Alterac, exalté", es = "Reputación del Valle de Alterac, exaltado", pt = "Reputação do Vale Alterac, exaltado", ru = "Репутация Альтеракской долины, превознесение" }
+        },
+        {
+          slot = "FINGER",
+          item = 272408,
+          place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+          how = "vendor"
+        },
+        {
+          slot = "TRINKET",
+          item = 13965,
+          alt = { 260205 },
+          place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+          how = "quest",
+          note = { de = "Alternative Hochgeborenenforschungstafel nur Allianz (Quest in Azshara)", en = "Alternative Highborne Research Tablet is Alliance only (quest in Azshara)", fr = "Alternative Tablette de recherches de Bien-né réservée à l’Alliance (quête en Azshara)", es = "La alternativa Tablilla de investigación de los Altonato es solo de la Alianza (misión en Azshara)", pt = "A alternativa Tabuleta de Pesquisa Altaneira é só da Aliança (missão em Azshara)", ru = "Альтернатива Табличка с данными высокорожденных — только Альянс (задание в Азшара)" }
+        },
+        {
+          slot = "TRINKET",
+          item = 22321,
+          alt = { 280071 },
+          place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+          how = "drop",
+          note = { de = "Alternative aus Die Schwarzschlundfeste", en = "Alternative from Blackmaw Hold", fr = "Alternative : Repaire des Noiregueules", es = "Alternativa: Bastión Faucenegra", pt = "Alternativa: Gruta Bocanera", ru = "Альтернатива: Крепость Черночревов" }
+        },
+        {
+          slot = "TWOHAND",
+          item = 250619,
+          how = "craft",
+          note = { de = "Schmiedekunst; Werteträger, Einhandwaffen lohnen nicht", en = "Blacksmithing; a stat stick, one-handers are not worth it", fr = "Forge ; pour les caractéristiques, les armes à une main ne valent pas la peine", es = "Herrería; por sus atributos, las armas de una mano no compensan", pt = "Ferraria; pelos atributos, armas de uma mão não compensam", ru = "Кузнечное дело; ради характеристик, одноручное оружие не стоит того" }
+        },
+        {
+          slot = "RANGED",
+          item = 19107,
+          alt = { 13023 },
+          note = { de = "Für Gruppen; auf Einzelziele ist der schnelle Bogen (Alternative) besser. Herkunft in den Quellen uneinig (zu prüfen)", en = "For groups; on single targets the fast bow (alternative) is better. Sources disagree on where it comes from (to verify)", fr = "Pour les groupes ; sur cible unique, l’arc rapide (alternative) est meilleur. Les sources divergent sur sa provenance (à vérifier)", es = "Para grupos; contra un solo objetivo es mejor el arco rápido (alternativa). Las fuentes no coinciden en su origen (por comprobar)", pt = "Para grupos; em alvo único o arco rápido (alternativa) é melhor. As fontes divergem sobre a origem (a verificar)", ru = "Для групп; по одной цели лучше быстрый лук (альтернатива). Источники расходятся в том, откуда он (требует проверки)" }
+        }
+      }
+    }
+  },
+  sources = { "Wowhead", "Method", "Icy Veins", "Warcraft Tavern", "Mobalytics", "Blizzard" }
+}
 })

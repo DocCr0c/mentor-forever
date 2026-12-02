@@ -3,6 +3,7 @@
 package-as: MentorForever
 
 move-folders:
+  MentorForever/addon/MentorForever_Archive: MentorForever_Archive
   MentorForever/addon/MentorForever: MentorForever
   MentorForever/addon/MentorForever_Hunter: MentorForever_Hunter
   MentorForever/addon/MentorForever_Data: MentorForever_Data

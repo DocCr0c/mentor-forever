@@ -114,7 +114,7 @@ At most 18. Mentor creates them in the game.
 
 - [ ] Every important level has a tip: new core ability, change of rotation, class quest, change of zone.
 - [ ] A tip is one to three sentences and says what to do now.
-- [ ] Notes cover at least: play style in short, rotation, stat priority, gear hints.
+- [ ] Play style, rotation, stat priority and gear go into `playstyle` (below), not into notes.
 - [ ] Notes cover what is special about the class, e.g. pets, forms, stances, totems, poisons.
 
 ### Key items
@@ -123,6 +123,36 @@ At most 18. Mentor creates them in the game.
 
 - [ ] Every item ID from a Forever source, none guessed; the import rejects IDs the game does not know.
 - [ ] Only what the guide really needs, not a wish list.
+
+### Playstyle, rotation, stats and gear
+
+`playstyle` (optional, tab "Playstyle", since 1.7.0):
+
+```json
+"playstyle": {
+  "about": { "en": "How the spec plays and what this guide relies on" },
+  "phases": [ { "level": 1, "title": { "en": "Levels 1–9" }, "text": { "en": "1. ... 2. ..." }, "spells": [ 78 ] },
+              { "level": 60, "title": { "en": "Level 60: raid" }, "text": { "en": "..." } } ],
+  "stats": [ { "level": 60, "order": [ "HIT", "STR", "CRIT" ], "note": { "en": "Hit up to 8 percent" },
+               "title": { "en": "Fury" } } ],
+  "gear": [ { "level": 60, "title": { "en": "Pre-raid" }, "items": [
+    { "slot": "HEAD", "item": 12640, "alt": [ 13404 ], "place": { "en": "Blackrock Depths" }, "how": "craft",
+      "note": { "en": "..." }, "derived": false } ] } ],
+  "sources": [ "Icy Veins", "Warcraft Tavern" ]
+}
+```
+
+- `about` (required if `playstyle` is there): how the class plays in this guide, at most 2000 characters.
+- `phases` (at most 16): rotation and priorities per level range, ascending; an entry applies from its `level` until the next one. Several entries on the same level (e.g. two roles at 60) are shown together. `spells` (optional, at most 8): spell IDs for icon and tooltip.
+- `stats` (at most 8): `order` with up to 12 keys: `STR` `AGI` `STA` `INT` `SPI` `AP` `RAP` `SP` `SPELLDMG` `HEAL` `HIT` `SPELLHIT` `CRIT` `SPELLCRIT` `HASTE` `MP5` `DEF` `DODGE` `PARRY` `BLOCK` `ARMOR` `WEAPONDPS` `WEAPONSKILL` `FIRERES` `NATURERES` `FROSTRES` `SHADOWRES` `ARCANERES`. `note` for caps, `title` for a role.
+- `gear` (at most 8 groups with up to 24 entries): `slot` one of `HEAD` `NECK` `SHOULDER` `BACK` `CHEST` `WRIST` `HANDS` `WAIST` `LEGS` `FEET` `FINGER` `TRINKET` `MAINHAND` `OFFHAND` `TWOHAND` `SHIELD` `HOLDABLE` `RANGED` `RELIC` (two rings or trinkets are two entries), `item` and `alt` (at most 6) are item IDs, `how` one of `drop` `quest` `craft` `vendor` `reputation` `world` `pvp`, `place` a text, `derived: true` marks an entry derived from game data because no good source exists.
+- `sources` (at most 8): names of the guide sites the content is based on, no links.
+
+Mentor marks the current phase and stat set, compares the gear list with what the player wears and carries (gold worn, silver alternative worn, green in the bags or bank, orange missing), marks the slots in the character frame, adds a line to item tooltips and says in chat when a recommended item lands in the bags.
+
+- [ ] Rotation, stats and gear come from known guide sites (and Blizzard); adapt only with evidence, never invent.
+- [ ] Every item ID exists in WoW Forever; the import rejects IDs the game does not know.
+- [ ] Entries derived from game data have `derived: true`.
 
 ### Languages
 
@@ -292,7 +322,7 @@ Höchstens 18. Mentor legt sie im Spiel an.
 
 - [ ] Jede wichtige Stufe hat einen Tipp: neue Kernfähigkeit, Wechsel der Rotation, Klassenquest, Gebietswechsel.
 - [ ] Ein Tipp ist ein bis drei Sätze und sagt, was jetzt zu tun ist.
-- [ ] Notizen decken mindestens ab: Spielweise in Kurzform, Rotation, Werte-Priorität, Ausrüstungshinweise.
+- [ ] Spielweise, Rotation, Werte-Priorität und Ausrüstung gehören in `playstyle` (unten), nicht in Notizen.
 - [ ] Notizen nennen, was die Klasse besonders macht, z. B. Begleiter, Formen, Haltungen, Totems, Gifte.
 
 ### Schlüssel-Gegenstände
@@ -301,6 +331,22 @@ Höchstens 18. Mentor legt sie im Spiel an.
 
 - [ ] Jede Gegenstand-ID aus einer Forever-Quelle, keine geraten; der Import lehnt IDs ab, die das Spiel nicht kennt.
 - [ ] Nur, was der Guide wirklich braucht, keine Wunschliste.
+
+### Spielweise, Rotation, Werte und Ausrüstung
+
+`playstyle` (optional, Reiter „Spielweise“, ab 1.7.0), Aufbau wie im englischen Beispiel oben:
+
+- `about` (Pflicht, wenn `playstyle` da ist): wie die Klasse in diesem Guide spielt, höchstens 2000 Zeichen.
+- `phases` (höchstens 16): Rotation und Prioritäten je Stufenabschnitt, aufsteigend; ein Eintrag gilt ab seiner `level` bis zum nächsten. Mehrere Einträge auf derselben Stufe (z. B. zwei Rollen auf 60) erscheinen zusammen. `spells` (optional, höchstens 8): Zauber-IDs für Symbol und Tooltip.
+- `stats` (höchstens 8): `order` mit bis zu 12 Schlüsseln: `STR` `AGI` `STA` `INT` `SPI` `AP` `RAP` `SP` `SPELLDMG` `HEAL` `HIT` `SPELLHIT` `CRIT` `SPELLCRIT` `HASTE` `MP5` `DEF` `DODGE` `PARRY` `BLOCK` `ARMOR` `WEAPONDPS` `WEAPONSKILL` `FIRERES` `NATURERES` `FROSTRES` `SHADOWRES` `ARCANERES`. `note` für Obergrenzen, `title` für eine Rolle.
+- `gear` (höchstens 8 Gruppen mit bis zu 24 Einträgen): `slot` einer von `HEAD` `NECK` `SHOULDER` `BACK` `CHEST` `WRIST` `HANDS` `WAIST` `LEGS` `FEET` `FINGER` `TRINKET` `MAINHAND` `OFFHAND` `TWOHAND` `SHIELD` `HOLDABLE` `RANGED` `RELIC` (zwei Ringe oder Schmuckstücke sind zwei Einträge), `item` und `alt` (höchstens 6) sind Gegenstand-IDs, `how` einer von `drop` `quest` `craft` `vendor` `reputation` `world` `pvp`, `place` ein Text, `derived: true` kennzeichnet einen aus Spieldaten abgeleiteten Eintrag, wenn es keine gute Quelle gibt.
+- `sources` (höchstens 8): Namen der Guide-Seiten, auf denen der Inhalt beruht, keine Links.
+
+Mentor hebt den aktuellen Abschnitt und Werte-Satz hervor, gleicht die Ausrüstungsliste mit dem ab, was angelegt und dabei ist (Gold angelegt, Silber Alternative angelegt, Grün in Tasche oder Bank, Orange fehlt), markiert die Plätze im Charakterfenster, ergänzt Gegenstands-Tooltips um eine Zeile und meldet im Chat, wenn ein empfohlenes Teil in der Tasche landet.
+
+- [ ] Rotation, Werte und Ausrüstung stammen von bekannten Guide-Seiten (und Blizzard); nur mit Beleg anpassen, nie erfinden.
+- [ ] Jede Gegenstand-ID gibt es in WoW Forever; der Import lehnt IDs ab, die das Spiel nicht kennt.
+- [ ] Aus Spieldaten abgeleitete Einträge haben `derived: true`.
 
 ### Sprachen
 

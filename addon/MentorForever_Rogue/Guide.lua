@@ -8,8 +8,9 @@ MentorForever.RegisterGuide({
   class = "ROGUE",
   title = { de = "Schurke: Kampf 1–60 (Nachtelf)", en = "Rogue: Combat 1–60 (Night Elf)", fr = "Voleur : Combat 1–60 (elfe de la nuit)", es = "Pícaro: Combate 1–60 (elfo de la noche)", pt = "Ladino: Combate 1–60 (elfo noturno)", ru = "Разбойник: Бой 1–60 (ночной эльф)" },
   author = "Mentor Forever",
-  updated = "2026-12-01",
+  updated = "2026-12-02",
   game = "1.60.1.71139", -- rule W2: game version this guide is based on
+  edition = 2,
   talents = {
     {
       key = "es",
@@ -1097,14 +1098,6 @@ MentorForever.RegisterGuide({
   },
   notes = {
     {
-      title = { de = "Spielweise", en = "Play style", fr = "Style de jeu", es = "Estilo de juego", pt = "Estilo de jogo", ru = "Стиль игры" },
-      text = { de = "Kampf-Schurke mit zwei Waffen: Finsterer Stoß baut Combopunkte auf, Ausweiden beendet den Kampf. Viel Schaden kommt aus automatischen Angriffen, daher Beidhändigkeitsspezialisierung und Niedermetzeln. Kampf gilt in Forever als sicherster Weg zum Leveln; Riposte, Abwehr und Durchhaltevermögen halten dich am Leben.", en = "Combat rogue with two weapons: Sinister Strike builds combo points, Eviscerate ends the fight. Much of your damage comes from auto attacks, hence Dual Wield Specialization and Hack and Slash. Combat is seen as the safest way to level in Forever; Riposte, Deflection and Endurance keep you alive.", fr = "Voleur Combat à deux armes : Attaque pernicieuse accumule les points de combo, Eviscération achève le combat. Une grande part des dégâts vient des attaques automatiques, d’où Spécialisation Ambidextrie et Taillader et trancher. Combat passe pour la voie la plus sûre pour monter dans Forever ; Riposte, Déviation et Endurcissement vous gardent en vie.", es = "Pícaro de Combate con dos armas: Golpe siniestro acumula puntos de combo y Eviscerar remata. Gran parte del daño viene de los ataques automáticos, por eso Especialización en doble empuñadura y Cortar y rebanar. Combate se considera la forma más segura de subir en Forever; Estocada, Desvío y Robustez te mantienen con vida.", pt = "Ladino de Combate com duas armas: Golpe Sinistro acumula pontos de combo e Eviscerar finaliza. Boa parte do dano vem dos ataques automáticos, por isso Especialização em Duas Armas e Carnificina. Combate é visto como o jeito mais seguro de subir no Forever; Ripostar, Deflexão e Resistência mantêm você vivo.", ru = "Разбойник «Бой» с двумя оружиями: «Коварный удар» набирает серию, «Потрошение» завершает бой. Большая часть урона — автоатаки, поэтому «Специализация на бое двумя оружиями» и «Руби, кромсай!». «Бой» считается самым надежным путем прокачки в Forever; «Ответный удар», «Отражение» и «Закалка» сохраняют вам жизнь." }
-    },
-    {
-      title = { de = "Rotation", en = "Rotation", fr = "Rotation", es = "Rotación", pt = "Rotação", ru = "Ротация" },
-      text = { de = "Aus Verstohlenheit: Fieser Trick (ab 26) oder Erdrosseln → Finsterer Stoß bis 3–5 Punkte → Ausweiden. In längeren Kämpfen zuerst Zerhäckseln. Scharfe Klinge immer, wenn die Energie knapp ist, Riposte nach jedem Parieren, Tritt gegen Zauber. Gegen mehrere Gegner Klingenwirbel, gegen Elitegegner Adrenalinrausch.", en = "From Stealth: Cheap Shot (from 26) or Garrote → Sinister Strike to 3–5 points → Eviscerate. In longer fights Slice and Dice first. Shank whenever Energy runs low, Riposte after every parry, Kick against spells. Blade Flurry against several enemies, Adrenaline Rush against elites.", fr = "Depuis Camouflage : Coup bas (dès 26) ou Garrot → Attaque pernicieuse jusqu’à 3–5 points → Eviscération. Dans les combats longs, Débiter d’abord. Surin dès que l’énergie manque, Riposte après chaque parade, Coup de pied contre les sorts. Déluge de lames contre plusieurs ennemis, Poussée d'adrénaline contre les élites.", es = "Desde Sigilo: Golpe bajo (desde el 26) o Garrote → Golpe siniestro hasta 3–5 puntos → Eviscerar. En combates largos, primero Hacer picadillo. Apuñalar cuando falte energía, Estocada tras cada parada, Patada contra hechizos. Ráfaga con espada contra varios enemigos, Subidón de adrenalina contra élites.", pt = "De Furtividade: Golpe Baixo (a partir do 26) ou Garrote → Golpe Sinistro até 3–5 pontos → Eviscerar. Em combates longos, primeiro Retalhar. Estocar quando a energia faltar, Ripostar após cada aparada, Chute contra feitiços. Rajada de Lâminas contra vários inimigos, Adrenalina contra elites.", ru = "Из «Незаметность»: «Подлый трюк» (с 26-го) или «Гаррота» → «Коварный удар» до 3–5 очков → «Потрошение». В долгих боях сначала «Мясорубка». «Подлый удар», когда энергии мало, «Ответный удар» после каждого парирования, «Пинок» против заклинаний. «Шквал клинков» против нескольких врагов, «Выброс адреналина» против элиты." }
-    },
-    {
       title = { de = "Energie in Forever", en = "Energy in Forever", fr = "L’énergie dans Forever", es = "La energía en Forever", pt = "Energia no Forever", ru = "Энергия в Forever" },
       text = { de = "Neu sind Bereitschaft (ab 18: mit voller Energie außerhalb des Kampfes kostet die nächste Fähigkeit 10 weniger, mit Gelassenheit 20) und Scharfe Klinge (ab 24: kostet 5 Energie, gibt 15 zurück, ab 44 25). Mit Blitzender Stahl wird Scharfe Klinge zur Energiequelle, Adrenalinrausch verdoppelt 15 Sek. die Energieregeneration, Lebenskraft hebt die maximale Energie.", en = "New are Poised (from 18: at full Energy out of combat your next ability costs 10 less, 20 with Composure) and Shank (from 24: costs 5 Energy, returns 15, 25 from 44). With Flash of Steel Shank becomes an Energy source, Adrenaline Rush doubles Energy regeneration for 15 sec, Vigor raises maximum Energy.", fr = "Nouveaux : En garde (dès 18 : énergie pleine hors combat, la technique suivante coûte 10 de moins, 20 avec Sang-froid) et Surin (dès 24 : coûte 5 points d’énergie, en rend 15, 25 dès 44). Avec L’éclat de l’acier, Surin devient une source d’énergie, Poussée d'adrénaline double la régénération d’énergie pendant 15 s, Vigueur augmente l’énergie maximum.", es = "Nuevos: Disposición (desde el 18: con la energía llena fuera de combate la siguiente habilidad cuesta 10 menos, 20 con Compostura) y Apuñalar (desde el 24: cuesta 5 de energía y devuelve 15, 25 desde el 44). Con Destello de acero, Apuñalar se vuelve una fuente de energía; Subidón de adrenalina duplica la regeneración de energía 15 s y Vigor sube la energía máxima.", pt = "Novos: Presteza (a partir do 18: com energia cheia fora de combate a próxima habilidade custa 10 a menos, 20 com Compostura) e Estocar (a partir do 24: custa 5 de energia e devolve 15, 25 a partir do 44). Com Clarão de Aço, Estocar vira fonte de energia; Adrenalina dobra a regeneração de energia por 15 s e Viril aumenta a energia máxima.", ru = "Новое: «Собранность» (с 18-го: при полной энергии вне боя следующий прием стоит на 10 меньше, с «Самообладание» на 20) и «Подлый удар» (с 24-го: стоит 5 энергии, возвращает 15, с 44-го 25). С «Блеск стали» «Подлый удар» становится источником энергии, «Выброс адреналина» на 15 сек. удваивает восполнение энергии, «Неутомимость» повышает максимум энергии." }
     },
@@ -1115,10 +1108,6 @@ MentorForever.RegisterGuide({
     {
       title = { de = "Waffen", en = "Weapons", fr = "Armes", es = "Armas", pt = "Armas", ru = "Оружие" },
       text = { de = "Langsame Waffe in die Waffenhand für mehr Schaden pro Finsterer Stoß, schnelle in die Schildhand für mehr Gift-Treffer. Mit Niedermetzeln passt jede Waffenart; Schwert und Axt geben Extraangriffe. Einhand-Äxte sind für Schurken neu. Willst du später auf Dolche wechseln, die optionalen Ränge von Meucheln und Hinterhalt nachholen.", en = "A slow weapon in the main hand for more damage per Sinister Strike, a fast one in the off-hand for more poison hits. With Hack and Slash any weapon type works; swords and axes give extra attacks. One-handed axes are new for rogues. If you switch to daggers later, catch up on the optional ranks of Backstab and Ambush.", fr = "Arme lente en main droite pour plus de dégâts par Attaque pernicieuse, arme rapide en main gauche pour plus de poisons. Avec Taillader et trancher, tout type d’arme convient ; épées et haches donnent des attaques supplémentaires. Les haches à une main sont nouvelles pour les voleurs. Si vous passez aux dagues, rattrapez les rangs facultatifs de Attaque sournoise et Embuscade.", es = "Arma lenta en la mano principal para más daño por Golpe siniestro y rápida en la secundaria para más venenos. Con Cortar y rebanar sirve cualquier tipo; espadas y hachas dan ataques adicionales. Las hachas de una mano son nuevas para los pícaros. Si pasas a dagas, recupera los rangos opcionales de Puñalada y Emboscada.", pt = "Arma lenta na mão principal para mais dano por Golpe Sinistro e rápida na secundária para mais venenos. Com Carnificina qualquer tipo serve; espadas e machados dão ataques extras. Machados de uma mão são novidade para ladinos. Se mudar para adagas, recupere os graus opcionais de Punhalada pelas Costas e Emboscar.", ru = "Медленное оружие в правую руку — больше урона от «Коварный удар», быстрое в левую — больше ядов. С «Руби, кромсай!» подходит любое оружие; мечи и топоры дают дополнительные атаки. Одноручные топоры для разбойников в новинку. Если перейдете на кинжалы, доучите необязательные ранги «Удар в спину» и «Внезапный удар»." }
-    },
-    {
-      title = { de = "Werte", en = "Stats", fr = "Caractéristiques", es = "Atributos", pt = "Atributos", ru = "Характеристики" },
-      text = { de = "Beim Leveln: Waffenschaden und Beweglichkeit, dann Ausdauer. Mit 60 (Stand 1. Dez., zu prüfen): Trefferwert bis zur Obergrenze für Spezialangriffe, danach Beweglichkeit, Waffenschaden, Kritischer Trefferwert und Tempo. Intelligenz und Willenskraft bringen dir kaum etwas.", en = "While levelling: weapon damage and Agility, then Stamina. At 60 (as of 1 Dec, to be checked): Hit up to the special attack cap, then Agility, weapon damage, Critical Strike and Haste. Intellect and Spirit do little for you.", fr = "En montée de niveau : dégâts de l’arme et Agilité, puis Endurance. Au niveau 60 (au 1er déc., à vérifier) : Toucher jusqu’au plafond des techniques, puis Agilité, dégâts de l’arme, Coup critique et Hâte. Intelligence et Esprit vous servent peu.", es = "Al subir de nivel: daño del arma y Agilidad, luego Aguante. A nivel 60 (a 1 de dic., por comprobar): Golpe hasta el límite de las habilidades, luego Agilidad, daño del arma, Golpe crítico y Celeridad. Intelecto y Espíritu te sirven de poco.", pt = "Subindo de nível: dano da arma e Agilidade, depois Vigor. No 60 (em 1º de dez., a verificar): Acerto até o limite das habilidades, depois Agilidade, dano da arma, Acerto Crítico e Aceleração. Intelecto e Espírito pouco servem para você.", ru = "При прокачке: урон оружия и ловкость, затем выносливость. На 60-м (на 1 дек., требует проверки): меткость до предела для приемов, затем ловкость, урон оружия, критический удар и скорость. Интеллект и дух вам почти не нужны." }
     },
     {
       title = { de = "Endgame: Schlachtzüge", en = "Endgame: raids", fr = "Endgame : raids", es = "Endgame: bandas", pt = "Endgame: raides", ru = "Endgame: рейды" },
@@ -1181,5 +1170,253 @@ MentorForever.RegisterGuide({
       text = { de = "Windgesegnet gibt dauerhaft +2 % Tempo. Luftwandeln fängt Stürze ab; Horde: Himmelssicht für schnelleres Laufen, Allianz: Leylinie lesen für schnellere Erholung.", en = "Wind Blessed gives a permanent +2% Haste. Walk on Air breaks falls; Horde: Skysight to run faster, Alliance: Read Leyline to recover faster.", fr = "Bénédiction du vent donne +2 % de hâte en permanence. Marche sur l’air amortit les chutes ; Horde : Vue céleste pour courir plus vite, Alliance : Lecture des lignes telluriques pour récupérer plus vite.", es = "Bendición del viento da +2 % de celeridad permanente. Caminar sobre el aire frena las caídas; Horda: Visión cielonata para correr más, Alianza: Leer línea Ley para recuperarte antes.", pt = "Benção do Vento dá +2% de Aceleração permanente. Andar no Ar amortece quedas; Horda: Visão do Céu para correr mais, Aliança: Ler Meridiano para se recuperar mais rápido.", ru = "«Благословение ветра» навсегда дает +2% к скорости. «Левитация» смягчает падения; Орда: «Небесный взор» для быстрого бега, Альянс: «Чтение силовой линии» для быстрого восстановления." },
       races = { "SKYBORNE" }
     }
+  },
+  playstyle = {
+    about = { de = "Dieser Guide spielt Kampf mit zwei Waffen. Deine Ressource ist Energie, die ständig nachlädt. Angriffe wie Finsterer Stoß kosten Energie und legen Combopunkte auf das Ziel; Finisher wie Ausweiden oder Zerhäckseln verbrauchen bis zu 5 Punkte und wirken stärker, je mehr Punkte du hast. Neu in Forever: Bereitschaft macht die erste Fähigkeit aus voller Energie billiger, Scharfe Klinge gibt Energie zurück. Gifte bekommst du ab 20 über die Klassenquest. Ihr Schaden wächst mit der Angriffskraft, sie können kritisch treffen und stapeln mit Wetzsteinen. Mit Niedermetzeln passt jede Waffe: Schwert und Axt geben Extraangriffe, Dolch und Faustwaffe kritische Treffer. Für Schlachtzüge beschreiben die Guides alle drei Spezialisierungen gleichrangig. Hier stehen Kampf und, als Alternative, Meucheln mit Verstümmeln und zwei Dolchen; ab 40 geht das über eine zweite Talentverteilung.", en = "This guide plays Combat with two weapons. Your resource is Energy, which refills constantly. Attacks such as Sinister Strike cost Energy and put combo points on the target; finishers such as Eviscerate or Slice and Dice spend up to 5 points and grow stronger the more points you have. New in Forever: Poised makes your first ability from full Energy cheaper, and Shank gives Energy back. You get poisons at 20 from the class quest. Their damage grows with attack power, they can crit and they stack with sharpening stones. With Hack and Slash any weapon works: swords and axes grant extra attacks, daggers and fist weapons grant critical strikes. For raids, the guides treat all three specs as equals. This guide lists Combat and, as an alternative, Assassination with Mutilate and two daggers; from 40 you can use a second talent spec for that.", fr = "Ce guide joue Combat à deux armes. Votre ressource est l’énergie, qui se recharge sans cesse. Les attaques comme Attaque pernicieuse coûtent de l’énergie et placent des points de combo sur la cible ; les coups de grâce comme Eviscération ou Débiter consomment jusqu’à 5 points et sont plus forts avec plus de points. Nouveau dans Forever : En garde rend votre première technique moins chère à pleine énergie, Surin rend de l’énergie. Vous obtenez les poisons au niveau 20 par la quête de classe. Leurs dégâts augmentent avec la puissance d’attaque, ils peuvent être critiques et se cumulent avec les pierres à aiguiser. Avec Taillader et trancher, toute arme convient : épées et haches donnent des attaques supplémentaires, dagues et armes de pugilat des coups critiques. En raid, les guides placent les trois spécialisations à égalité. Ici : Combat et, en alternative, Assassinat avec Estropier et deux dagues, via une seconde spécialisation dès 40.", es = "Esta guía juega Combate con dos armas. Tu recurso es la energía, que se recarga sin parar. Ataques como Golpe siniestro cuestan energía y ponen puntos de combo en el objetivo; los remates como Eviscerar o Hacer picadillo gastan hasta 5 puntos y son más fuertes cuantos más puntos tengas. Nuevo en Forever: Disposición abarata tu primera habilidad con la energía llena y Apuñalar devuelve energía. Consigues los venenos a nivel 20 con la misión de clase. Su daño crece con el poder de ataque, pueden ser críticos y se acumulan con las piedras de afilar. Con Cortar y rebanar sirve cualquier arma: espadas y hachas dan ataques extra, dagas y armas de puño golpes críticos. Para bandas, las guías tratan las tres especializaciones por igual. Aquí figuran Combate y, como alternativa, Asesinato con Mutilar y dos dagas; desde 40 puedes usar una segunda especialización de talentos.", pt = "Este guia joga Combate com duas armas. Seu recurso é a energia, que se recarrega sem parar. Ataques como Golpe Sinistro custam energia e colocam pontos de combo no alvo; finalizadores como Eviscerar ou Retalhar gastam até 5 pontos e ficam mais fortes quanto mais pontos você tiver. Novo no Forever: Presteza deixa sua primeira habilidade mais barata com energia cheia e Estocar devolve energia. Você ganha venenos no nível 20 pela missão de classe. O dano deles cresce com o poder de ataque, eles podem ser críticos e acumulam com pedras de amolar. Com Carnificina qualquer arma serve: espadas e machados dão ataques extras, adagas e armas de punho dão acertos críticos. Para raides, os guias tratam as três especializações como iguais. Aqui estão Combate e, como alternativa, Assassinato com Mutilar e duas adagas; a partir do 40 você pode usar uma segunda especialização de talentos.", ru = "Этот гайд играет «Бой» с двумя оружиями. Ваш ресурс — энергия, она восполняется постоянно. Атаки вроде «Коварный удар» тратят энергию и дают приемы в серии на цели; завершающие удары вроде «Потрошение» или «Мясорубка» тратят до 5 приемов и тем сильнее, чем их больше. Новое в Forever: «Собранность» удешевляет первую способность при полной энергии, «Подлый удар» возвращает энергию. Яды вы получаете на 20-м уровне через классовое задание. Их урон растет с силой атаки, они могут наносить критический урон и складываются с точильными камнями. С «Руби, кромсай!» подходит любое оружие: мечи и топоры дают дополнительные атаки, кинжалы и кистевое оружие — критические удары. Для рейдов гайды описывают все три специализации как равноценные. Здесь — «Бой» и, как альтернатива, «Ликвидация» с «Расправа» и двумя кинжалами; с 40-го уровня для этого есть второй набор талантов." },
+    phases = {
+      {
+        level = 1,
+        title = { de = "Stufe 1–9", en = "Levels 1–9", fr = "Niveaux 1–9", es = "Niveles 1–9", pt = "Níveis 1–9", ru = "Уровни 1–9" },
+        text = { de = "1. Aus Verstohlenheit anschleichen und angreifen.\n2. Finsterer Stoß bis 3 Combopunkte, dann Ausweiden.\n3. Ab 4: mit Dolch von hinten Meucheln.\n4. Ab 8: Entrinnen als Notknopf gegen zwei Gegner, Solarplexus verschafft dir 4 Sek.\nEnergie nicht voll stehen lassen und Kämpfe zügig hintereinander ziehen.", en = "1. Sneak up from Stealth and attack.\n2. Sinister Strike to 3 combo points, then Eviscerate.\n3. From 4: Backstab from behind with a dagger.\n4. From 8: Evasion as your panic button against two enemies; Gouge buys you 4 sec.\nDon’t let Energy sit full, and chain fights quickly.", fr = "1. Approchez en Camouflage et attaquez.\n2. Attaque pernicieuse jusqu’à 3 points de combo, puis Eviscération.\n3. Dès le niveau 4 : Attaque sournoise par derrière avec une dague.\n4. Dès le niveau 8 : Evasion en urgence contre deux ennemis ; Suriner vous donne 4 s.\nNe laissez pas l’énergie pleine et enchaînez les combats.", es = "1. Acércate con Sigilo y ataca.\n2. Golpe siniestro hasta 3 puntos de combo, luego Eviscerar.\n3. Desde nivel 4: Puñalada por la espalda con daga.\n4. Desde nivel 8: Evasión de emergencia contra dos enemigos; Incapacitación te da 4 s.\nNo dejes la energía llena y encadena los combates.", pt = "1. Aproxime-se com Furtividade e ataque.\n2. Golpe Sinistro até 3 pontos de combo, depois Eviscerar.\n3. A partir do 4: Punhalada pelas Costas pelas costas com adaga.\n4. A partir do 8: Evasão como emergência contra dois inimigos; Esfaquear dá 4 s.\nNão deixe a energia cheia e emende os combates.", ru = "1. Подкрадывайтесь в «Незаметность» и атакуйте.\n2. «Коварный удар» до 3 приемов в серии, затем «Потрошение».\n3. С 4-го: «Удар в спину» со спины с кинжалом.\n4. С 8-го: «Ускользание» на крайний случай против двух врагов; «Парализующий удар» дает 4 сек.\nНе держите энергию полной и деритесь без пауз." },
+        spells = { 1784, 1752, 2098, 53, 5277, 1776 }
+      },
+      {
+        level = 10,
+        title = { de = "Stufe 10–19", en = "Levels 10–19", fr = "Niveaux 10–19", es = "Niveles 10–19", pt = "Níveis 10–19", ru = "Уровни 10–19" },
+        text = { de = "Talente in Kampf, zwei Waffen, die langsamere in die Waffenhand.\n1. Ab 14 aus Verstohlenheit mit Erdrosseln eröffnen, wenn du hinter den Gegner kommst.\n2. Vor längeren Kämpfen Zerhäckseln mit 1–2 Punkten.\n3. Finsterer Stoß bis 5 Punkte, dann Ausweiden.\n4. Ab 12 Tritt gegen Zauber.\nAb 18 Bereitschaft: mit voller Energie in den Kampf gehen, die erste Fähigkeit kostet 10 weniger.", en = "Talents in Combat, two weapons, the slower one in the main hand.\n1. From 14, open from Stealth with Garrote when you get behind the enemy.\n2. Before longer fights, Slice and Dice with 1–2 points.\n3. Sinister Strike to 5 points, then Eviscerate.\n4. From 12, Kick against spells.\nFrom 18, Poised: enter combat with full Energy and your first ability costs 10 less.", fr = "Talents en Combat, deux armes, la plus lente en main droite.\n1. Dès 14, ouvrez en Camouflage avec Garrot si vous passez derrière l’ennemi.\n2. Avant les longs combats, Débiter avec 1–2 points.\n3. Attaque pernicieuse jusqu’à 5 points, puis Eviscération.\n4. Dès 12, Coup de pied contre les sorts.\nDès 18, En garde : engagez à pleine énergie, la première technique coûte 10 de moins.", es = "Talentos en Combate, dos armas, la más lenta en la mano principal.\n1. Desde 14, abre con Sigilo y Garrote si llegas a la espalda del enemigo.\n2. Antes de combates largos, Hacer picadillo con 1–2 puntos.\n3. Golpe siniestro hasta 5 puntos, luego Eviscerar.\n4. Desde 12, Patada contra hechizos.\nDesde 18, Disposición: entra en combate con la energía llena y la primera habilidad cuesta 10 menos.", pt = "Talentos em Combate, duas armas, a mais lenta na mão principal.\n1. A partir do 14, abra com Furtividade e Garrote se chegar às costas do inimigo.\n2. Antes de combates longos, Retalhar com 1–2 pontos.\n3. Golpe Sinistro até 5 pontos, depois Eviscerar.\n4. A partir do 12, Chute contra feitiços.\nA partir do 18, Presteza: entre em combate com energia cheia e a primeira habilidade custa 10 a menos.", ru = "Таланты в «Бое», два оружия, более медленное — в правую руку.\n1. С 14-го начинайте из «Незаметность» с «Гаррота», если зашли врагу за спину.\n2. Перед долгим боем «Мясорубка» на 1–2 приема.\n3. «Коварный удар» до 5 приемов, затем «Потрошение».\n4. С 12-го «Пинок» против заклинаний.\nС 18-го «Собранность»: вступайте в бой с полной энергией, первая способность стоит на 10 меньше." },
+        spells = { 1784, 703, 5171, 1752, 2098, 1766, 1328825 }
+      },
+      {
+        level = 20,
+        title = { de = "Stufe 20–29", en = "Levels 20–29", fr = "Niveaux 20–29", es = "Niveles 20–29", pt = "Níveis 20–29", ru = "Уровни 20–29" },
+        text = { de = "Nach der Gift-Quest Sofort wirkendes Gift auf beide Waffen, Verkrüppelndes Gift gegen Fliehende.\n1. Eröffnen mit Erdrosseln, ab 26 mit Fieser Trick.\n2. Riposte nach jedem Parieren.\n3. Ab 24 Scharfe Klinge nach Abklingzeit, wenn die Energie dabei nicht überläuft.\n4. Finsterer Stoß bis 5 Punkte.\n5. Zerhäckseln, wenn der Gegner lange lebt, sonst Ausweiden.\nAb 22 rettet Verschwinden verlorene Kämpfe.", en = "After the poison quest, Instant Poison on both weapons, Crippling Poison against runners.\n1. Open with Garrote, from 26 with Cheap Shot.\n2. Riposte after every parry.\n3. From 24, Shank on cooldown as long as Energy doesn’t overflow.\n4. Sinister Strike to 5 points.\n5. Slice and Dice if the enemy lives long, otherwise Eviscerate.\nFrom 22, Vanish saves lost fights.", fr = "Après la quête des poisons, Poison instantané sur les deux armes, Poison affaiblissant contre les fuyards.\n1. Ouvrez avec Garrot, dès 26 avec Coup bas.\n2. Riposte après chaque parade.\n3. Dès 24, Surin dès qu’il est prêt, sans faire déborder l’énergie.\n4. Attaque pernicieuse jusqu’à 5 points.\n5. Débiter si l’ennemi dure, sinon Eviscération.\nDès 22, Disparition sauve les combats perdus.", es = "Tras la misión de venenos, Veneno instantáneo en ambas armas y Veneno entorpecedor contra los que huyen.\n1. Abre con Garrote, desde 26 con Golpe bajo.\n2. Estocada tras cada parada.\n3. Desde 24, Apuñalar en cuanto esté listo, sin desbordar la energía.\n4. Golpe siniestro hasta 5 puntos.\n5. Hacer picadillo si el enemigo dura, si no Eviscerar.\nDesde 22, Esfumar te salva de combates perdidos.", pt = "Após a missão de venenos, Veneno Instantâneo nas duas armas e Veneno Debilitante contra quem foge.\n1. Abra com Garrote, a partir do 26 com Golpe Baixo.\n2. Ripostar depois de cada aparada.\n3. A partir do 24, Estocar assim que estiver pronto, sem estourar a energia.\n4. Golpe Sinistro até 5 pontos.\n5. Retalhar se o inimigo durar, senão Eviscerar.\nA partir do 22, Sumir salva combates perdidos.", ru = "После задания на яды «Быстродействующий яд» на оба оружия, «Калечащий яд» против беглецов.\n1. Начинайте с «Гаррота», с 26-го — с «Подлый трюк».\n2. «Ответный удар» после каждого парирования.\n3. С 24-го «Подлый удар» по готовности, если энергия не переполнится.\n4. «Коварный удар» до 5 приемов.\n5. «Мясорубка», если враг живет долго, иначе «Потрошение».\nС 22-го «Исчезновение» спасает из проигранных боев." },
+        spells = { 8681, 3420, 703, 1833, 14251, 1329283, 1752, 5171 }
+      },
+      {
+        level = 30,
+        title = { de = "Stufe 30–39", en = "Levels 30–39", fr = "Niveaux 30–39", es = "Niveles 30–39", pt = "Níveis 30–39", ru = "Уровни 30–39" },
+        text = { de = "1. Gegen zwei oder mehr Gegner Klingenwirbel; seit dem 20. Nov. trifft dabei auch Scharfe Klinge ein zweites Ziel.\n2. Nierenhieb betäubt nach Fieser Trick ein zweites Mal.\n3. Ab 34 nimmt Blenden einen zweiten Gegner aus dem Kampf.\n4. Sonst wie bisher: Scharfe Klinge, Finsterer Stoß, Zerhäckseln, Ausweiden.\nAb 30 gibt es Tödliches Gift; in der Schildhand ist es eine Alternative zu Sofort wirkendes Gift.", en = "1. Against two or more enemies, Blade Flurry; since 20 Nov it also makes Shank hit a second target.\n2. Kidney Shot stuns a second time after Cheap Shot.\n3. From 34, Blind takes a second enemy out of the fight.\n4. Otherwise as before: Shank, Sinister Strike, Slice and Dice, Eviscerate.\nFrom 30 you get Deadly Poison; on the off-hand it is an alternative to Instant Poison.", fr = "1. Contre deux ennemis ou plus, Déluge de lames ; depuis le 20 nov., Surin touche aussi une seconde cible.\n2. Aiguillon perfide étourdit une seconde fois après Coup bas.\n3. Dès 34, Cécité met un second ennemi hors combat.\n4. Sinon comme avant : Surin, Attaque pernicieuse, Débiter, Eviscération.\nDès 30, vous avez Poison mortel ; en main gauche, c’est une alternative à Poison instantané.", es = "1. Contra dos o más enemigos, Ráfaga con espada; desde el 20 de nov. también hace que Apuñalar golpee a un segundo objetivo.\n2. Golpe a los riñones aturde una segunda vez tras Golpe bajo.\n3. Desde 34, Ceguera saca del combate a un segundo enemigo.\n4. Si no, igual que antes: Apuñalar, Golpe siniestro, Hacer picadillo, Eviscerar.\nDesde 30 tienes Veneno mortal; en la mano secundaria es una alternativa a Veneno instantáneo.", pt = "1. Contra dois ou mais inimigos, Rajada de Lâminas; desde 20 de nov. ele também faz Estocar atingir um segundo alvo.\n2. Golpe no Rim atordoa uma segunda vez após Golpe Baixo.\n3. A partir do 34, Cegar tira um segundo inimigo do combate.\n4. Fora isso, como antes: Estocar, Golpe Sinistro, Retalhar, Eviscerar.\nA partir do 30 você tem Veneno Mortal; na mão secundária é uma alternativa a Veneno Instantâneo.", ru = "1. Против двух и более врагов «Шквал клинков»; с 20 нояб. с ним и «Подлый удар» бьет вторую цель.\n2. «Удар по почкам» оглушает второй раз после «Подлый трюк».\n3. С 34-го «Ослепление» выводит второго врага из боя.\n4. В остальном как раньше: «Подлый удар», «Коварный удар», «Мясорубка», «Потрошение».\nС 30-го есть «Смертельный яд»; на левой руке это альтернатива «Быстродействующий яд»." },
+        spells = { 13877, 1329283, 408, 1833, 2094, 1752, 5171, 2098 }
+      },
+      {
+        level = 40,
+        title = { de = "Stufe 40–59", en = "Levels 40–59", fr = "Niveaux 40–59", es = "Niveles 40–59", pt = "Níveis 40–59", ru = "Уровни 40–59" },
+        text = { de = "1. Adrenalinrausch gegen Elitegegner, gegen Gruppen zusammen mit Klingenwirbel.\n2. Ab 44 gibt Scharfe Klinge 25 Energie zurück; mit Blitzender Stahl mehr und öfter.\n3. Sonst Rotation wie bisher.\nAb 40 gibt es die zweite Talentverteilung (50 Gold): Platz für Meucheln mit Verstümmeln und zwei Dolchen. Vor 60 Trefferchance sammeln, gegen Bosse brauchen Spezialangriffe 8 %.", en = "1. Adrenaline Rush against elites, against groups together with Blade Flurry.\n2. From 44, Shank returns 25 Energy; with Flash of Steel more and more often.\n3. Otherwise the rotation stays the same.\nFrom 40 you get a second talent spec (50 gold): room for Assassination with Mutilate and two daggers. Collect hit chance before 60; special attacks need 8% against bosses.", fr = "1. Poussée d'adrénaline contre les élites, contre les groupes avec Déluge de lames.\n2. Dès 44, Surin rend 25 points d’énergie ; avec L’éclat de l’acier, davantage et plus souvent.\n3. Sinon, rotation inchangée.\nDès 40, seconde spécialisation de talents (50 po) : de la place pour Assassinat avec Estropier et deux dagues. Avant 60, réunissez des chances de toucher : 8 % pour les techniques contre les boss.", es = "1. Subidón de adrenalina contra élites; contra grupos, junto con Ráfaga con espada.\n2. Desde 44, Apuñalar devuelve 25 de energía; con Destello de acero, más y más a menudo.\n3. Por lo demás, la rotación no cambia.\nDesde 40 hay segunda especialización de talentos (50 de oro): sitio para Asesinato con Mutilar y dos dagas. Antes de 60 reúne probabilidad de golpe: las habilidades necesitan 8 % contra jefes.", pt = "1. Adrenalina contra elites; contra grupos, junto com Rajada de Lâminas.\n2. A partir do 44, Estocar devolve 25 de energia; com Clarão de Aço, mais e com mais frequência.\n3. Fora isso, a rotação não muda.\nA partir do 40 há a segunda especialização de talentos (50 de ouro): espaço para Assassinato com Mutilar e duas adagas. Antes do 60 junte chance de acerto: as habilidades precisam de 8% contra chefes.", ru = "1. «Выброс адреналина» против элиты, против групп вместе с «Шквал клинков».\n2. С 44-го «Подлый удар» возвращает 25 ед. энергии; с «Блеск стали» больше и чаще.\n3. В остальном ротация прежняя.\nС 40-го доступен второй набор талантов (50 золотых): место для «Ликвидации» с «Расправа» и двумя кинжалами. До 60-го копите меткость: приемам против боссов нужно 8 %." },
+        spells = { 13750, 13877, 1329283, 1329284, 399956 }
+      },
+      {
+        level = 60,
+        title = { de = "Stufe 60: Schlachtzug (Kampf)", en = "Level 60: raid (Combat)", fr = "Niveau 60 : raid (Combat)", es = "Nivel 60: banda (Combate)", pt = "Nível 60: raide (Combate)", ru = "60 уровень: рейд («Бой»)" },
+        text = { de = "1. Gifte und Zerhäckseln immer aktiv; Blutung, wenn das Ziel lange genug lebt; Rüstung schwächen nur, wenn niemand stärker Rüstung senkt.\n2. Aus Verstohlenheit mit Erdrosseln eröffnen.\n3. Scharfe Klinge nach Abklingzeit, wenn keine Energie verfällt.\n4. Finsterer Stoß bis 5 Punkte (mit Dolch Meucheln).\n5. Mit 5 Punkten Ausweiden, wenn alles läuft und Scharfe Klinge abklingt.\nKlingenwirbel bei zweitem Ziel, sonst früh fürs Angriffstempo. Adrenalinrausch nach der Startenergie, Kaltblütigkeit vor Ausweiden.", en = "1. Poisons and Slice and Dice always up; Rupture if the target lives long enough; Expose Armor only if nobody reduces armor more.\n2. Open from Stealth with Garrote.\n3. Shank on cooldown when no Energy is wasted.\n4. Sinister Strike to 5 points (Backstab with a dagger).\n5. At 5 points, Eviscerate if everything is up and Shank is on cooldown.\nBlade Flurry with a second target, otherwise early for the attack speed. Adrenaline Rush after your opening Energy, Cold Blood before Eviscerate.", fr = "1. Poisons et Débiter toujours actifs ; Rupture si la cible vit assez longtemps ; Exposer l'armure seulement si personne ne réduit davantage l’armure.\n2. Ouvrez en Camouflage avec Garrot.\n3. Surin dès qu’il est prêt, sans gaspiller d’énergie.\n4. Attaque pernicieuse jusqu’à 5 points (Attaque sournoise avec une dague).\n5. À 5 points, Eviscération si tout est actif et Surin en recharge.\nDéluge de lames avec une seconde cible, sinon tôt pour la vitesse d’attaque. Poussée d'adrénaline après l’énergie de départ, Sang froid avant Eviscération.", es = "1. Venenos y Hacer picadillo siempre activos; Ruptura si el objetivo vive lo suficiente; Exponer armadura solo si nadie reduce más la armadura.\n2. Abre con Sigilo y Garrote.\n3. Apuñalar en cuanto esté listo, sin desperdiciar energía.\n4. Golpe siniestro hasta 5 puntos (Puñalada con daga).\n5. Con 5 puntos, Eviscerar si todo está activo y Apuñalar se recarga.\nRáfaga con espada con un segundo objetivo; si no, pronto por la velocidad de ataque. Subidón de adrenalina tras la energía inicial, Sangre fría antes de Eviscerar.", pt = "1. Venenos e Retalhar sempre ativos; Ruptura se o alvo viver o bastante; Expor Armadura só se ninguém reduzir mais a armadura.\n2. Abra com Furtividade e Garrote.\n3. Estocar assim que estiver pronto, sem desperdiçar energia.\n4. Golpe Sinistro até 5 pontos (Punhalada pelas Costas com adaga).\n5. Com 5 pontos, Eviscerar se tudo estiver ativo e Estocar recarregando.\nRajada de Lâminas com um segundo alvo; senão, cedo pela velocidade de ataque. Adrenalina após a energia inicial, Sangue Frio antes de Eviscerar.", ru = "1. Яды и «Мясорубка» всегда активны; «Рваная рана», если цель проживет достаточно; «Ослабление доспеха», только если никто не снижает броню сильнее.\n2. Начинайте из «Незаметность» с «Гаррота».\n3. «Подлый удар» по готовности, не теряя энергию.\n4. «Коварный удар» до 5 приемов (с кинжалом «Удар в спину»).\n5. На 5 приемах «Потрошение», если все активно и «Подлый удар» на перезарядке.\n«Шквал клинков» при второй цели, иначе рано ради скорости атаки. «Выброс адреналина» после стартовой энергии, «Хладнокровие» перед «Потрошение»." },
+        spells = { 5171, 1943, 8647, 1784, 703, 1329283, 1752, 53 }
+      },
+      {
+        level = 60,
+        title = { de = "Stufe 60: Schlachtzug (Meucheln)", en = "Level 60: raid (Assassination)", fr = "Niveau 60 : raid (Assassinat)", es = "Nivel 60: banda (Asesinato)", pt = "Nível 60: raide (Assassinato)", ru = "60 уровень: рейд («Ликвидация»)" },
+        text = { de = "Zwei Dolche, Talente mit Verstümmeln (zweite Talentverteilung).\n1. Gifte und Zerhäckseln immer aktiv; Blutung bei langlebigen Zielen; Rüstung schwächen nur, wenn niemand stärker Rüstung senkt.\n2. Aus Verstohlenheit mit Erdrosseln eröffnen.\n3. Scharfe Klinge nach Abklingzeit, damit Toxin läuft; bei fast voller Energie warten.\n4. Verstümmeln baut Punkte auf.\n5. Mit 5 Punkten Ausweiden, wenn alles läuft und Scharfe Klinge abklingt.\nKaltblütigkeit vor Ausweiden.", en = "Two daggers, talents with Mutilate (second talent spec).\n1. Poisons and Slice and Dice always up; Rupture on long-lived targets; Expose Armor only if nobody reduces armor more.\n2. Open from Stealth with Garrote.\n3. Shank on cooldown to keep Venom running; hold it when Energy is nearly full.\n4. Mutilate builds points.\n5. At 5 points, Eviscerate if everything is up and Shank is on cooldown.\nCold Blood before Eviscerate.", fr = "Deux dagues, talents avec Estropier (seconde spécialisation).\n1. Poisons et Débiter toujours actifs ; Rupture sur les cibles qui durent ; Exposer l'armure seulement si personne ne réduit davantage l’armure.\n2. Ouvrez en Camouflage avec Garrot.\n3. Surin dès qu’il est prêt pour garder Toxine ; attendez si l’énergie est presque pleine.\n4. Estropier génère les points.\n5. À 5 points, Eviscération si tout est actif et Surin en recharge.\nSang froid avant Eviscération.", es = "Dos dagas, talentos con Mutilar (segunda especialización).\n1. Venenos y Hacer picadillo siempre activos; Ruptura en objetivos duraderos; Exponer armadura solo si nadie reduce más la armadura.\n2. Abre con Sigilo y Garrote.\n3. Apuñalar en cuanto esté listo para mantener Veneno; espera si la energía está casi llena.\n4. Mutilar genera los puntos.\n5. Con 5 puntos, Eviscerar si todo está activo y Apuñalar se recarga.\nSangre fría antes de Eviscerar.", pt = "Duas adagas, talentos com Mutilar (segunda especialização).\n1. Venenos e Retalhar sempre ativos; Ruptura em alvos duradouros; Expor Armadura só se ninguém reduzir mais a armadura.\n2. Abra com Furtividade e Garrote.\n3. Estocar assim que estiver pronto para manter Peçonha; espere se a energia estiver quase cheia.\n4. Mutilar gera os pontos.\n5. Com 5 pontos, Eviscerar se tudo estiver ativo e Estocar recarregando.\nSangue Frio antes de Eviscerar.", ru = "Два кинжала, таланты с «Расправа» (второй набор талантов).\n1. Яды и «Мясорубка» всегда активны; «Рваная рана» на долгоживущих целях; «Ослабление доспеха», только если никто не снижает броню сильнее.\n2. Начинайте из «Незаметность» с «Гаррота».\n3. «Подлый удар» по готовности, чтобы держать «Яд»; при почти полной энергии подождите.\n4. «Расправа» набирает приемы.\n5. На 5 приемах «Потрошение», если все активно и «Подлый удар» на перезарядке.\n«Хладнокровие» перед «Потрошение»." },
+        spells = { 399956, 5171, 1943, 8647, 1784, 703, 1329283, 1329328 }
+      }
+    },
+    stats = {
+      {
+        level = 1,
+        order = { "WEAPONDPS", "HIT", "AGI", "CRIT", "STR", "STA" },
+        note = { de = "Langsame Waffe mit hohem Höchstschaden in die Waffenhand, das stärkt Finsterer Stoß und Riposte. Trefferchance und Waffenkunde mitnehmen, wo es sie gibt.", en = "A slow weapon with high top-end damage in the main hand; it strengthens Sinister Strike and Riposte. Take hit chance and expertise wherever you find them.", fr = "Une arme lente à gros dégâts maximum en main droite ; elle renforce Attaque pernicieuse et Riposte. Prenez chances de toucher et expertise dès que possible.", es = "Un arma lenta con mucho daño máximo en la mano principal; refuerza Golpe siniestro y Estocada. Coge probabilidad de golpe y pericia siempre que puedas.", pt = "Uma arma lenta com dano máximo alto na mão principal; ela fortalece Golpe Sinistro e Ripostar. Pegue chance de acerto e especialização sempre que puder.", ru = "Медленное оружие с высоким максимальным уроном — в правую руку, это усиливает «Коварный удар» и «Ответный удар». Берите меткость и мастерство, где они есть." },
+        title = { de = "Leveln (Kampf)", en = "Levelling (Combat)", fr = "Montée de niveau (Combat)", es = "Subida de nivel (Combate)", pt = "Evolução (Combate)", ru = "Прокачка («Бой»)" }
+      },
+      {
+        level = 60,
+        order = { "HIT", "AGI", "WEAPONDPS", "CRIT", "HASTE" },
+        note = { de = "Trefferchance bis 8 % für Spezialangriffe gegen Bosse (bei Waffenfertigkeit 300, Präzision zählt mit); darüber hilft sie den automatischen Angriffen mit zwei Waffen bis 27 %. Angriffskraft statt Beweglichkeit nur, wenn sie mehr bringt als die Angriffskraft aus der verlorenen Beweglichkeit. Gilt für Kampf und Meucheln, Meucheln nur mit Dolchen.", en = "Hit chance up to 8% for special attacks against bosses (at 300 weapon skill, Precision counts); beyond that it helps dual-wield auto attacks up to 27%. Take attack power over Agility only if it gives more than the attack power from the Agility you lose. Applies to Combat and Assassination, Assassination with daggers only.", fr = "Chances de toucher jusqu’à 8 % pour les techniques contre les boss (compétence d’arme 300, Précision compte) ; au-delà, elles aident les attaques automatiques à deux armes jusqu’à 27 %. Puissance d’attaque plutôt qu’Agilité seulement si elle dépasse la puissance d’attaque de l’Agilité perdue. Vaut pour Combat et Assassinat, Assassinat uniquement avec des dagues.", es = "Probabilidad de golpe hasta 8 % para habilidades contra jefes (con habilidad de arma 300, Precisión cuenta); por encima ayuda a los ataques automáticos con dos armas hasta 27 %. Poder de ataque en vez de Agilidad solo si da más que el poder de ataque de la Agilidad perdida. Vale para Combate y Asesinato, Asesinato solo con dagas.", pt = "Chance de acerto até 8% para habilidades contra chefes (com perícia de arma 300, Precisão conta); acima disso ajuda os ataques automáticos com duas armas até 27%. Poder de ataque em vez de Agilidade só se render mais que o poder de ataque da Agilidade perdida. Vale para Combate e Assassinato, Assassinato só com adagas.", ru = "Меткость до 8 % для приемов против боссов (при навыке оружия 300, «Точность» учитывается); сверх этого она помогает автоатакам с двумя оружиями до 27 %. Сила атаки вместо ловкости — только если ее больше, чем силы атаки от потерянной ловкости. Для «Боя» и «Ликвидации», «Ликвидация» только с кинжалами." },
+        title = { de = "Schlachtzug (Kampf und Meucheln)", en = "Raid (Combat and Assassination)", fr = "Raid (Combat et Assassinat)", es = "Banda (Combate y Asesinato)", pt = "Raide (Combate e Assassinato)", ru = "Рейд («Бой» и «Ликвидация»)" }
+      }
+    },
+    gear = {
+      {
+        level = 10,
+        title = { de = "Leveln: erste Waffen (ab Stufe 10)", en = "Levelling: first weapons (from level 10)", fr = "Montée de niveau : premières armes (dès le niveau 10)", es = "Subida de nivel: primeras armas (desde nivel 10)", pt = "Evolução: primeiras armas (a partir do nível 10)", ru = "Прокачка: первое оружие (с 10 уровня)" },
+        items = {
+          {
+            slot = "MAINHAND",
+            item = 7298,
+            alt = { 3572 },
+            place = { de = "Teldrassil", en = "Teldrassil", fr = "Teldrassil", es = "Teldrassil", pt = "Teldrassil", ru = "Тельдрассил" },
+            how = "quest",
+            note = { de = "Klassenquest auf Stufe 10. Alternative: Schwert aus einer Allianz-Quest um Stufe 15.", en = "Class quest at level 10. Alternative: sword from an Alliance quest around level 15.", fr = "Quête de classe au niveau 10. Alternative : épée d’une quête de l’Alliance vers le niveau 15.", es = "Misión de clase a nivel 10. Alternativa: espada de una misión de la Alianza hacia nivel 15.", pt = "Missão de classe no nível 10. Alternativa: espada de uma missão da Aliança por volta do nível 15.", ru = "Классовое задание на 10-м уровне. Альтернатива: меч из задания Альянса около 15-го уровня." }
+          },
+          {
+            slot = "OFFHAND",
+            item = 7166,
+            how = "craft",
+            note = { de = "Schmiedekunst, ab Stufe 6.", en = "Blacksmithing, from level 6.", fr = "Forge, dès le niveau 6.", es = "Herrería, desde nivel 6.", pt = "Ferraria, a partir do nível 6.", ru = "Кузнечное дело, с 6-го уровня." }
+          }
+        }
+      },
+      {
+        level = 26,
+        title = { de = "Leveln: Stufe 26–35", en = "Levelling: levels 26–35", fr = "Montée de niveau : niveaux 26–35", es = "Subida de nivel: niveles 26–35", pt = "Evolução: níveis 26–35", ru = "Прокачка: уровни 26–35" },
+        items = {
+          {
+            slot = "MAINHAND",
+            item = 277246,
+            how = "quest",
+            note = { de = "Klassen-Questreihe, ab Stufe 30 die beste Waffe.", en = "Class quest chain, the best weapon from level 30.", fr = "Suite de quêtes de classe, la meilleure arme dès le niveau 30.", es = "Cadena de misiones de clase, la mejor arma desde nivel 30.", pt = "Cadeia de missões de classe, a melhor arma a partir do nível 30.", ru = "Цепочка классовых заданий, лучшее оружие с 30-го уровня." }
+          },
+          {
+            slot = "OFFHAND",
+            item = 281314,
+            place = { de = "Ausgrabungsstätte: Sumpfland", en = "Excavation Site: Wetlands", fr = "Excavations : les Paluns", es = "Excavación: Los Humedales", pt = "Sítio de Escavação: Pantanal", ru = "Раскопки: Болотина" },
+            how = "quest",
+            note = { de = "Allianz, Stufe 26–30.", en = "Alliance, levels 26–30.", fr = "Alliance, niveaux 26–30.", es = "Alianza, niveles 26–30.", pt = "Aliança, níveis 26–30.", ru = "Альянс, уровни 26–30." }
+          }
+        }
+      },
+      {
+        level = 60,
+        title = { de = "Vor dem Schlachtzug (Stufe 60)", en = "Pre-raid (level 60)", fr = "Avant les raids (niveau 60)", es = "Antes de las bandas (nivel 60)", pt = "Pré-raide (nível 60)", ru = "До рейдов (60 уровень)" },
+        items = {
+          {
+            slot = "HEAD",
+            item = 226829,
+            place = { de = "Ironforge", en = "Ironforge", fr = "Forgefer", es = "Forjaz", pt = "Altaforja", ru = "Стальгорн" },
+            how = "quest",
+            note = { de = "Tier-0.5-Questreihe, Teil 4.", en = "Tier 0.5 quest chain, part 4.", fr = "Suite de quêtes du palier 0.5, partie 4.", es = "Cadena de misiones del tier 0.5, parte 4.", pt = "Cadeia de missões do tier 0.5, parte 4.", ru = "Цепочка заданий T0.5, часть 4." }
+          },
+          {
+            slot = "NECK",
+            item = 15411,
+            alt = { 22150 },
+            place = { de = "Westliche Pestländer", en = "Western Plaguelands", fr = "Maleterres de l’ouest", es = "Tierras de la Peste del Oeste", pt = "Terras Pestilentas Ocidentais", ru = "Западные Чумные земли" },
+            how = "quest"
+          },
+          {
+            slot = "SHOULDER",
+            item = 226826,
+            alt = { 15058 },
+            place = { de = "Ironforge", en = "Ironforge", fr = "Forgefer", es = "Forjaz", pt = "Altaforja", ru = "Стальгорн" },
+            how = "quest",
+            note = { de = "Tier-0.5-Questreihe, Teil 3.", en = "Tier 0.5 quest chain, part 3.", fr = "Suite de quêtes du palier 0.5, partie 3.", es = "Cadena de misiones del tier 0.5, parte 3.", pt = "Cadeia de missões do tier 0.5, parte 3.", ru = "Цепочка заданий T0.5, часть 3." }
+          },
+          {
+            slot = "BACK",
+            item = 272414,
+            alt = { 13340, 20073 },
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Händler in Booty Bay gegen Angelaufener Real aus Undermine.", en = "Vendor in Booty Bay for Tarnished Undermine Real.", fr = "Marchand à Booty Bay contre des Réal de Terremine terni.", es = "Vendedor en Booty Bay a cambio de Real deslustrado de Minahonda.", pt = "Vendedor em Booty Bay em troca de Real da Inframina Desgastado.", ru = "Торговец в Booty Bay за «Потускневший реал Нижней шахты»." }
+          },
+          {
+            slot = "CHEST",
+            item = 252483,
+            alt = { 226825, 15056 },
+            how = "craft",
+            note = { de = "Lederverarbeitung.", en = "Leatherworking.", fr = "Travail du cuir.", es = "Peletería.", pt = "Couraria.", ru = "Кожевничество." }
+          },
+          {
+            slot = "WRIST",
+            item = 226830,
+            alt = { 18375 },
+            place = { de = "Ironforge", en = "Ironforge", fr = "Forgefer", es = "Forjaz", pt = "Altaforja", ru = "Стальгорн" },
+            how = "quest",
+            note = { de = "Tier-0.5-Questreihe, Teil 1.", en = "Tier 0.5 quest chain, part 1.", fr = "Suite de quêtes du palier 0.5, partie 1.", es = "Cadena de misiones del tier 0.5, parte 1.", pt = "Cadeia de missões do tier 0.5, parte 1.", ru = "Цепочка заданий T0.5, часть 1." }
+          },
+          {
+            slot = "HANDS",
+            item = 15063,
+            alt = { 21278, 226828 },
+            how = "craft"
+          },
+          {
+            slot = "WAIST",
+            item = 272395,
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Gleicher Händler, 100 Angelaufener Real aus Undermine; 2 % Trefferchance.", en = "Same vendor, 100 Tarnished Undermine Real; 2% hit chance.", fr = "Même marchand, 100 Réal de Terremine terni ; 2 % de chances de toucher.", es = "Mismo vendedor, 100 Real deslustrado de Minahonda; 2 % de probabilidad de golpe.", pt = "Mesmo vendedor, 100 Real da Inframina Desgastado; 2% de chance de acerto.", ru = "Тот же торговец, 100 «Потускневший реал Нижней шахты»; 2 % меткости." }
+          },
+          {
+            slot = "LEGS",
+            item = 15062,
+            alt = { 226827 },
+            how = "craft"
+          },
+          {
+            slot = "FEET",
+            item = 226831,
+            alt = { 18506 },
+            place = { de = "Ironforge", en = "Ironforge", fr = "Forgefer", es = "Forjaz", pt = "Altaforja", ru = "Стальгорн" },
+            how = "quest",
+            note = { de = "Tier-0.5-Questreihe, Teil 3.", en = "Tier 0.5 quest chain, part 3.", fr = "Suite de quêtes du palier 0.5, partie 3.", es = "Cadena de misiones del tier 0.5, parte 3.", pt = "Cadeia de missões do tier 0.5, parte 3.", ru = "Цепочка заданий T0.5, часть 3." }
+          },
+          {
+            slot = "FINGER",
+            item = 272408,
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Gleicher Händler, 75 Angelaufener Real aus Undermine; 1 % Trefferchance.", en = "Same vendor, 75 Tarnished Undermine Real; 1% hit chance.", fr = "Même marchand, 75 Réal de Terremine terni ; 1 % de chances de toucher.", es = "Mismo vendedor, 75 Real deslustrado de Minahonda; 1 % de probabilidad de golpe.", pt = "Mesmo vendedor, 75 Real da Inframina Desgastado; 1% de chance de acerto.", ru = "Тот же торговец, 75 «Потускневший реал Нижней шахты»; 1 % меткости." }
+          },
+          {
+            slot = "FINGER",
+            item = 19325,
+            how = "reputation",
+            note = { de = "Ruf im Schlachtfeld „Alterac Valley“, ehrfürchtig.", en = "Reputation in the “Alterac Valley” battleground, Exalted.", fr = "Réputation du champ de bataille « Alterac Valley », exalté.", es = "Reputación del campo de batalla «Alterac Valley», exaltado.", pt = "Reputação do campo de batalha “Alterac Valley”, exaltado.", ru = "Репутация поля боя «Alterac Valley», превознесение." }
+          },
+          {
+            slot = "TRINKET",
+            item = 22321,
+            place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+            how = "drop"
+          },
+          {
+            slot = "TRINKET",
+            item = 11815,
+            alt = { 260205 },
+            place = { de = "Blackrocktiefen", en = "Blackrock Depths", fr = "Profondeurs de Rochenoire", es = "Profundidades de Roca Negra", pt = "Abismo Rocha Negra", ru = "Глубины Черной горы" },
+            how = "drop"
+          },
+          {
+            slot = "MAINHAND",
+            item = 22384,
+            alt = { 1728, 11684 },
+            how = "craft",
+            note = { de = "Schmiedekunst. Die Alternativen liegen laut Quellen fast gleichauf.", en = "Blacksmithing. According to the sources, the alternatives are almost equal.", fr = "Forge. Selon les sources, les alternatives sont presque équivalentes.", es = "Herrería. Según las fuentes, las alternativas están casi igualadas.", pt = "Ferraria. Segundo as fontes, as alternativas são quase iguais.", ru = "Кузнечное дело. По источникам, альтернативы почти равны." }
+          },
+          {
+            slot = "OFFHAND",
+            item = 871,
+            how = "world",
+            note = { de = "Weltdrop, im Auktionshaus suchen.", en = "World drop; check the auction house.", fr = "Butin mondial ; cherchez à l’hôtel des ventes.", es = "Botín del mundo; búscalo en la casa de subastas.", pt = "Saque do mundo; procure na casa de leilões.", ru = "Случайная добыча; ищите на аукционе." }
+          },
+          {
+            slot = "RANGED",
+            item = 18323,
+            alt = { 19107 },
+            place = { de = "Düsterbruch", en = "Dire Maul", fr = "Hache-tripes", es = "La Masacre", pt = "Gládio Cruel", ru = "Забытый Город" },
+            how = "drop"
+          }
+        }
+      },
+      {
+        level = 60,
+        title = { de = "Vor dem Schlachtzug: Dolche (Meucheln, Meucheln)", en = "Pre-raid: daggers (Assassination, Backstab)", fr = "Avant les raids : dagues (Assassinat, Attaque sournoise)", es = "Antes de las bandas: dagas (Asesinato, Puñalada)", pt = "Pré-raide: adagas (Assassinato, Punhalada pelas Costas)", ru = "До рейдов: кинжалы («Ликвидация», «Удар в спину»)" },
+        items = {
+          {
+            slot = "MAINHAND",
+            item = 12590,
+            alt = { 14555 },
+            place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+            how = "drop",
+            note = { de = "Mit Abstand der beste Dolch; übrige Ausrüstung wie oben.", en = "By far the best dagger; other gear as above.", fr = "De loin la meilleure dague ; le reste comme ci-dessus.", es = "De lejos la mejor daga; el resto del equipo como arriba.", pt = "De longe a melhor adaga; o resto do equipamento como acima.", ru = "Безусловно лучший кинжал; остальное снаряжение как выше." }
+          },
+          {
+            slot = "OFFHAND",
+            item = 18392,
+            alt = { 286613, 13368 },
+            place = { de = "Düsterbruch", en = "Dire Maul", fr = "Hache-tripes", es = "La Masacre", pt = "Gládio Cruel", ru = "Забытый Город" },
+            how = "drop"
+          }
+        }
+      }
+    },
+    sources = { "Icy Veins", "Method", "Wowhead", "Warcraft Tavern", "Blizzard" }
   }
 })

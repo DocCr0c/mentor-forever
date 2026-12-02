@@ -8,8 +8,9 @@ MentorForever.RegisterGuide({
   class = "WARRIOR",
   title = { de = "Krieger: Waffen 1–60", en = "Warrior: Arms 1–60", fr = "Guerrier : Armes 1–60", es = "Guerrero: Armas 1–60", pt = "Guerreiro: Armas 1–60", ru = "Воин: Оружие 1–60" },
   author = "Mentor Forever",
-  updated = "2026-12-01",
+  updated = "2026-12-02",
   game = "1.60.1.71139", -- rule W2: game version this guide is based on
+  edition = 2,
   talents = {
     {
       key = "ir",
@@ -932,22 +933,6 @@ MentorForever.RegisterGuide({
   },
   notes = {
     {
-      title = { de = "Spielweise", en = "Play style", fr = "Style de jeu", es = "Estilo de juego", pt = "Estilo de jogo", ru = "Стиль игры" },
-      text = { de = "Waffen mit Zweihandwaffe: wenige, harte Schläge, Verwunden als Grundlage für Überwältigen über Rausch des Blutes, Krits über Tiefe Wunden und Durchbohren, ab 40 Tödlicher Stoß. Du kämpfst meist in Kampfhaltung; für Wirbelwind, Abfangen und Zuschlagen wechselst du in Berserkerhaltung.", en = "Arms with a two-hander: few, hard hits, Rend as the base for Overpower through Bloodthrill, crits through Deep Wounds and Impale, Mortal Strike from 40. You fight mostly in Battle Stance; for Whirlwind, Intercept and Pummel you switch to Berserker Stance.", fr = "Armes avec une arme à deux mains : peu de coups, mais puissants, Pourfendre comme base pour Fulgurance via Exaltation sanguinaire, critiques via Blessures profondes et Empaler, Frappe mortelle dès 40. Vous combattez surtout en Posture de combat ; pour Tourbillon, Interception et Volée de coups, passez en Posture berserker.", es = "Armas con arma de dos manos: pocos golpes, pero fuertes, Desgarrar como base para Abrumar con Fragor de la sangre, críticos con Heridas profundas e Clavar, Golpe mortal desde el 40. Luchas sobre todo en Actitud de batalla; para Huracán, Interceptar y Zurrar cambias a Actitud rabiosa.", pt = "Armas com arma de duas mãos: poucos golpes, mas fortes, Dilacerar como base para Subjugar via Euforia Sanguínea, críticos via Feridas Profundas e Empalar, Golpe Mortal a partir do 40. Você luta quase sempre na Postura de Batalha; para Redemoinho, Interceptar e Murro muda para Postura de Berserker.", ru = "«Оружие» с двуручным оружием: мало ударов, но сильных; «Кровопускание» — основа для «Превосходство» через «Кровавый восторг», криты через «Глубокие раны» и «Прокалывание», с 40 уровня «Смертельный удар». Сражаетесь в основном в «Боевая стойка»; для «Вихрь», «Перехват» и «Зуботычина» переходите в «Стойка берсерка»." }
-    },
-    {
-      title = { de = "Rotation", en = "Rotation", fr = "Rotation", es = "Rotación", pt = "Rotação", ru = "Ротация" },
-      text = { de = "Ein Ziel ab 40: Schlachtruf → Blutrausch → Sturmangriff → Überwältigen, sobald frei → Verwunden → bei zähen Gegnern Rüstung zerreißen → Tödlicher Stoß auf Abklingzeit → Zerschmettern → unter 20 % Hinrichten → überschüssige Wut in Heldenhafter Stoß. Gruppen: Demoralisierender Ruf und Donnerknall, Weitreichende Stöße in Kampfhaltung, dann Berserkerhaltung, Wirbelwind und Spalten. Nach dem Kampf Siegesrausch.", en = "Single target from 40: Battle Shout → Bloodrage → Charge → Overpower whenever available → Rend → Sunder Armor on tough enemies → Mortal Strike on cooldown → Slam → Execute below 20% → spare Rage into Heroic Strike. Groups: Demoralizing Shout and Thunder Clap, Sweeping Strikes in Battle Stance, then Berserker Stance, Whirlwind and Cleave. After the fight Victory Rush.", fr = "Une cible dès 40 : Cri de guerre → Rage sanguinaire → Charge → Fulgurance dès qu’il est disponible → Pourfendre → Fracasser armure sur les ennemis coriaces → Frappe mortelle dès qu’il est prêt → Heurtoir → Exécution sous 20 % → rage en trop dans Frappe héroïque. Groupes : Cri démoralisant et Coup de tonnerre, Attaques circulaires en Posture de combat, puis Posture berserker, Tourbillon et Enchaînement. Après le combat, Ivresse de la victoire.", es = "Un objetivo desde el 40: Grito de guerra → Sanguinario → Embestir → Abrumar cuando esté disponible → Desgarrar → Hender armadura contra enemigos duros → Golpe mortal siempre que esté listo → Embate → Ejecutar por debajo del 20 % → ira sobrante en Golpe heroico. Grupos: Grito desmoralizador y Trueno, Golpes de barrido en Actitud de batalla, luego Actitud rabiosa, Huracán y Mellar. Tras el combate, Ataque de la victoria.", pt = "Um alvo a partir do 40: Brado de Batalha → Fúria Sanguinária → Investida → Subjugar quando disponível → Dilacerar → Fender Armadura em inimigos resistentes → Golpe Mortal sempre que pronto → Batida → Executar abaixo de 20% → raiva sobrando em Golpe Heroico. Grupos: Brado Desmoralizador e Trovoada, Golpes a Esmo na Postura de Batalha, depois Postura de Berserker, Redemoinho e Cutilada. Após o combate, Ímpeto da Vitória.", ru = "Одна цель с 40: «Боевой крик» → «Кровавая ярость» → «Рывок» → «Превосходство», как только доступно → «Кровопускание» → «Раскол брони» на крепких врагах → «Смертельный удар» при каждой возможности → «Мощный удар» → «Казнь» ниже 20% → лишняя ярость в «Удар героя». Группы: «Деморализующий крик» и «Удар грома», «Размашистые удары» в «Боевая стойка», затем «Стойка берсерка», «Вихрь» и «Рассекающий удар». После боя — «Победный раж»." }
-    },
-    {
-      title = { de = "Werte", en = "Stats", fr = "Caractéristiques", es = "Atributos", pt = "Atributos", ru = "Характеристики" },
-      text = { de = "Beim Leveln zählt der Waffenschaden am meisten. Danach Stärke (1 Stärke = 2 Angriffskraft), Trefferchance, Beweglichkeit (kritische Treffer) und Ausdauer. Willenskraft und Intelligenz stehen bei allen Quellen ganz hinten.", en = "While levelling, weapon damage matters most. Then Strength (1 Strength = 2 Attack Power), Hit Chance, Agility (critical strikes) and Stamina. Spirit and Intellect come last in every source.", fr = "En montée de niveau, les dégâts de l’arme comptent le plus. Ensuite Force (1 Force = 2 Puissance d’attaque), Chances de toucher, Agilité (coups critiques) et Endurance. Esprit et Intelligence arrivent en dernier dans toutes les sources.", es = "Al subir de nivel, lo que más cuenta es el daño del arma. Después Fuerza (1 Fuerza = 2 Poder de ataque), Prob. de golpe, Agilidad (golpes críticos) y Aguante. Espíritu e Inteligencia van al final en todas las fuentes.", pt = "Ao subir de nível, o dano da arma é o que mais conta. Depois Força (1 Força = 2 Poder de Ataque), Chance de acerto, Agilidade (acertos críticos) e Vigor. Espírito e Intelecto ficam por último em todas as fontes.", ru = "При прокачке важнее всего урон оружия. Затем Сила (1 Сила = 2 силы атаки), Меткость, Ловкость (крит. удары) и Выносливость. Дух и Интеллект у всех источников в самом конце." }
-    },
-    {
-      title = { de = "Ausrüstung", en = "Gear", fr = "Équipement", es = "Equipo", pt = "Equipamento", ru = "Снаряжение" },
-      text = { de = "Die Waffe ist das Wichtigste: eine langsame Zweihandwaffe mit hohem Schaden, bei jeder Gelegenheit verbessern. Dungeons lohnen sich wegen der Waffenbelohnungen. Großes Ziel um Stufe 30–40: eine Wirbelwind-Waffe aus der Klassenquest, am besten Wirbelaxt wegen Waffenmeister.", en = "Your weapon matters most: a slow, hard-hitting two-hander, upgraded whenever you can. Dungeons pay off for their weapon rewards. Big goal around level 30–40: a Whirlwind weapon from the class quest, ideally Whirlwind Axe for Weaponmaster.", fr = "L’arme compte le plus : une arme à deux mains lente et puissante, à améliorer à chaque occasion. Les donjons valent le coup pour leurs armes en récompense. Grand objectif vers les niveaux 30 à 40 : une arme Tourbillon de la quête de classe, idéalement Hache de tourbillon pour Maître d’armes.", es = "Lo más importante es el arma: una de dos manos lenta y potente, mejórala siempre que puedas. Las mazmorras compensan por sus armas de recompensa. Gran objetivo hacia el nivel 30–40: un arma Torbellino de la misión de clase, mejor Hacha espirálica por Maestro de armas.", pt = "A arma é o mais importante: uma de duas mãos lenta e forte, melhorada sempre que possível. Masmorras valem a pena pelas armas de recompensa. Grande objetivo por volta do nível 30–40: uma arma Redemoinho da missão de classe, de preferência Machado Redemoinho por causa de Mestre de Armas.", ru = "Главное — оружие: медленное двуручное с высоким уроном, улучшайте его при каждой возможности. Подземелья окупаются наградами-оружием. Большая цель около 30–40 уровня: оружие Вихря из классового задания, лучше всего «Топор Смерча» из-за «Мастер боя»." }
-    },
-    {
       title = { de = "Haltungen und Wut", en = "Stances and Rage", fr = "Postures et rage", es = "Actitudes e ira", pt = "Posturas e raiva", ru = "Стойки и ярость" },
       text = { de = "Wut kommt aus deinen Schlägen und erlittenem Schaden. In Forever hängt die Wut pro Schlag von der Waffengeschwindigkeit ab, nicht vom Schaden; kritische Treffer geben mehr. Außerhalb des Kampfes verlierst du 1,25 Wut pro Sekunde. Taktiker behält beim Haltungswechsel 10 Wut, mit Verbesserter Taktiker 25.", en = "Rage comes from your swings and from damage taken. In Forever the Rage per swing depends on weapon speed, not damage; critical strikes give more. Out of combat you lose 1.25 Rage per second. Tactical Mastery keeps 10 Rage on a stance change, 25 with Improved Tactical Mastery.", fr = "La rage vient de vos coups et des dégâts subis. Dans Forever, la rage par coup dépend de la vitesse de l’arme, pas des dégâts ; les coups critiques en donnent plus. Hors combat, vous perdez 1,25 point de rage par seconde. Maîtrise tactique garde 10 points de rage au changement de posture, 25 avec Maîtrise tactique améliorée.", es = "La ira sale de tus golpes y del daño recibido. En Forever, la ira por golpe depende de la velocidad del arma, no del daño; los críticos dan más. Fuera de combate pierdes 1,25 de ira por segundo. Maestría táctica conserva 10 de ira al cambiar de actitud, 25 con Maestría táctica mejorada.", pt = "A raiva vem dos seus golpes e do dano sofrido. No Forever, a raiva por golpe depende da velocidade da arma, não do dano; críticos dão mais. Fora de combate você perde 1,25 de raiva por segundo. Proficiência Tática mantém 10 de raiva ao trocar de postura, 25 com Proficiência Tática Aprimorada.", ru = "Ярость дают ваши удары и полученный урон. В Forever ярость за удар зависит от скорости оружия, а не от урона; криты дают больше. Вне боя теряется 1,25 ед. ярости в секунду. «Тактическое превосходство» сохраняет 10 ед. ярости при смене стойки, с «Улучшенное тактическое превосходство» — 25." }
     },
@@ -962,14 +947,6 @@ MentorForever.RegisterGuide({
     {
       title = { de = "Endgame: Umskillen", en = "Endgame: respec", fr = "Endgame : réinitialisation", es = "Endgame: reiniciar talentos", pt = "Endgame: redefinir talentos", ru = "Эндгейм: сброс талантов" },
       text = { de = "Talente setzt du beim Klassenlehrer in einer Hauptstadt zurück. Der Preis beginnt bei 1 Gold, steigt mit jedem Zurücksetzen bis 50 Gold und sinkt einmal pro Woche. Ab 40 gibt es dort eine zweite Talentverteilung (50 Gold): so kannst du Waffen zum Questen und Furor für Schlachtzüge behalten und außerhalb des Kampfes kostenlos wechseln.", en = "You reset talents at the class trainer in a capital. The price starts at 1 gold, rises with each reset up to 50 gold and drops once a week. From 40 the trainer offers a second talent set (50 gold): keep Arms for questing and Fury for raids and switch for free out of combat.", fr = "Les talents se réinitialisent chez le maître de classe d’une capitale. Le prix commence à 1 po, augmente à chaque fois jusqu’à 50 po et baisse une fois par semaine. Dès 40, le maître propose une seconde répartition (50 po) : gardez Armes pour les quêtes et Fureur pour les raids, et changez gratuitement hors combat.", es = "Los talentos se reinician con el instructor de clase de una capital. El precio empieza en 1 de oro, sube con cada reinicio hasta 50 de oro y baja una vez por semana. Desde el 40 ofrece un segundo reparto (50 de oro): conserva Armas para misiones y Furia para bandas y cambia gratis fuera de combate.", pt = "Os talentos são redefinidos com o instrutor de classe de uma capital. O preço começa em 1 de ouro, sobe a cada vez até 50 de ouro e cai uma vez por semana. A partir do 40 ele oferece uma segunda distribuição (50 de ouro): mantenha Armas para missões e Fúria para raides e troque de graça fora de combate.", ru = "Таланты сбрасываются у учителя класса в столице. Цена начинается с 1 золотого, растет с каждым сбросом до 50 золотых и раз в неделю снижается. С 40 уровня там доступен второй набор талантов (50 золотых): «Оружие» для заданий и «Неистовство» для рейдов, переключение вне боя бесплатно." }
-    },
-    {
-      title = { de = "Endgame: Werte", en = "Endgame: stats", fr = "Endgame : caractéristiques", es = "Endgame: atributos", pt = "Endgame: atributos", ru = "Эндгейм: характеристики" },
-      text = { de = "Wichtig auf 60 sind Trefferwert, Kritischer Trefferwert und Stärke bzw. Angriffskraft (1 Stärke = 2 Angriffskraft); Beweglichkeit gibt etwas kritische Trefferchance. Eine feste Reihenfolge und Obergrenzen haben die Forever-Guides noch nicht veröffentlicht (zu prüfen).", en = "At 60 Hit, Critical Strike and Strength or Attack Power matter (1 Strength = 2 Attack Power); Agility gives some critical strike chance. The Forever guides have not published a fixed order or caps yet (to verify).", fr = "Au niveau 60 comptent Toucher, Score de crit. et Force ou Puissance d’attaque (1 Force = 2 Puissance d’attaque) ; l’Agilité donne un peu de chances de coup critique. Les guides Forever n’ont pas encore publié d’ordre fixe ni de plafonds (à vérifier).", es = "A nivel 60 importan golpe, golpe crítico y Fuerza o Poder de ataque (1 Fuerza = 2 Poder de ataque); la Agilidad da algo de probabilidad de crítico. Las guías de Forever aún no han publicado un orden fijo ni límites (por comprobar).", pt = "No 60 importam Acerto, Acerto Crítico e Força ou Poder de Ataque (1 Força = 2 Poder de Ataque); Agilidade dá um pouco de chance de crítico. Os guias do Forever ainda não publicaram ordem fixa nem limites (a verificar).", ru = "На 60 важны меткость, критический удар и Сила или сила атаки (1 Сила = 2 силы атаки); Ловкость дает немного шанса крит. удара. Точного порядка и пределов гайды Forever пока не опубликовали (требует проверки)." }
-    },
-    {
-      title = { de = "Endgame: Rotation auf 60 (Furor)", en = "Endgame: rotation at 60 (Fury)", fr = "Endgame : rotation au niveau 60 (Fureur)", es = "Endgame: rotación a nivel 60 (Furia)", pt = "Endgame: rotação no 60 (Fúria)", ru = "Эндгейм: ротация на 60 (Неистовство)" },
-      text = { de = "Du bleibst fast immer in Berserkerhaltung. Schlachtruf halten (wirkt auf den ganzen Schlachtzug), Blutdurst und Wirbelwind auf Abklingzeit, unter 20 % Hinrichten, übrige Wut in Heldenhafter Stoß oder gegen mehrere Ziele Spalten. Rüstung zerreißen, falls der Schlachtzug sie braucht. Todeswunsch (+20 % körperlicher Schaden, 5 % mehr erlittener Schaden) nicht direkt vor starkem Schaden zünden; dazu Tollkühnheit für Spitzenschaden.", en = "You stay in Berserker Stance almost all the time. Keep Battle Shout up (it covers the whole raid), Bloodthirst and Whirlwind on cooldown, Execute below 20%, spare Rage into Heroic Strike or Cleave on several targets. Sunder Armor if the raid needs it. Don’t use Death Wish (+20% Physical damage, 5% more damage taken) right before heavy damage; add Recklessness for peak damage.", fr = "Vous restez presque toujours en Posture berserker. Maintenez Cri de guerre (il touche tout le raid), Sanguinaire et Tourbillon dès qu’ils sont prêts, Exécution sous 20 %, rage en trop dans Frappe héroïque ou Enchaînement sur plusieurs cibles. Fracasser armure si le raid en a besoin. Évitez Souhait mortel (+20 % de dégâts physiques, 5 % de dégâts subis en plus) juste avant de gros dégâts ; ajoutez Témérité pour les pics de dégâts.", es = "Te quedas casi siempre en Actitud rabiosa. Mantén Grito de guerra (afecta a toda la banda), Sed de sangre y Huracán siempre que estén listos, Ejecutar por debajo del 20 %, ira sobrante en Golpe heroico o Mellar contra varios objetivos. Hender armadura si la banda lo necesita. No uses Deseo de la Muerte (+20 % de daño físico, un 5 % más de daño recibido) justo antes de mucho daño; añade Temeridad para los picos de daño.", pt = "Você fica quase sempre na Postura de Berserker. Mantenha Brado de Batalha (vale para toda a raide), Sede de Sangue e Redemoinho sempre que prontos, Executar abaixo de 20%, raiva sobrando em Golpe Heroico ou Cutilada contra vários alvos. Fender Armadura se a raide precisar. Não use Desejo de Matar (+20% de dano físico, 5% mais dano sofrido) logo antes de muito dano; some Temeridade para picos de dano.", ru = "Почти всегда оставайтесь в «Стойка берсерка». Держите «Боевой крик» (действует на весь рейд), «Кровожадность» и «Вихрь» — при каждой возможности, «Казнь» ниже 20%, лишнюю ярость — в «Удар героя» или «Рассекающий удар» против нескольких целей. «Раскол брони», если рейду это нужно. Не включайте «Инстинкт смерти» (+20% к физическому урону, на 5% больше получаемого урона) прямо перед сильным уроном; для пиков урона добавьте «Безрассудство»." }
     },
     {
       title = { de = "Endgame: Vorbereitung", en = "Endgame: preparation", fr = "Endgame : préparation", es = "Endgame: preparación", pt = "Endgame: preparação", ru = "Эндгейм: подготовка" },
@@ -1015,5 +992,415 @@ MentorForever.RegisterGuide({
       title = { de = "Volk: Himmelsgeborener der Windformer", en = "Race: Windshaper Skyborne", fr = "Race : Éolide sculpte-vents", es = "Raza: Cielonato Formavientos", pt = "Raça: Celonato Moldavento", ru = "Раса: Небеснорожденный из Ваятелей ветра" },
       text = { de = "Windgesegnet gibt dauerhaft +2 % Tempo, Elementareinblick +5 % Schaden gegen Elementare. Luftwandeln lässt dich gleiten. Horde: Himmelssicht für schnelleres Laufen; Allianz: Leylinie lesen für schnellere Erholung.", en = "Wind Blessed gives a permanent +2% Haste, Elemental Insight +5% damage against Elementals. Walk on Air lets you glide. Horde: Skysight for faster running; Alliance: Read Leyline for faster recovery.", fr = "Bénédiction du vent donne +2 % de Hâte en permanence, Connaissance élémentaire +5 % de dégâts contre les élémentaires. Marche sur l’air vous fait planer. Horde : Vue céleste pour courir plus vite ; Alliance : Lecture des lignes telluriques pour récupérer plus vite.", es = "Bendición del viento da +2 % de Celeridad permanente, Perspicacia elemental +5 % de daño contra elementales. Caminar sobre el aire te permite planear. Horda: Visión cielonata para correr más rápido; Alianza: Leer línea Ley para recuperarte antes.", pt = "Benção do Vento dá +2% de Aceleração permanente, Percepção Elemental +5% de dano contra elementais. Andar no Ar permite planar. Horda: Visão do Céu para correr mais rápido; Aliança: Ler Meridiano para se recuperar mais rápido.", ru = "«Благословение ветра» дает постоянные +2% к скорости, «Знание элементалей» +5% к урону по элементалям. «Левитация» позволяет планировать. Орда: «Небесный взор» для быстрого бега; Альянс: «Чтение силовой линии» для быстрого восстановления." }
     }
+  },
+  playstyle = {
+    about = { de = "Dieser Guide levelt als Waffen mit einer langsamen Zweihandwaffe: wenige, harte Schläge, Verwunden als Grundlage für Überwältigen über Rausch des Blutes, Krits über Tiefe Wunden und Durchbohren, ab 40 Tödlicher Stoß. Wut entsteht aus deinen Schlägen und erlittenem Schaden; in Forever hängt sie von der Waffengeschwindigkeit ab, kritische Treffer geben mehr. Du kämpfst meist in Kampfhaltung und wechselst für Wirbelwind und Zuschlagen in Berserkerhaltung. Mit 60 empfehlen die Guides für Schlachtzüge Furor mit zwei Waffen; Waffen liegt dort laut Ranglisten einige Prozent dahinter. Willst du tanken, ist Schutz mit Schild die Spec für den Haupttank. Umskillen kannst du beim Klassenlehrer, ab 40 auch mit einer zweiten Talentverteilung.", en = "This guide levels as Arms with a slow two-hander: few, hard hits, Rend as the base for Overpower through Bloodthrill, crits through Deep Wounds and Impale, Mortal Strike from 40. Rage comes from your swings and from damage taken; in Forever it depends on weapon speed, and critical strikes give more. You fight mostly in Battle Stance and switch to Berserker Stance for Whirlwind and Pummel. At 60 the guides recommend dual-wield Fury for raids; tier lists put Arms a few percent behind there. If you want to tank, Protection with a shield is the main tank spec. You can respec at the class trainer, and from 40 also use a second talent set.", fr = "Ce guide monte de niveau en Armes avec une arme à deux mains lente : peu de coups, mais puissants, Pourfendre comme base pour Fulgurance grâce à Exaltation sanguinaire, des critiques avec Blessures profondes et Empaler, Frappe mortelle à partir du niveau 40. La rage vient de vos coups et des dégâts subis ; dans Forever elle dépend de la vitesse de l’arme, et les coups critiques en donnent plus. Vous combattez surtout en Posture de combat et passez en Posture berserker pour Tourbillon et Volée de coups. Au niveau 60, les guides conseillent Fureur à deux armes pour les raids ; selon les classements, Armes y reste quelques pour cent derrière. Si vous voulez tanker, Protection avec un bouclier est la spécialisation du tank principal. Vous pouvez réinitialiser vos talents chez le maître de classe, et dès le niveau 40 utiliser une seconde répartition.", es = "Esta guía sube de nivel como Armas con un arma lenta de dos manos: pocos golpes, pero fuertes, Desgarrar como base para Abrumar gracias a Fragor de la sangre, críticos con Heridas profundas e Clavar, y Golpe mortal desde el nivel 40. La ira sale de tus golpes y del daño recibido; en Forever depende de la velocidad del arma, y los críticos dan más. Luchas sobre todo en Actitud de batalla y cambias a Actitud rabiosa para Huracán y Zurrar. A nivel 60 las guías recomiendan Furia con dos armas para bandas; según las clasificaciones, Armas queda allí unos puntos por detrás. Si quieres tanquear, Protección con escudo es la especialización del tanque principal. Puedes reiniciar talentos con el instructor de clase y, desde el nivel 40, usar una segunda distribución.", pt = "Este guia sobe de nível como Armas com uma arma lenta de duas mãos: poucos golpes, mas fortes, Dilacerar como base para Subjugar via Euforia Sanguínea, críticos com Feridas Profundas e Empalar, e Golpe Mortal a partir do nível 40. A raiva vem dos seus golpes e do dano recebido; no Forever ela depende da velocidade da arma, e acertos críticos dão mais. Você luta quase sempre em Postura de Batalha e troca para Postura de Berserker para Redemoinho e Murro. No 60 os guias recomendam Fúria com duas armas para raides; segundo os rankings, Armas fica alguns por cento atrás. Se quiser tanquear, Proteção com escudo é a especialização do tanque principal. Você pode redefinir talentos com o instrutor de classe e, a partir do 40, usar uma segunda distribuição.", ru = "Этот гайд качает воина в «Оружии» с медленным двуручным оружием: мало ударов, но сильных, «Кровопускание» как основа для «Превосходство» через «Кровавый восторг», криты через «Глубокие раны» и «Прокалывание», с 40 уровня «Смертельный удар». Ярость дают ваши удары и полученный урон; в Forever она зависит от скорости оружия, а крит. удары дают больше. Вы сражаетесь в основном в «Боевая стойка» и переходите в «Стойка берсерка» ради «Вихрь» и «Зуботычина». На 60 гайды советуют для рейдов «Неистовство» с двумя оружиями; по рейтингам «Оружие» там отстает на несколько процентов. Если хотите танковать, «Защита» со щитом — специализация главного танка. Сбросить таланты можно у учителя класса, а с 40 уровня есть и второй набор талантов." },
+    phases = {
+      {
+        level = 1,
+        title = { de = "Stufe 1–9", en = "Levels 1–9", fr = "Niveaux 1–9", es = "Niveles 1–9", pt = "Níveis 1–9", ru = "Уровни 1–9" },
+        text = { de = "1. Schlachtruf vor dem Kampf.\n2. Ab 4 mit Sturmangriff eröffnen.\n3. Verwunden nur auf Gegner, die einige Ticks überleben.\n4. Ab 6 Donnerknall gegen zwei oder mehr Gegner.\n5. Heldenhafter Stoß nur mit überschüssiger Wut.\nFliehende Gegner hältst du ab 8 mit Kniesehne auf.", en = "1. Battle Shout before the fight.\n2. From 4 open with Charge.\n3. Rend only on enemies that survive a few ticks.\n4. From 6 Thunder Clap against two or more enemies.\n5. Heroic Strike only with spare Rage.\nFrom 8 stop fleeing enemies with Hamstring.", fr = "1. Cri de guerre avant le combat.\n2. À partir du niveau 4, ouvrez avec Charge.\n3. Pourfendre seulement sur les ennemis qui survivent à quelques tics.\n4. À partir du niveau 6, Coup de tonnerre contre deux ennemis ou plus.\n5. Frappe héroïque seulement avec un surplus de rage.\nÀ partir du niveau 8, arrêtez les fuyards avec Brise-genou.", es = "1. Grito de guerra antes del combate.\n2. Desde el nivel 4, abre con Embestir.\n3. Desgarrar solo en enemigos que aguanten algunos tics.\n4. Desde el nivel 6, Trueno contra dos o más enemigos.\n5. Golpe heroico solo con ira de sobra.\nDesde el nivel 8, frena a los enemigos que huyen con Seccionar.", pt = "1. Brado de Batalha antes do combate.\n2. A partir do 4, abra com Investida.\n3. Dilacerar só em inimigos que sobrevivem a alguns tiques.\n4. A partir do 6, Trovoada contra dois ou mais inimigos.\n5. Golpe Heroico só com raiva sobrando.\nA partir do 8, segure inimigos em fuga com Cortar Tendão.", ru = "1. «Боевой крик» перед боем.\n2. С 4 уровня начинайте с «Рывок».\n3. «Кровопускание» только на врагов, которые переживут несколько тиков.\n4. С 6 уровня «Удар грома» против двух и более врагов.\n5. «Удар героя» только при лишней ярости.\nС 8 уровня останавливайте убегающих врагов «Подрезать сухожилия»." },
+        spells = { 6673, 100, 772, 6343, 78, 1715 }
+      },
+      {
+        level = 10,
+        title = { de = "Stufe 10–19", en = "Levels 10–19", fr = "Niveaux 10–19", es = "Niveles 10–19", pt = "Níveis 10–19", ru = "Уровни 10–19" },
+        text = { de = "1. Schlachtruf, dann Sturmangriff.\n2. Verwunden (mit Verbessertes Verwunden deutlich stärker).\n3. Ab 12 Überwältigen, sobald der Gegner ausweicht.\n4. Bei zähen Gegnern Rüstung zerreißen.\n5. Heldenhafter Stoß nur mit Wutüberschuss. Ist der Gegner fast tot, Wut für den nächsten aufheben.\nAb 14 behält Taktiker beim Haltungswechsel 10 Wut.", en = "1. Battle Shout, then Charge.\n2. Rend (much stronger with Improved Rend).\n3. From 12 Overpower as soon as the enemy dodges.\n4. Sunder Armor on tough enemies.\n5. Heroic Strike only with spare Rage. If the enemy is almost dead, save Rage for the next one.\nFrom 14 Tactical Mastery keeps 10 Rage when you change stances.", fr = "1. Cri de guerre, puis Charge.\n2. Pourfendre (bien plus fort avec Pourfendre amélioré).\n3. À partir du niveau 12, Fulgurance dès que l’ennemi esquive.\n4. Fracasser armure sur les ennemis coriaces.\n5. Frappe héroïque seulement avec un surplus de rage. Si l’ennemi est presque mort, gardez la rage pour le suivant.\nÀ partir du niveau 14, Maîtrise tactique conserve 10 points de rage au changement de posture.", es = "1. Grito de guerra y luego Embestir.\n2. Desgarrar (mucho más fuerte con Desgarrar mejorado).\n3. Desde el nivel 12, Abrumar en cuanto el enemigo esquive.\n4. Hender armadura en enemigos duros.\n5. Golpe heroico solo con ira de sobra. Si el enemigo está casi muerto, guarda la ira para el siguiente.\nDesde el nivel 14, Maestría táctica conserva 10 de ira al cambiar de actitud.", pt = "1. Brado de Batalha e depois Investida.\n2. Dilacerar (bem mais forte com Dilacerar Aprimorado).\n3. A partir do 12, Subjugar assim que o inimigo se esquivar.\n4. Fender Armadura em inimigos resistentes.\n5. Golpe Heroico só com raiva sobrando. Se o inimigo estiver quase morto, guarde a raiva para o próximo.\nA partir do 14, Proficiência Tática mantém 10 de raiva ao trocar de postura.", ru = "1. «Боевой крик», затем «Рывок».\n2. «Кровопускание» (с «Улучшенное кровопускание» заметно сильнее).\n3. С 12 уровня «Превосходство», как только враг уклонится.\n4. «Раскол брони» на крепких врагов.\n5. «Удар героя» только при лишней ярости. Если враг почти мертв, сохраните ярость для следующего.\nС 14 уровня «Тактическое превосходство» сохраняет 10 ед. ярости при смене стойки." },
+        spells = { 6673, 100, 772, 12286, 7384, 7386, 78, 1310185 }
+      },
+      {
+        level = 20,
+        title = { de = "Stufe 20–29", en = "Levels 20–29", fr = "Niveaux 20–29", es = "Niveles 20–29", pt = "Níveis 20–29", ru = "Уровни 20–29" },
+        text = { de = "1. Schlachtruf und Verwunden halten.\n2. Donnerknall halten: er verlangsamt die Angriffe der Gegner stark.\n3. Zerschmettern direkt nach deinem eigenen Schlag.\n4. Überwältigen, sobald frei.\n5. Ab 24 Hinrichten unter 20 %, wenn ein schneller Tod wichtiger ist; es verbraucht alle Wut.\n6. Heldenhafter Stoß mit Überschuss, gegen Gruppen Spalten.\nNach dem Kampf Siegesrausch.", en = "1. Keep Battle Shout and Rend up.\n2. Keep Thunder Clap up: it slows enemy attacks a lot.\n3. Slam right after your own swing.\n4. Overpower whenever available.\n5. From 24 Execute below 20% when a quick kill matters more; it uses all your Rage.\n6. Heroic Strike with spare Rage, Cleave against groups.\nAfter the fight Victory Rush.", fr = "1. Maintenez Cri de guerre et Pourfendre.\n2. Maintenez Coup de tonnerre : il ralentit fortement les attaques ennemies.\n3. Heurtoir juste après votre propre coup.\n4. Fulgurance dès qu’il est disponible.\n5. À partir du niveau 24, Exécution sous 20 % si une mort rapide compte davantage ; il consomme toute la rage.\n6. Frappe héroïque avec un surplus, Enchaînement contre les groupes.\nAprès le combat, Ivresse de la victoire.", es = "1. Mantén Grito de guerra y Desgarrar.\n2. Mantén Trueno: ralentiza mucho los ataques enemigos.\n3. Embate justo después de tu propio golpe.\n4. Abrumar en cuanto esté disponible.\n5. Desde el nivel 24, Ejecutar por debajo del 20 % si importa más una muerte rápida; gasta toda la ira.\n6. Golpe heroico con ira de sobra, Mellar contra grupos.\nTras el combate, Ataque de la victoria.", pt = "1. Mantenha Brado de Batalha e Dilacerar.\n2. Mantenha Trovoada: ele reduz muito a velocidade de ataque dos inimigos.\n3. Batida logo depois do seu próprio golpe.\n4. Subjugar sempre que estiver disponível.\n5. A partir do 24, Executar abaixo de 20% quando uma morte rápida importa mais; gasta toda a raiva.\n6. Golpe Heroico com raiva sobrando, Cutilada contra grupos.\nDepois do combate, Ímpeto da Vitória.", ru = "1. Держите «Боевой крик» и «Кровопускание».\n2. Держите «Удар грома»: он сильно замедляет атаки врагов.\n3. «Мощный удар» сразу после своего удара.\n4. «Превосходство», как только доступен.\n5. С 24 уровня «Казнь» ниже 20%, если важнее быстро добить; тратит всю ярость.\n6. «Удар героя» при лишней ярости, против групп «Рассекающий удар».\nПосле боя «Победный раж»." },
+        spells = { 6673, 772, 6343, 1240193, 7384, 5308, 78, 845 }
+      },
+      {
+        level = 30,
+        title = { de = "Stufe 30–39", en = "Levels 30–39", fr = "Niveaux 30–39", es = "Niveles 30–39", pt = "Níveis 30–39", ru = "Уровни 30–39" },
+        text = { de = "1. Schlachtruf, Sturmangriff, Verwunden halten: mit Rausch des Blutes wird Überwältigen viel öfter frei.\n2. Überwältigen, sobald frei.\n3. Zerschmettern; bei zähen Gegnern Rüstung zerreißen.\n4. Hinrichten unter 20 %.\nGruppen: Weitreichende Stöße in Kampfhaltung, dann Spalten. Nach der Klassenquest ab 36 in Berserkerhaltung wechseln und Wirbelwind. Ab 38 unterbricht Zuschlagen Zauber, nur in Berserkerhaltung.", en = "1. Battle Shout, Charge, keep Rend up: with Bloodthrill Overpower becomes available far more often.\n2. Overpower whenever available.\n3. Slam; Sunder Armor on tough enemies.\n4. Execute below 20%.\nGroups: Sweeping Strikes in Battle Stance, then Cleave. After the class quest, from 36 switch to Berserker Stance for Whirlwind. From 38 Pummel interrupts spells, only in Berserker Stance.", fr = "1. Cri de guerre, Charge, maintenez Pourfendre : avec Exaltation sanguinaire, Fulgurance devient disponible bien plus souvent.\n2. Fulgurance dès qu’il est disponible.\n3. Heurtoir ; Fracasser armure sur les ennemis coriaces.\n4. Exécution sous 20 %.\nGroupes : Attaques circulaires en Posture de combat, puis Enchaînement. Après la quête de classe, à partir du niveau 36, passez en Posture berserker pour Tourbillon. À partir du niveau 38, Volée de coups interrompt les sorts, seulement en Posture berserker.", es = "1. Grito de guerra, Embestir y mantén Desgarrar: con Fragor de la sangre, Abrumar queda disponible mucho más a menudo.\n2. Abrumar en cuanto esté disponible.\n3. Embate; Hender armadura en enemigos duros.\n4. Ejecutar por debajo del 20 %.\nGrupos: Golpes de barrido en Actitud de batalla y luego Mellar. Tras la misión de clase, desde el nivel 36 cambia a Actitud rabiosa para Huracán. Desde el nivel 38, Zurrar interrumpe hechizos, solo en Actitud rabiosa.", pt = "1. Brado de Batalha, Investida e mantenha Dilacerar: com Euforia Sanguínea, Subjugar fica disponível com muito mais frequência.\n2. Subjugar sempre que estiver disponível.\n3. Batida; Fender Armadura em inimigos resistentes.\n4. Executar abaixo de 20%.\nGrupos: Golpes a Esmo em Postura de Batalha e depois Cutilada. Depois da missão de classe, a partir do 36, troque para Postura de Berserker para Redemoinho. A partir do 38, Murro interrompe feitiços, só em Postura de Berserker.", ru = "1. «Боевой крик», «Рывок», держите «Кровопускание»: с «Кровавый восторг» «Превосходство» открывается гораздо чаще.\n2. «Превосходство», как только доступен.\n3. «Мощный удар»; на крепких врагов «Раскол брони».\n4. «Казнь» ниже 20%.\nГруппы: «Размашистые удары» в «Боевая стойка», затем «Рассекающий удар». После классового задания с 36 уровня переходите в «Стойка берсерка» ради «Вихрь». С 38 уровня «Зуботычина» прерывает заклинания, только в «Стойка берсерка»." },
+        spells = { 6673, 100, 772, 1289682, 7384, 1240193, 7386, 5308 }
+      },
+      {
+        level = 40,
+        title = { de = "Stufe 40–59", en = "Levels 40–59", fr = "Niveaux 40–59", es = "Niveles 40–59", pt = "Níveis 40–59", ru = "Уровни 40–59" },
+        text = { de = "1. Schlachtruf, Blutrausch, Sturmangriff.\n2. Überwältigen, sobald frei.\n3. Verwunden; bei zähen Gegnern Rüstung zerreißen.\n4. Tödlicher Stoß auf Abklingzeit.\n5. Zerschmettern.\n6. Hinrichten unter 20 %.\n7. Überschüssige Wut in Heldenhafter Stoß.\nGruppen: Demoralisierender Ruf, Donnerknall, Weitreichende Stöße, dann Wirbelwind und Spalten. Ab 46 Aufspießender Stoß als Füller gegen Riesen und Drachkin, ab 50 Tollkühnheit für schwere Kämpfe.", en = "1. Battle Shout, Bloodrage, Charge.\n2. Overpower whenever available.\n3. Rend; Sunder Armor on tough enemies.\n4. Mortal Strike on cooldown.\n5. Slam.\n6. Execute below 20%.\n7. Spare Rage into Heroic Strike.\nGroups: Demoralizing Shout, Thunder Clap, Sweeping Strikes, then Whirlwind and Cleave. From 46 Spearing Strike as a filler against Giants and Dragonkin, from 50 Recklessness for hard fights.", fr = "1. Cri de guerre, Rage sanguinaire, Charge.\n2. Fulgurance dès qu’il est disponible.\n3. Pourfendre ; Fracasser armure sur les ennemis coriaces.\n4. Frappe mortelle dès qu’il est prêt.\n5. Heurtoir.\n6. Exécution sous 20 %.\n7. Le surplus de rage dans Frappe héroïque.\nGroupes : Cri démoralisant, Coup de tonnerre, Attaques circulaires, puis Tourbillon et Enchaînement. À partir du niveau 46, Frappe transperçante en bouche-trou contre les géants et les draconiens ; à partir du niveau 50, Témérité pour les combats difficiles.", es = "1. Grito de guerra, Sanguinario, Embestir.\n2. Abrumar en cuanto esté disponible.\n3. Desgarrar; Hender armadura en enemigos duros.\n4. Golpe mortal siempre que esté listo.\n5. Embate.\n6. Ejecutar por debajo del 20 %.\n7. La ira sobrante en Golpe heroico.\nGrupos: Grito desmoralizador, Trueno, Golpes de barrido y luego Huracán y Mellar. Desde el nivel 46, Lanzazo de relleno contra gigantes y dragonantes; desde el 50, Temeridad para combates duros.", pt = "1. Brado de Batalha, Fúria Sanguinária, Investida.\n2. Subjugar sempre que estiver disponível.\n3. Dilacerar; Fender Armadura em inimigos resistentes.\n4. Golpe Mortal sempre que estiver pronto.\n5. Batida.\n6. Executar abaixo de 20%.\n7. A raiva sobrando em Golpe Heroico.\nGrupos: Brado Desmoralizador, Trovoada, Golpes a Esmo e depois Redemoinho e Cutilada. A partir do 46, Golpe Lanceador como enchimento contra gigantes e dracônicos; a partir do 50, Temeridade para lutas difíceis.", ru = "1. «Боевой крик», «Кровавая ярость», «Рывок».\n2. «Превосходство», как только доступен.\n3. «Кровопускание»; на крепких врагов «Раскол брони».\n4. «Смертельный удар» при каждой возможности.\n5. «Мощный удар».\n6. «Казнь» ниже 20%.\n7. Лишняя ярость в «Удар героя».\nГруппы: «Деморализующий крик», «Удар грома», «Размашистые удары», затем «Вихрь» и «Рассекающий удар». С 46 уровня «Пробивающий удар» как заполнитель против великанов и драконов, с 50 уровня «Безрассудство» для тяжелых боев." },
+        spells = { 6673, 2687, 100, 7384, 772, 7386, 12294, 1240193 }
+      },
+      {
+        level = 60,
+        title = { de = "Stufe 60: Schlachtzug (Furor)", en = "Level 60: raid (Fury)", fr = "Niveau 60 : raid (Fureur)", es = "Nivel 60: banda (Furia)", pt = "Nível 60: raide (Fúria)", ru = "Уровень 60: рейд (Неистовство)" },
+        text = { de = "Zwei Einhandwaffen, Grundhaltung Berserkerhaltung.\n1. Schlachtruf halten; Rüstung zerreißen, wenn der Schlachtzug sie braucht.\n2. Wirbelwind und Blutdurst auf Abklingzeit, Wut dafür aufheben.\n3. Hinrichten unter 20 %.\n4. Bei wenig Wut kurz in Kampfhaltung für Überwältigen und Verwunden.\n5. Heldenhafter Stoß nur mit Wutüberschuss, gegen mehrere Ziele Spalten.\nTodeswunsch und Tollkühnheit für Brennphasen und die Phase unter 20 % aufheben.", en = "Two one-handers, base stance Berserker Stance.\n1. Keep Battle Shout up; Sunder Armor if the raid needs it.\n2. Whirlwind and Bloodthirst on cooldown, saving Rage for them.\n3. Execute below 20%.\n4. When low on Rage, briefly use Battle Stance for Overpower and Rend.\n5. Heroic Strike only with spare Rage, Cleave on several targets.\nSave Death Wish and Recklessness for burn phases and the phase below 20%.", fr = "Deux armes à une main, posture de base Posture berserker.\n1. Maintenez Cri de guerre ; Fracasser armure si le raid en a besoin.\n2. Tourbillon et Sanguinaire dès qu’ils sont prêts, en gardant la rage pour eux.\n3. Exécution sous 20 %.\n4. Avec peu de rage, passez brièvement en Posture de combat pour Fulgurance et Pourfendre.\n5. Frappe héroïque seulement avec un surplus de rage, Enchaînement contre plusieurs cibles.\nGardez Souhait mortel et Témérité pour les phases de burst et la phase sous 20 %.", es = "Dos armas de una mano, actitud base Actitud rabiosa.\n1. Mantén Grito de guerra; Hender armadura si la banda lo necesita.\n2. Huracán y Sed de sangre siempre que estén listos, guardando ira para ellos.\n3. Ejecutar por debajo del 20 %.\n4. Con poca ira, pasa un momento a Actitud de batalla para Abrumar y Desgarrar.\n5. Golpe heroico solo con ira de sobra, Mellar contra varios objetivos.\nGuarda Deseo de la Muerte y Temeridad para las fases de daño fuerte y la fase por debajo del 20 %.", pt = "Duas armas de uma mão, postura base Postura de Berserker.\n1. Mantenha Brado de Batalha; Fender Armadura se a raide precisar.\n2. Redemoinho e Sede de Sangue sempre que estiverem prontos, guardando raiva para eles.\n3. Executar abaixo de 20%.\n4. Com pouca raiva, passe rapidamente para Postura de Batalha para Subjugar e Dilacerar.\n5. Golpe Heroico só com raiva sobrando, Cutilada contra vários alvos.\nGuarde Desejo de Matar e Temeridade para as fases de dano forte e a fase abaixo de 20%.", ru = "Два одноручных оружия, основная стойка «Стойка берсерка».\n1. Держите «Боевой крик»; «Раскол брони», если это нужно рейду.\n2. «Вихрь» и «Кровожадность» при каждой возможности, копите для них ярость.\n3. «Казнь» ниже 20%.\n4. При нехватке ярости ненадолго в «Боевая стойка» ради «Превосходство» и «Кровопускание».\n5. «Удар героя» только при лишней ярости, против нескольких целей «Рассекающий удар».\n«Инстинкт смерти» и «Безрассудство» берегите для фаз усиленного урона и фазы ниже 20%." },
+        spells = { 2458, 6673, 7386, 1680, 23881, 5308, 2457, 7384 }
+      },
+      {
+        level = 60,
+        title = { de = "Stufe 60: Tank (Schutz)", en = "Level 60: tank (Protection)", fr = "Niveau 60 : tank (Protection)", es = "Nivel 60: tanque (Protección)", pt = "Nível 60: tanque (Proteção)", ru = "Уровень 60: танк (Защита)" },
+        text = { de = "Mit Schild, Grundhaltung Verteidigungshaltung.\n1. Schildblock gegen Nahkämpfer auf Abklingzeit; er löst keine globale Abklingzeit aus.\n2. Rache, sobald frei.\n3. Schildschlag, Wut dafür aufheben.\n4. Rüstung zerreißen auf 5 Stapel, dazu Donnerknall, Demoralisierender Ruf und Schlachtruf halten.\n5. Heldenhafter Stoß nur mit Wutüberschuss, gegen Gruppen Spalten.\nGruppen: zuerst Donnerknall. Notfall: Schildwall vor großem Schaden, Letztes Gefecht.", en = "With a shield, base stance Defensive Stance.\n1. Shield Block on cooldown against melee enemies; it doesn’t trigger the global cooldown.\n2. Revenge whenever available.\n3. Shield Slam, saving Rage for it.\n4. Sunder Armor to 5 stacks, and keep Thunder Clap, Demoralizing Shout and Battle Shout up.\n5. Heroic Strike only with spare Rage, Cleave against groups.\nGroups: Thunder Clap first. Emergencies: Shield Wall before heavy damage, Last Stand.", fr = "Avec un bouclier, posture de base Posture défensive.\n1. Maîtrise du blocage dès qu’il est prêt contre les ennemis de mêlée ; il ne déclenche pas le temps de recharge global.\n2. Vengeance dès qu’il est disponible.\n3. Heurt de bouclier, en gardant la rage pour lui.\n4. Fracasser armure jusqu’à 5 applications, et maintenez Coup de tonnerre, Cri démoralisant et Cri de guerre.\n5. Frappe héroïque seulement avec un surplus de rage, Enchaînement contre les groupes.\nGroupes : d’abord Coup de tonnerre. Urgences : Mur protecteur avant de gros dégâts, Dernier rempart.", es = "Con escudo, actitud base Actitud defensiva.\n1. Bloquear con escudo siempre que esté listo contra enemigos cuerpo a cuerpo; no activa el tiempo de reutilización global.\n2. Revancha en cuanto esté disponible.\n3. Embate con escudo, guardando ira para él.\n4. Hender armadura hasta 5 acumulaciones, y mantén Trueno, Grito desmoralizador y Grito de guerra.\n5. Golpe heroico solo con ira de sobra, Mellar contra grupos.\nGrupos: primero Trueno. Emergencias: Muro de escudo antes de mucho daño, Última posición.", pt = "Com escudo, postura base Postura de Defesa.\n1. Levantar Escudo sempre que estiver pronto contra inimigos corpo a corpo; não ativa a recarga global.\n2. Revanche sempre que estiver disponível.\n3. Escudada, guardando raiva para ele.\n4. Fender Armadura até 5 acúmulos, e mantenha Trovoada, Brado Desmoralizador e Brado de Batalha.\n5. Golpe Heroico só com raiva sobrando, Cutilada contra grupos.\nGrupos: primeiro Trovoada. Emergências: Muralha de Escudos antes de muito dano, Último Recurso.", ru = "Со щитом, основная стойка «Оборонительная стойка».\n1. «Блок щитом» при каждой возможности против бойцов ближнего боя; он не запускает общее восстановление.\n2. «Реванш», как только доступен.\n3. «Сокрушение щитом», копите для него ярость.\n4. «Раскол брони» до 5 стаков, а также держите «Удар грома», «Деморализующий крик» и «Боевой крик».\n5. «Удар героя» только при лишней ярости, против групп «Рассекающий удар».\nГруппы: сначала «Удар грома». Экстренно: «Глухая оборона» перед сильным уроном, «Ни шагу назад»." },
+        spells = { 71, 2565, 6572, 23922, 7386, 6343, 1160, 6673 }
+      }
+    },
+    stats = {
+      {
+        level = 1,
+        order = { "WEAPONDPS", "STR", "HIT", "AGI", "STA" },
+        note = { de = "Zuerst der Waffenschaden. Danach nennen die Quellen keine einheitliche Reihenfolge: Stärke (1 Stärke = 2 Angriffskraft), Trefferchance, Beweglichkeit (kritische Treffer) und Ausdauer. Willenskraft und Intelligenz stehen meist ganz hinten.", en = "Weapon damage first. After that the sources give no common order: Strength (1 Strength = 2 Attack Power), Hit Chance, Agility (critical strikes) and Stamina. Spirit and Intellect usually come last.", fr = "D’abord les dégâts de l’arme. Ensuite, les sources ne donnent pas d’ordre commun : Force (1 Force = 2 Puissance d’attaque), Chances de toucher, Agilité (coups critiques) et Endurance. Esprit et Intelligence arrivent le plus souvent en dernier.", es = "Primero el daño del arma. Después las fuentes no dan un orden común: Fuerza (1 Fuerza = 2 Poder de ataque), Prob. de golpe, Agilidad (golpes críticos) y Aguante. Espíritu e Inteligencia suelen ir al final.", pt = "Primeiro o dano da arma. Depois as fontes não dão uma ordem comum: Força (1 Força = 2 Poder de Ataque), Chance de acerto, Agilidade (acertos críticos) e Vigor. Espírito e Intelecto costumam ficar por último.", ru = "Сначала урон оружия. Дальше источники не дают общего порядка: Сила (1 Сила = 2 силы атаки), Меткость, Ловкость (крит. удары) и Выносливость. Дух и Интеллект обычно в самом конце." }
+      },
+      {
+        level = 60,
+        order = { "WEAPONDPS", "HIT", "CRIT", "STR", "AGI" },
+        note = { de = "Trefferchance bis 8 %: dann verfehlen Spezialangriffe Bosse der Stufe 63 nicht mehr; darüber hilft sie nur noch den automatischen Angriffen mit zwei Waffen. Waffenkunde senkt das Ausweichen des Bosses, bis 6,5 % lohnt sie. Waffenfertigkeit bis 305 stellt eine Quelle an die erste Stelle (zu prüfen). 1 Stärke = 2 Angriffskraft, 20 Beweglichkeit = 1 % kritische Trefferchance.", en = "Hit Chance up to 8%: then special attacks no longer miss level 63 bosses; above that it only helps dual-wield auto attacks. Expertise lowers the boss’s dodge chance and is worth it up to 6.5%. One source ranks weapon skill up to 305 first (to verify). 1 Strength = 2 Attack Power, 20 Agility = 1% critical strike chance.", fr = "Chances de toucher jusqu’à 8 % : les techniques ne ratent alors plus les boss de niveau 63 ; au-delà, elles n’aident plus que les attaques automatiques à deux armes. L’expertise réduit l’esquive du boss et vaut le coup jusqu’à 6,5 %. Une source place la compétence d’arme jusqu’à 305 en tête (à vérifier). 1 Force = 2 Puissance d’attaque, 20 Agilité = 1 % de chances de coup critique.", es = "Prob. de golpe hasta el 8 %: así las facultades ya no fallan contra jefes de nivel 63; por encima solo ayuda a los ataques automáticos con dos armas. La pericia reduce la esquiva del jefe y merece la pena hasta el 6,5 %. Una fuente pone la habilidad con armas hasta 305 en primer lugar (por comprobar). 1 Fuerza = 2 Poder de ataque, 20 Agilidad = 1 % de probabilidad de golpe crítico.", pt = "Chance de acerto até 8%: assim as habilidades não erram mais chefes de nível 63; acima disso só ajuda os ataques automáticos com duas armas. Especialização reduz a esquiva do chefe e vale a pena até 6,5%. Uma fonte coloca a perícia com armas até 305 em primeiro lugar (a verificar). 1 Força = 2 Poder de Ataque, 20 Agilidade = 1% de chance de acerto crítico.", ru = "Меткость до 8%: тогда особые атаки не промахиваются по боссам 63 уровня; выше она помогает только автоатакам с двумя оружиями. Мастерство снижает шанс уклонения босса и полезно до 6,5%. Один источник ставит навык владения оружием до 305 на первое место (требует проверки). 1 Сила = 2 силы атаки, 20 Ловкости = 1% шанса крит. удара." },
+        title = { de = "Furor (Schlachtzug)", en = "Fury (raid)", fr = "Fureur (raid)", es = "Furia (banda)", pt = "Fúria (raide)", ru = "Неистовство (рейд)" }
+      },
+      {
+        level = 60,
+        order = { "STA", "HIT", "CRIT", "ARMOR", "AGI", "STR", "DEF" },
+        note = { de = "Zuerst Waffenkunde bis 6,5 % (der Boss weicht nicht mehr aus) und Trefferchance bis 8 %. Ausdauer ist der wichtigste Überlebenswert. Verteidigung 440 verhindert normale kritische Treffer von Bossen; Schildblock deckt das nur kurz ab. Die Quellen raten zu einer Mischung aus Angriff und Verteidigung statt zu Extremen.", en = "First Expertise up to 6.5% (the boss no longer dodges) and Hit Chance up to 8%. Stamina is the most important survival stat. 440 Defense stops normal critical hits from bosses; Shield Block only covers that briefly. The sources advise a mix of offense and defense rather than extremes.", fr = "D’abord l’expertise jusqu’à 6,5 % (le boss n’esquive plus) et les chances de toucher jusqu’à 8 %. L’Endurance est la caractéristique de survie la plus importante. 440 en Défense empêche les coups critiques normaux des boss ; Maîtrise du blocage ne le couvre que brièvement. Les sources conseillent un mélange d’attaque et de défense plutôt que les extrêmes.", es = "Primero pericia hasta el 6,5 % (el jefe ya no esquiva) y Prob. de golpe hasta el 8 %. El Aguante es el atributo de supervivencia más importante. 440 de Defensa evita los golpes críticos normales de los jefes; Bloquear con escudo solo lo cubre un momento. Las fuentes aconsejan mezclar ataque y defensa en vez de ir a los extremos.", pt = "Primeiro Especialização até 6,5% (o chefe não se esquiva mais) e Chance de acerto até 8%. Vigor é o atributo de sobrevivência mais importante. 440 de Defesa impede os acertos críticos normais dos chefes; Levantar Escudo só cobre isso por pouco tempo. As fontes recomendam misturar ataque e defesa em vez de ir aos extremos.", ru = "Сначала мастерство до 6,5% (босс больше не уклоняется) и меткость до 8%. Выносливость — главная характеристика для выживания. 440 защиты исключают обычные крит. удары боссов; «Блок щитом» закрывает это лишь ненадолго. Источники советуют сочетать атаку и защиту, а не уходить в крайности." },
+        title = { de = "Tank (Schutz)", en = "Tank (Protection)", fr = "Tank (Protection)", es = "Tanque (Protección)", pt = "Tanque (Proteção)", ru = "Танк (Защита)" }
+      }
+    },
+    gear = {
+      {
+        level = 20,
+        title = { de = "Ab Stufe 20", en = "From level 20", fr = "Dès le niveau 20", es = "Desde nivel 20", pt = "A partir do nível 20", ru = "С 20 уровня" },
+        items = {
+          {
+            slot = "TWOHAND",
+            item = 872,
+            alt = { 270018, 251533 },
+            place = { de = "Höhlen des Wehklagens", en = "Wailing Caverns", fr = "Cavernes des Lamentations", es = "Cuevas de los Lamentos", pt = "Caverna Ululante", ru = "Пещеры Стенаний" },
+            how = "drop",
+            note = { de = "Die Alternativen sind Questbelohnungen.", en = "The alternatives are quest rewards.", fr = "Les alternatives sont des récompenses de quête.", es = "Las alternativas son recompensas de misión.", pt = "As alternativas são recompensas de missão.", ru = "Альтернативы — награды за задания." }
+          },
+          {
+            slot = "HEAD",
+            item = 250528,
+            how = "craft"
+          },
+          {
+            slot = "BACK",
+            item = 279865,
+            how = "quest"
+          },
+          {
+            slot = "CHEST",
+            item = 6627,
+            alt = { 250488 },
+            place = { de = "Höhlen des Wehklagens", en = "Wailing Caverns", fr = "Cavernes des Lamentations", es = "Cuevas de los Lamentos", pt = "Caverna Ululante", ru = "Пещеры Стенаний" },
+            how = "drop",
+            note = { de = "Alternative Kettenhemd des Veteranen aus der Schmiedekunst.", en = "Alternative Veteran's Chain Shirt from Blacksmithing.", fr = "Alternative Cotte d’anneaux de vétéran par la forge.", es = "Alternativa Camisa de anillas de veterano de herrería.", pt = "Alternativa Camisa Encadeada do Veterano de ferraria.", ru = "Альтернатива Плетеная рубашка ветерана — кузнечное дело." }
+          },
+          {
+            slot = "HANDS",
+            item = 271208,
+            place = { de = "Ruinen von Lordaeron", en = "Ruins of Lordaeron", fr = "Ruines de Lordaeron", es = "Ruinas de Lordaeron", pt = "Ruínas de Lordaeron", ru = "Руины Лордерона" },
+            how = "drop"
+          },
+          {
+            slot = "WAIST",
+            item = 6460,
+            alt = { 250513 },
+            place = { de = "Höhlen des Wehklagens", en = "Wailing Caverns", fr = "Cavernes des Lamentations", es = "Cuevas de los Lamentos", pt = "Caverna Ululante", ru = "Пещеры Стенаний" },
+            how = "drop",
+            note = { de = "Alternative Kettengürtel des Veteranen aus der Schmiedekunst.", en = "Alternative Veteran's Chain Belt from Blacksmithing.", fr = "Alternative Ceinture de vétéran en anneaux par la forge.", es = "Alternativa Cinturón de anillas de veterano de herrería.", pt = "Alternativa Cinto Encadeado do Veterano de ferraria.", ru = "Альтернатива Плетеный пояс ветерана — кузнечное дело." }
+          },
+          {
+            slot = "LEGS",
+            item = 250493,
+            how = "craft"
+          },
+          {
+            slot = "FINGER",
+            item = 6414,
+            how = "quest"
+          }
+        }
+      },
+      {
+        level = 30,
+        title = { de = "Ab Stufe 30", en = "From level 30", fr = "Dès le niveau 30", es = "Desde nivel 30", pt = "A partir do nível 30", ru = "С 30 уровня" },
+        items = {
+          {
+            slot = "TWOHAND",
+            item = 6975,
+            alt = { 6977, 6976 },
+            place = { de = "Alteracgebirge", en = "Alterac Mountains", fr = "Montagnes d'Alterac", es = "Montañas de Alterac", pt = "Montanhas de Alterac", ru = "Альтеракские горы" },
+            how = "quest",
+            note = { de = "Klassenquest ab 30 mit Elitegegner der Stufe 40; die Axt passt am besten zu Waffenmeister.", en = "Class quest from 30 with a level 40 elite; the axe suits Weaponmaster best.", fr = "Quête de classe dès le niveau 30 avec un élite de niveau 40 ; la hache convient le mieux à Maître d’armes.", es = "Misión de clase desde el nivel 30 con un élite de nivel 40; el hacha es la que mejor encaja con Maestro de armas.", pt = "Missão de classe a partir do 30 com um elite de nível 40; o machado combina melhor com Mestre de Armas.", ru = "Классовое задание с 30 уровня с элитным врагом 40 уровня; топор лучше всего подходит к «Мастер боя»." }
+          },
+          {
+            slot = "HEAD",
+            item = 6686,
+            alt = { 250528 },
+            place = { de = "Kral von Razorfen", en = "Razorfen Kraul", fr = "Kraal de Tranchebauge", es = "Horado Rajacieno", pt = "Urzal dos Tuscos", ru = "Лабиринты Иглошкурых" },
+            how = "drop",
+            note = { de = "Alternative Versilberter Kettenhelm des Veteranen aus der Schmiedekunst.", en = "Alternative Veteran's Silvered Chain Helm from Blacksmithing.", fr = "Alternative Heaume de vétéran en anneaux argentés par la forge.", es = "Alternativa Yelmo de anillas bañado en plata de veterano de herrería.", pt = "Alternativa Elmo Encadeado Prateado do Veterano de ferraria.", ru = "Альтернатива Посеребренный плетеный шлем ветерана — кузнечное дело." }
+          },
+          {
+            slot = "CHEST",
+            item = 7133,
+            alt = { 6972 },
+            how = "quest",
+            note = { de = "Questbelohnung um Stufe 28; die Alternative stammt aus der Parallelquest (zu prüfen).", en = "Quest reward around level 28; the alternative comes from the parallel quest (to verify).", fr = "Récompense de quête vers le niveau 28 ; l’alternative vient de la quête parallèle (à vérifier).", es = "Recompensa de misión hacia el nivel 28; la alternativa sale de la misión paralela (por comprobar).", pt = "Recompensa de missão por volta do nível 28; a alternativa vem da missão paralela (a verificar).", ru = "Награда за задание около 28 уровня; альтернатива — из параллельного задания (требует проверки)." }
+          },
+          {
+            slot = "WAIST",
+            item = 273023,
+            alt = { 250556 },
+            place = { de = "Ausgrabungsstätte: Sumpfland", en = "Excavation Site: Wetlands", fr = "Excavations : les Paluns", es = "Excavación: Los Humedales", pt = "Sítio de Escavação: Pantanal", ru = "Раскопки: Болотина" },
+            how = "drop",
+            note = { de = "Alternative Gürtel des Offiziers aus der Schmiedekunst.", en = "Alternative Officer's Belt from Blacksmithing.", fr = "Alternative Ceinture d’officier par la forge.", es = "Alternativa Cinturón de oficial de herrería.", pt = "Alternativa Cinto do Oficial de ferraria.", ru = "Альтернатива Пояс офицера — кузнечное дело." }
+          },
+          {
+            slot = "LEGS",
+            item = 2545,
+            how = "quest"
+          },
+          {
+            slot = "FINGER",
+            item = 17694,
+            how = "quest"
+          }
+        }
+      },
+      {
+        level = 60,
+        title = { de = "Vor dem Schlachtzug: Furor (Stufe 60)", en = "Pre-raid: Fury (level 60)", fr = "Avant les raids : Fureur (niveau 60)", es = "Antes de bandas: Furia (nivel 60)", pt = "Pré-raide: Fúria (nível 60)", ru = "До рейдов: Неистовство (60 уровень)" },
+        items = {
+          {
+            slot = "HEAD",
+            item = 12640,
+            how = "craft"
+          },
+          {
+            slot = "NECK",
+            item = 15411,
+            alt = { 19491 },
+            how = "quest",
+            note = { de = "Questbelohnung; die Alternative gibt es beim Dunkelmond-Jahrmarkt.", en = "Quest reward; the alternative comes from the Darkmoon Faire.", fr = "Récompense de quête ; l’alternative s’obtient à la foire de Sombrelune.", es = "Recompensa de misión; la alternativa se consigue en la Feria de la Luna Negra.", pt = "Recompensa de missão; a alternativa vem da Feira de Negraluna.", ru = "Награда за задание; альтернатива — с Ярмарки Новолуния." }
+          },
+          {
+            slot = "SHOULDER",
+            item = 22241,
+            place = { de = "Blackrocktiefen", en = "Blackrock Depths", fr = "Profondeurs de Rochenoire", es = "Profundidades de Roca Negra", pt = "Abismo Rocha Negra", ru = "Глубины Черной горы" },
+            how = "drop"
+          },
+          {
+            slot = "BACK",
+            item = 272414,
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Händler in der Beutebucht für 75 Angelaufener Real aus Undermine (von Dungeonbossen ab Stufe 55).", en = "Vendor in Booty Bay for 75 Tarnished Undermine Real (from dungeon bosses level 55+).", fr = "Marchand à Baie-du-Butin pour 75 Réal de Terremine terni (boss de donjon de niveau 55+).", es = "Vendedor en Bahía del Botín por 75 Real deslustrado de Minahonda (de jefes de mazmorra de nivel 55+).", pt = "Vendedor na Angra do Butim por 75 Real da Inframina Desgastado (de chefes de masmorra nível 55+).", ru = "Торговец в Пиратской Бухте за 75 Потускневший реал Нижней шахты (с боссов подземелий 55+ уровня)." }
+          },
+          {
+            slot = "CHEST",
+            item = 252484,
+            alt = { 252483 },
+            how = "craft"
+          },
+          {
+            slot = "WRIST",
+            item = 12936,
+            alt = { 19578 },
+            place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+            how = "drop",
+            note = { de = "Alternative Berserkerarmschienen: PvP-Ruf, ehrfürchtig.", en = "Alternative Berserker Bracers: PvP reputation, Exalted.", fr = "Alternative Brassards de berserker : réputation JcJ, exalté.", es = "Alternativa Brazales de rabioso: reputación JcJ, exaltado.", pt = "Alternativa Braçadeiras do Berserker: reputação JxJ, exaltado.", ru = "Альтернатива Наручи берсерка: PvP-репутация, превознесение." }
+          },
+          {
+            slot = "HANDS",
+            item = 272095,
+            alt = { 15063 },
+            how = "reputation",
+            note = { de = "Ruf „Darkspear Raiders“ (zu prüfen). Alternative Teufelssaurierstulpen aus der Lederverarbeitung.", en = "“Darkspear Raiders” reputation (to verify). Alternative Devilsaur Gauntlets from Leatherworking.", fr = "Réputation « Darkspear Raiders » (à vérifier). Alternative Gantelets diablosaures par le travail du cuir.", es = "Reputación «Darkspear Raiders» (por comprobar). Alternativa Guanteletes de demosaurio de peletería.", pt = "Reputação “Darkspear Raiders” (a verificar). Alternativa Manoplas de Demossauro de couraria.", ru = "Репутация «Darkspear Raiders» (требует проверки). Альтернатива Рукавицы девизавра — кожевничество." }
+          },
+          {
+            slot = "WAIST",
+            item = 272403,
+            alt = { 16482, 16547 },
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Händler in der Beutebucht für 100 Angelaufener Real aus Undermine. Alternative: PvP-Rang-Gürtel.", en = "Vendor in Booty Bay for 100 Tarnished Undermine Real. Alternative: PvP rank belt.", fr = "Marchand à Baie-du-Butin pour 100 Réal de Terremine terni. Alternative : ceinture de rang JcJ.", es = "Vendedor en Bahía del Botín por 100 Real deslustrado de Minahonda. Alternativa: cinturón de rango JcJ.", pt = "Vendedor na Angra do Butim por 100 Real da Inframina Desgastado. Alternativa: cinto de patente JxJ.", ru = "Торговец в Пиратской Бухте за 100 Потускневший реал Нижней шахты. Альтернатива: PvP-пояс за звание." }
+          },
+          {
+            slot = "LEGS",
+            item = 15062,
+            alt = { 22651, 22672 },
+            how = "craft",
+            note = { de = "Lederverarbeitung. Alternativ PvP-Ruf, ehrfürchtig (Horde/Allianz).", en = "Leatherworking. Alternatively PvP reputation, Exalted (Horde/Alliance).", fr = "Travail du cuir. Sinon réputation JcJ, exalté (Horde/Alliance).", es = "Peletería. Si no, reputación JcJ, exaltado (Horda/Alianza).", pt = "Couraria. Ou reputação JxJ, exaltado (Horda/Aliança).", ru = "Кожевничество. Либо PvP-репутация, превознесение (Орда/Альянс)." }
+          },
+          {
+            slot = "FEET",
+            item = 287033,
+            alt = { 226857 },
+            place = { de = "Die Schwarzschlundfeste", en = "Blackmaw Hold", fr = "Repaire des Noiregueules", es = "Bastión Faucenegra", pt = "Gruta Bocanera", ru = "Крепость Черночревов" },
+            how = "drop",
+            note = { de = "Gibt Waffenkunde statt Ausdauer. Die Alternative stammt aus der Krieger-Questreihe für Set 0.5; ihre Trefferchance verliert über der Obergrenze an Wert.", en = "Gives Expertise instead of Stamina. The alternative comes from the warrior Tier 0.5 quest chain; its Hit Chance loses value above the cap.", fr = "Donne de l’expertise au lieu d’Endurance. L’alternative vient de la suite de quêtes du set 0.5 du guerrier ; ses chances de toucher perdent de la valeur au-delà du plafond.", es = "Da pericia en vez de Aguante. La alternativa sale de la cadena de misiones del conjunto 0.5 del guerrero; su Prob. de golpe pierde valor por encima del límite.", pt = "Dá Especialização em vez de Vigor. A alternativa vem da sequência de missões do conjunto 0.5 do guerreiro; a Chance de acerto perde valor acima do limite.", ru = "Дает мастерство вместо выносливости. Альтернатива — из цепочки заданий воина на комплект 0.5; ее меткость теряет ценность выше предела." }
+          },
+          {
+            slot = "FINGER",
+            item = 272408,
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Händler in der Beutebucht für 75 Angelaufener Real aus Undermine.", en = "Vendor in Booty Bay for 75 Tarnished Undermine Real.", fr = "Marchand à Baie-du-Butin pour 75 Réal de Terremine terni.", es = "Vendedor en Bahía del Botín por 75 Real deslustrado de Minahonda.", pt = "Vendedor na Angra do Butim por 75 Real da Inframina Desgastado.", ru = "Торговец в Пиратской Бухте за 75 Потускневший реал Нижней шахты." }
+          },
+          {
+            slot = "FINGER",
+            item = 19325,
+            how = "pvp",
+            note = { de = "PvP-Ruf, ehrfürchtig.", en = "PvP reputation, Exalted.", fr = "Réputation JcJ, exalté.", es = "Reputación JcJ, exaltado.", pt = "Reputação JxJ, exaltado.", ru = "PvP-репутация, превознесение." }
+          },
+          {
+            slot = "TRINKET",
+            item = 13965,
+            place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+            how = "quest"
+          },
+          {
+            slot = "TRINKET",
+            item = 22321,
+            place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+            how = "drop"
+          },
+          {
+            slot = "MAINHAND",
+            item = 11684,
+            alt = { 22384 },
+            place = { de = "Blackrocktiefen", en = "Blackrock Depths", fr = "Profondeurs de Rochenoire", es = "Profundidades de Roca Negra", pt = "Abismo Rocha Negra", ru = "Глубины Черной горы" },
+            how = "drop",
+            note = { de = "Die Waffenhand möglichst langsam. Alternative Willensbrecher aus der Schmiedekunst.", en = "Keep the main hand as slow as possible. Alternative Persuader from Blacksmithing.", fr = "La main droite aussi lente que possible. Alternative Eloquente par la forge.", es = "La mano principal, lo más lenta posible. Alternativa Persuasor de herrería.", pt = "A mão principal o mais lenta possível. Alternativa Persuasor de ferraria.", ru = "Основное оружие как можно медленнее. Альтернатива Довод — кузнечное дело." }
+          },
+          {
+            slot = "OFFHAND",
+            item = 871,
+            alt = { 22384 },
+            how = "drop",
+            note = { de = "Weltbeute, oft im Auktionshaus. Alternative: ein zweiter Willensbrecher.", en = "World drop, often on the Auction House. Alternative: a second Persuader.", fr = "Butin aléatoire, souvent à l’hôtel des ventes. Alternative : un second Eloquente.", es = "Botín del mundo, a menudo en la casa de subastas. Alternativa: un segundo Persuasor.", pt = "Saque mundial, muitas vezes na casa de leilões. Alternativa: um segundo Persuasor.", ru = "Случайная добыча, часто на аукционе. Альтернатива: второй Довод." }
+          },
+          {
+            slot = "TWOHAND",
+            item = 647,
+            alt = { 12592 },
+            how = "drop",
+            note = { de = "Nur für Furor mit Zweihandwaffe; Weltbeute. Alternative aus Blackrockspitze.", en = "Only for two-handed Fury; world drop. Alternative from Blackrock Spire.", fr = "Seulement pour Fureur à deux mains ; butin aléatoire. Alternative à Pic Rochenoire.", es = "Solo para Furia a dos manos; botín del mundo. Alternativa de Cumbre de Roca Negra.", pt = "Só para Fúria de duas mãos; saque mundial. Alternativa de Pico da Rocha Negra.", ru = "Только для «Неистовства» с двуручным оружием; случайная добыча. Альтернатива — из Вершина Черной горы." }
+          },
+          {
+            slot = "RANGED",
+            item = 19107,
+            alt = { 12651 },
+            how = "pvp",
+            note = { de = "PvP-Quest. Alternative aus Blackrockspitze.", en = "PvP quest. Alternative from Blackrock Spire.", fr = "Quête JcJ. Alternative à Pic Rochenoire.", es = "Misión JcJ. Alternativa de Cumbre de Roca Negra.", pt = "Missão JxJ. Alternativa de Pico da Rocha Negra.", ru = "PvP-задание. Альтернатива — из Вершина Черной горы." }
+          }
+        }
+      },
+      {
+        level = 60,
+        title = { de = "Vor dem Schlachtzug: Tank (Stufe 60)", en = "Pre-raid: tank (level 60)", fr = "Avant les raids : tank (niveau 60)", es = "Antes de bandas: tanque (nivel 60)", pt = "Pré-raide: tanque (nível 60)", ru = "До рейдов: танк (60 уровень)" },
+        items = {
+          {
+            slot = "HEAD",
+            item = 12640,
+            how = "craft"
+          },
+          {
+            slot = "NECK",
+            item = 19491,
+            how = "quest",
+            note = { de = "Abgabe beim Dunkelmond-Jahrmarkt.", en = "Turn-in at the Darkmoon Faire.", fr = "À rendre à la foire de Sombrelune.", es = "Se entrega en la Feria de la Luna Negra.", pt = "Entregue na Feira de Negraluna.", ru = "Сдается на Ярмарке Новолуния." }
+          },
+          {
+            slot = "SHOULDER",
+            item = 226867,
+            how = "quest",
+            note = { de = "Krieger-Questreihe für Set 0.5.", en = "Warrior Tier 0.5 quest chain.", fr = "Suite de quêtes du set 0.5 du guerrier.", es = "Cadena de misiones del conjunto 0.5 del guerrero.", pt = "Sequência de missões do conjunto 0.5 do guerreiro.", ru = "Цепочка заданий воина на комплект 0.5." }
+          },
+          {
+            slot = "BACK",
+            item = 272415,
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Händler in der Beutebucht für 75 Angelaufener Real aus Undermine.", en = "Vendor in Booty Bay for 75 Tarnished Undermine Real.", fr = "Marchand à Baie-du-Butin pour 75 Réal de Terremine terni.", es = "Vendedor en Bahía del Botín por 75 Real deslustrado de Minahonda.", pt = "Vendedor na Angra do Butim por 75 Real da Inframina Desgastado.", ru = "Торговец в Пиратской Бухте за 75 Потускневший реал Нижней шахты." }
+          },
+          {
+            slot = "CHEST",
+            item = 12895,
+            how = "quest"
+          },
+          {
+            slot = "WRIST",
+            item = 226865,
+            how = "quest",
+            note = { de = "Krieger-Questreihe für Set 0.5.", en = "Warrior Tier 0.5 quest chain.", fr = "Suite de quêtes du set 0.5 du guerrier.", es = "Cadena de misiones del conjunto 0.5 del guerrero.", pt = "Sequência de missões do conjunto 0.5 do guerreiro.", ru = "Цепочка заданий воина на комплект 0.5." }
+          },
+          {
+            slot = "HANDS",
+            item = 226870,
+            how = "quest",
+            note = { de = "Krieger-Questreihe für Set 0.5.", en = "Warrior Tier 0.5 quest chain.", fr = "Suite de quêtes du set 0.5 du guerrier.", es = "Cadena de misiones del conjunto 0.5 del guerrero.", pt = "Sequência de missões do conjunto 0.5 do guerreiro.", ru = "Цепочка заданий воина на комплект 0.5." }
+          },
+          {
+            slot = "WAIST",
+            item = 272403,
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Händler in der Beutebucht für 100 Angelaufener Real aus Undermine.", en = "Vendor in Booty Bay for 100 Tarnished Undermine Real.", fr = "Marchand à Baie-du-Butin pour 100 Réal de Terremine terni.", es = "Vendedor en Bahía del Botín por 100 Real deslustrado de Minahonda.", pt = "Vendedor na Angra do Butim por 100 Real da Inframina Desgastado.", ru = "Торговец в Пиратской Бухте за 100 Потускневший реал Нижней шахты." }
+          },
+          {
+            slot = "LEGS",
+            item = 13498,
+            place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
+            how = "drop"
+          },
+          {
+            slot = "FEET",
+            item = 287033,
+            place = { de = "Die Schwarzschlundfeste", en = "Blackmaw Hold", fr = "Repaire des Noiregueules", es = "Bastión Faucenegra", pt = "Gruta Bocanera", ru = "Крепость Черночревов" },
+            how = "drop"
+          },
+          {
+            slot = "FINGER",
+            item = 19325,
+            how = "pvp",
+            note = { de = "PvP-Ruf, ehrfürchtig.", en = "PvP reputation, Exalted.", fr = "Réputation JcJ, exalté.", es = "Reputación JcJ, exaltado.", pt = "Reputação JxJ, exaltado.", ru = "PvP-репутация, превознесение." }
+          },
+          {
+            slot = "FINGER",
+            item = 272408,
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor"
+          },
+          {
+            slot = "TRINKET",
+            item = 272437,
+            place = { de = "Schlingendorntal", en = "Stranglethorn Vale", fr = "Vallée de Strangleronce", es = "Vega de Tuercespina", pt = "Selva do Espinhaço", ru = "Тернистая долина" },
+            how = "vendor",
+            note = { de = "Für 125 Angelaufener Real aus Undermine; Waffenkunde gegen Ausweichen und Parieren des Bosses.", en = "For 125 Tarnished Undermine Real; Expertise against the boss’s dodges and parries.", fr = "Pour 125 Réal de Terremine terni ; expertise contre les esquives et parades du boss.", es = "Por 125 Real deslustrado de Minahonda; pericia contra las esquivas y paradas del jefe.", pt = "Por 125 Real da Inframina Desgastado; Especialização contra esquivas e aparos do chefe.", ru = "За 125 Потускневший реал Нижней шахты; мастерство против уклонений и парирований босса." }
+          },
+          {
+            slot = "TRINKET",
+            item = 18466,
+            place = { de = "Düsterbruch", en = "Dire Maul", fr = "Hache-tripes", es = "La Masacre", pt = "Gládio Cruel", ru = "Забытый Город" },
+            how = "quest"
+          },
+          {
+            slot = "MAINHAND",
+            item = 11684,
+            place = { de = "Blackrocktiefen", en = "Blackrock Depths", fr = "Profondeurs de Rochenoire", es = "Profundidades de Roca Negra", pt = "Abismo Rocha Negra", ru = "Глубины Черной горы" },
+            how = "drop"
+          },
+          {
+            slot = "SHIELD",
+            item = 19321,
+            how = "pvp",
+            note = { de = "PvP-Ruf, ehrfürchtig.", en = "PvP reputation, Exalted.", fr = "Réputation JcJ, exalté.", es = "Reputación JcJ, exaltado.", pt = "Reputação JxJ, exaltado.", ru = "PvP-репутация, превознесение." }
+          },
+          {
+            slot = "RANGED",
+            item = 18323,
+            place = { de = "Düsterbruch", en = "Dire Maul", fr = "Hache-tripes", es = "La Masacre", pt = "Gládio Cruel", ru = "Забытый Город" },
+            how = "drop"
+          }
+        }
+      }
+    },
+    sources = { "Icy Veins", "Wowhead", "Warcraft Tavern", "Mobalytics", "Method", "Blizzard", "warcraft.wiki.gg" }
   }
 })

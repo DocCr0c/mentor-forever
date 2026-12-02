@@ -16,13 +16,14 @@ Format.RACES = { HUMAN = true, DWARF = true, NIGHTELF = true, GNOME = true, ORC 
   TROLL = true, SKYBORNE = true }
 
 local LIMITS = { talents = 120, order = 51, trainerLevels = 60, items = 30, spells = 8, macros = 18,
-  tips = 120, notes = 40, text = 2000, body = 1000, title = 120, keyItems = 20 }
+  tips = 120, notes = 40, text = 2000, body = 1000, title = 120, keyItems = 20, phases = 16, stats = 8,
+  gearGroups = 8, gear = 24, alt = 6, sources = 8 }
 Format.LIMITS = LIMITS
 
 local KNOWN = {
   root = { format = 1, version = 1, id = 1, class = 1, title = 1, author = 1, updated = 1, game = 1, edition = 1,
     talents = 1, talentOrder = 1, trainer = 1, petAbilities = 1, macros = 1, tips = 1, notes = 1, wowhead = 1,
-    spec = 1, keyItems = 1 },
+    spec = 1, keyItems = 1, playstyle = 1 },
   talent = { key = 1, tree = 1, row = 1, col = 1, max = 1, name = 1, note = 1, spell = 1 },
   trainerLevel = { level = 1, items = 1 },
   item = { ["do"] = 1, spells = 1, note = 1, races = 1 },
@@ -30,7 +31,27 @@ local KNOWN = {
   tip = { level = 1, text = 1, races = 1 },
   note = { title = 1, text = 1, races = 1 },
   keyItem = { item = 1, level = 1, why = 1, races = 1 },
+  playstyle = { about = 1, phases = 1, stats = 1, gear = 1, sources = 1 },
+  phase = { level = 1, title = 1, text = 1, spells = 1 },
+  statSet = { level = 1, order = 1, note = 1, title = 1 },
+  gearGroup = { level = 1, title = 1, items = 1 },
+  gearItem = { slot = 1, item = 1, alt = 1, place = 1, how = 1, note = 1, derived = 1 },
 }
+
+-- Playstyle tab (1.7.0). Stat keys for the stat priority; the names come from the game's GlobalStrings
+-- (texts STAT_<key>). Slots of the gear list and how an item is obtained. tools/guides/build_guides.py
+-- has the same lists (a test compares them).
+Format.PLAYSTYLE_STATS = { STR = true, AGI = true, STA = true, INT = true, SPI = true, AP = true, RAP = true,
+  SP = true, SPELLDMG = true, HEAL = true, HIT = true, SPELLHIT = true, CRIT = true, SPELLCRIT = true, HASTE = true,
+  MP5 = true, DEF = true, DODGE = true, PARRY = true, BLOCK = true, ARMOR = true, WEAPONDPS = true,
+  WEAPONSKILL = true, FIRERES = true, NATURERES = true, FROSTRES = true, SHADOWRES = true, ARCANERES = true }
+-- Slot -> inventory slots of the character frame (INVSLOT_* of the game: 1 head ... 18 ranged).
+Format.GEAR_SLOTS = { HEAD = { 1 }, NECK = { 2 }, SHOULDER = { 3 }, BACK = { 15 }, CHEST = { 5 }, WRIST = { 9 },
+  HANDS = { 10 }, WAIST = { 6 }, LEGS = { 7 }, FEET = { 8 }, FINGER = { 11, 12 }, TRINKET = { 13, 14 },
+  MAINHAND = { 16 }, OFFHAND = { 17 }, TWOHAND = { 16 }, SHIELD = { 17 }, HOLDABLE = { 17 }, RANGED = { 18 },
+  RELIC = { 18 } }
+Format.GEAR_HOW = { drop = true, quest = true, craft = true, vendor = true, reputation = true, world = true,
+  pvp = true }
 
 -- Collects messages. sev = "error" (guide is rejected) or "warn" (hint).
 local function newReport(lines)
@@ -126,6 +147,95 @@ local function checkLevels(rep, g, name)
             end
           end
         end
+      end
+    end
+  end
+end
+
+local function isItemId(v) return isInt(v, 1, 999999) end
+
+-- Playstyle: explanation, rotation per level range, stat priority, gear list (1.7.0).
+local function checkPlaystyle(rep, g)
+  local ps = g.playstyle
+  if ps == nil then return end
+  if type(ps) ~= "table" then rep:add("error", g, "type", "playstyle", "object"); return end
+  checkUnknown(rep, ps, KNOWN.playstyle, "playstyle")
+  checkText(rep, ps, ps.about, "playstyle.about", true)
+  if checkArray(rep, ps, ps.phases, "playstyle.phases", LIMITS.phases, false) then
+    for i, p in ipairs(ps.phases) do
+      local where = "playstyle.phases[" .. i .. "]"
+      if type(p) ~= "table" then rep:add("error", ps.phases, "type", where, "object")
+      else
+        checkUnknown(rep, p, KNOWN.phase, where)
+        if not isInt(p.level, 1, 60) then rep:add("error", p, "range", where .. ".level", 1, 60) end
+        checkText(rep, p, p.title, where .. ".title", true, LIMITS.title)
+        checkText(rep, p, p.text, where .. ".text", true)
+        if checkArray(rep, p, p.spells, where .. ".spells", LIMITS.spells, false) then
+          for _, id in ipairs(p.spells) do
+            if not isInt(id, 1, 99999999) then rep:add("error", p, "spellId", where, tostring(id)) end
+          end
+        end
+      end
+    end
+  end
+  if checkArray(rep, ps, ps.stats, "playstyle.stats", LIMITS.stats, false) then
+    for i, st in ipairs(ps.stats) do
+      local where = "playstyle.stats[" .. i .. "]"
+      if type(st) ~= "table" then rep:add("error", ps.stats, "type", where, "object")
+      else
+        checkUnknown(rep, st, KNOWN.statSet, where)
+        if not isInt(st.level, 1, 60) then rep:add("error", st, "range", where .. ".level", 1, 60) end
+        if checkArray(rep, st, st.order, where .. ".order", 12, true) then
+          for _, k in ipairs(st.order) do
+            if not Format.PLAYSTYLE_STATS[k] then rep:add("warn", st, "badValue", where .. ".order", tostring(k)) end
+          end
+        end
+        checkText(rep, st, st.note, where .. ".note", false)
+        checkText(rep, st, st.title, where .. ".title", false, LIMITS.title)
+      end
+    end
+  end
+  if checkArray(rep, ps, ps.gear, "playstyle.gear", LIMITS.gearGroups, false) then
+    for i, grp in ipairs(ps.gear) do
+      local where = "playstyle.gear[" .. i .. "]"
+      if type(grp) ~= "table" then rep:add("error", ps.gear, "type", where, "object")
+      else
+        checkUnknown(rep, grp, KNOWN.gearGroup, where)
+        if not isInt(grp.level, 1, 60) then rep:add("error", grp, "range", where .. ".level", 1, 60) end
+        checkText(rep, grp, grp.title, where .. ".title", true, LIMITS.title)
+        if checkArray(rep, grp, grp.items, where .. ".items", LIMITS.gear, true) then
+          for j, it in ipairs(grp.items) do
+            local w2 = where .. ".items[" .. j .. "]"
+            if type(it) ~= "table" then rep:add("error", grp.items, "type", w2, "object")
+            else
+              checkUnknown(rep, it, KNOWN.gearItem, w2)
+              if not Format.GEAR_SLOTS[it.slot] then
+                rep:add("error", it, "badValue", w2 .. ".slot", tostring(it.slot))
+              end
+              if not isItemId(it.item) then rep:add("error", it, "range", w2 .. ".item", 1, 999999) end
+              if checkArray(rep, it, it.alt, w2 .. ".alt", LIMITS.alt, false) then
+                for _, id in ipairs(it.alt) do
+                  if not isItemId(id) then rep:add("error", it, "range", w2 .. ".alt", 1, 999999) end
+                end
+              end
+              if it.how ~= nil and not Format.GEAR_HOW[it.how] then
+                rep:add("warn", it, "badValue", w2 .. ".how", tostring(it.how))
+              end
+              checkText(rep, it, it.place, w2 .. ".place", false, 80)
+              checkText(rep, it, it.note, w2 .. ".note", false)
+              if it.derived ~= nil and type(it.derived) ~= "boolean" then
+                rep:add("error", it, "type", w2 .. ".derived", "boolean")
+              end
+            end
+          end
+        end
+      end
+    end
+  end
+  if checkArray(rep, ps, ps.sources, "playstyle.sources", LIMITS.sources, false) then
+    for _, src in ipairs(ps.sources) do
+      if type(src) ~= "string" or #src > 40 or src:find("://", 1, true) then
+        rep:add("error", ps, "badValue", "playstyle.sources", tostring(src))
       end
     end
   end
@@ -284,6 +394,7 @@ function Format.Validate(g, lines)
       end
     end
   end
+  checkPlaystyle(rep, g)
   return rep
 end
 
@@ -367,6 +478,13 @@ function Format.CheckGame(g, api, rep)
   if api.ItemExists then
     for _, k in ipairs(g.keyItems or {}) do
       if api.ItemExists(k.item) == false then rep:add("error", k, "noSuchItem", "keyItems", k.item) end
+    end
+    for _, grp in ipairs(g.playstyle and g.playstyle.gear or {}) do
+      for _, it in ipairs(grp.items or {}) do
+        for _, id in ipairs({ it.item, unpack(it.alt or {}) }) do
+          if api.ItemExists(id) == false then rep:add("error", it, "noSuchItem", "playstyle.gear", id) end
+        end
+      end
     end
   end
   if api.TalentByName and cls == g.class then

@@ -1,6 +1,14 @@
 {
  "build": "1.60.1.71139",
  "items": {
+  "10249": {
+   "de": "Meisterumhang",
+   "en": "Master's Cloak",
+   "es": "Capa de maestro",
+   "fr": "Cape de maître",
+   "pt": "Manto do Mestre",
+   "ru": "Плащ наставника"
+  },
   "11287": {
    "de": "Geringer Magiezauberstab",
    "en": "Lesser Magic Wand",
@@ -17,6 +25,118 @@
    "pt": "Varinha Mágica Maior",
    "ru": "Большой магический жезл"
   },
+  "11289": {
+   "de": "Geringer Mystikerzauberstab",
+   "en": "Lesser Mystic Wand",
+   "es": "Varita mística inferior",
+   "fr": "Baguette mystique inférieure",
+   "pt": "Varinha Mística Inferior",
+   "ru": "Малый мистический жезл"
+  },
+  "12633": {
+   "de": "Helm der weißen Seele",
+   "en": "Whitesoul Helm",
+   "es": "Yelmo de alma blanca",
+   "fr": "Heaume d'âme blanche",
+   "pt": "Elmo da Alma Alva",
+   "ru": "Шлем чистой души"
+  },
+  "12640": {
+   "de": "Löwenherzhelm",
+   "en": "Lionheart Helm",
+   "es": "Yelmo corazón de león",
+   "fr": "Heaume Coeur-de-lion",
+   "pt": "Elmo Coração de Leão",
+   "ru": "Шлем Львиного Сердца"
+  },
+  "14136": {
+   "de": "Robe der Winternacht",
+   "en": "Robe of Winter Night",
+   "es": "Toga de Noche invernal",
+   "fr": "Robe de la nuit hivernale",
+   "pt": "Veste da Noite de Inverno",
+   "ru": "Одеяние зимней ночи"
+  },
+  "14139": {
+   "de": "Mondstoffschultern",
+   "en": "Mooncloth Shoulders",
+   "es": "Hombreras de tela lunar",
+   "fr": "Epaulières en étoffe lunaire",
+   "pt": "Omoplatas de Lunatrama",
+   "ru": "Наплечники из луноткани"
+  },
+  "14140": {
+   "de": "Mondstoffreif",
+   "en": "Mooncloth Circlet",
+   "es": "Aro de tela lunar",
+   "fr": "Diadème en étoffe lunaire",
+   "pt": "Diadema de Lunatrama",
+   "ru": "Венец из луноткани"
+  },
+  "14146": {
+   "de": "Handschuhe der Zauberbeherrschung",
+   "en": "Gloves of Spell Mastery",
+   "es": "Guantes de maestría de hechizos",
+   "fr": "Gants de maîtrise magique",
+   "pt": "Luvas de Maestria em Feitiçaria",
+   "ru": "Перчатки волшебства"
+  },
+  "14154": {
+   "de": "Trachten des wahren Glaubens",
+   "en": "Truefaith Vestments",
+   "es": "Vestimentas de fe verdadera",
+   "fr": "Habit de vraie foi",
+   "pt": "Vestimenta da Fé Verdadeira",
+   "ru": "Одеяние истинной веры"
+  },
+  "15056": {
+   "de": "Sturmschleierrüstung",
+   "en": "Stormshroud Armor",
+   "es": "Armadura Velotormenta",
+   "fr": "Armure tempétueuse",
+   "pt": "Armadura do Véu da Tempestade",
+   "ru": "Доспех Грозового Покрова"
+  },
+  "15058": {
+   "de": "Sturmschleierschultern",
+   "en": "Stormshroud Shoulders",
+   "es": "Hombreras Velotormenta",
+   "fr": "Epaulières tempétueuses",
+   "pt": "Omoplatas do Véu da Tempestade",
+   "ru": "Наплечники Грозового Покрова"
+  },
+  "15062": {
+   "de": "Teufelssauriergamaschen",
+   "en": "Devilsaur Leggings",
+   "es": "Leotardos de demosaurio",
+   "fr": "Jambières diablosaures",
+   "pt": "Perneiras de Demossauro",
+   "ru": "Поножи девизавра"
+  },
+  "15063": {
+   "de": "Teufelssaurierstulpen",
+   "en": "Devilsaur Gauntlets",
+   "es": "Guanteletes de demosaurio",
+   "fr": "Gantelets diablosaures",
+   "pt": "Manoplas de Demossauro",
+   "ru": "Рукавицы девизавра"
+  },
+  "15995": {
+   "de": "Thoriumgewehr",
+   "en": "Thorium Rifle",
+   "es": "Rifle de torio",
+   "fr": "Carabine en thorium",
+   "pt": "Rifle de Tório",
+   "ru": "Ториевая винтовка"
+  },
+  "16004": {
+   "de": "Dunkeleisengewehr",
+   "en": "Dark Iron Rifle",
+   "es": "Rifle Hierro Negro",
+   "fr": "Carabine en sombrefer",
+   "pt": "Rifle de Ferro Negro",
+   "ru": "Винтовка из черного железа"
+  },
   "16309": {
    "de": "Drachenfeueramulett",
    "en": "Drakefire Amulet",
@@ -24,6 +144,22 @@
    "fr": "Amulette drakefeu",
    "pt": "Amuleto da Chama Dracônica",
    "ru": "Амулет Пламени дракона"
+  },
+  "16482": {
+   "de": "Plattengurt des Marschalls",
+   "en": "Marshal's Plate Girdle",
+   "es": "Faja de placas de mariscal",
+   "fr": "Ceinture de maréchal en plaques",
+   "pt": "Cinturão de Placa do Marechal",
+   "ru": "Латный ремень маршала"
+  },
+  "16547": {
+   "de": "Plattengurt des Kriegsherrn",
+   "en": "General's Plate Girdle",
+   "es": "Faja de placas de general",
+   "fr": "Ceinture de général en plaques",
+   "pt": "Cinturão de Placa do General",
+   "ru": "Латный ремень генерала"
   },
   "17029": {
    "de": "Hochheilige Kerze",
@@ -41,6 +177,502 @@
    "pt": "Pluma",
    "ru": "Легкое перышко"
   },
+  "17686": {
+   "de": "Meisterjägerbogen",
+   "en": "Master Hunter's Bow",
+   "es": "Arco de maestro cazador",
+   "fr": "Arc de maître-chasseur",
+   "pt": "Arco do Mestre Caçador",
+   "ru": "Лук предводителя охотников"
+  },
+  "17687": {
+   "de": "Meisterjäger-Gewehr",
+   "en": "Master Hunter's Rifle",
+   "es": "Rifle de maestro cazador",
+   "fr": "Carabine de maître-chasseur",
+   "pt": "Rifle do Mestre Caçador",
+   "ru": "Винтовка опытного охотника"
+  },
+  "18405": {
+   "de": "Gürtel des Erzmagiers",
+   "en": "Belt of the Archmage",
+   "es": "Cinturón del archimago",
+   "fr": "Ceinture de l'archimage",
+   "pt": "Cinto do Arquimago",
+   "ru": "Пояс верховного мага"
+  },
+  "18407": {
+   "de": "Teufelsstoffhandschuhe",
+   "en": "Felcloth Gloves",
+   "es": "Guantes de tela de inferi",
+   "fr": "Gants en gangrétoffe",
+   "pt": "Luvas de Tecido Vil",
+   "ru": "Перчатки из ткани Скверны"
+  },
+  "18506": {
+   "de": "Mungostiefel",
+   "en": "Mongoose Boots",
+   "es": "Botas de mangosta",
+   "fr": "Bottes de la mangouste",
+   "pt": "Botas do Mangusto",
+   "ru": "Мангустовые сапоги"
+  },
+  "18510": {
+   "de": "Balg der Wildnis",
+   "en": "Hide of the Wild",
+   "es": "Pellejo de las fieras",
+   "fr": "Peau du Fauve",
+   "pt": "Pelego da Natureza",
+   "ru": "Сень Природы"
+  },
+  "18511": {
+   "de": "Veränderlicher Umhang",
+   "en": "Shifting Cloak",
+   "es": "Capa ondeante",
+   "fr": "Cape changeante",
+   "pt": "Manto Cambiante",
+   "ru": "Изменчивый плащ"
+  },
+  "19047": {
+   "de": "Weisheit der Holzschlundfeste",
+   "en": "Wisdom of the Timbermaw",
+   "es": "Sabiduría de los Fauce de Madera",
+   "fr": "Sagesse des Grumegueules",
+   "pt": "Sabedoria dos Presamatos",
+   "ru": "Мудрость Древобрюхов"
+  },
+  "19050": {
+   "de": "Mantel der Holzschlundfeste",
+   "en": "Mantle of the Timbermaw",
+   "es": "Manto de los Fauces de Madera",
+   "fr": "Mantelet des Grumegueules",
+   "pt": "Dragonas dos Presamatos",
+   "ru": "Оплечье Древобрюхов"
+  },
+  "19107": {
+   "de": "Blutsucher",
+   "en": "Bloodseeker",
+   "es": "Buscasangre",
+   "fr": "Sanguinaire",
+   "pt": "Sanguinário",
+   "ru": "Кровоискатель"
+  },
+  "19289": {
+   "de": "Dunkelmond-Karte: Maelstrom",
+   "en": "Darkmoon Card: Maelstrom",
+   "es": "Carta de la Luna Negra: La Vorágine",
+   "fr": "Carte de Sombrelune : Maelström",
+   "pt": "Carta de Negraluna: Voragem",
+   "ru": "Карта Новолуния: Мальстрим"
+  },
+  "19309": {
+   "de": "Foliant der Schattengewalt",
+   "en": "Tome of Shadow Force",
+   "es": "Escrito sobre Potencia de las Sombras",
+   "fr": "Tome de force d'ombre",
+   "pt": "Tomo do Poder da Sombra",
+   "ru": "Фолиант Силы тени"
+  },
+  "19312": {
+   "de": "Kranz des Lebensspenders",
+   "en": "Lei of the Lifegiver",
+   "es": "Leu del Vivificador",
+   "fr": "Lei du Donneur de vie",
+   "pt": "Flores do Vivificador",
+   "ru": "Гирлянда Жизнедателя"
+  },
+  "19321": {
+   "de": "Das unbewegliche Objekt",
+   "en": "The Immovable Object",
+   "es": "El objeto indomable",
+   "fr": "L'Objet inébranlable",
+   "pt": "O Objeto Inamovível",
+   "ru": "Недвижимый объект"
+  },
+  "19325": {
+   "de": "Don Julios Band",
+   "en": "Don Julio's Band",
+   "es": "Sortija de Don Julio",
+   "fr": "Anneau de Don Julio",
+   "pt": "Elo de Dom Julio",
+   "ru": "Кольцо дона Хулио"
+  },
+  "19426": {
+   "de": "Kugel des Dunkelmonds",
+   "en": "Orb of the Darkmoon",
+   "es": "Orbe de la Luna Negra",
+   "fr": "Orbe de Sombrelune",
+   "pt": "Orbe de Negraluna",
+   "ru": "Сфера Новолуния"
+  },
+  "19491": {
+   "de": "Amulett des Dunkelmonds",
+   "en": "Amulet of the Darkmoon",
+   "es": "Amuleto de la Luna Negra",
+   "fr": "Amulette de la Sombrelune",
+   "pt": "Amuleto de Negraluna",
+   "ru": "Амулет Новолуния"
+  },
+  "19578": {
+   "de": "Berserkerarmschienen",
+   "en": "Berserker Bracers",
+   "es": "Brazales de rabioso",
+   "fr": "Brassards de berserker",
+   "pt": "Braçadeiras do Berserker",
+   "ru": "Наручи берсерка"
+  },
+  "19596": {
+   "de": "Handgelenksschoner des Dryaden",
+   "en": "Dryad's Wrist Bindings",
+   "es": "Ataduras de muñeca de la Dríada",
+   "fr": "Manchettes de dryade",
+   "pt": "Braçadeiras da Dríade",
+   "ru": "Наручники дриады"
+  },
+  "20069": {
+   "de": "Eisenborkenstab",
+   "en": "Ironbark Staff",
+   "es": "Bastón Cortezaférrea",
+   "fr": "Bâton d'écorcefer",
+   "pt": "Cajado de Cascaferro",
+   "ru": "Посох Железной Коры"
+  },
+  "20070": {
+   "de": "Klaue der Weisheit",
+   "en": "Sageclaw",
+   "es": "Garra sabia",
+   "fr": "Griffe du sage",
+   "pt": "Garrassábia",
+   "ru": "Коготь мудреца"
+  },
+  "20073": {
+   "de": "Umhang der Ehrenwache",
+   "en": "Cloak of the Honor Guard",
+   "es": "Capa de Guardia de honor",
+   "fr": "Cape de la garde d'honneur",
+   "pt": "Manto da Guarda de Honra",
+   "ru": "Плащ отважного стража"
+  },
+  "20214": {
+   "de": "Gedankenreißer",
+   "en": "Mindfang",
+   "es": "Colmillo mental",
+   "fr": "Croc de l'esprit",
+   "pt": "Presa da Mente",
+   "ru": "Мозгоклык"
+  },
+  "21278": {
+   "de": "Sturmschleierhandschuhe",
+   "en": "Stormshroud Gloves",
+   "es": "Guantes Velotormenta",
+   "fr": "Gants tempétueux",
+   "pt": "Luvas do Véu da Tempestade",
+   "ru": "Перчатки Грозового Покрова"
+  },
+  "217287": {
+   "de": "Großer Mystikerzauberstab",
+   "en": "Greater Mystic Wand",
+   "es": "Varita mística superior",
+   "fr": "Baguette mystique supérieure",
+   "pt": "Varinha Mística Maior",
+   "ru": "Большой таинственный жезл"
+  },
+  "22011": {
+   "de": "Bindungen der Tierherrschaft",
+   "en": "Beastmaster's Bindings",
+   "es": "Ataduras de maestro de bestias",
+   "fr": "Manchettes de belluaire",
+   "pt": "Braceletes do Senhor das Feras",
+   "ru": "Наручники повелителя зверей"
+  },
+  "22060": {
+   "de": "Tunika der Tierherrschaft",
+   "en": "Beastmaster's Tunic",
+   "es": "Túnica de maestro de bestias",
+   "fr": "Tunique de belluaire",
+   "pt": "Túnica do Senhor das Feras",
+   "ru": "Мундир повелителя зверей"
+  },
+  "22150": {
+   "de": "Perlen der Ogermacht",
+   "en": "Beads of Ogre Might",
+   "es": "Cuentas de Poderío de ogro",
+   "fr": "Perles de puissance ogre",
+   "pt": "Contas de Poder Ogro",
+   "ru": "Бусы Огрской Мощи"
+  },
+  "22384": {
+   "de": "Willensbrecher",
+   "en": "Persuader",
+   "es": "Persuasor",
+   "fr": "Eloquente",
+   "pt": "Persuasor",
+   "ru": "Довод"
+  },
+  "226404": {
+   "de": "Angelaufener Real aus Undermine",
+   "en": "Tarnished Undermine Real",
+   "es": "Real deslustrado de Minahonda",
+   "fr": "Réal de Terremine terni",
+   "pt": "Real da Inframina Desgastado",
+   "ru": "Потускневший реал Нижней шахты"
+  },
+  "22651": {
+   "de": "Plattenbeinschützer der Vorhut",
+   "en": "Outrider's Plate Legguards",
+   "es": "Musleras de placas de escolta",
+   "fr": "Jambières de voltigeur en plaques",
+   "pt": "Guarda-pernas de Placa do Pioneiro",
+   "ru": "Латные набедренники лазутчика"
+  },
+  "22672": {
+   "de": "Plattenbeinschützer der Schildwache",
+   "en": "Sentinel's Plate Legguards",
+   "es": "Musleras de láminas de centinela",
+   "fr": "Cuissards de sentinelle en plaques",
+   "pt": "Guarda-pernas de Placa da Sentinela",
+   "ru": "Латные набедренники часового"
+  },
+  "23203": {
+   "de": "Buchband der Inbrunst",
+   "en": "Libram of Fervor",
+   "es": "Tratado sobre Fervor",
+   "fr": "Libram de ferveur",
+   "pt": "Incunábulo do Fervor",
+   "ru": "Манускрипт Страсти"
+  },
+  "249392": {
+   "de": "Schimmernder Stab",
+   "en": "Glimmering Staff",
+   "es": "Bastón de luz trémula",
+   "fr": "Bâton scintillant",
+   "pt": "Cajado Luzente",
+   "ru": "Мерцающий посох"
+  },
+  "250488": {
+   "de": "Kettenhemd des Veteranen",
+   "en": "Veteran's Chain Shirt",
+   "es": "Camisa de anillas de veterano",
+   "fr": "Cotte d’anneaux de vétéran",
+   "pt": "Camisa Encadeada do Veterano",
+   "ru": "Плетеная рубашка ветерана"
+  },
+  "250493": {
+   "de": "Kettengamaschen des Veteranen",
+   "en": "Veteran's Chain Leggings",
+   "es": "Leotardos de anillas de veterano",
+   "fr": "Jambières de vétéran en anneaux",
+   "pt": "Perneiras Encadeadas do Veterano",
+   "ru": "Плетеные поножи ветерана"
+  },
+  "250513": {
+   "de": "Kettengürtel des Veteranen",
+   "en": "Veteran's Chain Belt",
+   "es": "Cinturón de anillas de veterano",
+   "fr": "Ceinture de vétéran en anneaux",
+   "pt": "Cinto Encadeado do Veterano",
+   "ru": "Плетеный пояс ветерана"
+  },
+  "250528": {
+   "de": "Versilberter Kettenhelm des Veteranen",
+   "en": "Veteran's Silvered Chain Helm",
+   "es": "Yelmo de anillas bañado en plata de veterano",
+   "fr": "Heaume de vétéran en anneaux argentés",
+   "pt": "Elmo Encadeado Prateado do Veterano",
+   "ru": "Посеребренный плетеный шлем ветерана"
+  },
+  "250531": {
+   "de": "Versilberter Kettenhelm des Akolythen",
+   "en": "Acolyte's Silvered Chain Helm",
+   "es": "Yelmo de anillas bañado en plata de acólito",
+   "fr": "Heaume d’acolyte en anneaux argentés",
+   "pt": "Elmo Encadeado Prateado do Acólito",
+   "ru": "Посеребренный плетеный шлем послушника"
+  },
+  "250556": {
+   "de": "Gürtel des Offiziers",
+   "en": "Officer's Belt",
+   "es": "Cinturón de oficial",
+   "fr": "Ceinture d’officier",
+   "pt": "Cinto do Oficial",
+   "ru": "Пояс офицера"
+  },
+  "250599": {
+   "de": "Bruchfester Helm",
+   "en": "Stalwart Helm",
+   "es": "Yelmo incondicional",
+   "fr": "Heaume infrangible",
+   "pt": "Elmo Impávido",
+   "ru": "Стойкий шлем"
+  },
+  "250600": {
+   "de": "Märtyrerbeinplatten",
+   "en": "Martyr's Legplates",
+   "es": "Quijotes de mártir",
+   "fr": "Cuissards de martyr",
+   "pt": "Coxotes do Mártir",
+   "ru": "Ножные латы мученика"
+  },
+  "250601": {
+   "de": "Erretterbrustplatte",
+   "en": "Breastplate of Salvation",
+   "es": "Coraza de salvación",
+   "fr": "Cuirasse du salut",
+   "pt": "Peitoral da Salvação",
+   "ru": "Кираса спасения"
+  },
+  "250619": {
+   "de": "Gleve des Legioniten",
+   "en": "Legionite Glaive",
+   "es": "Guja de legionita",
+   "fr": "Glaive en légionite",
+   "pt": "Glaive de Legionita",
+   "ru": "Легионитовая глефа"
+  },
+  "251486": {
+   "de": "Tabithas Manschetten",
+   "en": "Tabitha's Cuffs",
+   "es": "Puños de Tabitha",
+   "fr": "Crispins de Tabitha",
+   "pt": "Manilhas de Tábata",
+   "ru": "Манжеты Табиты"
+  },
+  "252425": {
+   "de": "Dunkle Lederstiefel",
+   "en": "Dark Leather Boots",
+   "es": "Botas de cuero oscuro",
+   "fr": "Bottes noires en cuir",
+   "pt": "Botas de Couro Escuro",
+   "ru": "Темные кожаные сапоги"
+  },
+  "252483": {
+   "de": "Dämmerrüstung",
+   "en": "Dawn Armor",
+   "es": "Armadura del Alba",
+   "fr": "Armure de l’aube",
+   "pt": "Armadura da Aurora",
+   "ru": "Рассветная броня"
+  },
+  "252484": {
+   "de": "Tunika der Holzschlundfeste",
+   "en": "Timbermaw Tunic",
+   "es": "Guerrera de los Fauces de Madera",
+   "fr": "Tunique grumegueule",
+   "pt": "Túnica Presamatos",
+   "ru": "Мундир Древобрюхов"
+  },
+  "252521": {
+   "de": "Ledergürtel des Pirschers",
+   "en": "Stalker's Leather Belt",
+   "es": "Cinturón de cuero de acechador",
+   "fr": "Ceinture de traqueur en cuir",
+   "pt": "Cinto de Couro do Espreitador",
+   "ru": "Кожаный пояс ловчего"
+  },
+  "252561": {
+   "de": "Lebendige Krone",
+   "en": "Living Crown",
+   "es": "Corona viva",
+   "fr": "Couronne vivante",
+   "pt": "Coroa Viva",
+   "ru": "Живая корона"
+  },
+  "252605": {
+   "de": "Schwarzer Drachenschuppenhelm",
+   "en": "Black Dragonscale Helm",
+   "es": "Yelmo de escamas de dragón negro",
+   "fr": "Heaume en écailles de dragon noir",
+   "pt": "Elmo de Escama de Dragão Negro",
+   "ru": "Шлем из чешуи черного дракона"
+  },
+  "252606": {
+   "de": "Makellose Skorpidgamaschen",
+   "en": "Pristine Scorpid Leggings",
+   "es": "Leotardos de escórpido prístinos",
+   "fr": "Jambières en écailles de scorpide immaculées",
+   "pt": "Perneiras Escorpídeas Imaculadas",
+   "ru": "Безупречные поножи из чешуи скорпида"
+  },
+  "253885": {
+   "de": "Schärpe des Novizenarkanisten",
+   "en": "Novice Arcanist's Sash",
+   "es": "Fajín de arcanista novicio",
+   "fr": "Écharpe d’arcaniste novice",
+   "pt": "Faixa do Arcanista Aprendiz",
+   "ru": "Кушак начинающего чародея"
+  },
+  "253919": {
+   "de": "Schattenhandschuhe",
+   "en": "Shadow Gloves",
+   "es": "Guantes de las Sombras",
+   "fr": "Gants ombreux",
+   "pt": "Luvas Sombrias",
+   "ru": "Теневые перчатки"
+  },
+  "253931": {
+   "de": "Schattenschärpe",
+   "en": "Shadow Sash",
+   "es": "Fajín de las Sombras",
+   "fr": "Écharpe ombreuse",
+   "pt": "Faixa Sombria",
+   "ru": "Теневой кушак"
+  },
+  "253967": {
+   "de": "Schattenrobe",
+   "en": "Shadow Gown",
+   "es": "Gonela de las Sombras",
+   "fr": "Robe ombreuse",
+   "pt": "Toga Sombria",
+   "ru": "Теневое одеяние"
+  },
+  "253981": {
+   "de": "Filigraner Schattenreif",
+   "en": "Filigreed Shadow Circlet",
+   "es": "Diadema de las Sombras de filigrana",
+   "fr": "Diadème ombreux filigrané",
+   "pt": "Diadema Sombrio Filigranado",
+   "ru": "Расшитый теневой венец"
+  },
+  "253993": {
+   "de": "Schattengamaschen",
+   "en": "Shadow Leggings",
+   "es": "Leotardos de las Sombras",
+   "fr": "Jambières ombreuses",
+   "pt": "Perneiras Sombrias",
+   "ru": "Теневые поножи"
+  },
+  "254007": {
+   "de": "Schwarze Pantoffeln",
+   "en": "Black Slippers",
+   "es": "Zapatillas negras",
+   "fr": "Mules noires",
+   "pt": "Sapatilhas Pretas",
+   "ru": "Черные туфли"
+  },
+  "2545": {
+   "de": "Formbare Kettengamaschen",
+   "en": "Malleable Chain Leggings",
+   "es": "Leotardos de anillas maleables",
+   "fr": "Jambières en mailles de l'apprenti",
+   "pt": "Perneiras Encadeadas Maleáveis",
+   "ru": "Гибкие плетеные поножи"
+  },
+  "2582": {
+   "de": "Grüne Wollweste",
+   "en": "Green Woolen Vest",
+   "es": "Jubón de lana verde",
+   "fr": "Gilet vert en laine",
+   "pt": "Colete de Lã Verde",
+   "ru": "Зеленый шерстяной жилет"
+  },
+  "2583": {
+   "de": "Wollstiefel",
+   "en": "Woolen Boots",
+   "es": "Botas de lana",
+   "fr": "Bottes en laine",
+   "pt": "Botas de Lã",
+   "ru": "Шерстяные сапоги"
+  },
   "2589": {
    "de": "Leinenstoff",
    "en": "Linen Cloth",
@@ -48,6 +680,246 @@
    "fr": "Etoffe de lin",
    "pt": "Linho",
    "ru": "Льняной материал"
+  },
+  "260205": {
+   "de": "Hochgeborenenforschungstafel",
+   "en": "Highborne Research Tablet",
+   "es": "Tablilla de investigación de los Altonato",
+   "fr": "Tablette de recherches de Bien-né",
+   "pt": "Tabuleta de Pesquisa Altaneira",
+   "ru": "Табличка с данными высокорожденных"
+  },
+  "260212": {
+   "de": "Böser Hut",
+   "en": "Bad Hat",
+   "es": "Sombrero malo",
+   "fr": "Mauvais chapeau",
+   "pt": "Chapéu Ruim",
+   "ru": "Дурная шляпа"
+  },
+  "271670": {
+   "de": "Kringel des Lebens",
+   "en": "Curl of Life",
+   "es": "Rizo de vida",
+   "fr": "Boucle de vie",
+   "pt": "Voluta da Vida",
+   "ru": "Виток жизни"
+  },
+  "271740": {
+   "de": "Messerpoliertuch",
+   "en": "Knife-Polishing Rag",
+   "es": "Trapo para pulir cuchillos",
+   "fr": "Chiffon à polir les couteaux",
+   "pt": "Pano de Polir Facas",
+   "ru": "Тряпочка для полировки ножей"
+  },
+  "271766": {
+   "de": "Wuchthammer",
+   "en": "Heavehammer",
+   "es": "Martillo arrojadizo",
+   "fr": "Marteau de soulèvement",
+   "pt": "Martelavanca",
+   "ru": "Тяжелая кувалда"
+  },
+  "271769": {
+   "de": "Daewyns Gurt",
+   "en": "Daewyn's Girdle",
+   "es": "Faja de Daewyn",
+   "fr": "Ceinturon de Daewyn",
+   "pt": "Cinturão de Daewyn",
+   "ru": "Ремень Дэвина"
+  },
+  "272095": {
+   "de": "Räuberstulpen",
+   "en": "Raider Gauntlets",
+   "es": "Guanteletes de asaltante",
+   "fr": "Gantelets de chevaucheur",
+   "pt": "Manoplas do Saqueador",
+   "ru": "Рукавицы налетчика"
+  },
+  "272394": {
+   "de": "Büßergurt",
+   "en": "Penitent's Cinch",
+   "es": "Cincho de penitente",
+   "fr": "Cordelière de pénitence",
+   "pt": "Cilha do Penitente",
+   "ru": "Кушак кающегося"
+  },
+  "272395": {
+   "de": "Taillenschutz des Assassinen",
+   "en": "Assassin's Waistguard",
+   "es": "Guardarrenes de asesino",
+   "fr": "Sangle d’assassin",
+   "pt": "Cinta do Assassino",
+   "ru": "Воинский пояс наемного убийцы"
+  },
+  "272397": {
+   "de": "Gürtel des Waldläufers",
+   "en": "Ranger's Belt",
+   "es": "Cinturón de forestal",
+   "fr": "Ceinture de forestier",
+   "pt": "Cinto do Patrulheiro",
+   "ru": "Пояс следопыта"
+  },
+  "272403": {
+   "de": "Taillenschutz des Recken",
+   "en": "Valiant's Waistguard",
+   "es": "Guardarrenes de valeroso",
+   "fr": "Sangle des vaillants",
+   "pt": "Cinta do Valente",
+   "ru": "Воинский пояс искателя славы"
+  },
+  "272404": {
+   "de": "Gürtel des Verteidigers",
+   "en": "Vindicator's Belt",
+   "es": "Cinturón de vindicador",
+   "fr": "Ceinture de redresseur de torts",
+   "pt": "Cinto do Vindicante",
+   "ru": "Пояс воздаятеля"
+  },
+  "272406": {
+   "de": "Ring des Kanalisierers",
+   "en": "Channeler's Ring",
+   "es": "Anillo de canalizador",
+   "fr": "Anneau de canaliste",
+   "pt": "Anel do Canalizador",
+   "ru": "Кольцо направителя"
+  },
+  "272407": {
+   "de": "Gesegnetes Band des Lichts",
+   "en": "Blessed Band of Light",
+   "es": "Sortija de la Luz bendita",
+   "fr": "Bague de Lumière bénie",
+   "pt": "Elo Abençoado da Luz",
+   "ru": "Благословенное кольцо Света"
+  },
+  "272408": {
+   "de": "Siegel des Halsabschneiders",
+   "en": "Cutthroat's Signet",
+   "es": "Sello de degollador",
+   "fr": "Chevalière de coupe-gorge",
+   "pt": "Sinete do Degolador",
+   "ru": "Печатка бандита"
+  },
+  "272413": {
+   "de": "Umhang der Erholung",
+   "en": "Drape of Recovery",
+   "es": "Mantón de recuperación",
+   "fr": "Drapé de récupération",
+   "pt": "Clâmide da Recuperação",
+   "ru": "Пелерина восстановления"
+  },
+  "272435": {
+   "de": "Buchband des Gesetzes",
+   "en": "Libram of Law",
+   "es": "Tratado sobre derecho",
+   "fr": "Libram de législation",
+   "pt": "Incunábulo da Lei",
+   "ru": "Манускрипт закона"
+  },
+  "272436": {
+   "de": "Buchband der Wirtschaft",
+   "en": "Libram of Economy",
+   "es": "Tratado sobre economía",
+   "fr": "Libram d’économie",
+   "pt": "Incunábulo de Economia",
+   "ru": "Манускрипт экономики"
+  },
+  "272437": {
+   "de": "Adaptiver Kampfassistent",
+   "en": "Adaptive Combat Assistant",
+   "es": "Ayudante de combate adaptable",
+   "fr": "Assistant de combat adaptatif",
+   "pt": "Assistente de Combate Adaptável",
+   "ru": "Адаптивный боевой помощник"
+  },
+  "272438": {
+   "de": "Schwächenanalysator",
+   "en": "Weakness Analyzer",
+   "es": "Analizador de debilidades",
+   "fr": "Analyseur de faiblesse",
+   "pt": "Analisador de Fraquezas",
+   "ru": "Анализатор слабости"
+  },
+  "272439": {
+   "de": "Feld der Beschaulichkeit",
+   "en": "Serenity Field",
+   "es": "Campo de serenidad",
+   "fr": "Champ de sérénité",
+   "pt": "Campo da Serenidade",
+   "ru": "Поле безмятежности"
+  },
+  "272855": {
+   "de": "Erstklassige glänzende Schultern",
+   "en": "Premier Luminous Shoulders",
+   "es": "Hombreras luminosas de gran calidad",
+   "fr": "Épaulières de qualité lumineuses",
+   "pt": "Omoplatas Luminosas de Primeira",
+   "ru": "Первоклассные светящиеся наплечники"
+  },
+  "273363": {
+   "de": "Erstklassige glänzende Stulpen",
+   "en": "Premier Luminous Gauntlets",
+   "es": "Guanteletes luminosos de gran calidad",
+   "fr": "Gantelets de qualité lumineux",
+   "pt": "Manoplas Luminosas de Primeira",
+   "ru": "Первоклассные светящиеся рукавицы"
+  },
+  "275837": {
+   "de": "Felflicks Feuerflackern",
+   "en": "Felflick's Fire Flicker",
+   "es": "Mechero de Lanzavil",
+   "fr": "Allumette de Gangrechique",
+   "pt": "Bruxuleador de Fogo de Bruxuvil",
+   "ru": "Искра Сквернопыха"
+  },
+  "277246": {
+   "de": "Rubingeschmückte Klinge",
+   "en": "Ruby-Adorned Blade",
+   "es": "Hoja adornada con rubíes",
+   "fr": "Lame ornée de rubis",
+   "pt": "Lâmina Adornada de Rubis",
+   "ru": "Клинок с рубиновой инкрустацией"
+  },
+  "277254": {
+   "de": "Bogen des Wahrheitssuchers",
+   "en": "Truthseeker's Bow",
+   "es": "Arco de buscaverdades",
+   "fr": "Arc de cherche-vérité",
+   "pt": "Arco Pegaverdade",
+   "ru": "Лук искателя истины"
+  },
+  "279248": {
+   "de": "Buchband der Infusion",
+   "en": "Libram of Infusion",
+   "es": "Tratado sobre infusión",
+   "fr": "Libram d’imprégnation",
+   "pt": "Incunábulo de Infusão",
+   "ru": "Манускрипт вливания"
+  },
+  "281314": {
+   "de": "Zahn des unterjochten Drachen",
+   "en": "Subdued Dragon's Fang",
+   "es": "Colmillo de dragón subyugado",
+   "fr": "Croc de Dragon soumis",
+   "pt": "Presa do Dragão Subjugado",
+   "ru": "Подчиненный драконий клык"
+  },
+  "281635": {
+   "de": "Ring des Philantropen",
+   "en": "Philanthropist's Ring",
+   "es": "Anillo de filántropo",
+   "fr": "Anneau de philanthrope",
+   "pt": "Anel do Filantropo",
+   "ru": "Кольцо филантропа"
+  },
+  "282283": {
+   "de": "Heimtückische Wurzel",
+   "en": "Malignant Root",
+   "es": "Raíz maligna",
+   "fr": "Racine malveillante",
+   "pt": "Raiz Maligna",
+   "ru": "Болезнетворный корень"
   },
   "3357": {
    "de": "Lebenswurz",
@@ -57,6 +929,22 @@
    "pt": "Raiz-da-vida",
    "ru": "Жизнекорень"
   },
+  "3572": {
+   "de": "Daryls Kurzschwert",
+   "en": "Daryl's Shortsword",
+   "es": "Espada corta de Daryl",
+   "fr": "Epée courte de Daryl",
+   "pt": "Espada Curta de Daryl",
+   "ru": "Короткий меч Дэрила"
+  },
+  "3719": {
+   "de": "Umhang des Hügelwächters",
+   "en": "Hillman's Cloak",
+   "es": "Capa de montañero",
+   "fr": "Cape d'homme des collines",
+   "pt": "Manto do Montanhista",
+   "ru": "Плащ жителя холмов"
+  },
   "3901": {
    "de": "Hauer der Bloodscalp",
    "en": "Bloodscalp Tusk",
@@ -64,6 +952,38 @@
    "fr": "Défense de Bloodscalp",
    "pt": "Presa de Sanguescalpo",
    "ru": "Клык тролля из клана Кровавый Скальп"
+  },
+  "4310": {
+   "de": "Schwere Wollhandschuhe",
+   "en": "Heavy Woolen Gloves",
+   "es": "Guantes de lana pesada",
+   "fr": "Gants en laine épaisse",
+   "pt": "Luvas Pesadas de Lã",
+   "ru": "Тяжелые шерстяные перчатки"
+  },
+  "4314": {
+   "de": "Doppelt genähte Wollschultern",
+   "en": "Double-Stitched Woolen Shoulders",
+   "es": "Hombreras de lana con doble pespunte",
+   "fr": "Épaulières à double couture en laine",
+   "pt": "Omoplatas de Lã em Ponto Duplo",
+   "ru": "Дважды прошитые шерстяные наплечники"
+  },
+  "4320": {
+   "de": "Spinnenseidenstiefel",
+   "en": "Spidersilk Boots",
+   "es": "Botas de seda de araña",
+   "fr": "Bottes en soie d'araignée",
+   "pt": "Botas de Sedaracna",
+   "ru": "Сапоги из паучьего шелка"
+  },
+  "4362": {
+   "de": "Raues Schießeisen",
+   "en": "Rough Boomstick",
+   "es": "Bocarda férrea",
+   "fr": "Espingole grossière",
+   "pt": "Cano de Atirar Rudimentar",
+   "ru": "Грубый громобой"
   },
   "4479": {
    "de": "Brennender Glücksbringer",
@@ -105,6 +1025,22 @@
    "pt": "Pó de Clarão",
    "ru": "Воспламеняющийся порошок"
   },
+  "5250": {
+   "de": "Verkohlter Zauberstab",
+   "en": "Charred Wand",
+   "es": "Varita carbonizada",
+   "fr": "Baguette carbonisée",
+   "pt": "Varinha Carbonizada",
+   "ru": "Обгоревший жезл"
+  },
+  "5542": {
+   "de": "Perlenschnallenumhang",
+   "en": "Pearl-clasped Cloak",
+   "es": "Capa con broche de perlas",
+   "fr": "Cape brodée de perles",
+   "pt": "Manto com Fecho de Pérola",
+   "ru": "Плащ с перламутровыми застежками"
+  },
   "6851": {
    "de": "Essenz der Verbannung",
    "en": "Essence of the Exile",
@@ -120,6 +1056,14 @@
    "fr": "Poing de Verigan",
    "pt": "Punho de Verigan",
    "ru": "Боевая перчатка Веригана"
+  },
+  "6972": {
+   "de": "Feuergehärtete Halsberge",
+   "en": "Fire Hardened Hauberk",
+   "es": "Camisote endurecido con fuego",
+   "fr": "Haubert en acier trempé",
+   "pt": "Cota Endurecida pelo Fogo",
+   "ru": "Закаленный огнем хауберк"
   },
   "6975": {
    "de": "Wirbelaxt",
@@ -145,6 +1089,30 @@
    "pt": "Espada Redemoinho",
    "ru": "Меч Смерча"
   },
+  "7133": {
+   "de": "Brutale Halsberge",
+   "en": "Brutal Hauberk",
+   "es": "Camisote brutal",
+   "fr": "Haubert de brutalité",
+   "pt": "Cota Brutal",
+   "ru": "Безжалостный хауберк"
+  },
+  "7166": {
+   "de": "Kupferdolch",
+   "en": "Copper Dagger",
+   "es": "Daga de cobre",
+   "fr": "Dague en cuivre",
+   "pt": "Adaga de Cobre",
+   "ru": "Медный кинжал"
+  },
+  "7298": {
+   "de": "Klinge der Geschicklichkeit",
+   "en": "Blade of Cunning",
+   "es": "Hoja de Astucia",
+   "fr": "Lame de malice",
+   "pt": "Lâmina da Astúcia",
+   "ru": "Клинок хитрости"
+  },
   "7676": {
    "de": "Disteltee",
    "en": "Thistle Tea",
@@ -153,5 +1121,131 @@
    "pt": "Chá de Cardo",
    "ru": "Артишоковый чай"
   }
- }
+ },
+ "known": [
+  647,
+  812,
+  871,
+  872,
+  1443,
+  1728,
+  2816,
+  5187,
+  6414,
+  6460,
+  6627,
+  6685,
+  6686,
+  6830,
+  7001,
+  7717,
+  7718,
+  7719,
+  10247,
+  10252,
+  11684,
+  11815,
+  11819,
+  12543,
+  12545,
+  12554,
+  12583,
+  12590,
+  12592,
+  12651,
+  12895,
+  12936,
+  13023,
+  13282,
+  13340,
+  13346,
+  13360,
+  13368,
+  13396,
+  13409,
+  13498,
+  13938,
+  13954,
+  13965,
+  13967,
+  13968,
+  13969,
+  14555,
+  15411,
+  15805,
+  16058,
+  17694,
+  18296,
+  18323,
+  18327,
+  18375,
+  18386,
+  18392,
+  18421,
+  18466,
+  18469,
+  18717,
+  18723,
+  18742,
+  22232,
+  22241,
+  22254,
+  22267,
+  22313,
+  22321,
+  22334,
+  22339,
+  22340,
+  22342,
+  22403,
+  22433,
+  226825,
+  226826,
+  226827,
+  226828,
+  226829,
+  226830,
+  226831,
+  226857,
+  226865,
+  226867,
+  226870,
+  226881,
+  226945,
+  226946,
+  226947,
+  226949,
+  226950,
+  226951,
+  226952,
+  226953,
+  226955,
+  226956,
+  226957,
+  226958,
+  226959,
+  226969,
+  226970,
+  226971,
+  226973,
+  226974,
+  226975,
+  251533,
+  267369,
+  270018,
+  271208,
+  271956,
+  272106,
+  272411,
+  272414,
+  272415,
+  273023,
+  279865,
+  279895,
+  280027,
+  280057,
+  280071,
+  286613,
+  287033
+ ]
 }

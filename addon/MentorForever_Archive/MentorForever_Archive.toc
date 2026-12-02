@@ -1,0 +1,16 @@
+## Interface: 16001
+## Title: Mentor Forever – Archive
+## Notes: Older editions of the built-in guides. Loaded only when you choose one.
+## Notes-deDE: Ältere Fassungen der eingebauten Guides. Wird nur geladen, wenn du eine wählst.
+## Author: DocCr0c
+## X-License: GPL-3.0-only
+## Version: 1.7.0
+## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
+## Dependencies: MentorForever
+## LoadOnDemand: 1
+
+hunter-bm-standard-e1.lua
+paladin-ret-standard-e1.lua
+priest-shadow-standard-e1.lua
+rogue-combat-standard-e1.lua
+warrior-arms-standard-e1.lua
