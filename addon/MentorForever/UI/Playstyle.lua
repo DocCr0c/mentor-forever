@@ -307,11 +307,12 @@ end
 
 -- Events ---------------------------------------------------------------------
 
--- Bags, gear and item names also feed the key-item tasks ("Now", minimap count) and the "Pets" tab, so every open tab
--- is redrawn (Window.Refresh does nothing while the window is hidden).
+-- Bags, gear and item names also feed the key-item tasks ("Now", minimap count) and the "Pets" tab (food, ammo), so
+-- those tabs are redrawn too (Window.Refresh is throttled and does nothing while the window is hidden).
+local ITEM_TABS = { playstyle = true, now = true, pets = true }
 function PlaystyleTab.Refresh()
   updateMarks()
-  if ns.Window then ns.Window.Refresh() end
+  if ns.Window and ITEM_TABS[ns.Window.tab or "now"] then ns.Window.Refresh() end
   if ns.Minimap and ns.Minimap.Update then ns.Minimap.Update() end
 end
 

@@ -255,6 +255,11 @@ function Advisor.Service(index)
 end
 
 -- All abilities in the trainer's current list (as filtered), only those the guide says something about.
+-- How many entries the trainer window lists (with its current filter), recognised or not.
+function Advisor.NumListed()
+  return GetNumTrainerServices and tonumber(plain(GetNumTrainerServices())) or 0
+end
+
 function Advisor.Services()
   local out = {}
   if not GetNumTrainerServices then return out end

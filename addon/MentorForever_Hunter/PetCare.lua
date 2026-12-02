@@ -190,11 +190,12 @@ function PetCare.AbilityReport(guide, pet, known, rankInfo)
       if item["do"] == "learn" then
         for _, id in ipairs(item.spells or {}) do
           local r = rankInfo(id)
+          local name = r and r.name or tostring(id)
+          local rank = r and r.rank or 0
+          -- What the pet knows always counts; the family only decides what is due.
+          if known(id) and (not have[name] or have[name].rank < rank) then have[name] = { id = id, rank = rank } end
           if familyFits(r, pet.familyKey) then
-            local name = r and r.name or tostring(id)
-            local rank = r and r.rank or 0
             local need = r and r.petLevel or lv.level
-            if known(id) and (not have[name] or have[name].rank < rank) then have[name] = { id = id, rank = rank } end
             if type(pet.level) == "number" and need <= pet.level and (not due[name] or due[name].rank < rank) then
               due[name] = { id = id, rank = rank }
             end

@@ -37,7 +37,7 @@ Final bug-fix release: a review of all code since 1.0.0. No new features; from n
 - Quests tab: quests or items the game cannot load no longer make the tab redraw over and over.
 - Macros: Mentor now knows that a character has 30 macro slots (not 18), so guide macros no longer end up as account-wide macros early.
 - Waypoints: a quest, taming or stable waypoint is no longer removed or moved by an older "Find trainer" route.
-- Find trainer: weapon masters and other trainers without spells of your guide are no longer remembered as class trainers.
+- Find trainer: weapon masters and other trainers without spells of your guide are no longer remembered as class trainers from your next visit on.
 - Guide switch preview: only counts spells and items for your own race (priest racial spells were listed as missing).
 - Guides: characters that never chose a guide also use a newer imported copy of the built-in guide; a pinned edition is found even when the other copy with the same ID is newer.
 - Import: a playstyle with a stat or "how" value that is not text is refused instead of breaking the Playstyle tab later; error line numbers are right again when the text starts with a code fence.
@@ -59,7 +59,7 @@ Letztes Fehlerkorrektur-Release: eine Durchsicht des ganzen Codes seit 1.0.0. Ke
 - Reiter „Quests“: Quests oder Gegenstände, die das Spiel nicht laden kann, lassen den Reiter nicht mehr ständig neu zeichnen.
 - Makros: Mentor weiß jetzt, dass ein Charakter 30 Makroplätze hat (nicht 18); Guide-Makros landen also nicht mehr zu früh als accountweite Makros.
 - Wegmarken: Eine Quest-, Zähm- oder Stallmeister-Wegmarke wird nicht mehr von einem älteren „Lehrer finden“-Weg entfernt oder versetzt.
-- Lehrer finden: Waffenmeister und andere Lehrer ohne Zauber deines Guides werden nicht mehr als Klassenlehrer gemerkt.
+- Lehrer finden: Waffenmeister und andere Lehrer ohne Zauber deines Guides werden ab deinem nächsten Besuch nicht mehr als Klassenlehrer gemerkt.
 - Vorschau beim Guide-Wechsel: zählt nur Zauber und Gegenstände deines eigenen Volks (Volkszauber der Priester standen als fehlend da).
 - Guides: Charaktere ohne gewählten Guide nutzen auch eine neuere importierte Kopie des eingebauten Guides; eine festgelegte Fassung wird auch gefunden, wenn die andere Kopie mit derselben Kennung neuer ist.
 - Import: Eine Spielweise mit einem Wert oder einer Herkunft, die kein Text ist, wird abgelehnt, statt später den Reiter „Spielweise“ zu stören; Fehlerzeilen stimmen wieder, wenn der Text mit einem Code-Block beginnt.

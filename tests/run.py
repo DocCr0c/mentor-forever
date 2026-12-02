@@ -1966,6 +1966,14 @@ def smoke():
         local r = H.PetCare.AbilityReport(guide, { level = 10 }, function() return nil end,
           function(id) return ranks[id] end)
         assert(#r.missing == 1 and r.missing[1] == 2, 'family-only ability missing for an unknown family')
+        -- ... and an ability the pet knows counts even if its family is not in the list
+        r = H.PetCare.AbilityReport(guide, { level = 10, familyKey = 'Wolf' }, function(id) return id == 1 end,
+          function(id) return ranks[id] end)
+        assert(r.known[1] == 1, 'known ability of another family not counted as known')
+        -- A map pin waypoint ends an older "Find trainer" route
+        NS.Travel.active = { steps = {}, i = 1 }
+        H.MapPins.SetWaypoint(1429, 0.5, 0.5, { npc = 1 })
+        assert(NS.Travel.active == nil, 'map pin waypoint keeps the old route')
       end)
       step('Fixes 1.10.0: core', function()
         -- Forever has 30 character macros (Constants.MacroConsts), not 18
@@ -2033,6 +2041,30 @@ def smoke():
         MentorForeverCharDB.guide, MentorForeverCharDB.edition = savedGuide, savedEdition
         -- Quest and item data is requested once; only Mentor's own answers redraw the tab
         assert(NS.ClassQuests.DataArrived('quest', 123456789) == false, 'unrequested quest data counted')
+        -- An item the client cannot load is requested once, not on every redraw
+        local requests, req = 0, C_Item.RequestLoadItemDataByID
+        local getName = C_Item.GetItemNameByID
+        C_Item.GetItemNameByID = function() return nil end
+        C_Item.RequestLoadItemDataByID = function() requests = requests + 1 end
+        NS.Game.ItemName(987654); NS.Game.ItemName(987654)
+        C_Item.RequestLoadItemDataByID, C_Item.GetItemNameByID = req, getName
+        assert(requests == 1, 'item requested ' .. requests .. ' times')
+        -- Without the data module nothing is downgraded: the trainer stays a class trainer
+        local load = NS.Data.Load
+        NS.Data.Load = function() return nil, 'combat' end
+        MOCK.npcGuid = 'Creature-0-0-0-0-99902-0'
+        NS.Trainers.Remember('class', nil, true)
+        NS.Data.Load = load
+        assert(MentorForeverDB.trainersSeen[99902].kind == 'class', 'trainer downgraded without data')
+        MentorForeverDB.trainersSeen[99902] = nil
+        MOCK.npcGuid = nil
+        -- The bug report names a guide from a talent link only for such guides
+        local active = NS.activeGuide
+        NS.activeGuide = { id = 'hunter-bm-standard' }
+        assert(not NS.Feedback.Info():find('talent link', 1, true), 'normal guide reported as from a talent link')
+        NS.activeGuide = { id = 'hunter-link' }
+        assert(NS.Feedback.Info():find('from talent link', 1, true), 'talent link guide not reported')
+        NS.activeGuide = active
       end)
       step('Minimap', function()
         MentorForeverMinimapButton:Click('LeftButton'); MentorForeverMinimapButton:Click('RightButton')

@@ -66,7 +66,8 @@ function Trainers.Remember(kind, trade, unsure)
   if not guid then return nil end
   local npc = tonumber(select(6, strsplit("-", guid)) or "")
   if not npc then return nil end
-  if unsure and kind == "class" and not trade and not Trainers.InData(npc, "class") then
+  -- Without the data module (e.g. in combat) nothing can be checked; then it stays a class trainer as before.
+  if unsure and kind == "class" and not trade and Data.Load() and not Trainers.InData(npc, "class") then
     kind = Trainers.InData(npc, "pet") and "pet" or "other"
   end
   if ns.Travel and ns.Travel.active then ns.Travel.Arrived(npc, (not trade) and kind or nil) end

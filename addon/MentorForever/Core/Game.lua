@@ -556,10 +556,15 @@ function Game.ItemExists(id)
 end
 
 -- Name in the client language (nil until the game has loaded the item; it is requested then).
+-- Each item is requested once, so an item the client cannot load does not cause a request on every redraw.
+local itemRequested = {}
 function Game.ItemName(id)
   if not (C_Item and C_Item.GetItemNameByID) then return nil end
   local name = Try(C_Item.GetItemNameByID, id)
-  if not name and C_Item.RequestLoadItemDataByID then Try(C_Item.RequestLoadItemDataByID, id) end
+  if not name and C_Item.RequestLoadItemDataByID and id and not itemRequested[id] then
+    itemRequested[id] = true
+    Try(C_Item.RequestLoadItemDataByID, id)
+  end
   return name
 end
 

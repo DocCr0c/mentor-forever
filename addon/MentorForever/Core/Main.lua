@@ -72,8 +72,10 @@ local function rememberTrainer()
   local services = Advisor and Advisor.Services() or {}
   local shop = false
   for _, svc in ipairs(services) do if svc.shop then shop = true end end
-  -- No spell of the guide in the window: perhaps a weapon master or riding trainer (Trainers.Remember decides).
-  ns.Trainers.Remember(shop and "pet" or "class", trade, #services == 0)
+  -- The window lists something, but no spell of the guide: perhaps a weapon master or riding trainer
+  -- (Trainers.Remember decides). Without a guide nothing can be matched, so that says nothing.
+  local unsure = ns.activeGuide ~= nil and Advisor ~= nil and Advisor.NumListed() > 0 and #services == 0
+  ns.Trainers.Remember(shop and "pet" or "class", trade, unsure)
 end
 
 -- Dump the talent tree from the game, to match guides against it
