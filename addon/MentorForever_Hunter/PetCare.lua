@@ -94,8 +94,11 @@ function PetCare.FoodInBags()
   return out
 end
 
--- Item name and icon from the game (Game.ItemName requests unknown items; until then the item ID).
-function PetCare.ItemName(id) return Game.ItemName(id) or L.SWITCH_ITEM_ID:format(id) end
+-- Item name and icon from the game (Game.ItemName requests unknown items). Until the game has loaded the item, the
+-- ammo and quiver lists bring their own name (a fresh client cache would show "Item 3030"), else the item ID.
+function PetCare.ItemName(id)
+  return Game.ItemName(id) or (ns.Ammo and ns.Ammo.FallbackName(id)) or L.SWITCH_ITEM_ID:format(id)
+end
 function PetCare.ItemIcon(id) return Game.ItemIcon(id) end
 
 -- "Zähes Wolfsfleisch (12), Mondbeeren (3)"

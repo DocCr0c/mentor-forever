@@ -337,11 +337,13 @@ events:SetScript("OnEvent", function(_, event)
   elseif event == "BAG_UPDATE_DELAYED" then
     if announced then checkNewItems(false) end
     refreshSoon()
-  else -- PLAYER_EQUIPMENT_CHANGED, GET_ITEM_INFO_RECEIVED, PLAYER_LEVEL_UP
+  else -- PLAYER_EQUIPMENT_CHANGED, GET_ITEM_INFO_RECEIVED, ITEM_DATA_LOAD_RESULT, PLAYER_LEVEL_UP
     refreshSoon()
   end
 end)
+-- ITEM_DATA_LOAD_RESULT answers C_Item.RequestLoadItemDataByID (Game.ItemName); both events are documented for
+-- Forever, and the redraw is throttled, so it does not matter which one the client sends.
 for _, e in ipairs({ "PLAYER_LOGIN", "BAG_UPDATE_DELAYED", "PLAYER_EQUIPMENT_CHANGED", "GET_ITEM_INFO_RECEIVED",
-  "PLAYER_LEVEL_UP" }) do
+  "ITEM_DATA_LOAD_RESULT", "PLAYER_LEVEL_UP" }) do
   pcall(events.RegisterEvent, events, e)
 end

@@ -27,6 +27,67 @@ Ammo.BAGS = {
     { item = 11363, slots = 10, level = 10, check = true }, { item = 7372, slots = 14, level = 30, check = true } },
 }
 
+-- Item names per language, shown until the game has loaded the item (a fresh client cache shows only the ID).
+-- From the Forever client data (wago.tools ItemSparse, build 1.60.1.71139, via tools/guides/fetch_gamedata.py
+-- --items into tools/guides/items.json); tests/run.py checks that both agree.
+Ammo.NAMES = {
+  [2101] = {
+    de = "Leichter Köcher", en = "Light Quiver", fr = "Carquois léger", es = "Carcaj ligero", pt = "Aljava Leve",
+    ru = "Легкий колчан" },
+  [2102] = {
+    de = "Kleiner Munitionsbeutel", en = "Small Ammo Pouch", fr = "Petite giberne",
+    es = "Faltriquera de munición pequeña", pt = "Bornal Pequeno para Munição", ru = "Небольшой подсумок" },
+  [2512] = {
+    de = "Rauer Pfeil", en = "Rough Arrow", fr = "Flèche grossière", es = "Flecha basta", pt = "Flecha Rústica",
+    ru = "Грубая стрела" },
+  [2515] = {
+    de = "Scharfer Pfeil", en = "Sharp Arrow", fr = "Flèche pointue", es = "Flecha afilada", pt = "Flecha Afiada",
+    ru = "Острая стрела" },
+  [2516] = {
+    de = "Leichtes Geschoss", en = "Light Shot", fr = "Balle légère", es = "Tiro ligero", pt = "Munição Leve",
+    ru = "Легкий патрон" },
+  [2519] = {
+    de = "Schweres Geschoss", en = "Heavy Shot", fr = "Balle lourde", es = "Tiro pesado", pt = "Munição Pesada",
+    ru = "Тяжелый патрон" },
+  [3030] = {
+    de = "Schneidenpfeil", en = "Razor Arrow", fr = "Flèche rasoir", es = "Flecha cuchilla", pt = "Flecha Navalha",
+    ru = "Стрела-бритва" },
+  [3033] = {
+    de = "Robustes Geschoss", en = "Solid Shot", fr = "Balle dure", es = "Perdigón sólido", pt = "Munição Maciça",
+    ru = "Твердый патрон" },
+  [5439] = {
+    de = "Kleiner Köcher", en = "Small Quiver", fr = "Petit carquois", es = "Carcaj pequeño", pt = "Aljava Pequena",
+    ru = "Небольшой колчан" },
+  [5441] = {
+    de = "Kleiner Geschossbeutel", en = "Small Shot Pouch", fr = "Petite sacoche de poudre",
+    es = "Faltriquera de pólvora pequeña", pt = "Bornal Pequeno para Projéteis", ru = "Небольшой патронташ" },
+  [7371] = {
+    de = "Schwerer Köcher", en = "Heavy Quiver", fr = "Carquois lourd", es = "Carcaj pesado", pt = "Aljava Pesada",
+    ru = "Тяжелый колчан" },
+  [7372] = {
+    de = "Schwerer Ledermunitionsbeutel", en = "Heavy Leather Ammo Pouch", fr = "Giberne en cuir lourd",
+    es = "Faltriquera de munición de cuero pesado", pt = "Bornal de Munição de Couro Pesado",
+    ru = "Подсумок из толстой кожи" },
+  [11284] = {
+    de = "Genaue Patronen", en = "Accurate Slugs", fr = "Balles de précision", es = "Balas precisas",
+    pt = "Balas de Precisão", ru = "Точные пули" },
+  [11285] = {
+    de = "Gezackter Pfeil", en = "Jagged Arrow", fr = "Flèche barbelée", es = "Flecha dentada",
+    pt = "Flecha Serrilhada", ru = "Зазубренная стрела" },
+  [11362] = {
+    de = "Mittlerer Köcher", en = "Medium Quiver", fr = "Carquois moyen", es = "Carcaj fino", pt = "Aljava Média",
+    ru = "Средний колчан" },
+  [11363] = {
+    de = "Mittlerer Geschossbeutel", en = "Medium Shot Pouch", fr = "Sacoche moyenne de poudre",
+    es = "Faltriquera de pólvora fina", pt = "Bornal Médio para Projéteis", ru = "Средний патронташ" },
+}
+
+-- Fallback name of a listed ammo or quiver item in the client language, nil for other items.
+function Ammo.FallbackName(id)
+  local n = Ammo.NAMES[id]
+  return n and Util.Text(n) or nil
+end
+
 -- Item classes from the Forever game documentation (ItemConstantsDocumentation: ItemClass, ItemWeaponSubclass,
 -- ItemQuiverSubclass); the numbers are only the fallback if Enum is missing.
 local function enum(group, name, fallback)

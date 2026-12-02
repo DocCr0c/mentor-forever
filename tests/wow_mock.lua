@@ -20,6 +20,7 @@ local function newObject(kind)
   -- Button text: its own FontString, width roughly 6 per character (small font 5)
   methods.GetFontString = function(self) return rawget(self, "_fs") end
   methods.SetNormalFontObject = function(self, f) self._font = f; local fs = rawget(self, "_fs"); if fs then fs._font = f end end
+  methods.SetHighlightFontObject = function(self, f) self._hfont = f end
   methods.GetUnboundedStringWidth = function(self)
     local n = 0
     for _ in tostring(self._text or ""):gmatch("[^\128-\191]") do n = n + 1 end
@@ -54,7 +55,9 @@ local function newObject(kind)
   methods.GetChecked = function(self) return self._checked end
   methods.SetChecked = function(self, v) self._checked = v end
   methods.CreateTexture = function() local t = newObject("Texture"); table.insert(MOCK.textures, t); return t end
-  methods.CreateFontString = function() return newObject("FontString") end
+  methods.CreateFontString = function(self) local fs = newObject("FontString"); fs._on = self; return fs end
+  methods.SetDesaturated = function(self, v) self._desat = v end
+  methods.SetTextColor = function(self, r, g, b) self._color = { r, g, b } end
   methods.CreateAnimationGroup = function() return newObject("AnimationGroup") end
   methods.CreateAnimation = function(self, kind) local o = newObject("Animation"); o._type = kind; return o end
   methods.RegisterEvent = function(self, e) MOCK.events[e] = MOCK.events[e] or {}; table.insert(MOCK.events[e], self) end
@@ -70,6 +73,7 @@ end
 
 function CreateFrame(kind, name, parent, template)
   local f = newObject(kind)
+  f._parent = parent
   f._shown = (kind ~= "Frame" or name == nil) and true or true
   if template and template:find("UIPanelButtonTemplate") then f._fs = newObject("FontString"); f._fs._font = GameFontNormal end
   if template and template:find("CheckButton") then f.text = newObject("FontString") end
@@ -88,6 +92,14 @@ end
 MOCK.textures = {}
 GameFontNormal, GameFontHighlight, GameFontDisable = { "GameFontNormal" }, { "GameFontHighlight" }, { "GameFontDisable" }
 GameFontNormalSmall, GameFontHighlightSmall, GameFontDisableSmall = { "GameFontNormalSmall" }, { "GameFontHighlightSmall" }, { "GameFontDisableSmall" }
+-- Font objects: CreateFont(name) makes a named global font; the copy remembers its base and colour.
+function CreateFont(name)
+  local f = newObject("Font")
+  f.SetFontObject = function(self, base) self._base = base end
+  f.SetTextColor = function(self, r, g, b) self._color = { r, g, b } end
+  if name then _G[name] = f end
+  return f
+end
 UIParent = newObject("Frame")
 Minimap = newObject("Frame")
 GameTooltip = newObject("GameTooltip")

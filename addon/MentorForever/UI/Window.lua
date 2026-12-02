@@ -276,7 +276,7 @@ function Window.TalentDiff(g, level)
   end)
 end
 
--- "Reset: Name 3 → 0, …" and "Per the guide: Name 0 → 2, …" (at most six each, the rest as "+ n").
+-- "Reset: Name 3 -> 0, …" and "Per the guide: Name 0 -> 2, …" (at most six each, the rest as "+ n").
 function Window.TalentDiffText(diff)
   local function list(entries, name)
     local parts = {}
@@ -447,8 +447,10 @@ function build.macros(g, out)
     if m.replaces then
       for _, o in ipairs(g.macros) do
         if o.key == m.replaces then
-          detail = detail .. " · " .. L.MACRO_REPLACES:format(Game.MacroName(o))
-          upgrade = upgrade or Game.MacroExists(o) == true
+          local there = Game.MacroExists(o) == true
+          -- Not created yet: say so, or "replaces Traps" next to "Create" reads like a mistake (play test 1.10.1).
+          detail = detail .. " · " .. (there and L.MACRO_REPLACES or L.MACRO_REPLACES_MISSING):format(Game.MacroName(o))
+          upgrade = upgrade or there
         end
       end
     end
@@ -464,6 +466,7 @@ function build.macros(g, out)
       icon = (type(m.icon) == "number" and m.icon) or firstSpellIcon(m.body) or ns.Media("icon", "makro"),
       -- Macros for a later level: grey (its spells are not learned yet), creating it early still works.
       frame = placed and "gelernt" or (exists and "nachholen" or (m.level > level and "gesperrt" or "empfohlen")),
+      dim = not exists and m.level > level,
       title = Game.MacroName(m), detail = detail, action = action,
       drag = macroDrag(m, g),
       tooltip = { Game.MacroName(m), (exists and not placed) and L.MACRO_PICKUP_HINT or L.MACRO_DRAG_HINT } }
@@ -618,6 +621,9 @@ local function newHeader()
 end
 
 -- Set the border: animated if there is a flipbook for it, otherwise static.
+-- Text colours of a list row: title like GameFontNormal (gold), detail like GameFontHighlightSmall (white), grey.
+local TITLE_COLOR, DETAIL_COLOR, DIM_COLOR = { 1, 0.82, 0 }, { 1, 1, 1 }, { 0.55, 0.55, 0.55 }
+
 local function setFrame(r, slug)
   r.anim:Stop()
   r.frame:SetTexCoord(0, 1, 0, 1)
@@ -672,6 +678,14 @@ local function render(entries)
       local textWidth = width - textLeft - PAD - checkWidth - (hasAction and (r.action:GetWidth() + 8) or 0)
       r.icon:SetTexture(e.icon or ns.Media("icon", "mentor"))
       setFrame(r, e.frame)
+      -- Not available yet (grey frame, or e.dim): grey icon, text and button, so it stands apart from what is due
+      -- now (play test 1.10.1: the grey frame alone was not enough). The button still works.
+      local dim = e.dim == true or (e.dim == nil and e.frame == "gesperrt")
+      if r.icon.SetDesaturated then r.icon:SetDesaturated(dim) end
+      r.icon:SetAlpha(dim and 0.6 or 1)
+      r.title:SetTextColor(unpack(dim and DIM_COLOR or TITLE_COLOR))
+      r.detail:SetTextColor(unpack(dim and DIM_COLOR or DETAIL_COLOR))
+      r.action:SetAlpha(dim and 0.6 or 1)
       r.title:ClearAllPoints()
       r.title:SetPoint("TOPLEFT", textLeft, -4)
       r.title:SetWidth(textWidth)

@@ -145,6 +145,7 @@ L.TRAINER_BUYING = "Apprentissage : %s"  -- terms: LEARN
 L.MACRO_UPDATED = "Macro mise à jour : %s"  -- terms: MACRO
 L.MACRO_SLOTS = "Utilisées : %d sur %d macros du personnage"  -- terms: CHARACTER_SPECIFIC_MACROS, MACROS
 L.MACRO_REPLACES = "remplace %s"  -- terms: REPLACE
+L.MACRO_REPLACES_MISSING = "remplace %s (pas encore créée)"  -- terms: REPLACE
 
 -- Import
 L.IMPORT_TITLE = "Importer un guide"  -- terms: HUD_EDIT_MODE_IMPORT_LAYOUT
@@ -412,7 +413,7 @@ L.SWITCH_ITEM_MISSING = "Manquant : %s"
 L.SWITCH_TALENTS_OFF = "%d points de talent diffèrent du guide"
 L.SWITCH_RESET = "À réinitialiser : %s"
 L.SWITCH_GUIDE_WANTS = "Selon le guide : %s"
-L.SWITCH_RANK_CHANGE = "%s %d → %d"
+L.SWITCH_RANK_CHANGE = "%s %d -> %d"
 L.SWITCH_MORE = "+ %d autres"
 L.SWITCH_TALENTS_UNKNOWN = "Mentor ne trouve pas %d talents du guide dans le jeu."
 L.SWITCH_TALENTS_NO_DATA = "Talents : le jeu ne répond pas pour le moment."

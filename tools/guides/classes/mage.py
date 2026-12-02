@@ -381,12 +381,12 @@ GUIDE = {
     # key: (English talent name, reason)
     "talents": {
         "ifb": ("Improved Frostbolt", T(
-            de="−0,1 Sek. Zauberzeit für {Frostbolt} pro Rang (5/5: −0,5 Sek.). {Frostbolt} bleibt bis 60 dein Hauptzauber.",
-            en="−0.1 sec cast time for {Frostbolt} per rank (5/5: −0.5 sec). {Frostbolt} stays your main spell until 60.",
-            fr="−0,1 s d’incantation pour {Frostbolt} par rang (5/5 : −0,5 s). {Frostbolt} reste votre sort principal jusqu’à 60.",
-            es="−0,1 s de lanzamiento para {Frostbolt} por rango (5/5: −0,5 s). {Frostbolt} sigue siendo tu hechizo principal hasta el 60.",
-            pt="−0,1 s de conjuração para {Frostbolt} por grau (5/5: −0,5 s). {Frostbolt} continua seu feitiço principal até o 60.",
-            ru="−0,1 сек. применения «{Frostbolt}» за ранг (5/5: −0,5 сек.). «{Frostbolt}» остается главным заклинанием до 60-го.")),
+            de="-0,1 Sek. Zauberzeit für {Frostbolt} pro Rang (5/5: -0,5 Sek.). {Frostbolt} bleibt bis 60 dein Hauptzauber.",
+            en="-0.1 sec cast time for {Frostbolt} per rank (5/5: -0.5 sec). {Frostbolt} stays your main spell until 60.",
+            fr="-0,1 s d’incantation pour {Frostbolt} par rang (5/5 : -0,5 s). {Frostbolt} reste votre sort principal jusqu’à 60.",
+            es="-0,1 s de lanzamiento para {Frostbolt} por rango (5/5: -0,5 s). {Frostbolt} sigue siendo tu hechizo principal hasta el 60.",
+            pt="-0,1 s de conjuração para {Frostbolt} por grau (5/5: -0,5 s). {Frostbolt} continua seu feitiço principal até o 60.",
+            ru="-0,1 сек. применения «{Frostbolt}» за ранг (5/5: -0,5 сек.). «{Frostbolt}» остается главным заклинанием до 60-го.")),
         "prec": ("Precision", T(
             de="+2 % Trefferchance pro Rang für alle Zauber (3/3: +6 %). Ein verfehlter Zauber kostet Mana und bringt gar nichts.",
             en="+2% hit chance per rank for all spells (3/3: +6%). A missed spell costs Mana and does nothing at all.",
@@ -486,12 +486,12 @@ GUIDE = {
             pt="Após {Arcane Blast} 20 / 40%, após {Frostbolt}, {Fireball}, {Frostfire Bolt} e {Arcane Wrath} 10 / 20% de chance: os próximos {Arcane Missiles} não custam mana, duram metade e disparam a cada 0,5 s. Para Gelo vale sobretudo {Frostbolt}.",
             ru="После «{Arcane Blast}» 20 / 40%, после «{Frostbolt}», «{Fireball}», «{Frostfire Bolt}» и «{Arcane Wrath}» 10 / 20%: следующие «{Arcane Missiles}» не тратят ману, длятся вдвое меньше и бьют каждые 0,5 сек. Для льда важен прежде всего «{Frostbolt}».")),
         "asub": ("Arcane Subtlety", T(
-            de="−8 / −15 Widerstand des Ziels gegen alle deine Zauber, −15 / −30 % Bedrohung durch Arkanzauber. Hilft gegen frostresistente Gegner.",
-            en="−8 / −15 target resistance to all your spells, −15 / −30% threat from Arcane spells. Helps against Frost-resistant enemies.",
-            fr="−8 / −15 de résistance de la cible à tous vos sorts, −15 / −30 % de menace des sorts d’Arcanes. Utile contre les ennemis résistants au Givre.",
-            es="−8 / −15 de resistencia del objetivo a todos tus hechizos, −15 / −30 % de amenaza de los hechizos Arcanos. Ayuda contra enemigos resistentes a la Escarcha.",
-            pt="−8 / −15 de resistência do alvo a todos os seus feitiços, −15 / −30% de ameaça dos feitiços Arcanos. Ajuda contra inimigos resistentes a Gelo.",
-            ru="−8 / −15 к сопротивлению цели всем вашим заклинаниям, −15 / −30% угрозы от тайной магии. Помогает против врагов с защитой от льда.")),
+            de="-8 / -15 Widerstand des Ziels gegen alle deine Zauber, -15 / -30 % Bedrohung durch Arkanzauber. Hilft gegen frostresistente Gegner.",
+            en="-8 / -15 target resistance to all your spells, -15 / -30% threat from Arcane spells. Helps against Frost-resistant enemies.",
+            fr="-8 / -15 de résistance de la cible à tous vos sorts, -15 / -30 % de menace des sorts d’Arcanes. Utile contre les ennemis résistants au Givre.",
+            es="-8 / -15 de resistencia del objetivo a todos tus hechizos, -15 / -30 % de amenaza de los hechizos Arcanos. Ayuda contra enemigos resistentes a la Escarcha.",
+            pt="-8 / -15 de resistência do alvo a todos os seus feitiços, -15 / -30% de ameaça dos feitiços Arcanos. Ajuda contra inimigos resistentes a Gelo.",
+            ru="-8 / -15 к сопротивлению цели всем вашим заклинаниям, -15 / -30% угрозы от тайной магии. Помогает против врагов с защитой от льда.")),
         "ab": ("Arcane Blast", T(
             de="Rang 1: 34–38 Arkanschaden, 1,5 Sek. Zauberzeit. Jeder Stapel gibt dir 12 % deiner Intelligenz als Zauberschaden (bis 4 Stapel, 18 Sek. ab dem ersten Wirken), dafür steigen die Kosten. Das verstärkt auch {Frostbolt}, {Ice Lance} und die Geschosse aus {Missile Barrage}.",
             en="Rank 1: 34–38 Arcane damage, 1.5 sec cast. Each stack gives you 12% of your Intellect as Spell Damage (up to 4 stacks, 18 sec from the first cast), but the cost rises. This also boosts {Frostbolt}, {Ice Lance} and the missiles from {Missile Barrage}.",

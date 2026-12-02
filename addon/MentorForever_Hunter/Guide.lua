@@ -1379,7 +1379,7 @@ MentorForever.RegisterGuide({
     },
     {
       level = 60,
-      text = { de = "Mit 60: Einlullender Schuss lernen, beim Lehrer umskillen (Orientierung → Raserei 5/5 und Entfesselter Zorn 5/5).", en = "At 60: learn Tranquilizing Shot, respec at the trainer (Pathfinding → Frenzy 5/5 and Unleashed Fury 5/5).", fr = "Au niveau 60 : apprenez Tir tranquillisant, réinitialisez vos talents chez le maître (Science des chemins → Frénésie 5/5 et Fureur libérée 5/5).", es = "A nivel 60: aprende Disparo tranquilizante y reinicia talentos con el instructor (Encontrar camino → Frenesí 5/5 y Furia desatada 5/5).", pt = "No 60: aprenda Tiro Tranquilizante e redistribua talentos com o instrutor (Desbravamento → Frenesi 5/5 e Fúria Liberada 5/5).", ru = "На 60-м: изучите «Усмиряющий выстрел», сбросьте таланты у учителя («Знание троп» → «Бешенство» 5/5 и «Неудержимое неистовство» 5/5)." }
+      text = { de = "Mit 60: Einlullender Schuss lernen, beim Lehrer umskillen (Orientierung -> Raserei 5/5 und Entfesselter Zorn 5/5).", en = "At 60: learn Tranquilizing Shot, respec at the trainer (Pathfinding -> Frenzy 5/5 and Unleashed Fury 5/5).", fr = "Au niveau 60 : apprenez Tir tranquillisant, réinitialisez vos talents chez le maître (Science des chemins -> Frénésie 5/5 et Fureur libérée 5/5).", es = "A nivel 60: aprende Disparo tranquilizante y reinicia talentos con el instructor (Encontrar camino -> Frenesí 5/5 y Furia desatada 5/5).", pt = "No 60: aprenda Tiro Tranquilizante e redistribua talentos com o instrutor (Desbravamento -> Frenesi 5/5 e Fúria Liberada 5/5).", ru = "На 60-м: изучите «Усмиряющий выстрел», сбросьте таланты у учителя («Знание троп» -> «Бешенство» 5/5 и «Неудержимое неистовство» 5/5)." }
     }
   },
   notes = {

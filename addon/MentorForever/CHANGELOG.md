@@ -22,6 +22,30 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.10.2 (2026-12-02)
+
+Fixes from a play test of 1.10.1 with a level 13 hunter.
+
+### Fixed
+
+- Pets tab: ammunition and quivers show their names again instead of "Item 3030" while the game has not loaded the item yet.
+- Window: the selected tab uses the same font size and position as the other tabs.
+- Macros tab: macros for a later level are clearly greyed out (icon, text and button). A macro that replaces one you have not created yet says so ("replaces Traps (not created yet)"), which is why it offers "Create".
+- Tips: the arrow and minus signs the game font cannot draw (shown as empty boxes) are replaced in all guides and languages.
+- Tips: a macro is no longer named twice (it read "Melee" (Melee)).
+- Talent window: the arrows between talents no longer run through the "Level N" labels.
+
+### Deutsch
+
+Korrekturen aus einem Spieltest von 1.10.1 mit einem Jäger auf Stufe 13.
+
+- Reiter „Begleiter“: Munition und Köcher zeigen wieder ihren Namen statt „Gegenstand 3030“, solange das Spiel den Gegenstand noch nicht geladen hat.
+- Fenster: Der gewählte Reiter hat dieselbe Schriftgröße und Höhe wie die anderen.
+- Reiter „Makros“: Makros für eine spätere Stufe sind deutlich grau (Symbol, Text und Knopf). Ein Makro, das ein noch nicht angelegtes ersetzt, sagt das („ersetzt Fallen (noch nicht angelegt)“), deshalb steht dort „Anlegen“.
+- Tipps: Pfeil und Minuszeichen, die die Spielschrift nicht kennt (leere Kästchen), sind in allen Guides und Sprachen ersetzt.
+- Tipps: Ein Makro wird nicht mehr doppelt genannt (dort stand „Nahkampf“ (Nahkampf)).
+- Talentfenster: Die Pfeile zwischen den Talenten laufen nicht mehr durch die Beschriftung „Stufe N“.
+
 ## 1.10.1 (2026-12-02)
 
 Fixes from a play test with a level 13 hunter that was updated from 1.0.0.

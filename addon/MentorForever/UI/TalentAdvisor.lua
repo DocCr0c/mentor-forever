@@ -149,6 +149,9 @@ function TA.Word(e)
   return nil
 end
 
+-- Frame levels the talent word sits above its button (above the arrows of the talent tree).
+local LABEL_LEVELS = 50
+
 -- Markers per button in a table of our own (no fields on Blizzard's buttons).
 local marks = setmetatable({}, { __mode = "k" })
 function TA.Mark(button) return marks[button] end
@@ -165,10 +168,15 @@ local function decorate(button)
   local e = enabled() and TA.ForNode(nodeID) or nil
   if not e then hideMark(mark); return end
   if not mark then
+    -- The word sits on a frame of its own above the button: the arrows between talents are frames drawn over the
+    -- buttons and ran through a label on the button itself ("Stuf> 39", play test 1.10.1).
+    local holder = CreateFrame("Frame", nil, button)
+    holder:SetAllPoints(button)
+    holder:SetFrameLevel(math.min((button:GetFrameLevel() or 0) + LABEL_LEVELS, 9000))
     mark = {
       frame = button:CreateTexture(nil, "OVERLAY", nil, 7),
       glow = button:CreateTexture(nil, "OVERLAY", nil, 6),
-      label = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"),
+      label = holder:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"),
     }
     mark.glow:SetBlendMode("ADD")
     marks[button] = mark

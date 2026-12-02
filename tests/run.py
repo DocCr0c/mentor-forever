@@ -6,6 +6,7 @@ Requires: pip install lupa
 Loads the Lua files like the game does (with addon name and namespace) and checks the data format,
 JSON reader, import check, hunter module and task logic. Game functions are mocked.
 """
+import json
 import os
 import pathlib
 import re
@@ -913,6 +914,8 @@ def smoke():
           local mark = TA.Mark(daButton)
           assert(mark and mark.frame:IsShown() and mark.label:IsShown()
             and mark.label:GetText():find(NS.L.TALENT_WORD_NEXT, 1, true), 'no mark on the next talent')
+          -- 1.10.2: the word sits on a frame above the button, so the tree's arrows do not run through it
+          assert(mark.label._on ~= daButton and mark.label._on._parent == daButton, 'talent word not above the arrows')
           -- A talent without a role in the guide stays unmarked
           local other = frame:GetTalentButtonByNodeID(bySpell[19168].ID)
           assert(not (TA.Mark(other) and TA.Mark(other).frame:IsShown()), 'talent outside the guide marked')
@@ -2204,6 +2207,92 @@ def smoke():
         MentorForeverFrame:SetWidth(440)
         NS.Window.Refresh(true)
       end)
+      step('Fixes 1.10.2', function()
+        local L, g = NS.L, NS.activeGuide
+        local H = NS.Modules.Get('hunter')
+        -- Ammo and quivers: names from the lists until the game has loaded the item (play test: "Item 3030")
+        local getName = C_Item.GetItemNameByID
+        C_Item.GetItemNameByID = function() return nil end
+        assert(H.PetCare.ItemName(3030) == 'Schneidenpfeil' and H.PetCare.ItemName(11362) == 'Mittlerer Köcher',
+          'no fallback name: ' .. tostring(H.PetCare.ItemName(3030)))
+        assert(H.PetCare.ItemName(987650) == L.SWITCH_ITEM_ID:format(987650), 'unknown item without its ID')
+        MOCK.items[2504] = { name = 'Bogen', icon = 135490, class = 2, sub = 2 }
+        MOCK.inventory = { [18] = 2504, [0] = 2515, [21] = 2101 }
+        MOCK.containers = { [1] = { size = 6 } }
+        MOCK.ammoCount = 1153
+        local text = {}
+        for _, x in ipairs(NS.Window.Entries('pets')) do
+          text[#text + 1] = (x.title or '') .. ' ' .. (x.detail or '')
+        end
+        text = table.concat(text, '\n')
+        C_Item.GetItemNameByID = getName
+        MOCK.inventory, MOCK.containers, MOCK.ammoCount = {}, {}, nil
+        assert(text:find('Schneidenpfeil', 1, true) and text:find('Mittlerer Köcher', 1, true)
+          and not text:find(L.SWITCH_ITEM_ID:format(3030), 1, true), 'pets tab shows item IDs: ' .. text)
+        -- Every listed ammo and quiver has a name in all six languages
+        for id, n in pairs(H.Ammo.NAMES) do
+          for _, code in ipairs({ 'de', 'en', 'fr', 'es', 'pt', 'ru' }) do
+            assert(type(n[code]) == 'string' and n[code] ~= '', 'ammo name missing: ' .. id .. ' ' .. code)
+          end
+        end
+        for _, list in pairs(H.Ammo.LIST) do
+          for _, e in ipairs(list) do assert(H.Ammo.NAMES[e.item], 'no name for ammo ' .. e.item) end
+        end
+        for _, list in pairs(H.Ammo.BAGS) do
+          for _, e in ipairs(list) do assert(H.Ammo.NAMES[e.item], 'no name for bag ' .. e.item) end
+        end
+        -- Tabs: the selected tab uses the normal font in white, not the (smaller) highlight font
+        NS.Window.Refresh(true)
+        for t, b in pairs(MentorForeverFrame.tabs) do
+          local hf = rawget(b, '_hfont')
+          assert(hf and hf._base == rawget(b, '_font') and hf._color and hf._color[1] == 1 and hf._color[3] == 1,
+            'tab ' .. t .. ': highlight font is not the normal font in white')
+        end
+        -- Macros: later macros are grey; a replacement whose macro does not exist yet says so next to "Create"
+        local m6, m8
+        for _, m in ipairs(g.macros) do if m.key == 'M06' then m6 = m elseif m.key == 'M08' then m8 = m end end
+        local macros = {}
+        for i, m in ipairs(MOCK.macros) do macros[i] = m end
+        wipe(MOCK.macros); MentorForeverCharDB.guideMacros = {}
+        local function row(m)
+          for _, x in ipairs(NS.Window.Entries('macros')) do
+            if x.title == NS.Game.MacroName(m) and x.detail:find(L.MACRO_FROM_LEVEL:format(m.level), 1, true) then
+              return x
+            end
+          end
+        end
+        local level = MOCK.level
+        MOCK.level = m8.level - 1
+        local r8 = row(m8)
+        assert(r8.dim == true and r8.action[1] == L.MACRO_CREATE
+          and r8.detail:find(L.MACRO_REPLACES_MISSING:format(NS.Game.MacroName(m6)), 1, true),
+          'replacement without its macro: ' .. tostring(r8.detail))
+        MOCK.level = m8.level
+        r8 = row(m8)
+        assert(not r8.dim, 'macro for the current level greyed')
+        NS.Game.EnsureMacro(m6, g)
+        r8 = row(m8)
+        assert(r8.action[1] == L.MACRO_UPDATE and r8.detail:find(L.MACRO_REPLACES:format(NS.Game.MacroName(m6)), 1,
+          true) and not r8.detail:find(L.MACRO_REPLACES_MISSING:format(NS.Game.MacroName(m6)), 1, true),
+          'replacement of an existing macro')
+        -- The grey row is drawn grey: icon desaturated, text grey
+        MOCK.level = m8.level - 1
+        MentorForeverFrame.tabs.macros:Click(); MOCK.runTimers(); NS.Window.Refresh(true)
+        local grey = false
+        for _, f in ipairs(MOCK.textures) do if rawget(f, '_desat') == true then grey = true end end
+        assert(grey, 'no grey icon in the macros tab')
+        MentorForeverFrame.tabs.now:Click(); MOCK.runTimers()
+        MOCK.level = level
+        wipe(MOCK.macros)
+        for i, m in ipairs(macros) do MOCK.macros[i] = m end
+        MentorForeverCharDB.guideMacros = {}
+        -- "M02 (Melee)" with the macro's own name in brackets names it once
+        local fake = { macros = { { key = 'M02', name = { de = 'Nahkampf' } } },
+          levels = { { notes = { de = 'M02 (Nahkampf) darf raus, M02 (Taste 2) auch.' } } } }
+        NS.Guides.ResolveMacroRefs(fake)
+        assert(fake.levels[1].notes.de == '„Nahkampf“ darf raus, „Nahkampf“ (Taste 2) auch.',
+          'macro name twice: ' .. fake.levels[1].notes.de)
+      end)
       step('Minimap', function()
         MentorForeverMinimapButton:Click('LeftButton'); MentorForeverMinimapButton:Click('RightButton')
       end)
@@ -2538,6 +2627,49 @@ def test_hunter_languages():
     check(not missing, "hunter guide: texts without all languages: %s" % "; ".join(missing[:5]))
 
 
+def font_has(ch):
+    """Can the game font draw this character? The Latin game font (FRIZQT__) covers Windows-1252; the Russian client
+    brings Cyrillic. "►" (1.0.1) and "→" (1.10.1) showed as empty boxes in the game, both outside Windows-1252."""
+    if ord(ch) < 0x80 or 0x400 <= ord(ch) <= 0x4FF:
+        return True
+    try:
+        ch.encode("cp1252")
+        return True
+    except UnicodeEncodeError:
+        return False
+
+
+def test_game_font_glyphs():
+    """1.10.2: every text the addon shows uses characters the game font has (no empty boxes)."""
+    print("Characters in the game font")
+    bad = []
+    for p in sorted((ROOT / "addon").rglob("*.lua")):
+        for no, line in enumerate(p.read_text(encoding="utf-8").split("\n"), 1):
+            code = re.sub(r"^\s*--.*$", "", line)
+            for ch in sorted({c for c in code if not font_has(c)}):
+                bad.append("%s:%d %r" % (p.relative_to(ROOT), no, ch))
+    check(not bad, "characters the game font does not have: %s" % "; ".join(bad[:8]))
+
+
+def test_ammo_names():
+    """1.10.2: the fallback names of ammo and quivers match the client data (tools/guides/items.json)."""
+    print("Ammo and quiver names")
+    items = json.loads((ROOT / "tools" / "guides" / "items.json").read_text(encoding="utf-8"))["items"]
+    lua = LuaRuntime(unpack_returned_tuples=True)
+    lua.execute("MentorForever = { L = {}, Util = {} }")
+    text = (ROOT / "addon" / "MentorForever_Hunter" / "Ammo.lua").read_text(encoding="utf-8")
+    ammo = lua.execute("local f = assert(loadstring((...))); local ns = {}; f('MentorForever_Hunter', ns); "
+                       "return ns.Ammo", text)
+    names = ammo.NAMES
+    wrong = []
+    for iid in names.keys():
+        want = items.get(str(iid))
+        got = {k: names[iid][k] for k in names[iid].keys()}
+        if want != got:
+            wrong.append(str(iid))
+    check(not wrong, "ammo names differ from items.json: %s" % ", ".join(wrong))
+
+
 def main():
     lua = new_runtime()
     core(lua)
@@ -2556,6 +2688,8 @@ def main():
     test_pkgmeta()
     test_toc_icons()
     test_hunter_languages()
+    test_game_font_glyphs()
+    test_ammo_names()
     test_deprecated()
     smoke()
     import test_trainer  # trainer advisor (UI/TrainerAdvisor.lua)

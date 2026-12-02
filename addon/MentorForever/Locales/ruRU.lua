@@ -145,6 +145,7 @@ L.TRAINER_BUYING = "Изучается: %s"  -- terms: LEARN
 L.MACRO_UPDATED = "Макрос обновлен: %s"  -- terms: MACRO
 L.MACRO_SLOTS = "Занято: %d из %d макросов персонажа"  -- terms: CHARACTER_SPECIFIC_MACROS, MACROS
 L.MACRO_REPLACES = "заменяет %s"  -- terms: REPLACE
+L.MACRO_REPLACES_MISSING = "заменяет %s (еще не создан)"  -- terms: REPLACE
 
 -- Import
 L.IMPORT_TITLE = "Импорт руководства"  -- terms: HUD_EDIT_MODE_IMPORT_LAYOUT
@@ -412,7 +413,7 @@ L.SWITCH_ITEM_MISSING = "Нет: %s"
 L.SWITCH_TALENTS_OFF = "Очков талантов не по руководству: %d"
 L.SWITCH_RESET = "Сбросить: %s"
 L.SWITCH_GUIDE_WANTS = "По руководству: %s"
-L.SWITCH_RANK_CHANGE = "%s %d → %d"
+L.SWITCH_RANK_CHANGE = "%s %d -> %d"
 L.SWITCH_MORE = "+ ещё %d"
 L.SWITCH_TALENTS_UNKNOWN = "Mentor не находит в игре талантов руководства: %d."
 L.SWITCH_TALENTS_NO_DATA = "Таланты: игра сейчас не отвечает."

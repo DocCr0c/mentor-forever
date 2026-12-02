@@ -8,7 +8,7 @@ local L, Util, Game = ns.L, ns.Util, ns.Game
 local Advisor = {}
 ns.TrainerAdvisor = Advisor
 
--- Status → border (Media/Frames), icon (Media/Icons) and text
+-- Status -> border (Media/Frames), icon (Media/Icons) and text
 Advisor.STATUS = {
   learn = { frame = "empfohlen", icon = "status-lernen", text = "STATUS_LEARN", color = "ff40c040" },
   catchup = { frame = "nachholen", icon = "status-nachholen", text = "STATUS_CATCHUP", color = "ffff9020" },
@@ -22,7 +22,7 @@ Advisor.SUMMARY = { "learn", "catchup", "optional", "skip" }
 
 -- Logic testable without the game --------------------------------------------
 
--- Index of a guide: spell ID → { item, level, id }. If a spell appears more than once, the first level wins.
+-- Index of a guide: spell ID -> { item, level, id }. If a spell appears more than once, the first level wins.
 -- field: "trainer" (class trainer, default) or "petAbilities" (pet trainer).
 function Advisor.BuildIndex(g, field)
   local byId, levels = {}, {}
@@ -171,7 +171,7 @@ local function lookup(field, id, name, rank)
 end
 Advisor.Lookup = lookup
 
--- "Great Stamina (Rank 1)" → "Great Stamina", "1". Without a rank only the name.
+-- "Great Stamina (Rank 1)" -> "Great Stamina", "1". Without a rank only the name.
 function Advisor.SplitRank(text)
   if type(text) ~= "string" then return nil end
   local name, rank = text:match("^(.-)%s*%((.-)%)%s*$")
