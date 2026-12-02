@@ -13,19 +13,20 @@ Thanks for wanting to help! Mentor Forever is a guide addon for **World of Warcr
 ## Pull requests
 
 1. Fork the repository and work on a branch of your own.
-2. Follow the layout in [`docs/mentor/schnittstellen.md`](docs/mentor/schnittstellen.md): core in `addon/MentorForever`, texts in `Locales/`, graphics in `Media/`, class guides as separate modules.
+2. Read the [coding guidelines](docs/coding-guidelines.md#english) and follow the layout in [`docs/mentor/schnittstellen.md`](docs/mentor/schnittstellen.md): core in `addon/MentorForever`, texts in `Locales/`, graphics in `Media/`, class guides as separate modules.
 3. Check outside the game: `pip install lupa`, then `python3 tests/run.py`. All checks must pass.
 4. Test in the game if you can, and write in the PR what you tested.
 5. Describe in the PR **what** changes and **why**.
 
 ### Rules
 
-- **No game names hard-coded.** Mentor reads spells, talents, items and classes by their ID from the game at runtime, so they are right in every language.
-- **Texts only through `ns.L`** with a fixed key. New keys get at least an English and a German text.
-- **No third-party content without a license.** Code, texts, graphics or data from other addons or websites only if their license is compatible with the GPLv3, and always credited in `LICENSE.txt`.
-- **Invent nothing.** Values without a source (e.g. coordinates, spell IDs) are marked "to check".
-- **Respect combat.** Nothing that calls protected functions in combat or changes Blizzard frames (taint). Only add to Blizzard frames, e.g. with `hooksecurefunc`.
-- **Current game API only.** No global variables except the ones the game requires (prefix `MentorForever`), and no deprecated functions. `tests/run.py` checks both.
+All rules for code, texts, data, tests and versions are in the [coding guidelines](docs/coding-guidelines.md#english). They are fixed but alive: if you learn something while working, propose a new rule in your pull request under "Rule proposals". The most important ones in short:
+
+- **No game names hard-coded.** Spells, talents, items and classes come from the game by their ID.
+- **Texts only through `ns.L`**, maintained in `tools/locales/texts.py` in all seven languages.
+- **Invent nothing.** Values without a source are marked "to check".
+- **Respect combat** and only add to Blizzard frames (no taint).
+- **No third-party content without a compatible license**, always credited in `LICENSE.txt`.
 
 ### License
 
@@ -47,19 +48,20 @@ Danke, dass du helfen willst! Mentor Forever ist ein Guide-Addon für **World of
 ## Pull Requests
 
 1. Forke das Repository und arbeite auf einem eigenen Branch.
-2. Halte dich an den Aufbau in [`docs/mentor/schnittstellen.md`](docs/mentor/schnittstellen.md): Kern in `addon/MentorForever`, Texte in `Locales/`, Grafiken in `Media/`, Klassen-Guides als eigene Module.
+2. Lies die [Code-Regeln](docs/coding-guidelines.md#deutsch) und halte dich an den Aufbau in [`docs/mentor/schnittstellen.md`](docs/mentor/schnittstellen.md): Kern in `addon/MentorForever`, Texte in `Locales/`, Grafiken in `Media/`, Klassen-Guides als eigene Module.
 3. Prüfe außerhalb des Spiels: `pip install lupa`, dann `python3 tests/run.py`. Alle Prüfungen müssen bestehen.
 4. Teste im Spiel, wenn möglich, und schreib in den PR, was du getestet hast.
 5. Beschreibe im PR, **was** sich ändert und **warum**.
 
 ### Regeln
 
-- **Keine Spielnamen fest im Code.** Zauber, Talente, Gegenstände und Klassen holt Mentor zur Laufzeit über ihre ID aus dem Spiel, damit sie in jeder Sprache stimmen.
-- **Texte nur über `ns.L`** mit festem Schlüssel. Neue Schlüssel bekommen mindestens einen englischen und einen deutschen Text.
-- **Keine fremden Inhalte ohne Lizenz.** Code, Texte, Grafiken oder Daten aus anderen Addons oder Webseiten nur, wenn ihre Lizenz zur GPLv3 passt, und immer mit Quellenangabe in `LICENSE.txt`.
-- **Nichts erfinden.** Werte, die nicht belegt sind (z. B. Koordinaten, Zauber-IDs), werden als „zu prüfen“ markiert.
-- **Kampf respektieren.** Nichts, was im Kampf geschützte Funktionen aufruft oder Blizzard-Fenster verändert (Taint). Blizzard-Fenster nur ergänzen, z. B. mit `hooksecurefunc`.
-- **Nur aktuelle Spiel-API.** Keine globalen Variablen außer denen, die das Spiel verlangt (Präfix `MentorForever`), und keine veralteten Funktionen. `tests/run.py` prüft beides.
+Alle Regeln für Code, Texte, Daten, Tests und Versionen stehen in den [Code-Regeln](docs/coding-guidelines.md#deutsch). Sie sind fest, aber lebendig: Wenn du bei der Arbeit etwas lernst, schlag in deinem Pull Request unter „Rule proposals“ eine neue Regel vor. Die wichtigsten kurz:
+
+- **Keine Spielnamen fest im Code.** Zauber, Talente, Gegenstände und Klassen kommen per ID aus dem Spiel.
+- **Texte nur über `ns.L`**, gepflegt in `tools/locales/texts.py` in allen sieben Sprachen.
+- **Nichts erfinden.** Werte ohne Quelle werden als „zu prüfen“ markiert.
+- **Kampf respektieren** und Blizzard-Fenster nur ergänzen (kein Taint).
+- **Keine fremden Inhalte ohne passende Lizenz**, immer mit Quellenangabe in `LICENSE.txt`.
 
 ### Lizenz
 
