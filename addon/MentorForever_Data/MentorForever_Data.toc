@@ -5,7 +5,7 @@
 ## Notes-deDE: Orte der Klassen- und Tierlehrer, Zähm-Orte und Talentbäume für Mentor Forever. Wird bei Bedarf geladen.
 ## Author: DocCr0c
 ## X-License: GPL-3.0-only
-## Version: 1.4.0
+## Version: 1.5.0
 ## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
 ## Dependencies: MentorForever
 ## LoadOnDemand: 1
@@ -17,4 +17,5 @@ TamingSpecial.lua
 PetAbilities.lua
 Families.lua
 Travel.lua
+ClassQuests.lua
 Talents.lua

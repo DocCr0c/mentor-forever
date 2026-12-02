@@ -129,6 +129,20 @@ MentorForever_Data = {
   ```
   `a` and `b` are departure and arrival `{ map, x, y }`; an arrival may be `{ map }` alone if its place is not documented (then `check`). `oneway = true` only runs from `a` to `b`. `kind`: `boat`, `zeppelin`, `skycutter`, `tram`, `portal`. Every link needs at least two sources in `src`; `loc` is the source of the coordinates. `Landmass` names areas on the same continent that you cannot leave on foot (islands); a table splits a map at `y = at`. `ZoneLevels` is `{ min, max }` per zone (`max` may be missing); capitals have none.
 
+- `ClassQuests` (file `ClassQuests.lua`, maintained by hand): class quests by level for the "Quests" tab (`Core/ClassQuests.lua`).
+  ```lua
+  ClassQuests = {
+    Npcs = { ogtinc = { npc = 8405, map = 1447, x = 0.424, y = 0.426, name = { enUS = "Ogtinc" }, src = "cc", loc = "fc", check = true } },
+    Chains = {
+      { key = "hunter-taming-dwarf", class = "HUNTER", races = { "DWARF" }, level = 10, title = 6064, src = "fc", steps = {
+        { quests = { 6074, 6075, 6076 }, turnin = 1231, fromTrainer = true, name = { enUS = "The Hunter's Path" } },
+        { quest = 6064, giver = 1231, tame = "largeCragBoar", name = { enUS = "Taming the Beast" } },
+      } },
+    },
+  }
+  ```
+  `giver`, `turnin`: an NPC ID from `Trainers` (or an `Npcs` entry with that `npc`), or a key in `Npcs`; `turnin` defaults to `giver`. `Npcs` entries need `name.enUS` and `src`; `map` alone shows the zone, `map/x/y` also allows a waypoint; beasts in `Taming` get their place from there. Step fields: `quest` or `quests` (alternatives, any of them counts), `tame` (key in `Npcs`), `items` (`{ id, count }`), `startItem`, `kill`, `dungeon`, `rewards` (item IDs), `fromTrainer`, `name.enUS` (fallback; the game's quest name wins). `races` limits a chain to these races (missing: all). `title` is the quest whose name heads the chain. `closed = { date, src }`: the chain cannot be done in Forever yet. Each quest ID appears only once. Progress comes from `C_QuestLog` (`IsQuestFlaggedCompleted`, `IsOnQuest`, `IsComplete`); a started later step counts the earlier ones as done. The core registers the tab through the module interface (module `classquests`, tab `quests`, command `/mentor quests`); it is shown when the data has chains for the player's class.
+
 ### Core building blocks for data and waypoints
 
 - `ns.Data.Load()` loads `MentorForever_Data` when needed and returns the table, otherwise `nil` and a reason (`"combat"`, `"missing"`, `"disabled"`). Nothing is loaded in combat.
@@ -336,6 +350,9 @@ MentorForever_Data = {
 - `Families` (Datei `Families.lua`, erzeugt von `tools/data/build_families.py` aus der Client-Tabelle CreatureFamily): `Families["Cat"] = { id = 2, icon = 132185, name = { deDE = "Katze", enUS = "Cat", … } }`. Schlüssel ist der englische Name wie bei `family` in `Taming`. Nicht von Hand ändern.
 - `Travel` (Datei `Travel.lua`, von Hand gepflegt): Schiffe, Zeppeline, der Himmelsschneider, die Tiefenbahn und das Portal in Rut'theran für „Lehrer finden“. Aufbau wie im englischen Teil oben.
   `a` und `b` sind Abfahrt und Ankunft `{ map, x, y }`; eine Ankunft darf nur `{ map }` sein, wenn ihr Ort nicht belegt ist (dann `check`). `oneway = true` fährt nur von `a` nach `b`. `kind`: `boat`, `zeppelin`, `skycutter`, `tram`, `portal`. Jede Verbindung braucht mindestens zwei Quellen in `src`; `loc` ist die Quelle der Koordinaten. `Landmass` nennt Gebiete auf demselben Kontinent, die man nicht zu Fuß verlassen kann (Inseln); eine Tabelle teilt eine Karte bei `y = at`. `ZoneLevels` ist `{ min, max }` je Zone (`max` darf fehlen); Hauptstädte haben keinen Eintrag.
+
+- `ClassQuests` (Datei `ClassQuests.lua`, von Hand gepflegt): Klassenquests nach Stufe für den Reiter „Quests“ (`Core/ClassQuests.lua`). Aufbau wie im englischen Beispiel oben.
+  `giver`, `turnin`: eine NPC-ID aus `Trainers` (oder ein `Npcs`-Eintrag mit dieser `npc`) oder ein Schlüssel in `Npcs`; ohne `turnin` gilt `giver`. `Npcs`-Einträge brauchen `name.enUS` und `src`; `map` allein zeigt das Gebiet, `map/x/y` erlaubt auch ein Ziel; Tiere aus `Taming` bekommen ihren Ort von dort. Felder eines Schritts: `quest` oder `quests` (Alternativen, eine davon reicht), `tame` (Schlüssel in `Npcs`), `items` (`{ id, count }`), `startItem`, `kill`, `dungeon`, `rewards` (Gegenstands-IDs), `fromTrainer`, `name.enUS` (Ersatz; der Questname aus dem Spiel hat Vorrang). `races` beschränkt eine Kette auf diese Völker (fehlt: alle). `title` ist die Quest, deren Name über der Kette steht. `closed = { date, src }`: Die Kette ist in Forever noch nicht spielbar. Jede Quest-ID kommt nur einmal vor. Der Fortschritt kommt aus `C_QuestLog` (`IsQuestFlaggedCompleted`, `IsOnQuest`, `IsComplete`); ein begonnener späterer Schritt zählt die früheren als erledigt. Der Kern meldet den Reiter über die Modul-Schnittstelle an (Modul `classquests`, Reiter `quests`, Befehl `/mentor quests`); er erscheint, wenn die Daten Ketten für die Klasse des Charakters haben.
 
 ### Kern-Bausteine für Daten und Ziele
 

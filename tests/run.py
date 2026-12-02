@@ -1686,6 +1686,101 @@ def smoke():
         NS.Window.Show('notloaded'); MOCK.runTimers()
         assert(NS.Window.tab == 'now' and #NS.Window.Entries('notloaded') == 0, 'unknown tab not handled')
       end)
+      step('Class quests tab (1.5.0)', function()
+        local CQ, L = NS.ClassQuests, NS.L
+        assert(NS.Modules.Tab('quests') and NS.Modules.Get('classquests'), 'class quest tab not registered')
+        -- Pure logic: a started later step means the breadcrumb before it lies behind the player.
+        local chain = { key = 'x', class = 'HUNTER', level = 10, steps = { { quests = { 1, 2 } }, { quest = 3 },
+          { quest = 4 } } }
+        local function log(done, on, complete)
+          return { done = function(id) return done[id] == true end, on = function(id) return on[id] == true end,
+            complete = function(id) return complete[id] == true end }
+        end
+        local s, n = CQ.Progress(chain, log({}, {}, {}))
+        assert(s[1] == 'open' and n == 1, 'fresh chain: first step next')
+        s, n = CQ.Progress(chain, log({}, { [3] = true }, {}))
+        assert(s[1] == 'done' and s[2] == 'active' and n == 2, 'breadcrumb before an active step counts as done')
+        s, n = CQ.Progress(chain, log({ [2] = true }, { [3] = true }, { [3] = true }))
+        assert(s[1] == 'done' and s[2] == 'turnin' and n == 2, 'finished objectives: turn in')
+        s, n = CQ.Progress(chain, log({ [1] = true, [3] = true, [4] = true }, {}, {}))
+        assert(n == nil and CQ.Status(chain, n, 5) == 'done', 'all steps done')
+        assert(CQ.Status(chain, 1, 9) == 'later' and CQ.Status(chain, 1, 10) == 'now', 'level check')
+        assert(CQ.Status({ closed = {}, level = 1 }, 1, 60) == 'closed', 'closed chain')
+        local list = CQ.ForPlayer({ { key = 'b', class = 'HUNTER', level = 50, steps = { {} } },
+          { key = 'a', class = 'HUNTER', level = 10, races = { 'DWARF' }, steps = { {} } },
+          { key = 'c', class = 'HUNTER', level = 10, races = { 'ORC' }, steps = { {} } },
+          { key = 'd', class = 'MAGE', level = 1, steps = { {} } }, 'broken' }, 'HUNTER', 'DWARF')
+        assert(#list == 2 and list[1].key == 'a' and list[2].key == 'b', 'filter by class and race, sort by level')
+        -- In the window: dwarf hunter, level 13, quest log mocked
+        local saved = {}
+        for k, v in pairs(C_QuestLog) do saved[k] = v end
+        local done, on, complete = {}, {}, {}
+        local mocked = { IsQuestFlaggedCompleted = function(id) return done[id] == true end,
+          IsOnQuest = function(id) return on[id] == true end, IsComplete = function(id) return complete[id] == true end,
+          GetTitleForQuestID = function(id) return id == 6064 and 'Das Wildtier zähmen' or nil end,
+          RequestLoadQuestByID = function() end }
+        for k, v in pairs(mocked) do C_QuestLog[k] = v end
+        MOCK.level = 13
+        assert(CQ.Visible(), 'tab hidden for hunters')
+        local function find(entries, pred)
+          for i, e in ipairs(entries) do if pred(e) then return e, i end end
+        end
+        local entries = NS.Window.Entries('quests')
+        assert(entries[1].title == L.CLASSQUEST_TITLE, 'intro row missing')
+        local head = L.CLASSQUEST_HEADER:format(10, 'Das Wildtier zähmen')
+        local _, hi = find(entries, function(e) return e.header == head end)
+        assert(hi, 'taming chain header missing (title from the game)')
+        local path = entries[hi + 1]
+        assert(path.frame == 'naechster-schritt' and path.action and path.title == "The Hunter's Path",
+          'first step not marked as next or without waypoint')
+        MOCK.waypoint = nil
+        path.action[2]()
+        assert(MOCK.waypoint and MOCK.waypoint.uiMapID == 1426, 'waypoint not set to the trainer in Dun Morogh')
+        assert(find(entries, function(e) return e.header == L.CLASSQUEST_HEADER:format(1, 'Etched Rune') end),
+          'level 1 class quest missing')
+        assert(not find(entries, function(e) return e.header and e.header:find("Etched Tablet", 1, true) end),
+          'quest of another race shown')
+        local function has(text)
+          return find(entries, function(e) return e.detail and e.detail:find(text, 1, true) end)
+        end
+        assert(has(L.CLASSQUEST_FROM_LEVEL:format(50)), 'level 50 chain not marked as later')
+        assert(has(L.CLASSQUEST_CLOSED:format('2026-12-02')), 'epic bow not marked as closed')
+        -- On the first taming quest: the breadcrumb counts as done, the beast is the task
+        on[6064] = true
+        entries = NS.Window.Entries('quests')
+        _, hi = find(entries, function(e) return e.header == head end)
+        assert(entries[hi + 1].frame == 'gelernt' and entries[hi + 2].frame == 'naechster-schritt', 'progress wrong')
+        assert(entries[hi + 2].detail:find(L.CLASSQUEST_TAME:format('Large Crag Boar'), 1, true), 'tame task missing')
+        complete[6064] = true
+        entries = NS.Window.Entries('quests')
+        assert(entries[hi + 2].detail:find(L.CLASSQUEST_TURNIN:format('Grif Wildheart'), 1, true), 'turn-in missing')
+        -- Whole chain done: one row under "Completed"
+        on[6064], complete[6064] = nil, nil
+        for _, id in ipairs({ 3108, 6064, 6084, 6085, 6086 }) do done[id] = true end
+        entries = NS.Window.Entries('quests')
+        assert(find(entries, function(e) return e.header == L.CLASSQUEST_FINISHED end)
+          and not find(entries, function(e) return e.header == head end), 'finished chain not moved down')
+        -- Skyborne: own chain on Zephras Isle
+        MOCK.race = 'Skyborne'
+        entries = NS.Window.Entries('quests')
+        local sky = find(entries, function(e) return e.action and e.detail
+          and e.detail:find(L.CLASSQUEST_ACCEPT:format('Elayaa Easewind'), 1, true) end)
+        assert(sky, 'skyborne taming chain missing')
+        sky.action[2]()
+        assert(MOCK.waypoint and MOCK.waypoint.uiMapID == 2521, 'skyborne waypoint not on Zephras Isle')
+        MOCK.race = nil
+        SlashCmdList.MENTORFOREVER('quests'); MOCK.runTimers()
+        assert(NS.Window.tab == 'quests', '/mentor quests does not open the tab')
+        assert(MentorForeverFrame.tabs.quests and MentorForeverFrame.tabs.quests:IsShown(), 'tab button missing')
+        MOCK.class = 'WARRIOR'
+        assert(not CQ.Visible(), 'quest tab visible for a class without quests')
+        NS.Window.Refresh(true)
+        assert(NS.Window.tab == 'now', 'hidden tab stays open')
+        MOCK.class = 'HUNTER'
+        wipe(C_QuestLog)
+        for k, v in pairs(saved) do C_QuestLog[k] = v end
+        NS.Window.Show('now')
+      end)
       step('Export in one language', function()
         local g = NS.activeGuide
         local all, one = NS.Format.Export(g), NS.Format.Export(g, 'en')

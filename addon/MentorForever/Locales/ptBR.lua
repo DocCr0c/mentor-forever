@@ -444,3 +444,27 @@ L.FEEDBACK_GITHUB = "GitHub (com uma conta do GitHub)"
 L.FEEDBACK_INFO = "Bloco de informações: versão, classe, nível, raça, idioma e guia, sem nomes de personagem"  -- terms: VERSION, CLASS, GUILD_RECRUITMENT_LEVEL, RACE, LANGUAGE
 L.FEEDBACK_INFO_PASTE = "Se for comunicar um erro, cole-o no formulário ou no issue. Assim conseguimos reproduzir o erro."  -- terms: BUG_BUTTON
 L.FEEDBACK_INFO_IN_LINK = "O link do formulário já o inclui. Para o GitHub, selecione e copie-o aqui."  -- terms: MENU_EDIT_COPY
+
+-- Core: class quests (Core/ClassQuests.lua)
+L.WINDOW_TAB_QUESTS = "Missões"  -- GlobalStrings QUESTS_LABEL
+L.CLASSQUEST_TITLE = "Missões de classe"  -- terms: QUESTS_LABEL, CLASS
+L.CLASSQUEST_INTRO = "As sequências de missões da sua classe por nível, passo a passo. O Mentor lê o seu progresso no seu registro de missões. “Marcar destino” marca para onde ir em seguida."  -- terms: QUEST_LOG, MAP_PIN
+L.CLASSQUEST_NONE = "Ainda não há missões de classe para a sua classe e raça."  -- terms: CLASS, RACE
+L.CLASSQUEST_HEADER = "Nível %d · %s"  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_FROM_LEVEL = "A partir do nível %d"  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_ACCEPT = "Aceite com %s"
+L.CLASSQUEST_TALK = "Fale com %s"
+L.CLASSQUEST_TURNIN = "Entregue para %s"  -- terms: TURN_IN_QUEST
+L.CLASSQUEST_TAME = "Dome: %s"  -- terms: TAMEABLE
+L.CLASSQUEST_ITEMS = "Obtenha: %s"  -- terms: ITEMS
+L.CLASSQUEST_ITEM_COUNT = "%d × %s"
+L.CLASSQUEST_ITEM_ID = "Item %d"  -- terms: ITEMS
+L.CLASSQUEST_KILL = "Derrote os alvos indicados no seu registro de missões."  -- terms: QUEST_LOG
+L.CLASSQUEST_START_ITEM = "Começa com o item %s."  -- terms: ITEMS
+L.CLASSQUEST_FROM_TRAINER = "Os instrutores da sua classe dão esta missão."  -- terms: CLASS
+L.CLASSQUEST_DUNGEON = "Uma etapa leva você a uma masmorra."  -- terms: LFG_TYPE_DUNGEON
+L.CLASSQUEST_REWARDS = "Recompensas à escolha: %s"  -- terms: REWARDS
+L.CLASSQUEST_DONE = "Missão cumprida"  -- GlobalStrings QUEST_COMPLETE
+L.CLASSQUEST_FINISHED = "Completado"  -- GlobalStrings GOAL_COMPLETED
+L.CLASSQUEST_CHAIN_DONE = "Todas as etapas concluídas (nível %d)."  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_CLOSED = "Ainda não jogável: o raide necessário ainda não está aberto no WoW Forever (em %s)."  -- terms: RAID

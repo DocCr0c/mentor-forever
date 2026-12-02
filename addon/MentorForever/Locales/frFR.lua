@@ -444,3 +444,27 @@ L.FEEDBACK_GITHUB = "GitHub (avec un compte GitHub)"
 L.FEEDBACK_INFO = "Bloc d’infos : version, classe, niveau, race, langue et guide, sans noms de personnage"  -- terms: VERSION, CLASS, GUILD_RECRUITMENT_LEVEL, RACE, LANGUAGE
 L.FEEDBACK_INFO_PASTE = "Si vous signalez un bug, collez-le dans le formulaire ou le ticket. Cela nous aide à reproduire le bug."  -- terms: BUG_BUTTON
 L.FEEDBACK_INFO_IN_LINK = "Le lien du formulaire le contient déjà. Pour GitHub, sélectionnez-le et copiez-le ici."  -- terms: MENU_EDIT_COPY
+
+-- Core: class quests (Core/ClassQuests.lua)
+L.WINDOW_TAB_QUESTS = "Quêtes"  -- GlobalStrings QUESTS_LABEL
+L.CLASSQUEST_TITLE = "Quêtes de classe"  -- terms: QUESTS_LABEL, CLASS
+L.CLASSQUEST_INTRO = "Les suites de quêtes de votre classe par niveau, étape par étape. Mentor lit votre progression dans votre journal des quêtes. « Destination » marque où aller ensuite."  -- terms: QUEST_LOG, MAP_PIN
+L.CLASSQUEST_NONE = "Aucune quête de classe n’est encore enregistrée pour votre classe et votre race."  -- terms: CLASS, RACE
+L.CLASSQUEST_HEADER = "Niveau %d · %s"  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_FROM_LEVEL = "À partir du niveau %d"  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_ACCEPT = "À accepter auprès de %s"
+L.CLASSQUEST_TALK = "Parlez à %s"
+L.CLASSQUEST_TURNIN = "À rendre à %s"  -- terms: TURN_IN_QUEST
+L.CLASSQUEST_TAME = "Domptez : %s"  -- terms: TAMEABLE
+L.CLASSQUEST_ITEMS = "Obtenez : %s"  -- terms: ITEMS
+L.CLASSQUEST_ITEM_COUNT = "%d × %s"
+L.CLASSQUEST_ITEM_ID = "Objet %d"  -- terms: ITEMS
+L.CLASSQUEST_KILL = "Vainquez les cibles indiquées dans votre journal des quêtes."  -- terms: QUEST_LOG
+L.CLASSQUEST_START_ITEM = "Commence avec l’objet %s."  -- terms: ITEMS
+L.CLASSQUEST_FROM_TRAINER = "Les maîtres de votre classe donnent cette quête."  -- terms: CLASS
+L.CLASSQUEST_DUNGEON = "Une étape vous mène dans un donjon."  -- terms: LFG_TYPE_DUNGEON
+L.CLASSQUEST_REWARDS = "Récompenses au choix : %s"  -- terms: REWARDS
+L.CLASSQUEST_DONE = "Quête terminée"  -- GlobalStrings QUEST_COMPLETE
+L.CLASSQUEST_FINISHED = "Achevé"  -- GlobalStrings GOAL_COMPLETED
+L.CLASSQUEST_CHAIN_DONE = "Toutes les étapes sont faites (niveau %d)."  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_CLOSED = "Pas encore jouable : le raid nécessaire n’est pas encore ouvert dans WoW Forever (au %s)."  -- terms: RAID

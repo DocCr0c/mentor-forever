@@ -444,3 +444,27 @@ L.FEEDBACK_GITHUB = "GitHub (with a GitHub account)"
 L.FEEDBACK_INFO = "Info block: version, class, level, race, language and guide, no character names"  -- terms: VERSION, CLASS, GUILD_RECRUITMENT_LEVEL, RACE, LANGUAGE
 L.FEEDBACK_INFO_PASTE = "If you report a bug, paste it into the form or issue. It helps us reproduce the bug."  -- terms: BUG_BUTTON
 L.FEEDBACK_INFO_IN_LINK = "The form link already contains it. For GitHub, select and copy it here."  -- terms: MENU_EDIT_COPY
+
+-- Core: class quests (Core/ClassQuests.lua)
+L.WINDOW_TAB_QUESTS = "Quests"  -- GlobalStrings QUESTS_LABEL
+L.CLASSQUEST_TITLE = "Class quests"  -- terms: QUESTS_LABEL, CLASS
+L.CLASSQUEST_INTRO = "Your class's quest lines by level, step by step. Mentor reads your progress from your quest log. “Set waypoint” marks where you need to go next."  -- terms: QUEST_LOG, MAP_PIN
+L.CLASSQUEST_NONE = "There are no class quests for your class and race yet."  -- terms: CLASS, RACE
+L.CLASSQUEST_HEADER = "Level %d · %s"  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_FROM_LEVEL = "From level %d"  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_ACCEPT = "Accept from %s"
+L.CLASSQUEST_TALK = "Talk to %s"
+L.CLASSQUEST_TURNIN = "Turn in to %s"  -- terms: TURN_IN_QUEST
+L.CLASSQUEST_TAME = "Tame: %s"  -- terms: TAMEABLE
+L.CLASSQUEST_ITEMS = "Get: %s"  -- terms: ITEMS
+L.CLASSQUEST_ITEM_COUNT = "%d × %s"
+L.CLASSQUEST_ITEM_ID = "Item %d"  -- terms: ITEMS
+L.CLASSQUEST_KILL = "Defeat the targets your quest log names."  -- terms: QUEST_LOG
+L.CLASSQUEST_START_ITEM = "Starts with the item %s."  -- terms: ITEMS
+L.CLASSQUEST_FROM_TRAINER = "Your class trainers give this quest."  -- terms: CLASS
+L.CLASSQUEST_DUNGEON = "One step takes you into a dungeon."  -- terms: LFG_TYPE_DUNGEON
+L.CLASSQUEST_REWARDS = "Rewards to choose from: %s"  -- terms: REWARDS
+L.CLASSQUEST_DONE = "Quest completed"  -- GlobalStrings QUEST_COMPLETE
+L.CLASSQUEST_FINISHED = "Completed"  -- GlobalStrings GOAL_COMPLETED
+L.CLASSQUEST_CHAIN_DONE = "All steps done (level %d)."  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_CLOSED = "Not playable yet: the raid it needs is not open in WoW Forever yet (as of %s)."  -- terms: RAID
