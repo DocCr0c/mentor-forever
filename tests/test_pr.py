@@ -5,6 +5,10 @@ Usage:
   python3 tests/test_pr.py --text FILE     checks a PR description before sending it ("-" reads stdin)
   python3 tests/test_pr.py                 checks the template itself (also part of tests/run.py)
 
+--text also keeps private data out of the description (rule V5): the "Requested by" line must name the
+GitHub login, e-mail addresses other than GitHub/Anthropic noreply addresses are rejected, and the text
+passes the leak guard of tests/test_public.py, including the private terms (MENTOR_PRIVATE_TERMS).
+
 The template .github/pull_request_template.md is the only place that defines the sections: every
 "## " heading in it is mandatory, in the same order. This file only adds what a filled-in section
 must contain.
@@ -12,6 +16,9 @@ must contain.
 import pathlib
 import re
 import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import test_public  # noqa: E402  (leak guard: forbidden text and private terms)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / ".github" / "pull_request_template.md"
@@ -102,6 +109,29 @@ def check_description(text, template=None):
     return problems
 
 
+ATTRIBUTION_LOGIN = re.compile(r'claude-projects-attribution:\s*\{"github_login":\s*"([^"]+)"')
+REQUESTED_BY = re.compile(r"Requested by \*\*([^*]+)\*\*")
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(\.[\w-]+)+")
+NOREPLY = re.compile(r"(@users\.noreply\.github\.com|^noreply@anthropic\.com)$", re.IGNORECASE)
+GITHUB_LOGIN = re.compile(r"^[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})$")
+
+
+def check_private(text, terms=None):
+    """Problems with private data in a PR description: real names, private e-mail addresses, internal content."""
+    problems = []
+    login = ATTRIBUTION_LOGIN.search(text)
+    for name in REQUESTED_BY.findall(text):
+        if not GITHUB_LOGIN.match(name) or (login and name != login.group(1)):
+            problems.append('"Requested by" must name the GitHub login%s, not "%s"'
+                            % (" " + login.group(1) if login else "", name))
+    for m in EMAIL.finditer(text):
+        if not NOREPLY.search(m.group(0)):
+            problems.append("private e-mail address: %s (only noreply addresses)" % m.group(0))
+    rules = test_public.compiled(test_public.FORBIDDEN_TEXT) + (terms or [])
+    problems += ["internal content: " + f for f in test_public.scan_text(text, "line", rules)]
+    return problems
+
+
 def main_part(chk=None):
     """Entry point for tests/run.py: checks the template and the checker itself."""
     global check
@@ -130,6 +160,16 @@ def main_part(chk=None):
     check(any("missing sections" in p for p in check_description(renamed)), "a renamed heading is found")
     rule = filled.replace("- [ ] Rule change", "- [x] Rule change")
     check(any("Rule change" in p for p in check_description(rule)), "rule change without a proposal is found")
+    # Private data in the description (V5): name instead of login, private mail, private terms, internal paths.
+    head = '<!-- claude-projects-attribution: {"github_login":"Octo-Cat"} -->\n_Requested by **%s** · [x](https://a)_\n'
+    check(not check_private(head % "Octo-Cat" + filled + "Co-Authored-By: x <1+Octo-Cat@users.noreply.github.com>"),
+          "login in the attribution line and noreply addresses pass")
+    check(check_private(head % "Jane Doe" + filled), "a real name in the attribution line is found")
+    check(check_private(head % "Someone" + filled), "a name other than the login is found")
+    check(check_private(filled + "Contact: jane.doe@example.com"), "a private e-mail address is found")
+    check(check_private(filled + "See /" + "mnt/x/plan.md"), "internal paths are found")  # split: leak guard
+    terms = [(re.compile("Jane Q"), "private term")]
+    check(check_private(filled + "Thanks, Jane Q.", terms), "private terms are found")
 
 
 def main():
@@ -139,12 +179,19 @@ def main():
             raise SystemExit("Usage: python3 tests/test_pr.py --text FILE")
         text = sys.stdin.read() if args[1] == "-" else pathlib.Path(args[1]).read_text(encoding="utf-8")
         problems = check_description(text)
-        for p in problems:
+        terms = test_public.private_terms()
+        private = check_private(text, terms)
+        for p in problems + private:
             print("  -", p)
+        if terms is None:
+            print("  Note: private terms not checked (set MENTOR_PRIVATE_TERMS to the private terms file).")
         if problems:
             print("The description does not follow the template (.github/pull_request_template.md).")
+        if private:
+            print("The description contains private data. Remove it before you send the description.")
+        if problems or private:
             sys.exit(1)
-        print("The description follows the template.")
+        print("The description follows the template and contains no private data.")
         return
     main_part()
     print()

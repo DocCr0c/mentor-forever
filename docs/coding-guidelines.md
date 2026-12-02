@@ -135,12 +135,13 @@ Four principles:
 | V2 | Before merging, merge the current `main` into your branch (merge, not rebase), resolve conflicts without losing anything and run the tests again. | review |
 | V3 | Versions follow SemVer: bug fixes 1.0.Z, new features 1.Y.0. Every test package has its own version. | test (via W3) |
 | V4 | Pull requests from contributors outside the project are merged only after the maintainer's approval. The project's own pull requests are merged by their author as soon as all tests pass locally (Q1, V2). | review |
-| V5 | Every pull request description follows the template [`.github/pull_request_template.md`](../.github/pull_request_template.md): all sections, in the same order, filled in, English first, then German. `python3 tests/test_pr.py --text description.md` checks a description before you send it. | test |
+| V5 | Every pull request description follows the template [`.github/pull_request_template.md`](../.github/pull_request_template.md): all sections, in the same order, filled in, English first, then German. Before you create the pull request (and before every later edit of its description), check the description with `python3 tests/test_pr.py --text description.md`; maintainers set `MENTOR_PRIVATE_TERMS` to the private terms file. The check rejects a real name instead of the GitHub login in the "Requested by" line, private e-mail addresses (only noreply addresses) and internal content (leak guard of `tests/test_public.py`). A description that fails is not sent. | test |
 
 ### Change log
 
 | Date | Rule | Change | Reason |
 | --- | --- | --- | --- |
+| 2026-12-02 | V5 | The description is checked before the pull request is created; `tests/test_pr.py --text` now also rejects real names, private e-mail addresses and internal content. | A real name reached pull request descriptions three times. |
 | 2026-12-02 | V4 | The project's own pull requests are merged as soon as all tests pass; only outside pull requests wait for approval. | Maintainer's decision. |
 | 2026-12-02 | V5 | New: fixed layout for pull request descriptions, checked by `tests/test_pr.py`. | Every pull request answers the same questions. |
 | 2026-12-02 | K2 | English is the main language, German the second, for everything public in the repository. | Maintainer's decision. |
@@ -283,12 +284,13 @@ Vier Grundsätze:
 | V2 | Vor dem Zusammenführen den aktuellen `main` in den eigenen Zweig einmischen (merge, kein rebase), Konflikte ohne Verlust lösen, Tests erneut laufen lassen. | Durchsicht |
 | V3 | Versionen nach SemVer: Fehlerbehebung 1.0.Z, neue Funktion 1.Y.0. Jedes Testpaket hat seine eigene Version. | Test (über W3) |
 | V4 | Pull Requests von Mitwirkenden außerhalb des Projekts werden erst nach Freigabe des Maintainers zusammengeführt. Eigene Pull Requests des Projekts führt ihr Autor zusammen, sobald alle Tests lokal grün sind (Q1, V2). | Durchsicht |
-| V5 | Jede Beschreibung eines Pull Requests folgt der Vorlage [`.github/pull_request_template.md`](../.github/pull_request_template.md): alle Abschnitte, in derselben Reihenfolge, ausgefüllt, zuerst Englisch, dann Deutsch. `python3 tests/test_pr.py --text beschreibung.md` prüft eine Beschreibung vor dem Absenden. | Test |
+| V5 | Jede Beschreibung eines Pull Requests folgt der Vorlage [`.github/pull_request_template.md`](../.github/pull_request_template.md): alle Abschnitte, in derselben Reihenfolge, ausgefüllt, zuerst Englisch, dann Deutsch. Vor dem Anlegen des Pull Requests (und vor jeder späteren Änderung der Beschreibung) wird die Beschreibung mit `python3 tests/test_pr.py --text beschreibung.md` geprüft; Maintainer setzen `MENTOR_PRIVATE_TERMS` auf die Datei mit den privaten Begriffen. Die Prüfung lehnt einen Klarnamen statt des GitHub-Logins in der Zeile „Requested by“, private E-Mail-Adressen (nur Noreply-Adressen) und interne Inhalte ab (Leck-Schutz aus `tests/test_public.py`). Eine Beschreibung, die durchfällt, wird nicht abgeschickt. | Test |
 
 ### Änderungsprotokoll
 
 | Datum | Regel | Änderung | Grund |
 | --- | --- | --- | --- |
+| 2026-12-02 | V5 | Die Beschreibung wird vor dem Anlegen des Pull Requests geprüft; `tests/test_pr.py --text` lehnt jetzt auch Klarnamen, private E-Mail-Adressen und interne Inhalte ab. | Ein Klarname ist dreimal in Beschreibungen von Pull Requests gelandet. |
 | 2026-12-02 | V4 | Eigene Pull Requests werden zusammengeführt, sobald alle Tests grün sind; nur fremde Pull Requests warten auf Freigabe. | Entscheidung des Maintainers. |
 | 2026-12-02 | V5 | Neu: festes Schema für Beschreibungen von Pull Requests, geprüft von `tests/test_pr.py`. | Jeder Pull Request beantwortet dieselben Fragen. |
 | 2026-12-02 | K2 | Englisch ist Hauptsprache, Deutsch Zweitsprache für alles Öffentliche im Repository. | Entscheidung des Maintainers. |

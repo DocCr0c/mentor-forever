@@ -1,8 +1,10 @@
 <!--
 Fill in every section, English first, then German (rule K2). Do not remove or rename a heading.
 Check the description before you send it: python3 tests/test_pr.py --text description.md
+(also rejects real names, private e-mail addresses and internal content; maintainers set MENTOR_PRIVATE_TERMS)
 Füll jeden Abschnitt aus, erst Englisch, dann Deutsch (Regel K2). Keine Überschrift entfernen oder umbenennen.
 Prüfe die Beschreibung vor dem Absenden: python3 tests/test_pr.py --text beschreibung.md
+(lehnt auch Klarnamen, private E-Mail-Adressen und interne Inhalte ab; Maintainer setzen MENTOR_PRIVATE_TERMS)
 -->
 
 ## Summary / Zusammenfassung

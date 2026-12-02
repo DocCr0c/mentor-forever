@@ -55,7 +55,7 @@ Every standard guide gets a "Playstyle" tab: how the class plays, rotation per l
 
 - "Playstyle" tab: how the guide's class plays, the rotation and priorities for your level range (the current one is marked), the stat priority with caps, and the recommended gear per level range and before the raid, with sources and the game version the guide is based on.
 - Gear check: every recommended piece shows whether you wear it (gold), wear an alternative (silver), carry it in your bags or bank (green) or still miss it (orange), with where it comes from. Shift-click links it in chat, Ctrl-click shows it in the dressing room.
-- Character frame: small corner marks on your equipment slots show which slot already has a recommended item, which one is in your bags and which is still missing; the slot tooltip lists the recommendation. A button next to the weapon slots opens the tab.
+- Character frame: small corner marks on your equipment slots show which slot already has a recommended item, which one is in your bags and which is still missing; the slot tooltip lists the recommendation. A button next to the weapon slots opens the tab, so does `/mentor playstyle`.
 - Item tooltips say when an item is recommended in your guide or an alternative, and Mentor says in chat when a recommended item lands in your bags. Can be turned off in the options.
 - Content for the hunter, warrior, paladin, priest and rogue guides, researched from known guide sites for WoW Forever; entries Mentor derived from game data because no source covers them are marked as such.
 - New edition of all five standard guides; the previous edition stays selectable.
@@ -72,7 +72,7 @@ Jeder Standard-Guide bekommt einen Reiter „Spielweise“: wie die Klasse spiel
 
 - Reiter „Spielweise“: wie die Klasse des Guides spielt, Rotation und Prioritäten für deinen Stufenabschnitt (der aktuelle ist hervorgehoben), die Werte-Priorität mit Obergrenzen und die empfohlene Ausrüstung je Stufenabschnitt und vor dem Schlachtzug, mit Quellen und dem Spielstand, auf dem der Guide beruht.
 - Ausrüstungs-Abgleich: Jedes empfohlene Teil zeigt, ob du es trägst (Gold), eine Alternative trägst (Silber), es in Tasche oder Bank hast (Grün) oder es noch fehlt (Orange), mit Herkunft. Umschalt-Klick verlinkt es im Chat, Strg-Klick zeigt es in der Anprobe.
-- Charakterfenster: kleine Eckmarken an deinen Ausrüstungsplätzen zeigen, wo schon ein empfohlenes Teil sitzt, wo eins in der Tasche liegt und wo noch eins fehlt; der Tooltip des Platzes nennt die Empfehlung. Ein Knopf neben den Waffenplätzen öffnet den Reiter.
+- Charakterfenster: kleine Eckmarken an deinen Ausrüstungsplätzen zeigen, wo schon ein empfohlenes Teil sitzt, wo eins in der Tasche liegt und wo noch eins fehlt; der Tooltip des Platzes nennt die Empfehlung. Ein Knopf neben den Waffenplätzen öffnet den Reiter, ebenso `/mentor spielweise`.
 - Gegenstands-Tooltips sagen, wenn ein Teil in deinem Guide empfohlen oder eine Alternative ist, und Mentor meldet im Chat, wenn ein empfohlenes Teil in deiner Tasche landet. In den Optionen abschaltbar.
 - Inhalte für die Guides von Jäger, Krieger, Paladin, Priester und Schurke, recherchiert auf bekannten Guide-Seiten für WoW Forever; Einträge, die Mentor aus Spieldaten abgeleitet hat, weil keine Quelle sie abdeckt, sind gekennzeichnet.
 - Neue Fassung aller fünf Standard-Guides; die bisherige Fassung bleibt wählbar.
