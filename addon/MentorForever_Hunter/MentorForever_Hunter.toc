@@ -1,13 +1,17 @@
 ## Interface: 16001
 ## Title: Mentor Forever – Hunter
 ## Title-deDE: Mentor Forever – Jäger
-## Notes: Hunter guide for Mentor Forever. Loaded when needed.
-## Notes-deDE: Jäger-Guide für Mentor Forever. Wird bei Bedarf geladen.
+## Notes: Hunter guide, taming tab and taming spots on the map for Mentor Forever. Loaded when needed.
+## Notes-deDE: Jäger-Guide, Reiter Zähmen und Zähm-Orte auf der Karte für Mentor Forever. Wird bei Bedarf geladen.
 ## Author: DocCr0c
 ## X-License: GPL-3.0-only
-## Version: 1.0.2
+## Version: 1.1.0
 ## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
 ## Dependencies: MentorForever
 ## LoadOnDemand: 1
 
 Guide.lua
+MapPins.lua
+MapPins.xml
+TamingTab.lua
+Module.lua

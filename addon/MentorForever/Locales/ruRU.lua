@@ -197,7 +197,6 @@ L.TAMING_EMPTY = "Для вашей фракции особые звери по�
 L.TAMING_ERR_COMBAT = "Mentor Forever не может загрузить данные о приручении в бою. Откройте вкладку позже."
 L.TAMING_PREVIEW_WAIT = "3D-модель появится, как только игра узнает этого зверя."  -- terms: MODEL
 L.BTN_WAYPOINT = "Отметить цель"  -- terms: MAP_PIN
-L.TAMING_ONLY_HUNTER = "Приручать зверей могут только охотники."  -- terms: PETTAME_UNITSCANTTAME
 L.TAMING_TAB_OFF = "Вкладка «Приручение» отключена в настройках Mentor Forever."
 L.SETTINGS_TAMING_TAB = "Вкладка «Приручение» с особыми зверями в окне (Охотник)"
 
@@ -216,6 +215,8 @@ L.WINDOW_SETTINGS = "Параметры"  -- GlobalStrings SETTINGS
 L.WINDOW_ALL_DONE = "Все выполнено до %d-го уровня."
 L.WINDOW_NO_GUIDE = "Для вашего класса пока нет руководства. В параметрах его можно импортировать или создать."  -- terms: SETTINGS, CLASS
 L.WINDOW_MODULE_OFF = "Модуль %s отключен. Включите его в списке модификаций и перезагрузите интерфейс."  -- terms: ADDON_LIST, ADDON_DISABLED, RELOADUI
+L.WINDOW_MODULE_MISSING = "Встроенное руководство для вашего класса находится в модуле %s. Он входит в загрузку Mentor Forever, но не установлен. Переустановите Mentor Forever, чтобы вернуть его."  -- terms: CLASS
+L.MODULE_NEEDS_UPDATE = "Модулю %s нужна более новая версия Mentor Forever, поэтому он отключен. Обновите Mentor Forever."
 L.WINDOW_UNKNOWN_HINT = "Игра не сообщает этих данных. Проверьте сами."
 L.CLOSE = "Закрыть"  -- GlobalStrings CLOSE
 L.RESET_DONE = "Размер и положение окна сброшены."  -- terms: RESET

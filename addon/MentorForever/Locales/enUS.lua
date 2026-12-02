@@ -197,7 +197,6 @@ L.TAMING_EMPTY = "No special beasts are listed for your faction yet."  -- terms:
 L.TAMING_ERR_COMBAT = "Mentor Forever cannot load the taming data in combat. Open the tab again afterwards."
 L.TAMING_PREVIEW_WAIT = "The 3D model appears as soon as the game knows this beast."  -- terms: MODEL
 L.BTN_WAYPOINT = "Set waypoint"  -- terms: MAP_PIN
-L.TAMING_ONLY_HUNTER = "Only hunters can tame beasts."  -- terms: PETTAME_UNITSCANTTAME
 L.TAMING_TAB_OFF = "The “Taming” tab is turned off in the Mentor Forever options."
 L.SETTINGS_TAMING_TAB = "“Taming” tab with special beasts in the window (Hunter)"
 
@@ -216,6 +215,8 @@ L.WINDOW_SETTINGS = "Settings"  -- GlobalStrings SETTINGS
 L.WINDOW_ALL_DONE = "Everything done up to level %d."
 L.WINDOW_NO_GUIDE = "There is no guide for your class yet. In Settings you can import one or have one created."  -- terms: SETTINGS, CLASS
 L.WINDOW_MODULE_OFF = "The module %s is disabled. Enable it in the AddOn List and reload the UI."  -- terms: ADDON_LIST, ADDON_DISABLED, RELOADUI
+L.WINDOW_MODULE_MISSING = "The built-in guide for your class is in the module %s. It comes with the Mentor Forever download but is not installed. Reinstall Mentor Forever to get it back."  -- terms: CLASS
+L.MODULE_NEEDS_UPDATE = "The module %s needs a newer version of Mentor Forever and stays off. Please update Mentor Forever."
 L.WINDOW_UNKNOWN_HINT = "The game provides no information on this. Please check it yourself."
 L.CLOSE = "Close"  -- GlobalStrings CLOSE
 L.RESET_DONE = "Window size and position reset."  -- terms: RESET

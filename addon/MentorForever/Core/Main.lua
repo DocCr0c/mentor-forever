@@ -16,8 +16,11 @@ end
 
 local function loadClassModule()
   local ok, reason = ns.Guides.LoadClassModule(Game.Class())
-  ns.moduleProblem = nil
-  if not ok and reason ~= "none" and reason ~= "combat" and reason ~= "MISSING" then
+  ns.moduleProblem, ns.moduleMissing = nil, nil
+  if not ok and reason == "MISSING" and ns.Guides.SHIPPED[Game.Class()] then
+    -- The module belongs to the download but is not installed (deleted or a broken update).
+    ns.moduleMissing = ns.Guides.MODULES[Game.Class()]
+  elseif not ok and reason ~= "none" and reason ~= "combat" and reason ~= "MISSING" then
     ns.moduleProblem = ns.Guides.MODULES[Game.Class()]
   end
   ns.moduleWaitingForCombat = (reason == "combat")
@@ -103,7 +106,8 @@ local function debugInfo()
     "Guide: " .. tostring(ns.activeGuide and ns.activeGuide.id or "-"),
     "Builtin: " .. tostring(#ns.Guides.builtin) .. ", Imported: " .. tostring((function() local n = 0
       for _ in pairs(MentorForeverDB.guides or {}) do n = n + 1 end return n end)()),
-    "Module problem: " .. tostring(ns.moduleProblem or "-"),
+    "Module problem: " .. tostring(ns.moduleProblem or ns.moduleMissing or "-")
+      .. ", modules: " .. ns.Modules.Summary(),
     "C_Traits: " .. tostring(C_Traits ~= nil) .. ", talents read: " .. tostring(talents and #talents or 0),
     "Spell API: C_SpellBook.IsSpellKnown " .. tostring(C_SpellBook and C_SpellBook.IsSpellKnown ~= nil)
       .. ", IsSpellInSpellBook " .. tostring(C_SpellBook and C_SpellBook.IsSpellInSpellBook ~= nil)
@@ -147,11 +151,7 @@ SlashCmdList.MENTORFOREVER = function(msg)
   elseif cmd == "makros" or cmd == "macros" then ns.Window.Show("macros")
   elseif cmd == "lehrer" or cmd == "trainer" then ns.Trainers.FindAndMark("class")
   elseif cmd == "tierlehrer" or cmd == "pettrainer" or cmd == "pet" then ns.Trainers.FindAndMark("pet")
-  elseif cmd == "zaehmen" or cmd == "zähmen" or cmd == "tame" or cmd == "taming" then -- rule T1
-    if Game.Class() ~= "HUNTER" then Util.Print(L.TAMING_ONLY_HUNTER)
-    elseif not ns.Window.TamingEnabled() then Util.Print(L.TAMING_TAB_OFF)
-    else ns.Window.Show("tame") end
-  else Util.Print(L.SLASH_HELP) end
+  elseif not ns.Modules.RunCommand(cmd) then Util.Print(L.SLASH_HELP) end
 end
 
 -- Events
@@ -172,9 +172,9 @@ end
 
 events:SetScript("OnEvent", function(self, event, arg1)
   if event == "ADDON_LOADED" then
-    -- Only our own load counts; after that Mentor no longer needs the event.
+    -- Blizzard's world map can load late; then the map providers of modules are attached.
+    if arg1 == "Blizzard_WorldMap" then ns.Modules.AttachProviders(); return end
     if arg1 ~= ADDON then return end
-    self:UnregisterEvent("ADDON_LOADED")
     MentorForeverDB = Util.Defaults(type(MentorForeverDB) == "table" and MentorForeverDB or {}, DEFAULTS_DB)
     MentorForeverCharDB = Util.Defaults(type(MentorForeverCharDB) == "table" and MentorForeverCharDB or {},
       DEFAULTS_CHAR)

@@ -403,6 +403,23 @@ def test_migrate(lua):
     # Steps run only once: data already on the current schema stays untouched.
     db, char = run(t({"schema": n_acc, "openOnLevel": True}), t({"schema": n_char, "guide": "hunter-bm-doccr0c"}))
     check(db["openOnLevel"] is True and char["guide"] == "hunter-bm-doccr0c", "migration steps run only once")
+    # 1.1.0: taming settings move into the hunter module's storage area; values already there win.
+    db, _ = run(t({"schema": 1, "mapTaming": False, "tameView": "special",
+                   "modules": t({"hunter": t({"tameView": "learn"})})}), t({}))
+    hunter = db["modules"]["hunter"]
+    check(hunter["mapTaming"] is False and hunter["tameView"] == "learn" and db["mapTaming"] is None
+          and db["tameView"] is None, "migration moves the taming settings into the hunter module's area")
+
+
+def test_shipped():
+    """Guides.SHIPPED (classes whose module comes with the download) matches the class module folders."""
+    print("Shipped class modules")
+    text = (ADDON / "Core" / "Guides.lua").read_text(encoding="utf-8")
+    m = re.search(r"Guides\.SHIPPED = \{([^}]*)\}", text)
+    shipped = set(re.findall(r"([A-Z]+) = true", m.group(1))) if m else set()
+    folders = {p.name.split("_", 1)[1].upper() for p in (ROOT / "addon").glob("MentorForever_*")
+               if p.name != "MentorForever_Data" and (p / (p.name + ".toc")).exists()}
+    check(shipped == folders, "Guides.SHIPPED %s matches the module folders %s" % (sorted(shipped), sorted(folders)))
 
 
 def test_standalone(name, args):
@@ -440,18 +457,25 @@ def smoke():
         err = loader(p.read_text(encoding="utf-8"), f, "MentorForever", ns)
         check(err is None, "Loading %s: %s" % (f, err))
         loaded += 1
-    hunter = (ROOT / "addon" / "MentorForever_Hunter" / "Guide.lua").read_text(encoding="utf-8")
-    data_dir = ROOT / "addon" / "MentorForever_Data"
-
     def load_module(name):
-        if name == "MentorForever_Data":
-            toc = (data_dir / "MentorForever_Data.toc").read_text(encoding="utf-8")
-            for f in [line.strip() for line in toc.splitlines() if line.strip() and not line.startswith("#")]:
-                loader((data_dir / f).read_text(encoding="utf-8"), f, name, lua.eval("{}"))
-        else:
-            loader(hunter, "Guide.lua", name, lua.eval("{}"))
+        """Loads every Lua file of a module in TOC order, with one private namespace per module, like the game."""
+        folder = ROOT / "addon" / name
+        toc = (folder / (name + ".toc")).read_text(encoding="utf-8")
+        module_ns = lua.eval("{}")
+        for f in [line.strip() for line in toc.splitlines() if line.strip() and not line.startswith("#")]:
+            if f.endswith(".xml"):
+                continue
+            err = loader((folder / f).read_text(encoding="utf-8"), f, name, module_ns)
+            check(err is None, "Loading %s/%s: %s" % (name, f, err))
         return True
     lua.globals().MOCK.loadModule = load_module
+    # Module versions for C_AddOns.GetAddOnMetadata, read from the TOCs like the game does.
+    meta = lua.eval("{}")
+    for toc in (ROOT / "addon").glob("*/*.toc"):
+        m = re.search(r"^## Version:\s*(\S+)", toc.read_text(encoding="utf-8"), flags=re.M)
+        if m:
+            meta[toc.stem + "|Version"] = m.group(1)
+    lua.globals().MOCK.metadata = meta
     lua.globals().MOCK.talentCsv = TALENT_CSV.read_text(encoding="utf-8")
     steps = lua.eval(r"""function(importText)
       local errors = {}
@@ -1208,10 +1232,10 @@ def smoke():
         assert(#MOCK.pins[T] == 0 and cb.isChecked() == false, 'filter menu toggle does not hide')
         cb.toggle()
         assert(#MOCK.pins[T] == #pins, 'filter menu toggle does not show')
-        NS.MapPins.SetEnabled(false)
-        assert(#MOCK.pins[T] == 0 and MentorForeverDB.mapTaming == false, 'switching off has no effect')
+        NS.Modules.Get('hunter').MapPins.SetEnabled(false)
+        assert(#MOCK.pins[T] == 0 and MentorForeverDB.modules.hunter.mapTaming == false, 'switching off has no effect')
         NS.Settings.Refresh()
-        NS.MapPins.SetEnabled(true)
+        NS.Modules.Get('hunter').MapPins.SetEnabled(true)
         assert(#MOCK.pins[T] == #pins, 'switching on has no effect')
         MOCK.mapID = 1429
         WorldMapFrame:RefreshAll()
@@ -1220,9 +1244,10 @@ def smoke():
       end)
       step('Taming tab: learn abilities', function()
         MOCK.level = 40
-        MentorForeverDB.tameView = nil
+        MentorForeverDB.modules.hunter.tameView = nil
         MentorForeverFrame.tabs.tame:Click(); MOCK.runTimers()
-        assert(NS.Window.tab == 'tame' and NS.Window.TameView() == 'learn', 'taming tab not in the abilities view')
+        assert(NS.Window.tab == 'tame' and NS.Modules.Get('hunter').TamingTab.View() == 'learn',
+          'taming tab not in the abilities view')
         local rows = {}
         for _, f in ipairs(MOCK.frames) do if rawget(f, 'spell') and f._shown then rows[#rows + 1] = f end end
         assert(#rows >= 15, 'too few ranks in the window: ' .. #rows)
@@ -1237,7 +1262,7 @@ def smoke():
         assert(withTamer, 'no rank with a pet')
         assert(withTamer.detail:GetText():find('Empfohlenes Tier', 1, true),
           'pet missing in the text: ' .. withTamer.detail:GetText())
-        local best = NS.MapPins.BestTamer(withTamer.spell)
+        local best = NS.Modules.Get('hunter').MapPins.BestTamer(withTamer.spell)
         assert(best and best.npc == withTamer.preview.npc, 'preview does not show the recommended pet')
         MOCK.creature = nil
         withTamer._scripts.OnEnter(withTamer); MOCK.runTimers()
@@ -1248,13 +1273,13 @@ def smoke():
         assert(MOCK.waypoint, 'target for the pet not set')
         -- Best tamer: tameable before too high
         MOCK.level = 10
-        local t = NS.MapPins.BestTamer(17255) -- Bite 2
+        local t = NS.Modules.Get('hunter').MapPins.BestTamer(17255) -- Bite 2
         assert(t and t.minLevel <= 10, 'BestTamer picks a pet that is too high')
         MOCK.level = 40
       end)
       step('Taming tab: special pets', function()
-        NS.Window.SetTameView('special'); MOCK.runTimers()
-        assert(MentorForeverDB.tameView == 'special', 'view not saved')
+        NS.Modules.Get('hunter').TamingTab.SetView('special'); MOCK.runTimers()
+        assert(MentorForeverDB.modules.hunter.tameView == 'special', 'view not saved')
         local rows = {}
         for _, f in ipairs(MOCK.frames) do
           if rawget(f, 'preview') and not rawget(f, 'spell') and f._shown then rows[#rows + 1] = f end
@@ -1299,16 +1324,16 @@ def smoke():
         MOCK.waypoint = nil
         r.action:Click()
         assert(MOCK.waypoint and MOCK.waypoint.uiMapID, 'target not set')
-        NS.Window.SetTameView('learn')
+        NS.Modules.Get('hunter').TamingTab.SetView('learn')
       end)
       step('Taming tab: toggle and commands', function()
-        NS.Window.SetTamingEnabled(false)
+        NS.Modules.Get('hunter').TamingTab.SetEnabled(false)
         assert(NS.Window.tab == 'now' and not MentorForeverFrame.tabs.tame:IsShown()
-          and MentorForeverDB.tamingTab == false, 'switching off has no effect')
+          and MentorForeverDB.modules.hunter.tamingTab == false, 'switching off has no effect')
         SlashCmdList.MENTORFOREVER('zaehmen')
         assert(NS.Window.tab == 'now', 'command opens the switched-off tab')
         NS.Settings.Refresh()
-        NS.Window.SetTamingEnabled(true)
+        NS.Modules.Get('hunter').TamingTab.SetEnabled(true)
         SlashCmdList.MENTORFOREVER('tame'); MOCK.runTimers()
         assert(NS.Window.tab == 'tame', 'command does not open the tab')
         MOCK.class = 'WARRIOR'; NS.Window.Refresh(true); MOCK.class = 'HUNTER'
@@ -1317,6 +1342,59 @@ def smoke():
       end)
       step('Minimap', function()
         MentorForeverMinimapButton:Click('LeftButton'); MentorForeverMinimapButton:Click('RightButton')
+      end)
+      step('Module interface: hunter module', function()
+        local M = NS.Modules
+        local h = M.Get('hunter')
+        assert(h and h.api == 1 and h.version == '1.1.0', 'hunter module not registered with its TOC version')
+        assert(M.Tab('tame') and #M.settings >= 2 and #WorldMapFrame.dataProviders == 1, 'hunter hooks missing')
+        assert(M.Storage('hunter') == MentorForeverDB.modules.hunter, 'storage area not in MentorForeverDB.modules')
+        assert(M.CharStorage('hunter') == MentorForeverCharDB.modules.hunter, 'character storage area missing')
+        assert(M.Summary():find('hunter 1.1.0', 1, true), 'debug summary: ' .. M.Summary())
+        NS.Settings.Refresh()
+        local box
+        for _, f in ipairs(MOCK.frames) do
+          local label = rawget(f, 'text')
+          if type(label) == 'table' and label.GetText and label:GetText() == NS.L.SETTINGS_MAP_TAMING then box = f end
+        end
+        assert(box and box._shown and box:GetChecked() == true, 'module setting not in the options')
+      end)
+      step('Module interface: other modules', function()
+        local M = NS.Modules
+        local n = #MOCK.printed
+        local ok, why = NS.RegisterModule({ name = 'future', api = M.API + 1 })
+        assert(ok == false and why == 'api' and #MOCK.printed == n + 1, 'module for a newer interface not refused')
+        assert(not M.Get('future'), 'refused module is registered')
+        assert(NS.RegisterModule({ api = 1 }) == false, 'module without a name accepted')
+        local ran, hooked = false, 0
+        assert(NS.RegisterModule({ name = 'test', api = 1,
+          tabs = { { key = 'testtab', text = 'WINDOW_TAB_TIPS',
+            build = function(out) out[1] = { detail = 'hi' } end } },
+          commands = { { words = { 'testcmd' }, run = function() ran = true end } },
+          trainerWindow = function()
+            hooked = hooked + 1
+            error('a broken module must not stop the window')
+          end,
+        }) == true, 'test module refused')
+        assert(NS.Window.Entries('testtab')[1].detail == 'hi', 'module tab not built')
+        SlashCmdList.MENTORFOREVER('testcmd')
+        assert(ran, 'module command not run')
+        M.TrainerWindow()
+        assert(hooked == 1, 'trainer window hook not called')
+        NS.Window.Show('testtab'); MOCK.runTimers()
+        local b = MentorForeverFrame.tabs.testtab
+        assert(b and b:IsShown(), 'module tab button missing')
+        NS.Window.Show('now')
+        -- A saved tab of a module that is not loaded falls back to "now".
+        NS.Window.Show('notloaded'); MOCK.runTimers()
+        assert(NS.Window.tab == 'now' and #NS.Window.Entries('notloaded') == 0, 'unknown tab not handled')
+      end)
+      step('Missing class module', function()
+        local g = NS.activeGuide
+        NS.activeGuide, NS.moduleMissing = nil, 'MentorForever_Hunter'
+        local e = NS.Window.Entries('now')[1]
+        assert(e.detail:find('MentorForever_Hunter', 1, true), 'no hint for the missing module: ' .. e.detail)
+        NS.activeGuide, NS.moduleMissing = g, nil
       end)
       return table.concat(errors, '\n'), #MOCK.printed
     end""")
@@ -1441,6 +1519,7 @@ def main():
     test_tasks(lua)
     test_prompt(lua)
     test_migrate(lua)
+    test_shipped()
     test_pkgmeta()
     test_toc_icons()
     test_hunter_languages()

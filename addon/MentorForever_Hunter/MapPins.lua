@@ -1,12 +1,12 @@
--- Mentor Forever: taming spots for hunters on the world map.
--- Paw markers from MentorForever_Data.Taming and .TamingSpecial (special beasts),
--- tooltip with beast, level, ability rank and special trait,
--- left click sets the waypoint (TomTom, otherwise the built-in map marker via ns.Waypoint).
--- Uses its own data provider for WorldMapFrame (MapCanvasDataProviderMixin) and the pin template
--- MentorForeverTamingPinTemplate from MapPins.xml. The data module loads only when the map opens.
+-- Mentor Forever – Hunter: taming spots on the world map and the taming data behind the "Taming" tab.
+-- Paw markers from MentorForever_Data.Taming and .TamingSpecial (special beasts), tooltip with beast, level,
+-- ability rank and special trait; left click sets the waypoint (TomTom, otherwise the built-in map marker).
+-- The core attaches the data provider to WorldMapFrame (module interface, mapProviders); the pin template
+-- MentorForeverTamingPinTemplate comes from MapPins.xml. The data module loads only when the map opens.
 local _, ns = ...
-local L = ns.L
-local Util, Game = ns.Util, ns.Game
+local core = MentorForever
+local L = core.L
+local Util, Game = core.Util, core.Game
 
 local MapPins = {}
 ns.MapPins = MapPins
@@ -17,17 +17,18 @@ local PIN_SIZE = 30
 local PIN_COLOR = { 1, 0.72, 0.2 }
 
 local index        -- [UiMapID] = { { entry, x, y }, … }
-local provider     -- data provider, once the world map exists
 local waitingForCombat
 
--- Setting (MentorForeverDB.mapTaming, on by default) ----------------------------
+-- Setting (mapTaming in the module's storage area, on by default) ----------------
 function MapPins.Enabled()
   if Game.Class() ~= "HUNTER" then return false end
-  return not (MentorForeverDB and MentorForeverDB.mapTaming == false)
+  local db = core.Modules.Storage("hunter")
+  return not (db and db.mapTaming == false)
 end
 
 function MapPins.SetEnabled(on)
-  if MentorForeverDB then MentorForeverDB.mapTaming = on and true or false end
+  local db = core.Modules.Storage("hunter")
+  if db then db.mapTaming = on and true or false end
   MapPins.Refresh()
 end
 
@@ -47,7 +48,7 @@ function MapPins.Spots(e)
   if type(spots) ~= "table" then spots = { { map = e.map, x = e.x, y = e.y } } end
   for _, s in ipairs(spots) do
     local map = type(s) == "table" and (s.map or e.map)
-    if map and ns.Data.ValidPlace(map, s.x, s.y) then out[#out + 1] = { map = map, x = s.x, y = s.y } end
+    if map and core.Data.ValidPlace(map, s.x, s.y) then out[#out + 1] = { map = map, x = s.x, y = s.y } end
   end
   return out
 end
@@ -106,7 +107,7 @@ end
 local specialList
 local function ensureIndex()
   if index then return index end
-  local data, why = ns.Data.Load()
+  local data, why = core.Data.Load()
   if not data then return nil, why end
   specialList = MapPins.Specials(data)
   index = MapPins.BuildIndex(data, specialList)
@@ -138,11 +139,11 @@ end
 function MapPins.BestSpot(e)
   local spots = MapPins.Spots(e)
   local best, bestDist = spots[1], nil
-  local pmap, px, py = ns.Data.PlayerPlace()
+  local pmap, px, py = core.Data.PlayerPlace()
   local pc, pwx, pwy
-  if pmap then pc, pwx, pwy = ns.Data.WorldPos(pmap, px, py) end
+  if pmap then pc, pwx, pwy = core.Data.WorldPos(pmap, px, py) end
   for _, s in ipairs(pc and spots or {}) do
-    local c, wx, wy = ns.Data.WorldPos(s.map, s.x, s.y)
+    local c, wx, wy = core.Data.WorldPos(s.map, s.x, s.y)
     if c and c == pc then
       local d = (wx - pwx) ^ 2 + (wy - pwy) ^ 2
       if not bestDist or d < bestDist then best, bestDist = s, d end
@@ -154,9 +155,9 @@ end
 
 -- The best beast that teaches a pet ability rank (spell ID) when tamed: first beasts the player can already
 -- tame at their level, of those the nearest on the player's continent, otherwise the lowest-level one.
--- Based on ns.Data.PetAbilityTamers (player's faction, lowest level first). Returns the entry or nil.
+-- Based on core.Data.PetAbilityTamers (player's faction, lowest level first). Returns the entry or nil.
 function MapPins.BestTamer(spell)
-  local tamers = ns.Data.PetAbilityTamers and ns.Data.PetAbilityTamers(spell) or {}
+  local tamers = core.Data.PetAbilityTamers and core.Data.PetAbilityTamers(spell) or {}
   local best, bestKey
   for i, e in ipairs(tamers) do
     if #MapPins.Spots(e) > 0 then
@@ -177,7 +178,7 @@ end
 
 -- Tooltip texts -----------------------------------------------------------------
 local function locale()
-  return (ns.GetLanguage and ns.GetLanguage()) or (GetLocale and GetLocale()) or "enUS"
+  return (core.GetLanguage and core.GetLanguage()) or (GetLocale and GetLocale()) or "enUS"
 end
 
 function MapPins.FamilyName(key)
@@ -188,7 +189,7 @@ function MapPins.FamilyName(key)
 end
 
 function MapPins.CreatureName(e)
-  return ns.Data.NpcName(e.npc) or (e.name and (e.name[locale()] or e.name.enUS)) or ("#" .. e.npc)
+  return core.Data.NpcName(e.npc) or (e.name and (e.name[locale()] or e.name.enUS)) or ("#" .. e.npc)
 end
 
 function MapPins.LevelText(e)
@@ -245,14 +246,14 @@ local function retryName(owner, e, tries)
   if tries > 3 or not C_Timer then return end
   C_Timer.After(0.4, function()
     if not (GameTooltip:IsOwned(owner) and owner.spot and owner.spot.entry == e) then return end
-    if ns.Data.NpcName(e.npc) then MapPins.ShowTooltip(owner, e) else retryName(owner, e, tries + 1) end
+    if core.Data.NpcName(e.npc) then MapPins.ShowTooltip(owner, e) else retryName(owner, e, tries + 1) end
   end)
 end
 
 function MapPins.ShowTooltip(owner, e)
   local tip = GameTooltip
   tip:SetOwner(owner, "ANCHOR_RIGHT")
-  local localName = ns.Data.NpcName(e.npc)
+  local localName = core.Data.NpcName(e.npc)
   if localName then
     tip:SetText(localName, 1, 0.82, 0)
   else
@@ -284,7 +285,7 @@ end
 -- Left click: set the waypoint and confirm briefly in chat.
 function MapPins.SetWaypoint(map, x, y, e)
   local name = MapPins.CreatureName(e)
-  local result, why = ns.Waypoint.Set(map, x, y, name)
+  local result, why = core.Waypoint.Set(map, x, y, name)
   if result then Util.Print(L.TRAINER_WAYPOINT_SET, name)
   elseif why == "map" then Util.Print(L.MAP_PIN_FAILED)
   else Util.Print(L.MAP_PIN_WAYPOINT_FAILED) end
@@ -321,7 +322,7 @@ end
 
 function Pin:OnAcquired(spot, mapID)
   self.spot, self.mapID = spot, mapID
-  local path = ns.Media("icon", "pin-zaehm-ort")
+  local path = core.Media("icon", "pin-zaehm-ort")
   self.Texture:SetTexture(path)
   self.Highlight:SetTexture(path)
   self.Shadow:SetTexture(path)
@@ -348,7 +349,18 @@ function Pin:OnMouseClickAction(button)
 end
 
 -- Data provider -----------------------------------------------------------------
+-- The core adds MapCanvasDataProviderMixin and attaches it to WorldMapFrame (module interface).
 local Provider = {}
+MapPins.provider = Provider
+
+-- The pin needs the base functions of MapCanvasPinMixin before the first AcquirePin; that mixin exists once
+-- Blizzard's map has loaded, which is always true when the map asks for data.
+local function preparePin()
+  if Pin.SetPosition or not MapCanvasPinMixin then return end
+  for k, v in pairs(MapCanvasPinMixin) do
+    if Pin[k] == nil then Pin[k] = v end
+  end
+end
 
 function Provider:RemoveAllData()
   self:GetMap():RemoveAllPinsByTemplate(MapPins.TEMPLATE)
@@ -365,30 +377,15 @@ function Provider:RefreshAllData()
     waitingForCombat = (why == "combat")
     return
   end
+  preparePin()
   for _, spot in ipairs(idx[mapID] or {}) do
     map:AcquirePin(MapPins.TEMPLATE, spot, mapID)
   end
 end
 
--- Attaches the provider to the world map as soon as it exists (Blizzard_WorldMap can load later).
-function MapPins.Attach()
-  if provider
-    or not (WorldMapFrame and WorldMapFrame.AddDataProvider and MapCanvasDataProviderMixin and MapCanvasPinMixin) then
-    return provider ~= nil
-  end
-  for k, v in pairs(MapCanvasPinMixin) do
-    if Pin[k] == nil then Pin[k] = v end
-  end
-  provider = {}
-  for k, v in pairs(MapCanvasDataProviderMixin) do provider[k] = v end
-  for k, v in pairs(Provider) do provider[k] = v end
-  WorldMapFrame:AddDataProvider(provider)
-  return true
-end
-
 -- Redraw if the map is open (level up, setting, end of combat).
 function MapPins.Refresh()
-  if provider and WorldMapFrame and WorldMapFrame:IsShown() then provider:RefreshAllData() end
+  if Provider.attached and WorldMapFrame and WorldMapFrame:IsShown() then Provider:RefreshAllData() end
 end
 
 -- Toggle in the world map's filter menu (magnifier top right). Same setting as in the options.
@@ -402,7 +399,7 @@ function MapPins.AddMapFilter()
     root:CreateTitle(L.ADDON_NAME)
     root:CreateCheckbox(L.MAP_FILTER_TAMING, function() return MapPins.Enabled() end, function()
       MapPins.SetEnabled(not MapPins.Enabled())
-      if ns.Settings then ns.Settings.Refresh() end
+      if core.Settings then core.Settings.Refresh() end
     end)
   end)
   return true
@@ -417,18 +414,16 @@ function MapPins.Count()
 end
 
 -- Events -------------------------------------------------------------------------
+-- The module loads while the core handles PLAYER_LOGIN, so the map filter is added right away.
+MapPins.AddMapFilter()
 local events = CreateFrame("Frame")
-events:SetScript("OnEvent", function(self, event, arg1)
-  if event == "PLAYER_LOGIN" or (event == "ADDON_LOADED" and arg1 == "Blizzard_WorldMap") then
-    if Game.Class() == "HUNTER" then MapPins.Attach(); MapPins.AddMapFilter() end
-    -- Once the map exists (or the player is not a hunter), ADDON_LOADED is no longer needed.
-    if provider or Game.Class() ~= "HUNTER" then self:UnregisterEvent("ADDON_LOADED") end
-  elseif event == "PLAYER_REGEN_ENABLED" then
+events:SetScript("OnEvent", function(_, event)
+  if event == "PLAYER_REGEN_ENABLED" then
     if waitingForCombat then waitingForCombat = false; MapPins.Refresh() end
   elseif event == "PLAYER_LEVEL_UP" then
     if C_Timer then C_Timer.After(0.5, MapPins.Refresh) else MapPins.Refresh() end
   end
 end)
-for _, e in ipairs({ "PLAYER_LOGIN", "ADDON_LOADED", "PLAYER_REGEN_ENABLED", "PLAYER_LEVEL_UP" }) do
+for _, e in ipairs({ "PLAYER_REGEN_ENABLED", "PLAYER_LEVEL_UP" }) do
   pcall(events.RegisterEvent, events, e)
 end

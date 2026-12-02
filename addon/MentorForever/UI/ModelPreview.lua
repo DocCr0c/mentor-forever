@@ -1,4 +1,4 @@
--- Mentor Forever: 3D preview of a beast next to the guide window ("Taming" tab).
+-- Mentor Forever: 3D preview of a creature next to the guide window (e.g. the hunter module's "Taming" tab).
 -- Uses PlayerModel:SetCreature(npcID), which is in the API documentation of the Forever client
 -- (FrameAPICharacterModelBase). If the client does not know the beast yet, ns.Data.NpcName asks the server;
 -- until the model has loaded (or if it never arrives), the preview shows the beast family's icon.
@@ -73,8 +73,9 @@ local function create()
 end
 
 -- Shows the preview next to owner (the guide window): to its right, or to its left if there is no room on the right.
--- e is a taming entry (npc, family, …), place a finished text for the footer.
-function Preview.Show(owner, e, place)
+-- e is any table with the creature's npc ID; place, name and icon are finished values from the caller
+-- (footer text, title, fallback icon while the model loads).
+function Preview.Show(owner, e, place, name, icon)
   if type(e) ~= "table" or type(e.npc) ~= "number" then return end
   if not frame then create() end
   current = e.npc
@@ -86,8 +87,7 @@ function Preview.Show(owner, e, place)
   else
     frame:SetPoint("TOPLEFT", owner, "TOPRIGHT", 4, 0)
   end
-  frame.name:SetText(ns.MapPins.CreatureName(e))
-  local _, icon = ns.MapPins.FamilyName(e.family)
+  frame.name:SetText(name or ns.Data.NpcName(e.npc) or ("#" .. e.npc))
   frame.icon:SetTexture(icon or ns.Media("icon", "zaehm-ort"))
   frame.wait:SetText(L.TAMING_PREVIEW_WAIT)
   frame.place:SetText(place or "")

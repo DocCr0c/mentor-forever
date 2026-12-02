@@ -106,15 +106,10 @@ local function create()
   panel.tomtom = checkbox("SETTINGS_TOMTOM", panel.openOnLevel,
     function() return MentorForeverDB.useTomTom ~= false end,
     function(v) MentorForeverDB.useTomTom = v end)
-  -- Taming spots on the world map (hunters only, UI/MapPins.lua)
-  panel.mapTaming = checkbox("SETTINGS_MAP_TAMING", panel.tomtom,
-    function() return ns.MapPins and ns.MapPins.Enabled() end,
-    function(v) if ns.MapPins then ns.MapPins.SetEnabled(v) end end)
-  -- "Taming" tab with special beasts in the window (hunters only, UI/Window.lua)
-  panel.tamingTab = checkbox("SETTINGS_TAMING_TAB", panel.mapTaming, function() return ns.Window.TamingEnabled() end,
-    function(v) ns.Window.SetTamingEnabled(v) end)
+  -- Settings of modules (module interface) come after these and are made in Settings.Refresh.
+  panel.moduleBoxes = {}
   -- Trainer advisor (UI/TrainerAdvisor.lua); nil counts as on
-  panel.trainerAdvisor = checkbox("SETTINGS_TRAINER_COLORS", panel.tamingTab,
+  panel.trainerAdvisor = checkbox("SETTINGS_TRAINER_COLORS", panel.tomtom,
     function() return MentorForeverDB.trainerAdvisor ~= false end,
     function(v) MentorForeverDB.trainerAdvisor = v; if ns.TrainerAdvisor then ns.TrainerAdvisor.Refresh() end end)
   -- Mark the talent window according to the guide (UI/TalentAdvisor.lua); nil counts as on
@@ -213,17 +208,26 @@ function Settings_.Refresh()
   panel.openOnLevel:SetChecked(MentorForeverDB.openOnLevelUp == true)
   panel.tomtom.text:SetText(L.SETTINGS_TOMTOM)
   panel.tomtom:SetChecked(MentorForeverDB.useTomTom ~= false)
-  local hunter = Game.Class() == "HUNTER" and ns.MapPins ~= nil
-  panel.mapTaming.text:SetText(L.SETTINGS_MAP_TAMING)
-  panel.mapTaming:SetChecked(hunter and ns.MapPins.Enabled())
-  panel.mapTaming:SetShown(hunter)
-  panel.tamingTab.text:SetText(L.SETTINGS_TAMING_TAB)
-  panel.tamingTab:SetChecked(hunter and ns.Window.TamingEnabled())
-  panel.tamingTab:SetShown(hunter)
+  -- Settings of loaded modules, one checkbox each, below "TomTom"
+  local prev = panel.tomtom
+  for i, s in ipairs(ns.Modules and ns.Modules.settings or {}) do
+    local cb = panel.moduleBoxes[i]
+    if not cb then
+      cb = checkbox(s.text, prev, function() return s.get() == true end, function(v) s.set(v) end)
+      panel.moduleBoxes[i] = cb
+    end
+    local shown = not s.visible or s.visible() == true
+    cb.text:SetText(L[s.text])
+    cb:SetChecked(s.get() == true)
+    cb:ClearAllPoints()
+    cb:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, -6)
+    cb:SetShown(shown)
+    if shown then prev = cb end
+  end
   panel.trainerAdvisor.text:SetText(L.SETTINGS_TRAINER_COLORS)
   panel.trainerAdvisor:SetChecked(MentorForeverDB.trainerAdvisor ~= false)
   panel.trainerAdvisor:ClearAllPoints()
-  panel.trainerAdvisor:SetPoint("TOPLEFT", hunter and panel.tamingTab or panel.tomtom, "BOTTOMLEFT", 0, -6)
+  panel.trainerAdvisor:SetPoint("TOPLEFT", prev, "BOTTOMLEFT", 0, -6)
   panel.talentAdvisor.text:SetText(L.SETTINGS_TALENT_COLORS)
   panel.talentAdvisor:SetChecked(MentorForeverDB.talentAdvisor ~= false)
   panel.talentAdvisor:ClearAllPoints()

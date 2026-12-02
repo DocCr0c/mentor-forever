@@ -197,7 +197,6 @@ L.TAMING_EMPTY = "Für deine Fraktion sind noch keine besonderen Tiere eingetrag
 L.TAMING_ERR_COMBAT = "Im Kampf kann Mentor Forever die Zähm-Daten nicht laden. Öffne den Reiter danach noch einmal."
 L.TAMING_PREVIEW_WAIT = "Das 3D-Modell erscheint, sobald das Spiel das Tier kennt."  -- terms: MODEL
 L.BTN_WAYPOINT = "Ziel setzen"  -- terms: MAP_PIN
-L.TAMING_ONLY_HUNTER = "Zähmen können nur Jäger."  -- terms: PETTAME_UNITSCANTTAME
 L.TAMING_TAB_OFF = "Der Reiter „Zähmen“ ist in den Optionen von Mentor Forever ausgeschaltet."
 L.SETTINGS_TAMING_TAB = "Reiter „Zähmen“ mit besonderen Tieren im Fenster (Jäger)"
 
@@ -216,6 +215,8 @@ L.WINDOW_SETTINGS = "Optionen"  -- GlobalStrings SETTINGS
 L.WINDOW_ALL_DONE = "Alles erledigt bis Stufe %d."
 L.WINDOW_NO_GUIDE = "Für deine Klasse gibt es noch keinen Guide. In den Optionen kannst du einen importieren oder dir einen erstellen lassen."  -- terms: SETTINGS, CLASS
 L.WINDOW_MODULE_OFF = "Das Modul %s ist ausgeschaltet. Schalte es in der Addon-Liste ein und lade die Oberfläche neu."  -- terms: ADDON_LIST, ADDON_DISABLED, RELOADUI
+L.WINDOW_MODULE_MISSING = "Der eingebaute Guide für deine Klasse steckt im Modul %s. Es gehört zum Download von Mentor Forever, ist aber nicht installiert. Installiere Mentor Forever neu, dann ist es wieder da."  -- terms: CLASS
+L.MODULE_NEEDS_UPDATE = "Das Modul %s braucht eine neuere Version von Mentor Forever und bleibt aus. Bitte aktualisiere Mentor Forever."
 L.WINDOW_UNKNOWN_HINT = "Das Spiel gibt dazu keine Auskunft. Prüfe es selbst."
 L.CLOSE = "Schließen"  -- GlobalStrings CLOSE
 L.RESET_DONE = "Fenstergröße und -position zurückgesetzt."  -- terms: RESET
