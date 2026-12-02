@@ -27,6 +27,7 @@ All rules for code, texts, data, tests and versions are in the [coding guideline
 - **Invent nothing.** Values without a source are marked "to check".
 - **Respect combat** and only add to Blizzard frames (no taint).
 - **No third-party content without a compatible license**, always credited in `LICENSE.txt`.
+- **Only what players and contributors need.** No test plans, screenshot lists, upload or release notes, personal paths or settings files in the repository. `tests/test_public.py` checks this (also part of `tests/run.py`) and can check a PR description before you send it: `python3 tests/test_public.py --text description.md`.
 
 ### License
 
@@ -62,6 +63,7 @@ Alle Regeln für Code, Texte, Daten, Tests und Versionen stehen in den [Code-Reg
 - **Nichts erfinden.** Werte ohne Quelle werden als „zu prüfen“ markiert.
 - **Kampf respektieren** und Blizzard-Fenster nur ergänzen (kein Taint).
 - **Keine fremden Inhalte ohne passende Lizenz**, immer mit Quellenangabe in `LICENSE.txt`.
+- **Nur, was Spieler und Mitwirkende brauchen.** Keine Testpläne, Listen für Screenshots, Upload- oder Veröffentlichungsnotizen, persönlichen Pfade oder Einstellungsdateien im Repository. Das prüft `tests/test_public.py` (auch Teil von `tests/run.py`), auf Wunsch auch eine PR-Beschreibung vor dem Absenden: `python3 tests/test_public.py --text beschreibung.md`.
 
 ### Lizenz
 
