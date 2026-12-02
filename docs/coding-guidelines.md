@@ -18,7 +18,7 @@ These rules apply to every change to Mentor Forever, whoever makes it. They are 
 1. **Occasion.** You run into something that can happen again: a bug a rule would have prevented, a rule that gets in the way, a new game API.
 2. **Proposal.** Write the new or changed rule, with the reason and an example, in your pull request under "Rule proposals". Do not quietly enforce it yourself.
 3. **Own pull request.** A rule change is a pull request of its own that changes only this file and the matching test, so it stays visible when which rule came.
-4. **Approval.** Only the maintainer approves rule changes.
+4. **Approval.** Rule changes follow V4: proposals from outside the project need the maintainer's approval.
 5. **Record.** Update "As of" at the top and add one line to the change log: date, rule ID, change, reason.
 6. **Automate.** If a rule can be checked by a program, the same pull request adds a test and the rule gets the check **test**.
 7. **Existing code.** If existing code breaks the new rule, a follow-up pull request fixes it. Until then the rule says "known exception: …".
@@ -134,12 +134,15 @@ Four principles:
 | V1 | One pull request, one topic. Rule changes, interfaces and data maintenance come separately. Commits and pull request titles short, in English: what and why. | review |
 | V2 | Before merging, merge the current `main` into your branch (merge, not rebase), resolve conflicts without losing anything and run the tests again. | review |
 | V3 | Versions follow SemVer: bug fixes 1.0.Z, new features 1.Y.0. Every test package has its own version. | test (via W3) |
-| V4 | Nothing is merged without the maintainer's approval. | review |
+| V4 | Pull requests from contributors outside the project are merged only after the maintainer's approval. The project's own pull requests are merged by their author as soon as all tests pass locally (Q1, V2). | review |
+| V5 | Every pull request description follows the template [`.github/pull_request_template.md`](../.github/pull_request_template.md): all sections, in the same order, filled in, English first, then German. `python3 tests/test_pr.py --text description.md` checks a description before you send it. | test |
 
 ### Change log
 
 | Date | Rule | Change | Reason |
 | --- | --- | --- | --- |
+| 2026-12-02 | V4 | The project's own pull requests are merged as soon as all tests pass; only outside pull requests wait for approval. | Maintainer's decision. |
+| 2026-12-02 | V5 | New: fixed layout for pull request descriptions, checked by `tests/test_pr.py`. | Every pull request answers the same questions. |
 | 2026-12-02 | K2 | English is the main language, German the second, for everything public in the repository. | Maintainer's decision. |
 | 2026-12-02 | T1 | Exception for `/mentor debug` and the feedback info block: they stay in English. | Bug reports must be readable for maintainers in every language. |
 | 2026-12-02 | F1 | Clarified: data tables and guides count as long texts. Tests for A1, W2, W3, W4, N4, S2, T1, Q3, Q4, F1, F2 added in `tests/test_rules.py` (version 1.0.2). | Data records are one entry per line, like texts. |
@@ -163,7 +166,7 @@ Diese Regeln gelten für jede Änderung an Mentor Forever, egal von wem. Sie sin
 1. **Anlass.** Du stößt auf etwas, das wieder passieren kann: einen Fehler, den eine Regel verhindert hätte, eine Regel, die im Weg steht, eine neue Spiel-API.
 2. **Vorschlag.** Schreib die neue oder geänderte Regel mit Grund und Beispiel in deinen Pull Request unter „Rule proposals“. Setz sie nicht still selbst durch.
 3. **Eigener Pull Request.** Eine Regeländerung ist ein eigener Pull Request, der nur diese Datei und den passenden Test ändert. So bleibt sichtbar, wann welche Regel kam.
-4. **Freigabe.** Regeländerungen gibt nur der Maintainer frei.
+4. **Freigabe.** Regeländerungen folgen V4: Vorschläge von außerhalb des Projekts brauchen die Freigabe des Maintainers.
 5. **Protokoll.** „Stand“ oben aktualisieren und eine Zeile ins Änderungsprotokoll schreiben: Datum, Kennung, Änderung, Grund.
 6. **Automatisch prüfen.** Lässt sich eine Regel maschinell prüfen, bringt derselbe Pull Request einen Test mit, und die Regel bekommt die Prüfung **Test**.
 7. **Bestand.** Verstößt vorhandener Code gegen die neue Regel, behebt ein Folge-Pull-Request das. Bis dahin steht bei der Regel „bekannte Abweichung: …“.
@@ -279,12 +282,15 @@ Vier Grundsätze:
 | V1 | Ein Pull Request, ein Thema. Regeländerungen, Schnittstellen und Datenpflege kommen getrennt. Commits und Titel von Pull Requests kurz auf Englisch: was und warum. | Durchsicht |
 | V2 | Vor dem Zusammenführen den aktuellen `main` in den eigenen Zweig einmischen (merge, kein rebase), Konflikte ohne Verlust lösen, Tests erneut laufen lassen. | Durchsicht |
 | V3 | Versionen nach SemVer: Fehlerbehebung 1.0.Z, neue Funktion 1.Y.0. Jedes Testpaket hat seine eigene Version. | Test (über W3) |
-| V4 | Zusammengeführt wird erst nach Freigabe des Maintainers. | Durchsicht |
+| V4 | Pull Requests von Mitwirkenden außerhalb des Projekts werden erst nach Freigabe des Maintainers zusammengeführt. Eigene Pull Requests des Projekts führt ihr Autor zusammen, sobald alle Tests lokal grün sind (Q1, V2). | Durchsicht |
+| V5 | Jede Beschreibung eines Pull Requests folgt der Vorlage [`.github/pull_request_template.md`](../.github/pull_request_template.md): alle Abschnitte, in derselben Reihenfolge, ausgefüllt, zuerst Englisch, dann Deutsch. `python3 tests/test_pr.py --text beschreibung.md` prüft eine Beschreibung vor dem Absenden. | Test |
 
 ### Änderungsprotokoll
 
 | Datum | Regel | Änderung | Grund |
 | --- | --- | --- | --- |
+| 2026-12-02 | V4 | Eigene Pull Requests werden zusammengeführt, sobald alle Tests grün sind; nur fremde Pull Requests warten auf Freigabe. | Entscheidung des Maintainers. |
+| 2026-12-02 | V5 | Neu: festes Schema für Beschreibungen von Pull Requests, geprüft von `tests/test_pr.py`. | Jeder Pull Request beantwortet dieselben Fragen. |
 | 2026-12-02 | K2 | Englisch ist Hauptsprache, Deutsch Zweitsprache für alles Öffentliche im Repository. | Entscheidung des Maintainers. |
 | 2026-12-02 | T1 | Ausnahme für `/mentor debug` und den Feedback-Infoblock: bleiben englisch. | Fehlermeldungen müssen für Maintainer in jeder Sprache lesbar sein. |
 | 2026-12-02 | F1 | Klargestellt: Datentabellen und Guides zählen als lange Texte. Tests für A1, W2, W3, W4, N4, S2, T1, Q3, Q4, F1, F2 in `tests/test_rules.py` (Version 1.0.2). | Datensätze stehen je einer pro Zeile, wie Texte. |
