@@ -55,7 +55,7 @@ def core(lua):
     for f in ["Core/Init.lua", "Core/Util.lua", "Core/Json.lua", "Core/Format.lua"]:
         load(lua, ADDON / f)
     for f in ["Core/Migrate.lua", "Core/LocaleDefaults.lua", "Core/Guides.lua", "Core/Tasks.lua",
-              "Core/Prompt.lua"]:
+              "Core/Switch.lua", "Core/Prompt.lua"]:
         if (ADDON / f).exists():
             load(lua, ADDON / f)
 
@@ -124,6 +124,20 @@ def test_format(lua):
     check(g is not None and "game" in warns(r), "an unreadable game version is only a warning: " + warns(r))
     g, r = parse(MINIMAL.replace('"class": "HUNTER"', '"class": "HUNTER", "game": "1.60.1.71139", "edition": 2'))
     check(g is not None and "unknownField" not in warns(r) and g["edition"] == 2, "game and edition are accepted")
+    # 1.4.0: key items
+    ki = '"class": "HUNTER", "keyItems": [ { "item": 2512, "level": 10, "why": { "de": "Pfeile" } } ]'
+    g, r = parse(MINIMAL.replace('"class": "HUNTER"', ki))
+    check(g is not None and "unknownField" not in warns(r) and g["keyItems"][1]["item"] == 2512,
+          "key items are accepted: " + errs(r) + warns(r))
+    bad('"class": "HUNTER"', ki.replace('"item": 2512', '"item": 0'), "range@")
+    bad('"class": "HUNTER"', ki.replace('"level": 10', '"level": 61'), "range@")
+    bad('"class": "HUNTER"', ki.replace(', "why": { "de": "Pfeile" }', ''), "missing@")
+    cg = lua.eval("function(g, ex) local r = MOCK_NS.Format.CheckGame(g, { ItemExists = function(id) return ex end }) "
+                  "return #r.errors, r.errors[1] and r.errors[1].code end")
+    g, r = parse(MINIMAL.replace('"class": "HUNTER"', ki))
+    n, code = cg(g, False)
+    check(n == 1 and code == "noSuchItem", "a key item that does not exist in the game is an error")
+    check(cg(g, True)[0] == 0, "an existing key item passes the game check")
     bad('"talentOrder": [ "a", "a" ]', '"talentOrder": [ "a", "a", "a" ]', "overMax@")
     bad('"talentOrder": [ "a", "a" ]', '"talentOrder": [ "a", "b" ]', "unknownTalent@")
     bad('"spells": [13163]', '"spells": []', "needsSpells@")
@@ -527,6 +541,83 @@ def test_archive(lua):
     check(g is not None and G.Edition(g) == test_ed, "archived edition is found by Guides.Get(id, edition)")
     check(G.Edition(G.Get(gid)) == current, "the current edition stays the current guide")
     lua.execute("MOCK_NS.Guides.archived['hunter-bm-standard'][%d] = nil" % test_ed)
+
+
+def test_switch(lua):
+    """1.4.0: switch preview, trainer gold, talent difference, key items (Core/Switch.lua, Core/Tasks.lua)."""
+    print("Switch preview and key items")
+    S = lua.eval("MOCK_NS.Switch")
+    t = lua.table_from
+    lua.execute("""
+      SW_G = { id = 'sw', class = 'HUNTER',
+        talents = { { key = 'a', max = 5 }, { key = 'b', max = 3 }, { key = 'c', max = 1 } },
+        talentOrder = { 'a', 'a', 'b', 'c' },
+        trainer = {
+          { level = 4, items = { { ['do'] = 'learn', spells = { 1, 2 } }, { ['do'] = 'skip', spells = { 3 } } } },
+          { level = 8, items = { { ['do'] = 'learn', spells = { 4 } } } },
+          { level = 14, items = { { ['do'] = 'info', note = { de = 'x' } }, { ['do'] = 'learn', spells = { 5, 6 } } } },
+        },
+        keyItems = { { item = 100, level = 10, why = { de = 'a' } }, { item = 200, level = 40, why = { de = 'b' },
+          races = { 'TROLL' } } } }
+      SW_KNOWN = { [1] = true, [2] = false, [3] = false, [4] = false, [5] = false }
+      SW_PRICE = { [2] = 150, [5] = 1000 }
+    """)
+    known = lua.eval("function(id) return SW_KNOWN[id] end")
+    price = lua.eval("function(id) return SW_PRICE[id] end")
+    g = lua.eval("SW_G")
+    miss = S.MissingSpells(g, 10, known)
+    check(list(miss.values()) == [2, 4], "missing spells up to level 10: learn only, skip ignored")
+    check(list(S.MissingSpells(g, 3, known).values()) == [], "nothing due below the first trainer level")
+    total, unknown = S.Cost(miss, price)
+    check(total == 150 and unknown == 1, "cost of known prices, unknown counted")
+    v = S.NextVisit(g, 10, known, price)
+    check(v["due"] and v["level"] == 10 and v["total"] == 150 and v["unknown"] == 1, "due visit: what is open now")
+    lua.execute("SW_KNOWN[2] = true; SW_KNOWN[4] = true")
+    v = S.NextVisit(g, 10, known, price)
+    check(not v["due"] and v["level"] == 14 and list(v["ids"].values()) == [5, 6] and v["total"] == 1000
+          and v["unknown"] == 1, "nothing open: next trainer level with its spells (6 unknown counts as missing)")
+    check(S.NextVisit(g, 20, lua.eval("function() return true end"), price) is None, "no next visit")
+    # Talents: level 11 = points a, a; level 13 = a, a, b, c
+    tg = S.TalentTargets(g, 11)[0]
+    check(tg["a"] == 2 and tg["b"] is None, "talent targets up to level 11")
+    node_of = lua.eval("function(t) return ({ a = 11, b = 12 })[t.key] end")
+    nodes = lua.eval("{ { nodeID = 11, name = 'A', rank = 1 }, { nodeID = 12, name = 'B', rank = 2 },"
+                     " { nodeID = 99, name = 'X', rank = 1 } }")
+    d = S.TalentDiff(g, 13, nodes, node_of)
+    check(d["move"] == 2 and d["missing"] == 1 and d["unknown"] == 1,
+          "difference: B one over, X not in the guide, A one short, C not found (got %s/%s/%s)"
+          % (d["move"], d["missing"], d["unknown"]))
+    check(d["off"][1]["name"] == "B" and d["off"][1]["target"] == 1 and d["off"][2]["name"] == "X",
+          "off list sorted by name with the guide's target")
+    check(d["want"][1]["talent"]["key"] == "a" and d["want"][1]["rank"] == 1 and d["want"][1]["target"] == 2,
+          "what the guide wants, in path order")
+    same = S.TalentDiff(g, 11, lua.eval("{ { nodeID = 11, name = 'A', rank = 2 } }"), node_of)
+    check(same["move"] == 0 and same["missing"] == 0, "talents that match the guide")
+    # Key items
+    have = lua.eval("function(id) return ({ [100] = false, [200] = false })[id] end")
+    check(len(S.MissingItems(g, 10, have)) == 1 and len(S.MissingItems(g, 9, have)) == 0, "key items by level")
+    check(len(S.MissingItems(g, 40, lua.eval("function() return nil end"))) == 0, "no answer: nothing missing")
+    p = S.Preview(g, 13, t({"nodes": nodes, "nodeOf": node_of, "known": known, "priceOf": price, "hasItem": have,
+                            "respecCost": 500}))
+    check(p["talents"]["move"] == 2 and len(p["spells"]) == 0 and len(p["items"]) == 1 and p["respecCost"] == 500,
+          "preview combines talents, spells, items and the respec cost")
+    # Prices are remembered per spell ID
+    lua.execute("MentorForeverDB = MentorForeverDB or {}; MentorForeverDB.trainerPrices = nil")
+    S.RememberPrice(5, 1200)
+    S.RememberPrice(6, 0)
+    check(S.Price(5) == 1200 and S.Price(6) is None, "price remembered, zero ignored")
+    # Tasks: key items as tasks of their own
+    T = lua.eval("MOCK_NS.Tasks")
+    tasks = T.Build(g)
+    items = [x for x in tasks.values() if x["kind"] == "item"]
+    check(len(items) == 2 and items[0]["key"] == "i:100" and items[0]["level"] == 10, "key items become tasks")
+    def st(v):
+        return T.Status(items[0], t({"hasItem": lua.eval("function() return %s end" % v)}))
+    check(st("true") == "done" and st("false") == "open" and st("nil") == "unknown", "key item status")
+    check(len(T.Level(g, 40)["items"]) == 1, "the level book lists the key item")
+    G = lua.eval("MOCK_NS.Guides")
+    human = G.ForRace(g, "HUMAN")
+    check(len(human["keyItems"]) == 1, "a key item for trolls is hidden from humans")
 
 
 def test_shipped():
@@ -1022,6 +1113,64 @@ def smoke():
         assert(NS.activeGuide.id == 'hunter-beispiel', 'import not active')
       end)
       step('Settings', function() NS.Settings.Open(); NS.Settings.Refresh() end)
+      step('Use asks with a preview', function()
+        local char = MentorForeverCharDB
+        local keepGuide, keepEdition = char.guide, char.edition
+        local g = NS.Guides.Get('hunter-bm-standard')
+        local text = NS.Settings.PreviewText(g)
+        assert(text:find('Lehrer', 1, true), 'preview without trainer line: ' .. text)
+        NS.Settings.ConfirmUse(g)
+        assert(MOCK.popup and MOCK.popup.which == 'MENTORFOREVER_USE_GUIDE', 'no confirmation before use')
+        assert(MOCK.popup.text_arg2 == text, 'preview not in the dialog')
+        MOCK.popup.data.use()
+        assert(NS.activeGuide.id == 'hunter-bm-standard', 'guide not used after confirmation')
+        MOCK.popup = nil
+        char.guide, char.edition = keepGuide, keepEdition; NS.SelectGuide()
+      end)
+      step('Key item on the Now tab', function()
+        assert(NS.Game.HasItem(2512) == false and NS.Game.ItemExists(2512) == true, 'item check')
+        assert(NS.Game.ItemExists(999999) == false, 'unknown item exists')
+        local g = NS.activeGuide.source or NS.activeGuide
+        g.keyItems = { { item = 2512, level = 1, why = { de = 'Testgrund' } } }
+        NS.Window.ClearCache(); MentorForeverFrame.tabs.now:Click(); MOCK.runTimers()
+        local function find(tab, text)
+          for _, x in ipairs(NS.Window.Entries(tab)) do
+            if (x.title or ''):find(text, 1, true) then return x end
+          end
+        end
+        local e = find('now', 'Besorgen: Gegenstand Nr. 2512')
+        assert(e and e.detail == 'Testgrund', 'key item missing on the Now tab')
+        assert(find('levels', 'Besorgen: Gegenstand Nr. 2512'), 'key item missing in the level book')
+        -- Gold for the trainer: in an open trainer task, or as "next trainer visit" (built-in hunter guide)
+        local char = MentorForeverCharDB
+        local keepGuide, keepEdition = char.guide, char.edition
+        NS.Guides.SetActive('hunter-bm-standard'); NS.SelectGuide(); NS.Window.ClearCache()
+        local gold
+        for _, x in ipairs(NS.Window.Entries('now')) do
+          local isTrainer = x.title == NS.L.TASK_TRAINER or (x.title or ''):find('Lehrerbesuch', 1, true)
+          if isTrainer and (x.detail or ''):find('Preise', 1, true) then gold = true end
+        end
+        assert(gold, 'no gold line for the trainer')
+        -- With known prices: "About ..., you have ..."
+        local prices = {}
+        for _, lv in ipairs(NS.activeGuide.trainer) do
+          for _, it in ipairs(lv.items) do for _, id in ipairs(it.spells or {}) do prices[id] = 100 end end
+        end
+        MentorForeverDB.trainerPrices = prices
+        local about
+        for _, x in ipairs(NS.Window.Entries('now')) do
+          if (x.detail or ''):find('Etwa ', 1, true) and (x.detail or ''):find('du hast', 1, true) then about = true end
+        end
+        assert(about, 'gold line without the estimate')
+        MentorForeverDB.trainerPrices = nil
+        char.guide, char.edition = keepGuide, keepEdition; NS.SelectGuide(); NS.Window.ClearCache()
+        MOCK.bags[2512] = 1
+        assert(NS.Game.HasItem(2512) == true, 'item in the bags not found')
+        MOCK.bags[2512] = nil; MOCK.equipped[2512] = true
+        assert(NS.Game.HasItem(2512) == true, 'worn item not found')
+        MOCK.equipped[2512] = nil
+        g.keyItems = nil; NS.Window.ClearCache()
+      end)
       step('Guide stamp', function()
         local text = NS.Guides.StampText({ updated = '2026-12-01', game = '1.60.1.71139', edition = 2 })
         assert(text == 'Stand 01.12.2026 · WoW Forever 1.60.1 · Fassung 2', 'stamp text: ' .. tostring(text))
@@ -1096,6 +1245,15 @@ def smoke():
       end)
       step('Remember trainer', function()
         MOCK.fire('TRAINER_SHOW'); assert(MentorForeverDB.trainersSeen[3352], 'trainer not remembered')
+        MOCK.runTimers()
+        local n = NS.TrainerAdvisor.RecordPrices()
+        assert(n >= 0, 'prices not read')
+        MOCK.fire('CONFIRM_TALENT_WIPE', 10000)
+        assert(MentorForeverDB.respecCost == 10000, 'respec cost not remembered')
+        local off = NS.TalentAdvisor.Off({ talents = { { key = 'a' } }, talentOrder = { 'a' } }, 10,
+          { { nodeID = 1, rank = 2 }, { nodeID = 2, rank = 1 }, { nodeID = 3, rank = 0 } },
+          function(id) return id == 1 and { key = 'a' } or nil end)
+        assert(off[1] and off[1].target == 1 and off[2] and not off[2].inGuide and not off[3], 'talent difference')
       end)
       step('Events', function()
         for _, e in ipairs({ 'SPELLS_CHANGED', 'UPDATE_MACROS', 'TRAIT_CONFIG_UPDATED', 'PLAYER_REGEN_ENABLED' }) do
@@ -1505,7 +1663,7 @@ def smoke():
         MOCK.items[117] = { name = 'Zähes Trockenfleisch', icon = 133972 }
         MOCK.items[4536] = { name = 'Glänzender roter Apfel', icon = 133975 }
         MOCK.edible = { [117] = true }
-        MOCK.bags = { [0] = { size = 4, [1] = { id = 117, count = 3 }, [2] = { id = 4536, count = 5 },
+        MOCK.containers = { [0] = { size = 4, [1] = { id = 117, count = 3 }, [2] = { id = 4536, count = 5 },
                               [3] = { id = 117, count = 2 } } }
         local food = H.PetCare.FoodInBags()
         assert(#food == 1 and food[1].itemID == 117 and food[1].count == 5, 'food in bags wrong')
@@ -1534,7 +1692,7 @@ def smoke():
         MOCK.happiness = 2; MOCK.fire('UNIT_HAPPINESS', 'pet')
         assert(#MOCK.printed == n, 'reminder despite the setting')
         H.PetCare.SetRemindEnabled(true)
-        MOCK.happiness = 3; MOCK.edible = {}; MOCK.bags = {}
+        MOCK.happiness = 3; MOCK.edible = {}; MOCK.containers = {}
       end)
       step('Stable visit: pets and stable master', function()
         local H = NS.Modules.Get('hunter')
@@ -1596,7 +1754,7 @@ def smoke():
         MOCK.items[2101] = { name = 'Leichter Köcher', icon = 134407, class = 11, sub = 2 }
         MOCK.items[11362] = { name = 'Mittlerer Köcher', icon = 134407, class = 11, sub = 2 }
         MOCK.inventory = { [18] = 2504, [0] = 2512, [21] = 2101 }
-        MOCK.bags = { [1] = { size = 6 } }
+        MOCK.containers = { [1] = { size = 6 } }
         MOCK.ammoCount = 150
         MOCK.level = 20
         local s = H.Ammo.State()
@@ -1628,8 +1786,50 @@ def smoke():
         MOCK.items[5069] = { name = 'Zauberstab', class = 2, sub = 19 }
         MOCK.inventory[18] = 5069
         assert(H.Ammo.Kind() == nil and H.Ammo.Check() == nil, 'wand uses ammo')
-        MOCK.inventory, MOCK.bags, MOCK.ammoCount, MOCK.level, MOCK.petLevel, MOCK.petFamily = {}, {}, nil, 13, nil, nil
+        MOCK.inventory, MOCK.containers, MOCK.ammoCount = {}, {}, nil
+        MOCK.level, MOCK.petLevel, MOCK.petFamily = 13, nil, nil
         MOCK.stable = {}
+      end)
+      step('Pet tools: abilities per pet and merchant lists', function()
+        local H = NS.Modules.Get('hunter')
+        local ranks = {
+          [1] = { name = 'Bite', rank = 1, petLevel = 1 }, [2] = { name = 'Bite', rank = 2, petLevel = 8 },
+          [3] = { name = 'Bite', rank = 3, petLevel = 16 }, [4] = { name = 'Claw', rank = 1, petLevel = 1,
+          notFamilies = { 'Wolf' } }, [5] = { name = 'Growl', rank = 1, petLevel = 1 },
+          [6] = { name = 'Dash', rank = 1, petLevel = 30 },
+        }
+        local guide = { petAbilities = {
+          { level = 1, items = { { ['do'] = 'learn', spells = { 1, 4, 5 } } } },
+          { level = 8, items = { { ['do'] = 'learn', spells = { 2 } }, { ['do'] = 'skip', spells = { 6 } } } },
+          { level = 16, items = { { ['do'] = 'learn', spells = { 3 } } } },
+          { level = 30, items = { { ['do'] = 'learn', spells = { 6 } } } },
+        } }
+        local function info(id) return ranks[id] end
+        local function knows(list) return function(id) return list[id] end end
+        -- Rank 2 known covers rank 1; rank 3 is due at 16; Claw is not for wolves; Dash only at 30
+        local r = H.PetCare.AbilityReport(guide, { level = 16, familyKey = 'Wolf' }, knows({ [2] = true }), info)
+        assert(#r.known == 1 and r.known[1] == 2, 'known ranks wrong')
+        assert(#r.missing == 2 and r.missing[1] == 3 and r.missing[2] == 5, 'missing ranks wrong')
+        r = H.PetCare.AbilityReport(guide, { level = 16, familyKey = 'Cat' }, knows({ [3] = true, [5] = true }), info)
+        assert(#r.missing == 1 and r.missing[1] == 4, 'Claw missing for cats')
+        r = H.PetCare.AbilityReport(guide, { level = 10 }, knows({}), info)
+        assert(#r.missing == 3, 'without a family every rank counts: ' .. #r.missing)
+        assert(#H.PetCare.AbilityReport(nil, { level = 10 }, knows({}), info).missing == 0, 'no guide, no report')
+        local A = H.Ammo
+        local now, nxt = A.Tier(A.LIST.arrow, 24)
+        assert(now.item == 2515 and nxt.item == 3030, 'arrow tier at 24')
+        now, nxt = A.Tier(A.LIST.bullet, 60)
+        assert(now.item == 11284 and nxt == nil, 'bullet tier at 60')
+        assert(A.LevelOf(A.LIST.arrow, 3030) == 25 and A.LevelOf(A.LIST.arrow, 1) == nil, 'level of an arrow')
+        local b, later = A.BetterBag(A.BAGS.quiver, 6, 5)
+        assert(b.item == 5439 and later.item == 11362, 'quiver at level 5')
+        b, later = A.BetterBag(A.BAGS.quiver, 14, 60)
+        assert(b == nil and later == nil, 'nothing beats a 14-slot quiver in the list')
+        assert(A.IsLow({ item = 1, count = 199, stack = 200 }) and not A.IsLow({ item = 1, count = 200, stack = 200 })
+          and A.IsLow({ count = 0 }) and not A.IsLow(nil), 'IsLow')
+        for _, list in pairs(A.LIST) do
+          for i = 2, #list do assert(list[i].level > list[i - 1].level, 'ammo list not sorted by level') end
+        end
       end)
       step('Minimap', function()
         MentorForeverMinimapButton:Click('LeftButton'); MentorForeverMinimapButton:Click('RightButton')
@@ -1679,6 +1879,101 @@ def smoke():
         -- A saved tab of a module that is not loaded falls back to "now".
         NS.Window.Show('notloaded'); MOCK.runTimers()
         assert(NS.Window.tab == 'now' and #NS.Window.Entries('notloaded') == 0, 'unknown tab not handled')
+      end)
+      step('Class quests tab (1.5.0)', function()
+        local CQ, L = NS.ClassQuests, NS.L
+        assert(NS.Modules.Tab('quests') and NS.Modules.Get('classquests'), 'class quest tab not registered')
+        -- Pure logic: a started later step means the breadcrumb before it lies behind the player.
+        local chain = { key = 'x', class = 'HUNTER', level = 10, steps = { { quests = { 1, 2 } }, { quest = 3 },
+          { quest = 4 } } }
+        local function log(done, on, complete)
+          return { done = function(id) return done[id] == true end, on = function(id) return on[id] == true end,
+            complete = function(id) return complete[id] == true end }
+        end
+        local s, n = CQ.Progress(chain, log({}, {}, {}))
+        assert(s[1] == 'open' and n == 1, 'fresh chain: first step next')
+        s, n = CQ.Progress(chain, log({}, { [3] = true }, {}))
+        assert(s[1] == 'done' and s[2] == 'active' and n == 2, 'breadcrumb before an active step counts as done')
+        s, n = CQ.Progress(chain, log({ [2] = true }, { [3] = true }, { [3] = true }))
+        assert(s[1] == 'done' and s[2] == 'turnin' and n == 2, 'finished objectives: turn in')
+        s, n = CQ.Progress(chain, log({ [1] = true, [3] = true, [4] = true }, {}, {}))
+        assert(n == nil and CQ.Status(chain, n, 5) == 'done', 'all steps done')
+        assert(CQ.Status(chain, 1, 9) == 'later' and CQ.Status(chain, 1, 10) == 'now', 'level check')
+        assert(CQ.Status({ closed = {}, level = 1 }, 1, 60) == 'closed', 'closed chain')
+        local list = CQ.ForPlayer({ { key = 'b', class = 'HUNTER', level = 50, steps = { {} } },
+          { key = 'a', class = 'HUNTER', level = 10, races = { 'DWARF' }, steps = { {} } },
+          { key = 'c', class = 'HUNTER', level = 10, races = { 'ORC' }, steps = { {} } },
+          { key = 'd', class = 'MAGE', level = 1, steps = { {} } }, 'broken' }, 'HUNTER', 'DWARF')
+        assert(#list == 2 and list[1].key == 'a' and list[2].key == 'b', 'filter by class and race, sort by level')
+        -- In the window: dwarf hunter, level 13, quest log mocked
+        local saved = {}
+        for k, v in pairs(C_QuestLog) do saved[k] = v end
+        local done, on, complete = {}, {}, {}
+        local mocked = { IsQuestFlaggedCompleted = function(id) return done[id] == true end,
+          IsOnQuest = function(id) return on[id] == true end, IsComplete = function(id) return complete[id] == true end,
+          GetTitleForQuestID = function(id) return id == 6064 and 'Das Wildtier zähmen' or nil end,
+          RequestLoadQuestByID = function() end }
+        for k, v in pairs(mocked) do C_QuestLog[k] = v end
+        MOCK.level = 13
+        assert(CQ.Visible(), 'tab hidden for hunters')
+        local function find(entries, pred)
+          for i, e in ipairs(entries) do if pred(e) then return e, i end end
+        end
+        local entries = NS.Window.Entries('quests')
+        assert(entries[1].title == L.CLASSQUEST_TITLE, 'intro row missing')
+        local head = L.CLASSQUEST_HEADER:format(10, 'Das Wildtier zähmen')
+        local _, hi = find(entries, function(e) return e.header == head end)
+        assert(hi, 'taming chain header missing (title from the game)')
+        local path = entries[hi + 1]
+        assert(path.frame == 'naechster-schritt' and path.action and path.title == "The Hunter's Path",
+          'first step not marked as next or without waypoint')
+        MOCK.waypoint = nil
+        path.action[2]()
+        assert(MOCK.waypoint and MOCK.waypoint.uiMapID == 1426, 'waypoint not set to the trainer in Dun Morogh')
+        assert(find(entries, function(e) return e.header == L.CLASSQUEST_HEADER:format(1, 'Etched Rune') end),
+          'level 1 class quest missing')
+        assert(not find(entries, function(e) return e.header and e.header:find("Etched Tablet", 1, true) end),
+          'quest of another race shown')
+        local function has(text)
+          return find(entries, function(e) return e.detail and e.detail:find(text, 1, true) end)
+        end
+        assert(has(L.CLASSQUEST_FROM_LEVEL:format(50)), 'level 50 chain not marked as later')
+        assert(has(L.CLASSQUEST_CLOSED:format('2026-12-02')), 'epic bow not marked as closed')
+        -- On the first taming quest: the breadcrumb counts as done, the beast is the task
+        on[6064] = true
+        entries = NS.Window.Entries('quests')
+        _, hi = find(entries, function(e) return e.header == head end)
+        assert(entries[hi + 1].frame == 'gelernt' and entries[hi + 2].frame == 'naechster-schritt', 'progress wrong')
+        assert(entries[hi + 2].detail:find(L.CLASSQUEST_TAME:format('Large Crag Boar'), 1, true), 'tame task missing')
+        complete[6064] = true
+        entries = NS.Window.Entries('quests')
+        assert(entries[hi + 2].detail:find(L.CLASSQUEST_TURNIN:format('Grif Wildheart'), 1, true), 'turn-in missing')
+        -- Whole chain done: one row under "Completed"
+        on[6064], complete[6064] = nil, nil
+        for _, id in ipairs({ 3108, 6064, 6084, 6085, 6086 }) do done[id] = true end
+        entries = NS.Window.Entries('quests')
+        assert(find(entries, function(e) return e.header == L.CLASSQUEST_FINISHED end)
+          and not find(entries, function(e) return e.header == head end), 'finished chain not moved down')
+        -- Skyborne: own chain on Zephras Isle
+        MOCK.race = 'Skyborne'
+        entries = NS.Window.Entries('quests')
+        local sky = find(entries, function(e) return e.action and e.detail
+          and e.detail:find(L.CLASSQUEST_ACCEPT:format('Elayaa Easewind'), 1, true) end)
+        assert(sky, 'skyborne taming chain missing')
+        sky.action[2]()
+        assert(MOCK.waypoint and MOCK.waypoint.uiMapID == 2521, 'skyborne waypoint not on Zephras Isle')
+        MOCK.race = nil
+        SlashCmdList.MENTORFOREVER('quests'); MOCK.runTimers()
+        assert(NS.Window.tab == 'quests', '/mentor quests does not open the tab')
+        assert(MentorForeverFrame.tabs.quests and MentorForeverFrame.tabs.quests:IsShown(), 'tab button missing')
+        MOCK.class = 'WARRIOR'
+        assert(not CQ.Visible(), 'quest tab visible for a class without quests')
+        NS.Window.Refresh(true)
+        assert(NS.Window.tab == 'now', 'hidden tab stays open')
+        MOCK.class = 'HUNTER'
+        wipe(C_QuestLog)
+        for k, v in pairs(saved) do C_QuestLog[k] = v end
+        NS.Window.Show('now')
       end)
       step('Export in one language', function()
         local g = NS.activeGuide
@@ -1858,6 +2153,7 @@ def main():
     test_migrate(lua)
     test_editions(lua)
     test_archive(lua)
+    test_switch(lua)
     test_shipped()
     test_pkgmeta()
     test_toc_icons()

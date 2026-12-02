@@ -1177,11 +1177,6 @@ T("PETS_REMIND_NO_FOOD",
   ru="Ваш питомец больше не счастлив (%s), а подходящего корма при себе нет. Он ест: %s",
   uses=["PET_HAPPINESS3"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
 
-T("ITEM_LOADING",
-  de="Gegenstand %d (lädt …)", en="Item %d (loading …)", fr="Objet %d (chargement…)", es="Objeto %d (cargando…)",
-  pt="Item %d (carregando…)", ru="Предмет %d (загрузка…)",
-  note="Placeholder while the game loads an item name; %d = item ID.")
-
 T("AMMO_HEADER",
   de="Munition und Köcher", en="Ammo and quiver", fr="Munitions et carquois", es="Munición y carcaj",
   pt="Munição e aljava", ru="Боеприпасы и колчан",
@@ -1257,6 +1252,13 @@ T("AMMO_BAG_LATER",
   pt="Mais tarde nos mercadores: %s, %d espaços, a partir do nível %d",
   ru="Позже у торговцев: %s, ячеек: %d, с %d-го уровня",
   uses=["MERCHANT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("AMMO_BAG_CHECK",
+  de="Händler in Forever noch nicht belegt", en="Merchant not yet confirmed for Forever",
+  fr="Marchand pas encore confirmé pour Forever", es="Mercader aún no confirmado en Forever",
+  pt="Mercador ainda não confirmado no Forever", ru="Торговец в Forever пока не подтвержден",
+  uses=["MERCHANT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Quiver or pouch whose merchant only one source names (or none, only crafting).")
 
 T("AMMO_LOW",
   de="Munition wird knapp: noch %d. Nachschub gibt es beim Händler.",
@@ -2162,6 +2164,149 @@ T("IMPORT_OLDER_EDITION",
 
 
 # ---------------------------------------------------------------------------
+section("Core: switch preview, trainer gold, key items (Core/Switch.lua)")
+# 1.4.0: preview before "Use", gold for the next trainer visit, talents spent differently from the guide.
+# Prices come from the player's own trainer visits; until then they are "unknown".
+
+T("TRAINER_GOLD_ABOUT",
+  de="Etwa %s (Preise von deinen Lehrerbesuchen), du hast %s.",
+  en="About %s (prices from your trainer visits), you have %s.",
+  fr="Environ %s (prix relevés chez vos maîtres), vous avez %s.",
+  es="Unos %s (precios de tus visitas al instructor), tienes %s.",
+  pt="Cerca de %s (preços das suas visitas ao instrutor), você tem %s.",
+  ru="Около %s (цены с ваших визитов к наставнику), у вас %s.",
+  note="First %s = estimated cost as coins, second %s = the player's money as coins.")
+
+T("TRAINER_GOLD_SOME_UNKNOWN",
+  de="%d Preise noch unbekannt.", en="%d prices not known yet.", fr="%d prix encore inconnus.",
+  es="%d precios aún desconocidos.", pt="%d preços ainda desconhecidos.", ru="Неизвестно цен: %d.",
+  note="%d = number of spells whose price Mentor has not seen yet.")
+
+T("SWITCH_PRICES_UNKNOWN",
+  de="Preise noch unbekannt: Mentor merkt sie sich bei deinem nächsten Lehrerbesuch.",
+  en="Prices not known yet: Mentor remembers them on your next trainer visit.",
+  fr="Prix encore inconnus : Mentor les retiendra lors de votre prochaine visite chez le maître.",
+  es="Precios aún desconocidos: Mentor los recordará en tu próxima visita al instructor.",
+  pt="Preços ainda desconhecidos: o Mentor vai guardá-los na sua próxima visita ao instrutor.",
+  ru="Цены пока неизвестны: Mentor запомнит их при следующем визите к наставнику.")
+
+T("TRAINER_NEXT_VISIT",
+  de="Nächster Lehrerbesuch auf Stufe %d", en="Next trainer visit at level %d",
+  fr="Prochaine visite chez le maître au niveau %d", es="Próxima visita al instructor en el nivel %d",
+  pt="Próxima visita ao instrutor no nível %d", ru="Следующий визит к наставнику на уровне %d",
+  note="%d = level.")
+
+T("TASK_ITEM",
+  de="Besorgen: %s", en="Get: %s", fr="À obtenir : %s", es="Conseguir: %s", pt="Obter: %s",
+  ru="Добыть: %s", note="Key item of the guide. %s = item name from the game.")
+
+T("SWITCH_ITEM_ID",
+  de="Gegenstand %d", en="Item %d", fr="Objet %d", es="Objeto %d", pt="Item %d", ru="Предмет %d",
+  note="Shown until the game has loaded the item name. %d = item ID.")
+
+T("SWITCH_ITEM_MISSING",
+  de="Fehlt: %s", en="Missing: %s", fr="Manquant : %s", es="Falta: %s", pt="Falta: %s", ru="Нет: %s",
+  note="Key item the character does not have. %s = item name.")
+
+T("SWITCH_TALENTS_OFF",
+  de="%d Talentpunkte liegen anders als im Guide", en="%d talent points differ from the guide",
+  fr="%d points de talent diffèrent du guide", es="%d puntos de talento difieren de la guía",
+  pt="%d pontos de talento diferem do guia", ru="Очков талантов не по руководству: %d",
+  note="%d = points spent beyond the guide.")
+
+T("SWITCH_RESET",
+  de="Zurücksetzen: %s", en="Reset: %s", fr="À réinitialiser : %s", es="Restablecer: %s",
+  pt="Redefinir: %s", ru="Сбросить: %s", note="%s = list like \"Talent 3 → 0, Talent 2 → 1\".")
+
+T("SWITCH_GUIDE_WANTS",
+  de="Laut Guide: %s", en="Per the guide: %s", fr="Selon le guide : %s", es="Según la guía: %s",
+  pt="Segundo o guia: %s", ru="По руководству: %s", note="%s = list like \"Talent 0 → 2\".")
+
+T("SWITCH_RANK_CHANGE",
+  de="%s %d → %d", en="%s %d → %d", fr="%s %d → %d", es="%s %d → %d", pt="%s %d → %d", ru="%s %d → %d",
+  note="%s = talent name, first %d = current rank, second %d = rank per the guide.")
+
+T("SWITCH_MORE",
+  de="+ %d weitere", en="+ %d more", fr="+ %d autres", es="+ %d más", pt="+ %d outros", ru="+ ещё %d",
+  note="%d = entries not listed.")
+
+T("SWITCH_TALENTS_UNKNOWN",
+  de="%d Talente des Guides findet Mentor im Spiel nicht.",
+  en="Mentor cannot find %d of the guide's talents in the game.",
+  fr="Mentor ne trouve pas %d talents du guide dans le jeu.",
+  es="Mentor no encuentra en el juego %d talentos de la guía.",
+  pt="O Mentor não encontra %d talentos do guia no jogo.",
+  ru="Mentor не находит в игре талантов руководства: %d.")
+
+T("SWITCH_TALENTS_NO_DATA",
+  de="Talente: Das Spiel gibt gerade keine Auskunft.",
+  en="Talents: the game gives no answer right now.",
+  fr="Talents : le jeu ne répond pas pour le moment.",
+  es="Talentos: el juego no da respuesta ahora mismo.",
+  pt="Talentos: o jogo não responde no momento.",
+  ru="Таланты: игра сейчас не отвечает.")
+
+T("SWITCH_TALENTS",
+  de="Talente: %d Punkte zurücksetzen, %d Punkte neu verteilen.",
+  en="Talents: reset %d points, spend %d points anew.",
+  fr="Talents : réinitialiser %d points, en répartir %d de nouveau.",
+  es="Talentos: restablecer %d puntos, repartir %d puntos de nuevo.",
+  pt="Talentos: redefinir %d pontos, distribuir %d pontos de novo.",
+  ru="Таланты: сбросить очков — %d, распределить заново — %d.",
+  note="First %d = points to reset, second %d = points the guide has that are not spent.")
+
+T("SWITCH_RESPEC",
+  de="Umskillen kostet: %s", en="Resetting talents costs: %s", fr="Réinitialiser les talents coûte : %s",
+  es="Restablecer talentos cuesta: %s", pt="Redefinir talentos custa: %s", ru="Сброс талантов стоит: %s",
+  note="%s = coins (last price the game asked for) or SWITCH_RESPEC_UNKNOWN.")
+
+T("SWITCH_RESPEC_UNKNOWN",
+  de="unbekannt (zu prüfen)", en="unknown (to verify)", fr="inconnu (à vérifier)",
+  es="desconocido (por comprobar)", pt="desconhecido (a verificar)", ru="неизвестно (требует проверки)")
+
+T("SWITCH_TALENTS_SAME",
+  de="Talente: passen schon zum Guide.", en="Talents: already match the guide.",
+  fr="Talents : déjà conformes au guide.", es="Talentos: ya coinciden con la guía.",
+  pt="Talentos: já combinam com o guia.", ru="Таланты: уже соответствуют руководству.")
+
+T("SWITCH_SPELLS",
+  de="Lehrer: %d Zauber fehlen,", en="Trainer: %d spells missing,", fr="Maître : %d sorts manquants,",
+  es="Instructor: faltan %d hechizos,", pt="Instrutor: faltam %d feitiços,", ru="Наставник: не хватает заклинаний — %d,",
+  note="Followed by SWITCH_GOLD or SWITCH_PRICES_UNKNOWN. %d = number of spells.")
+
+T("SWITCH_GOLD",
+  de="etwa %s.", en="about %s.", fr="environ %s.", es="unos %s.", pt="cerca de %s.", ru="около %s.",
+  note="%s = coins.")
+
+T("SWITCH_SPELLS_NONE",
+  de="Lehrer: Es fehlt kein Zauber.", en="Trainer: no spell missing.", fr="Maître : aucun sort manquant.",
+  es="Instructor: no falta ningún hechizo.", pt="Instrutor: não falta nenhum feitiço.",
+  ru="Наставник: все заклинания изучены.")
+
+T("SWITCH_CONFIRM",
+  de="Zu „%s“ wechseln?\n\n%s", en="Switch to \"%s\"?\n\n%s", fr="Passer à « %s » ?\n\n%s",
+  es="¿Cambiar a «%s»?\n\n%s", pt="Mudar para \"%s\"?\n\n%s", ru="Перейти на «%s»?\n\n%s",
+  note="Dialog before using a guide. First %s = guide title, second %s = the preview lines.")
+
+T("TALENT_WORD_OFF",
+  de="Anders", en="Differs", fr="Diffère", es="Distinto", pt="Diferente", ru="Иначе",
+  note="Short word above a talent button whose points differ from the guide.")
+
+T("TALENT_STATUS_OFF",
+  de="Anders als der Guide", en="Differs from the guide", fr="Différent du guide", es="Distinto de la guía",
+  pt="Diferente do guia", ru="Не по руководству")
+
+T("TALENT_TIP_OFF",
+  de="%d Punkte hier, der Guide hat bis Stufe %d hier %d.",
+  en="%d points here; up to level %d the guide has %d here.",
+  fr="%d points ici ; jusqu’au niveau %d, le guide en prévoit %d ici.",
+  es="%d puntos aquí; hasta el nivel %d la guía tiene %d aquí.",
+  pt="%d pontos aqui; até o nível %d o guia tem %d aqui.",
+  ru="Здесь очков: %d; до уровня %d по руководству здесь %d.",
+  note="First %d = points spent, second %d = player level, third %d = points per the guide.")
+
+
+# ---------------------------------------------------------------------------
 section("Core: import errors (Core/Format.lua, Core/Json.lua)")
 # Field names in quotes ("do", "key", "format", "talents" ...) and values such as
 # learn/skip/optional/info belong to the import format and stay the same in all languages.
@@ -2454,6 +2599,11 @@ T("IMPORT_ERR_noSuchSpell",
   pt="%s: o ID de feitiço %s não existe no jogo.", ru="%s: заклинания с ID %s нет в игре.",
   uses=["SPELLS"])
 
+T("IMPORT_ERR_noSuchItem",
+  de="%s: Gegenstand-ID %s gibt es im Spiel nicht.", en="%s: item ID %s does not exist in the game.",
+  fr="%s : l’ID d’objet %s n’existe pas dans le jeu.", es="%s: el ID de objeto %s no existe en el juego.",
+  pt="%s: o ID de item %s não existe no jogo.", ru="%s: предмета с ID %s нет в игре.")
+
 T("IMPORT_ERR_token",
   de="%s: Platzhalter {%s} ist ungültig. Erlaubt ist nur {spell:ID}.",
   en="%s: placeholder {%s} is invalid. Only {spell:ID} is allowed.",
@@ -2679,3 +2829,128 @@ T("FEEDBACK_INFO_IN_LINK",
   pt="O link do formulário já o inclui. Para o GitHub, selecione e copie-o aqui.",
   ru="Ссылка на форму уже содержит его. Для GitHub выделите и скопируйте его здесь.",
   uses=["MENU_EDIT_COPY"])
+
+
+# ---------------------------------------------------------------------------
+section("Core: class quests (Core/ClassQuests.lua)")
+
+T("WINDOW_TAB_QUESTS", gs="QUESTS_LABEL",
+  note="Tab name, keep it short (about 80 pixels).")
+
+T("CLASSQUEST_TITLE",
+  de="Klassenquests", en="Class quests", fr="Quêtes de classe", es="Misiones de clase",
+  pt="Missões de classe", ru="Классовые задания",
+  uses=["QUESTS_LABEL", "CLASS"])
+
+T("CLASSQUEST_INTRO",
+  de="Die Questreihen deiner Klasse nach Stufe, Schritt für Schritt. Den Fortschritt liest Mentor aus deinem Questlog. „Ziel setzen“ markiert, wohin du als Nächstes musst.",
+  en="Your class's quest lines by level, step by step. Mentor reads your progress from your quest log. “Set waypoint” marks where you need to go next.",
+  fr="Les suites de quêtes de votre classe par niveau, étape par étape. Mentor lit votre progression dans votre journal des quêtes. « Destination » marque où aller ensuite.",
+  es="Las cadenas de misiones de tu clase por nivel, paso a paso. Mentor lee tu progreso en tu registro de misiones. «Marcar destino» marca adónde ir después.",
+  pt="As sequências de missões da sua classe por nível, passo a passo. O Mentor lê o seu progresso no seu registro de missões. “Marcar destino” marca para onde ir em seguida.",
+  ru="Цепочки заданий вашего класса по уровням, шаг за шагом. Mentor берет прогресс из вашего журнала заданий. «Отметить цель» показывает, куда идти дальше.",
+  uses=["QUEST_LOG", "MAP_PIN"])
+
+T("CLASSQUEST_NONE",
+  de="Für deine Klasse und dein Volk sind noch keine Klassenquests hinterlegt.",
+  en="There are no class quests for your class and race yet.",
+  fr="Aucune quête de classe n’est encore enregistrée pour votre classe et votre race.",
+  es="Todavía no hay misiones de clase para tu clase y raza.",
+  pt="Ainda não há missões de classe para a sua classe e raça.",
+  ru="Для вашего класса и расы классовых заданий пока нет.",
+  uses=["CLASS", "RACE"])
+
+T("CLASSQUEST_HEADER",
+  de="Stufe %d · %s", en="Level %d · %s", fr="Niveau %d · %s", es="Nivel %d · %s", pt="Nível %d · %s",
+  ru="%d-й уровень · %s",
+  uses=["UNIT_LEVEL_TEMPLATE"], note="%d = level, %s = quest name from the game.")
+
+T("CLASSQUEST_FROM_LEVEL",
+  de="Ab Stufe %d", en="From level %d", fr="À partir du niveau %d", es="Desde el nivel %d",
+  pt="A partir do nível %d", ru="С %d-го уровня",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("CLASSQUEST_ACCEPT",
+  de="Annehmen bei %s", en="Accept from %s", fr="À accepter auprès de %s", es="Acéptala de %s",
+  pt="Aceite com %s", ru="Взять у NPC: %s",
+  note="%s = NPC name from the game.")
+
+T("CLASSQUEST_TALK",
+  de="Sprich mit %s", en="Talk to %s", fr="Parlez à %s", es="Habla con %s", pt="Fale com %s",
+  ru="Поговорите: %s",
+  note="%s = NPC name from the game.")
+
+T("CLASSQUEST_TURNIN",
+  de="Abgeben bei %s", en="Turn in to %s", fr="À rendre à %s", es="Entrégala a %s", pt="Entregue para %s",
+  ru="Сдать задание: %s",
+  uses=["TURN_IN_QUEST"], note="%s = NPC name from the game.")
+
+T("CLASSQUEST_TAME",
+  de="Zähme: %s", en="Tame: %s", fr="Domptez : %s", es="Doma: %s", pt="Dome: %s", ru="Приручите: %s",
+  uses=["TAMEABLE"], note="%s = beast name from the game.")
+
+T("CLASSQUEST_ITEMS",
+  de="Besorge: %s", en="Get: %s", fr="Obtenez : %s", es="Consigue: %s", pt="Obtenha: %s", ru="Добудьте: %s",
+  uses=["ITEMS"], note="%s = list of items, e.g. 2 × name.")
+
+T("CLASSQUEST_ITEM_COUNT",
+  de="%d × %s", en="%d × %s", fr="%d × %s", es="%d × %s", pt="%d × %s", ru="%d × %s",
+  note="%d = count, %s = item name from the game.")
+
+T("CLASSQUEST_ITEM_ID",
+  de="Gegenstand %d", en="Item %d", fr="Objet %d", es="Objeto %d", pt="Item %d", ru="Предмет %d",
+  uses=["ITEMS"], note="Shown until the game has loaded the item name; %d = item ID.")
+
+T("CLASSQUEST_KILL",
+  de="Besiege die Ziele, die dein Questlog nennt.",
+  en="Defeat the targets your quest log names.",
+  fr="Vainquez les cibles indiquées dans votre journal des quêtes.",
+  es="Derrota a los objetivos que indica tu registro de misiones.",
+  pt="Derrote os alvos indicados no seu registro de missões.",
+  ru="Победите цели, указанные в журнале заданий.",
+  uses=["QUEST_LOG"])
+
+T("CLASSQUEST_START_ITEM",
+  de="Beginnt mit dem Gegenstand %s.", en="Starts with the item %s.", fr="Commence avec l’objet %s.",
+  es="Empieza con el objeto %s.", pt="Começa com o item %s.", ru="Начинается с предмета: %s.",
+  uses=["ITEMS"], note="%s = item name from the game.")
+
+T("CLASSQUEST_FROM_TRAINER",
+  de="Die Quest gibt es bei den Lehrern deiner Klasse.",
+  en="Your class trainers give this quest.",
+  fr="Les maîtres de votre classe donnent cette quête.",
+  es="Los instructores de tu clase dan esta misión.",
+  pt="Os instrutores da sua classe dão esta missão.",
+  ru="Это задание дают учителя вашего класса.",
+  uses=["CLASS"])
+
+T("CLASSQUEST_DUNGEON",
+  de="Ein Schritt führt in einen Dungeon.", en="One step takes you into a dungeon.",
+  fr="Une étape vous mène dans un donjon.", es="Un paso te lleva a una mazmorra.",
+  esMX="Un paso te lleva a un calabozo.", pt="Uma etapa leva você a uma masmorra.",
+  ru="Один из этапов проходит в подземелье.",
+  uses=["LFG_TYPE_DUNGEON"])
+
+T("CLASSQUEST_REWARDS",
+  de="Belohnungen zur Wahl: %s", en="Rewards to choose from: %s", fr="Récompenses au choix : %s",
+  es="Recompensas a elegir: %s", pt="Recompensas à escolha: %s", ru="Награды на выбор: %s",
+  uses=["REWARDS"], note="%s = item names from the game.")
+
+T("CLASSQUEST_DONE", gs="QUEST_COMPLETE")
+
+T("CLASSQUEST_FINISHED", gs="GOAL_COMPLETED", note="Header above the finished quest lines.")
+
+T("CLASSQUEST_CHAIN_DONE",
+  de="Alle Schritte erledigt (Stufe %d).", en="All steps done (level %d).",
+  fr="Toutes les étapes sont faites (niveau %d).", es="Todos los pasos hechos (nivel %d).",
+  pt="Todas as etapas concluídas (nível %d).", ru="Все этапы пройдены (%d-й уровень).",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("CLASSQUEST_CLOSED",
+  de="Noch nicht spielbar: Der nötige Schlachtzug ist in WoW Forever noch nicht geöffnet (Stand %s).",
+  en="Not playable yet: the raid it needs is not open in WoW Forever yet (as of %s).",
+  fr="Pas encore jouable : le raid nécessaire n’est pas encore ouvert dans WoW Forever (au %s).",
+  es="Aún no se puede jugar: la banda necesaria todavía no está abierta en WoW Forever (a %s).",
+  pt="Ainda não jogável: o raide necessário ainda não está aberto no WoW Forever (em %s).",
+  ru="Пока недоступно: нужный рейд в WoW Forever еще не открыт (на %s).",
+  uses=["RAID"], note="%s = date of the statement (YYYY-MM-DD).")

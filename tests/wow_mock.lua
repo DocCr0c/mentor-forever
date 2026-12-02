@@ -162,7 +162,19 @@ C_Map = {
 }
 -- Game confirmations (StaticPopup): remembers the last one; the test accepts it by hand.
 StaticPopupDialogs = {}
-function StaticPopup_Show(which, a1, a2, data) MOCK.popup = { which = which, text_arg1 = a1, data = data }; return {} end
+function StaticPopup_Show(which, a1, a2, data)
+  MOCK.popup = { which = which, text_arg1 = a1, text_arg2 = a2, data = data }; return {}
+end
+-- Items: MOCK.bags[id] = count, MOCK.equipped[id] = true (key items, 1.4.0)
+MOCK.bags, MOCK.equipped = {}, {}
+C_Item = {
+  GetItemCount = function(id) return MOCK.bags[id] or 0 end,
+  IsEquippedItem = function(id) return MOCK.equipped[id] == true end,
+  GetItemNameByID = function(id) return "Gegenstand Nr. " .. id end,
+  GetItemIconByID = function() return 134400 end,
+  DoesItemExistByID = function(id) return id < 900000 end,
+  RequestLoadItemDataByID = function() end,
+}
 C_SuperTrack = { SetSuperTrackedUserWaypoint = function(v) MOCK.superTrack = v end }
 -- Talent tree: two nodes with names as in the German client
 C_ClassTalents = { GetActiveConfigID = function() return 1 end }
@@ -232,6 +244,14 @@ GameTooltip.SetOwner = function(self, o) self._owner = o end
 GameTooltip.IsOwned = function(self, o) return self._owner == o end
 -- Creature names in the game language: MOCK.npcNames[npc]; if one is missing, the client does not know it yet.
 MOCK.npcNames = {}
+-- Quest log (C_QuestLog): nothing done and nothing in the log unless a test replaces the functions.
+C_QuestLog = {
+  IsQuestFlaggedCompleted = function() return false end,
+  IsOnQuest = function() return false end,
+  IsComplete = function() return false end,
+  GetTitleForQuestID = function() return nil end,
+  RequestLoadQuestByID = function() end,
+}
 C_TooltipInfo = C_TooltipInfo or {}
 C_TooltipInfo.GetHyperlink = function(link)
   local npc = tonumber(link:match("Creature%-0%-0%-0%-0%-(%d+)"))
@@ -245,10 +265,10 @@ MOCK.menus = {}
 Menu = { ModifyMenu = function(tag, f) MOCK.menus[tag] = f end }
 
 -- Pets, stable, bags and items as in the Forever client (C_PetInfo, C_StableInfo, C_Container, C_Item).
--- MOCK.bags[bag] = { size = n, [slot] = { id = itemID, count = n } }, MOCK.items[id] = { name, icon, class, sub,
--- stack }, MOCK.inventory[slot] = itemID (0 ammo, 18 ranged, 20 + bag for bags), MOCK.stable[slot] = pet info.
+-- MOCK.containers[bag] = { size = n, [slot] = { id = itemID, count = n } }, MOCK.items[id] = { name, icon, class,
+-- sub, stack }, MOCK.inventory[slot] = itemID (0 ammo, 18 ranged, 20 + bag for bags), MOCK.stable[slot] = pet info.
 MOCK.happiness, MOCK.foodTypes, MOCK.edible = 3, { "Fleisch", "Fisch" }, {}
-MOCK.bags, MOCK.items, MOCK.inventory, MOCK.stable = {}, {}, {}, {}
+MOCK.containers, MOCK.items, MOCK.inventory, MOCK.stable = {}, {}, {}, {}
 Constants = Constants or {}
 Constants.PetConsts = { MAX_STABLE_SLOTS = 2 }
 NUM_BAG_SLOTS = 4
@@ -262,9 +282,9 @@ C_StableInfo = {
   GetStablePetInfo = function(slot) return MOCK.stable[slot] end,
   GetStablePetFoodTypes = function(slot) return MOCK.stable[slot] and MOCK.stable[slot].foods or {} end,
 }
-local function bagItem(bag, slot) local b = MOCK.bags[bag]; return b and b[slot] end
+local function bagItem(bag, slot) local b = MOCK.containers[bag]; return b and b[slot] end
 C_Container = {
-  GetContainerNumSlots = function(bag) local b = MOCK.bags[bag]; return b and b.size or 0 end,
+  GetContainerNumSlots = function(bag) local b = MOCK.containers[bag]; return b and b.size or 0 end,
   GetContainerItemID = function(bag, slot) local it = bagItem(bag, slot); return it and it.id end,
   GetContainerItemInfo = function(bag, slot)
     local it = bagItem(bag, slot); return it and { itemID = it.id, stackCount = it.count } or nil
@@ -272,10 +292,10 @@ C_Container = {
   ContainerIDToInventoryID = function(bag) return 20 + bag end,
 }
 C_Item = C_Item or {}
-C_Item.GetItemNameByID = function(id) return MOCK.items[id] and MOCK.items[id].name end
-C_Item.GetItemIconByID = function(id) return MOCK.items[id] and MOCK.items[id].icon end
+local itemName, itemIcon = C_Item.GetItemNameByID, C_Item.GetItemIconByID
+C_Item.GetItemNameByID = function(id) return MOCK.items[id] and MOCK.items[id].name or itemName(id) end
+C_Item.GetItemIconByID = function(id) return MOCK.items[id] and MOCK.items[id].icon or itemIcon(id) end
 C_Item.GetItemMaxStackSizeByID = function(id) return MOCK.items[id] and MOCK.items[id].stack end
-C_Item.RequestLoadItemDataByID = function() end
 C_Item.GetItemInfoInstant = function(id)
   local it = MOCK.items[id]
   if not it then return nil end

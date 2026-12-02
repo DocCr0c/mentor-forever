@@ -16,19 +16,20 @@ Format.RACES = { HUMAN = true, DWARF = true, NIGHTELF = true, GNOME = true, ORC 
   TROLL = true, SKYBORNE = true }
 
 local LIMITS = { talents = 120, order = 51, trainerLevels = 60, items = 30, spells = 8, macros = 18,
-  tips = 120, notes = 40, text = 2000, body = 1000, title = 120 }
+  tips = 120, notes = 40, text = 2000, body = 1000, title = 120, keyItems = 20 }
 Format.LIMITS = LIMITS
 
 local KNOWN = {
   root = { format = 1, version = 1, id = 1, class = 1, title = 1, author = 1, updated = 1, game = 1, edition = 1,
     talents = 1, talentOrder = 1, trainer = 1, petAbilities = 1, macros = 1, tips = 1, notes = 1, wowhead = 1,
-    spec = 1 },
+    spec = 1, keyItems = 1 },
   talent = { key = 1, tree = 1, row = 1, col = 1, max = 1, name = 1, note = 1, spell = 1 },
   trainerLevel = { level = 1, items = 1 },
   item = { ["do"] = 1, spells = 1, note = 1, races = 1 },
   macro = { key = 1, level = 1, icon = 1, name = 1, body = 1, replaces = 1, note = 1, races = 1 },
   tip = { level = 1, text = 1, races = 1 },
   note = { title = 1, text = 1, races = 1 },
+  keyItem = { item = 1, level = 1, why = 1, races = 1 },
 }
 
 -- Collects messages. sev = "error" (guide is rejected) or "warn" (hint).
@@ -257,6 +258,20 @@ function Format.Validate(g, lines)
       end
     end
   end
+  -- Key items: gear or items the guide does not work without (from level ...). Mentor checks bags and gear.
+  if checkArray(rep, g, g.keyItems, "keyItems", LIMITS.keyItems, false) then
+    for i, k in ipairs(g.keyItems) do
+      local where = "keyItems[" .. i .. "]"
+      if type(k) ~= "table" then rep:add("error", g.keyItems, "type", where, "object")
+      else
+        checkUnknown(rep, k, KNOWN.keyItem, where)
+        if not isInt(k.item, 1, 999999) then rep:add("error", k, "range", where .. ".item", 1, 999999) end
+        if not isInt(k.level, 1, 60) then rep:add("error", k, "range", where .. ".level", 1, 60) end
+        checkText(rep, k, k.why, where .. ".why", true)
+        checkRaces(rep, k, where)
+      end
+    end
+  end
   if checkArray(rep, g, g.notes, "notes", LIMITS.notes, false) then
     for i, n in ipairs(g.notes) do
       local where = "notes[" .. i .. "]"
@@ -347,6 +362,11 @@ function Format.CheckGame(g, api, rep)
           rep:add("error", m, "noSuchSpell", "macro " .. tostring(m.key), tonumber(id))
         end
       end
+    end
+  end
+  if api.ItemExists then
+    for _, k in ipairs(g.keyItems or {}) do
+      if api.ItemExists(k.item) == false then rep:add("error", k, "noSuchItem", "keyItems", k.item) end
     end
   end
   if api.TalentByName and cls == g.class then

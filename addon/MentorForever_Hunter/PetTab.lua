@@ -148,7 +148,7 @@ local function ammoEntries(out)
   end
   local function bagLine(key, e)
     local line = L[key]:format(PetCare.ItemName(e.item), e.slots, e.level)
-    if e.check then line = line .. " " .. grey("(" .. L.TRAINER_UNVERIFIED .. ")") end
+    if e.check then line = line .. " " .. grey("(" .. L.AMMO_BAG_CHECK .. ")") end
     return line
   end
   if now then blines[#blines + 1] = "|cff8fd14a" .. bagLine("AMMO_BAG_BETTER_NOW", now) .. "|r" end

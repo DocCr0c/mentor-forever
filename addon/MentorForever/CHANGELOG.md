@@ -22,6 +22,70 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.6.0 (2026-12-02)
+
+Hunters get a "Pets" tab: food, happiness and missing abilities for every pet, also those in the stable, plus ammunition, quivers and stable masters.
+
+### New
+
+- "Pets" tab (hunters): your summoned pet with happiness, damage share and diet, and the food in your bags it eats. The game itself decides what counts as food. Command: `/mentor pets`.
+- Every pet, also the ones in your stable, shows which pet abilities from your guide it knows and which are due for its level but missing. Mentor remembers your stable at every visit to a stable master.
+- Reminder in chat when your pet is no longer happy, with the food you carry or, if you have none, what it eats. Can be turned off in the options.
+- Ammunition: your supply with a warning in chat when it drops below one stack and when it runs out (can be turned off), the merchant arrows or bullets for your level and from which level better ones are sold.
+- Quiver and ammo pouch: slots of yours and the merchant quivers or pouches with more slots for your level. Quivers whose merchant only one source names are marked as not yet confirmed.
+- Stable masters: Mentor remembers every stable master you talk to, shows them on the world map (can be turned off there and in the options) and finds the nearest one with `/mentor stable` or a new tool macro.
+
+### Deutsch
+
+Jäger bekommen einen Reiter „Begleiter“: Futter, Zufriedenheit und fehlende Fähigkeiten für jedes Tier, auch im Stall, dazu Munition, Köcher und Stallmeister.
+
+- Reiter „Begleiter“ (Jäger): dein gerufener Begleiter mit Zufriedenheit, Schadensanteil und Ernährung, dazu das Futter in deinen Taschen, das er frisst. Was als Futter zählt, entscheidet das Spiel selbst. Befehl: `/mentor begleiter`.
+- Jedes Tier, auch die im Stall, zeigt, welche Begleiter-Fähigkeiten aus deinem Guide es kann und welche für seine Stufe fällig sind, aber fehlen. Mentor merkt sich deinen Stall bei jedem Besuch beim Stallmeister.
+- Erinnerung im Chat, wenn dein Begleiter nicht mehr glücklich ist, mit dem Futter, das du dabeihast, oder, wenn du keins hast, was er frisst. In den Optionen abschaltbar.
+- Munition: dein Vorrat mit Warnung im Chat, wenn er unter einen Stapel fällt und wenn er leer ist (abschaltbar), die Pfeile oder Kugeln vom Händler für deine Stufe und ab welcher Stufe es bessere gibt.
+- Köcher und Munitionsbeutel: Plätze deines eigenen und die Köcher oder Beutel vom Händler mit mehr Plätzen für deine Stufe. Köcher, deren Händler nur eine Quelle nennt, sind als noch nicht belegt markiert.
+- Stallmeister: Mentor merkt sich jeden Stallmeister, den du ansprichst, zeigt sie auf der Weltkarte (dort und in den Optionen abschaltbar) und findet den nächsten mit `/mentor stall` oder einem neuen Werkzeug-Makro.
+
+## 1.5.0 (2026-12-02)
+
+A new "Quests" tab lists your class quests by level, step by step, with waypoints. Hunters come first.
+
+### New
+
+- "Quests" tab: the quest lines of your class by level. Each step says what to do next (accept, tame, collect, turn in) and where, with a "Set waypoint" button. Mentor reads your progress from your quest log, so finished steps tick off by themselves. Command: `/mentor quests`.
+- Hunter quests for every hunter race: the first class quest at level 1 or 2, the taming quests at level 10 (human, dwarf, night elf, orc and troll, tauren, Skyborne), Ogtinc's quests from level 50, and the epic bow quest line at level 60.
+- Quest, NPC and item names come from your game, in your game's language.
+- The epic bow line is shown as not playable yet: it starts with an item from a raid that WoW Forever has not opened (as of 2026-12-02).
+
+### Deutsch
+
+Ein neuer Reiter „Quests“ zeigt die Klassenquests nach Stufe, Schritt für Schritt und mit Zielen auf der Karte. Den Anfang machen die Jäger.
+
+- Reiter „Quests“: die Questreihen deiner Klasse nach Stufe. Jeder Schritt sagt, was als Nächstes zu tun ist (annehmen, zähmen, besorgen, abgeben) und wo, mit der Schaltfläche „Ziel setzen“. Mentor liest den Fortschritt aus deinem Questlog, erledigte Schritte haken sich selbst ab. Befehl: `/mentor quests`.
+- Jäger-Quests für alle Jäger-Völker: die erste Klassenquest auf Stufe 1 oder 2, die Zähm-Quests auf Stufe 10 (Mensch, Zwerg, Nachtelf, Orc und Troll, Tauren, Himmelsgeborene), Ogtincs Aufträge ab Stufe 50 und die epische Bogen-Questreihe auf Stufe 60.
+- Namen von Quests, NPCs und Gegenständen kommen aus deinem Spiel, in der Sprache deines Spiels.
+- Die epische Bogen-Questreihe steht als noch nicht spielbar da: Sie beginnt mit einem Gegenstand aus einem Schlachtzug, den WoW Forever noch nicht geöffnet hat (Stand 02.12.2026).
+
+## 1.4.0 (2026-12-02)
+
+Before you switch guides, Mentor shows what the switch costs, and it tells you what the next trainer visit will cost.
+
+### New
+
+- "Use" in the guide list first shows a preview: how many talent points you would reset and spend anew, which trainer spells are still missing and roughly what they cost, and which key items you lack.
+- Mentor remembers trainer prices at every trainer visit. Trainer tasks on the "Now" tab show roughly what they cost and how much money you have; when nothing is due, the tab names the next trainer visit and its cost. Prices Mentor has not seen yet are counted as unknown.
+- The talent window marks talents with more points than the guide has there at your level with a red frame and "Differs". The "Now" tab lists what to reset and what the guide wants instead.
+- Guides can name key items (new field `keyItems`: item, level, reason). Mentor checks your bags and gear, lists missing ones as tasks and in the level book, and the import checks that the item exists.
+
+### Deutsch
+
+Bevor du den Guide wechselst, zeigt Mentor, was der Wechsel kostet, und sagt dir, was der nächste Lehrerbesuch kostet.
+
+- „Verwenden“ in der Guide-Liste zeigt erst eine Vorschau: wie viele Talentpunkte du zurücksetzen und neu verteilen würdest, welche Lehrer-Zauber noch fehlen und was sie etwa kosten, und welche Schlüssel-Gegenstände dir fehlen.
+- Mentor merkt sich die Lehrerpreise bei jedem Lehrerbesuch. Lehrer-Aufgaben im Reiter „Jetzt“ zeigen, was sie etwa kosten und wie viel Geld du hast; ist gerade nichts fällig, nennt der Reiter den nächsten Lehrerbesuch und seine Kosten. Preise, die Mentor noch nicht gesehen hat, zählen als unbekannt.
+- Das Talentfenster markiert Talente mit mehr Punkten, als der Guide dort auf deiner Stufe hat, mit rotem Rahmen und „Anders“. Der Reiter „Jetzt“ listet, was zurückzusetzen ist und was der Guide stattdessen will.
+- Guides können Schlüssel-Gegenstände nennen (neues Feld `keyItems`: Gegenstand, Stufe, Grund). Mentor prüft Taschen und Ausrüstung, führt fehlende als Aufgabe und im Stufenbuch, und der Import prüft, ob es den Gegenstand gibt.
+
 ## 1.3.0 (2026-12-02)
 
 Every guide shows which game version and date it is based on, and older editions of a guide stay available.

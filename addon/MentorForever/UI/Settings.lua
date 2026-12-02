@@ -270,9 +270,7 @@ function Settings_.Refresh()
     -- An imported copy older than the built-in guide with the same ID does not apply (Guides.Get).
     local shadowed = not old and not builtin and ns.Guides.Get(g.id) ~= g
     r.use:SetEnabled(not isActive and not shadowed)
-    r.use:SetScript("OnClick", function()
-      ns.Guides.SetActive(g.id, ns.Guides.Edition(g)); ns.SelectGuide(); Settings_.Refresh()
-    end)
+    r.use:SetScript("OnClick", function() Settings_.ConfirmUse(g) end)
     r.export:SetText(L.SETTINGS_EXPORT)
     r.export:SetScript("OnClick", function() Settings_.Export(g) end)
     r.delete:SetText(L.SETTINGS_DELETE)
@@ -301,6 +299,60 @@ function Settings_.Export(g)
     if MentorForeverDB then MentorForeverDB.exportAllLanguages = not on or nil end
     return text(on)
   end })
+end
+
+-- Preview before a guide change (point 3): talent points to reset, trainer spells still missing with their
+-- gold, key items missing. Text only; the numbers come from Core/Switch.lua.
+function Settings_.PreviewText(g)
+  local Switch = ns.Switch
+  local level = Game.Level() or 1
+  local p = Switch.Preview(g, level, {
+    nodes = Game.TalentNodes(),
+    nodeOf = function(t) local n = Game.TalentNode(t, g.class); return n and n.nodeID end,
+    known = Game.SpellKnown, priceOf = Switch.Price, hasItem = Game.HasItem,
+    respecCost = MentorForeverDB and MentorForeverDB.respecCost,
+  })
+  local lines = {}
+  if not Game.TalentNodes() then
+    lines[#lines + 1] = L.SWITCH_TALENTS_NO_DATA
+  elseif p.talents.move > 0 or p.talents.missing > 0 then
+    lines[#lines + 1] = L.SWITCH_TALENTS:format(p.talents.move, p.talents.missing)
+    if p.talents.move > 0 then
+      local cost = p.respecCost and Util.Money(p.respecCost) or L.SWITCH_RESPEC_UNKNOWN
+      lines[#lines + 1] = L.SWITCH_RESPEC:format(cost)
+    end
+  else
+    lines[#lines + 1] = L.SWITCH_TALENTS_SAME
+  end
+  if #p.spells > 0 then
+    local gold = p.unknownCost == #p.spells and L.SWITCH_PRICES_UNKNOWN
+      or (L.SWITCH_GOLD:format(Util.Money(p.cost))
+        .. (p.unknownCost > 0 and (" " .. L.TRAINER_GOLD_SOME_UNKNOWN:format(p.unknownCost)) or ""))
+    lines[#lines + 1] = L.SWITCH_SPELLS:format(#p.spells) .. " " .. gold
+  else
+    lines[#lines + 1] = L.SWITCH_SPELLS_NONE
+  end
+  for _, k in ipairs(p.items) do
+    lines[#lines + 1] = L.SWITCH_ITEM_MISSING:format(Game.ItemName(k.item) or L.SWITCH_ITEM_ID:format(k.item))
+  end
+  return table.concat(lines, "\n"), p
+end
+
+-- "Use" asks first and shows the preview. Without StaticPopup (other client) the guide is used directly.
+local USE_POPUP = "MENTORFOREVER_USE_GUIDE"
+function Settings_.ConfirmUse(g)
+  local function use()
+    ns.Guides.SetActive(g.id, ns.Guides.Edition(g)); ns.SelectGuide(); Settings_.Refresh()
+  end
+  if not (StaticPopupDialogs and StaticPopup_Show) then use(); return end
+  StaticPopupDialogs[USE_POPUP] = StaticPopupDialogs[USE_POPUP] or {
+    button1 = OKAY or YES, button2 = CANCEL or NO,
+    OnAccept = function(_, data) if data and data.use then data.use() end end,
+    timeout = 0, whileDead = true, hideOnEscape = true, preferredIndex = 3,
+  }
+  StaticPopupDialogs[USE_POPUP].text = L.SWITCH_CONFIRM
+  StaticPopupDialogs[USE_POPUP].button1 = L.SETTINGS_USE
+  StaticPopup_Show(USE_POPUP, Util.Text(g.title), (Settings_.PreviewText(g)), { use = use })
 end
 
 local POPUP = "MENTORFOREVER_DELETE_GUIDE"

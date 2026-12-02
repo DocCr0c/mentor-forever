@@ -94,17 +94,9 @@ function PetCare.FoodInBags()
   return out
 end
 
--- Item name from the game; the game loads unknown items in the background (then a placeholder).
-function PetCare.ItemName(id)
-  local name = C_Item and C_Item.GetItemNameByID and try(C_Item.GetItemNameByID, id)
-  if name then return name end
-  if C_Item and C_Item.RequestLoadItemDataByID then try(C_Item.RequestLoadItemDataByID, id) end
-  return L.ITEM_LOADING:format(id)
-end
-
-function PetCare.ItemIcon(id)
-  return C_Item and C_Item.GetItemIconByID and try(C_Item.GetItemIconByID, id) or nil
-end
+-- Item name and icon from the game (Game.ItemName requests unknown items; until then the item ID).
+function PetCare.ItemName(id) return Game.ItemName(id) or L.SWITCH_ITEM_ID:format(id) end
+function PetCare.ItemIcon(id) return Game.ItemIcon(id) end
 
 -- "Zähes Wolfsfleisch (12), Mondbeeren (3)"
 function PetCare.FoodText(list, max)
