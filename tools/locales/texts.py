@@ -1038,6 +1038,351 @@ T("SETTINGS_TAMING_TAB",
   ru="Вкладка «Приручение» с особыми зверями в окне (Охотник)",
   note="Class name in parentheses as in the client (LOCALIZED_CLASS_NAMES_MALE.HUNTER).")
 
+# ---------------------------------------------------------------------------
+section("Hunter module: tools 1.6.0 (pets tab, food, ammunition, stable masters)")
+
+T("WINDOW_TAB_PETS", gs="PETS",
+  note="Tab name, verbatim from the client (PETS).")
+
+T("PETS_INTRO",
+  de="Dein Begleiter und deine Tiere im Stall: Zufriedenheit, Futter und welche Fähigkeiten aus deinem Guide jedem Tier noch fehlen. Dazu Munition, Köcher und Stallmeister.",
+  en="Your pet and the pets in your stable: happiness, food and which abilities from your guide each pet still lacks. Also ammunition, quiver and stable masters.",
+  fr="Votre familier et ceux de votre écurie : humeur, nourriture et les techniques de votre guide qui manquent encore à chacun. Ainsi que munitions, carquois et maîtres des écuries.",
+  es="Tu mascota y las mascotas de tu establo: felicidad, comida y qué habilidades de tu guía le faltan aún a cada una. Además, munición, carcaj y maestros de establos.",
+  pt="Seu ajudante e os ajudantes no estábulo: felicidade, comida e quais habilidades do seu guia ainda faltam a cada um. Também munição, aljava e mestres de estábulo.",
+  ru="Ваш питомец и питомцы в стойле: настроение, корм и какие способности из вашего руководства каждому еще не хватает. А также боеприпасы, колчан и хозяева стойл.",
+  uses=["PETS", "STABLED_PETS", "AMMOSLOT", "INVTYPE_QUIVER", "MINIMAP_TRACKING_STABLEMASTER"],
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("PETS_SUMMONED", gs="STABLE_SUMMONED_PET_LABEL",
+  note="Header, verbatim from the client.")
+
+T("PETS_NO_PET",
+  de="Kein Begleiter gerufen. Ruf deinen Begleiter, dann zeigt Mentor Zufriedenheit, Futter und Fähigkeiten.",
+  en="No pet summoned. Call your pet and Mentor shows its happiness, food and abilities.",
+  fr="Aucun familier invoqué. Appelez votre familier et Mentor affiche son humeur, sa nourriture et ses techniques.",
+  es="No hay mascota invocada. Llama a tu mascota y Mentor mostrará su felicidad, su comida y sus habilidades.",
+  pt="Nenhum ajudante invocado. Chame seu ajudante e o Mentor mostra felicidade, comida e habilidades.",
+  ru="Питомец не призван. Призовите питомца, и Mentor покажет его настроение, корм и способности.",
+  uses=["PET"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("PETS_LEVEL", gs="UNIT_LEVEL_TEMPLATE",
+  note="Level of a pet, verbatim from the client.")
+
+T("PETS_DAMAGE",
+  de="%d %% Schaden", en="%d%% damage", fr="%d %% de dégâts", es="%d %% de daño", pt="%d%% de dano",
+  ru="%d%% урона",
+  uses=["PET_DAMAGE_PERCENTAGE"],
+  note="Short form of PET_DAMAGE_PERCENTAGE: the pet deals this share of its normal damage.")
+
+T("PETS_HAPPINESS_1", gs="PET_HAPPINESS1")
+T("PETS_HAPPINESS_2", gs="PET_HAPPINESS2")
+T("PETS_HAPPINESS_3", gs="PET_HAPPINESS3")
+
+T("PETS_DIET",
+  de="Frisst: %s", en="Eats: %s", fr="Mange : %s", es="Come: %s", pt="Come: %s", ru="Ест: %s",
+  uses=["PET_DIET_TEMPLATE"],
+  note="%s = food types from the game (C_PetInfo.GetPetFoodTypes), e.g. Fleisch, Fisch.")
+
+T("PETS_DIET_UNKNOWN", gs="UNKNOWN")
+
+T("PETS_KNOWS",
+  de="Kann: %s", en="Knows: %s", fr="Connaît : %s", es="Sabe: %s", pt="Sabe: %s", ru="Знает: %s",
+  note="%s = pet abilities with rank from the game.")
+
+T("PETS_MISSING",
+  de="Fehlt laut Guide: %s", en="Missing by the guide: %s", fr="Manque selon le guide : %s",
+  es="Falta según la guía: %s", pt="Falta segundo o guia: %s", ru="Не хватает по руководству: %s",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="%s = pet abilities the guide lists for the pet's level that it does not know.")
+
+T("PETS_ALL_KNOWN",
+  de="Kennt alle Fähigkeiten, die der Guide für seine Stufe nennt.",
+  en="Knows every ability the guide lists for its level.",
+  fr="Connaît toutes les techniques que le guide indique pour son niveau.",
+  es="Conoce todas las habilidades que la guía indica para su nivel.",
+  pt="Conhece todas as habilidades que o guia indica para o nível dele.",
+  ru="Знает все способности, которые руководство указывает для его уровня.",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("PETS_FOOD_IN_BAGS",
+  de="Passendes Futter in deinen Taschen", en="Suitable food in your bags",
+  fr="Nourriture adaptée dans vos sacs", es="Comida adecuada en tus bolsas", pt="Comida adequada nas suas bolsas",
+  ru="Подходящий корм в ваших сумках",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("PETS_FEED_HINT",
+  de="Füttern mit dem Zauber „%s“. Was dein Begleiter frisst, entscheidet das Spiel.",
+  en="Feed with the spell “%s”. The game decides what your pet eats.",
+  fr="Nourrissez-le avec le sort « %s ». C’est le jeu qui décide ce que mange votre familier.",
+  es="Aliméntala con el hechizo «%s». El juego decide qué come tu mascota.",
+  pt="Alimente com o feitiço “%s”. O jogo decide o que seu ajudante come.",
+  ru="Кормите заклинанием «%s». Что ест питомец, определяет игра.",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="%s = name of Feed Pet from the game (spell 6991).")
+
+T("PETS_NO_FOOD",
+  de="Kein passendes Futter dabei. Dein Begleiter frisst: %s",
+  en="No suitable food with you. Your pet eats: %s",
+  fr="Aucune nourriture adaptée sur vous. Votre familier mange : %s",
+  es="No llevas comida adecuada. Tu mascota come: %s",
+  pt="Nenhuma comida adequada com você. Seu ajudante come: %s",
+  ru="Подходящего корма при себе нет. Ваш питомец ест: %s",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("PETS_STABLED", gs="STABLED_PETS",
+  note="Header, verbatim from the client.")
+
+T("PETS_STABLE_UNKNOWN",
+  de="Besuche einen Stallmeister. Mentor merkt sich dann deine Tiere im Stall und zeigt hier, was ihnen fehlt.",
+  en="Visit a stable master. Mentor then remembers the pets in your stable and shows here what they lack.",
+  fr="Rendez visite à un maître des écuries. Mentor retient alors les familiers de votre écurie et montre ici ce qui leur manque.",
+  es="Visita a un maestro de establos. Mentor recordará las mascotas de tu establo y mostrará aquí lo que les falta.",
+  pt="Visite um mestre de estábulo. O Mentor guarda os ajudantes do seu estábulo e mostra aqui o que falta a eles.",
+  ru="Посетите хозяина стойл. Mentor запомнит питомцев в стойле и покажет здесь, чего им не хватает.",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("PETS_STABLE_EMPTY",
+  de="Bei deinem letzten Stallbesuch war kein weiteres Tier im Stall.",
+  en="At your last stable visit there was no other pet in the stable.",
+  fr="Lors de votre dernière visite, il n’y avait aucun autre familier à l’écurie.",
+  es="En tu última visita no había ninguna otra mascota en el establo.",
+  pt="Na sua última visita não havia outro ajudante no estábulo.",
+  ru="При последнем посещении в стойле не было других питомцев.",
+  uses=["STABLES"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("PETS_STABLE_SEEN",
+  de="Stand: Stallbesuch am %s", en="As of your stable visit on %s", fr="Selon votre visite à l’écurie du %s",
+  es="Según tu visita al establo del %s", pt="Conforme sua visita ao estábulo em %s",
+  ru="По данным посещения стойл %s",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="%s = date of the last stable visit.")
+
+T("PETS_REMIND_FOOD",
+  de="Dein Begleiter ist nicht mehr glücklich (%s). Füttere ihn mit „%s“. Passendes Futter dabei: %s",
+  en="Your pet is no longer happy (%s). Feed it with “%s”. Suitable food with you: %s",
+  fr="Votre familier n’est plus heureux (%s). Nourrissez-le avec « %s ». Nourriture adaptée sur vous : %s",
+  es="Tu mascota ya no está feliz (%s). Aliméntala con «%s». Comida adecuada que llevas: %s",
+  pt="Seu ajudante não está mais feliz (%s). Alimente-o com “%s”. Comida adequada com você: %s",
+  ru="Ваш питомец больше не счастлив (%s). Покормите его заклинанием «%s». Подходящий корм при себе: %s",
+  uses=["PET_HAPPINESS3"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="%s = happiness (PET_HAPPINESS1/2), %s = Feed Pet from the game, %s = food in the bags.")
+
+T("PETS_REMIND_NO_FOOD",
+  de="Dein Begleiter ist nicht mehr glücklich (%s), und du hast kein passendes Futter dabei. Er frisst: %s",
+  en="Your pet is no longer happy (%s) and you have no suitable food with you. It eats: %s",
+  fr="Votre familier n’est plus heureux (%s) et vous n’avez aucune nourriture adaptée. Il mange : %s",
+  es="Tu mascota ya no está feliz (%s) y no llevas comida adecuada. Come: %s",
+  pt="Seu ajudante não está mais feliz (%s) e você não tem comida adequada. Ele come: %s",
+  ru="Ваш питомец больше не счастлив (%s), а подходящего корма при себе нет. Он ест: %s",
+  uses=["PET_HAPPINESS3"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("AMMO_HEADER",
+  de="Munition und Köcher", en="Ammo and quiver", fr="Munitions et carquois", es="Munición y carcaj",
+  pt="Munição e aljava", ru="Боеприпасы и колчан",
+  uses=["AMMOSLOT", "INVTYPE_QUIVER"])
+
+T("AMMO_TITLE", gs="AMMOSLOT")
+T("AMMO_BAG_TITLE", gs="INVTYPE_QUIVER")
+
+T("AMMO_NO_WEAPON",
+  de="Deine Fernkampfwaffe braucht keine Munition, oder du hast keine angelegt.",
+  en="Your ranged weapon needs no ammo, or you have none equipped.",
+  fr="Votre arme à distance n’a pas besoin de munitions, ou vous n’en avez pas équipé.",
+  es="Tu arma a distancia no necesita munición, o no llevas ninguna equipada.",
+  pt="Sua arma de longo alcance não precisa de munição, ou você não tem nenhuma equipada.",
+  ru="Вашему оружию дальнего боя не нужны боеприпасы, или оно не надето.",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("AMMO_SUPPLY",
+  de="Vorrat: %d", en="Supply: %d", fr="Réserve : %d", es="Reserva: %d", pt="Estoque: %d", ru="Запас: %d",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("AMMO_SUPPLY_STACK",
+  de="Vorrat: %d (ein Stapel: %d)", en="Supply: %d (one stack: %d)", fr="Réserve : %d (une pile : %d)",
+  es="Reserva: %d (una pila: %d)", pt="Estoque: %d (uma pilha: %d)", ru="Запас: %d (одна пачка: %d)",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("AMMO_NONE_EQUIPPED",
+  de="Keine Munition angelegt.", en="No ammo equipped.", fr="Aucune munition équipée.",
+  es="No llevas munición equipada.", pt="Nenhuma munição equipada.", ru="Боеприпасы не надеты.",
+  uses=["AMMOSLOT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("AMMO_BETTER_NOW",
+  de="Beim Händler gibt es für deine Stufe: %s (ab Stufe %d).",
+  en="Merchants sell for your level: %s (from level %d).",
+  fr="Les marchands vendent pour votre niveau : %s (dès le niveau %d).",
+  es="Los mercaderes venden para tu nivel: %s (desde el nivel %d).",
+  pt="Os mercadores vendem para o seu nível: %s (a partir do nível %d).",
+  ru="Торговцы продают для вашего уровня: %s (с %d-го уровня).",
+  uses=["MERCHANT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="%s = item name from the game, %d = required level. Facts from the client data, no advice.")
+
+T("AMMO_NEXT",
+  de="Ab Stufe %d beim Händler: %s", en="From level %d at merchants: %s", fr="Dès le niveau %d chez les marchands : %s",
+  es="Desde el nivel %d en los mercaderes: %s", pt="A partir do nível %d nos mercadores: %s",
+  ru="С %d-го уровня у торговцев: %s",
+  uses=["MERCHANT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("AMMO_BAG_SLOTS",
+  de="%d Plätze", en="%d slots", fr="%d emplacements", es="%d casillas", pt="%d espaços", ru="Ячеек: %d",
+  uses=["CONTAINER_SLOTS"])
+
+T("AMMO_NO_BAG",
+  de="Kein Köcher und kein Munitionsbeutel angelegt.", en="No quiver or ammo pouch equipped.",
+  fr="Aucun carquois ni giberne équipé.", es="No llevas carcaj ni bolsa de munición.",
+  pt="Nenhuma aljava ou bolsa de munição equipada.", ru="Колчан или подсумок не надет.",
+  uses=["INVTYPE_QUIVER"], check=["deDE", "frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Ammo pouch: the client item subclass name (Munitionsbeutel, Ammo Pouch …) still to check.")
+
+T("AMMO_BAG_BETTER_NOW",
+  de="Beim Händler für deine Stufe: %s, %d Plätze (ab Stufe %d)",
+  en="At merchants for your level: %s, %d slots (from level %d)",
+  fr="Chez les marchands pour votre niveau : %s, %d emplacements (dès le niveau %d)",
+  es="En los mercaderes para tu nivel: %s, %d casillas (desde el nivel %d)",
+  pt="Nos mercadores para o seu nível: %s, %d espaços (a partir do nível %d)",
+  ru="У торговцев для вашего уровня: %s, ячеек: %d (с %d-го уровня)",
+  uses=["MERCHANT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("AMMO_BAG_LATER",
+  de="Später beim Händler: %s, %d Plätze, ab Stufe %d",
+  en="Later at merchants: %s, %d slots, from level %d",
+  fr="Plus tard chez les marchands : %s, %d emplacements, dès le niveau %d",
+  es="Más adelante en los mercaderes: %s, %d casillas, desde el nivel %d",
+  pt="Mais tarde nos mercadores: %s, %d espaços, a partir do nível %d",
+  ru="Позже у торговцев: %s, ячеек: %d, с %d-го уровня",
+  uses=["MERCHANT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("AMMO_BAG_CHECK",
+  de="Händler in Forever noch nicht belegt", en="Merchant not yet confirmed for Forever",
+  fr="Marchand pas encore confirmé pour Forever", es="Mercader aún no confirmado en Forever",
+  pt="Mercador ainda não confirmado no Forever", ru="Торговец в Forever пока не подтвержден",
+  uses=["MERCHANT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Quiver or pouch whose merchant only one source names (or none, only crafting).")
+
+T("AMMO_LOW",
+  de="Munition wird knapp: noch %d. Nachschub gibt es beim Händler.",
+  en="Ammo is running low: %d left. Merchants sell more.",
+  fr="Les munitions s’épuisent : il en reste %d. Les marchands en vendent.",
+  es="Te queda poca munición: %d. Los mercaderes venden más.",
+  pt="A munição está acabando: restam %d. Os mercadores vendem mais.",
+  ru="Боеприпасы на исходе: осталось %d. Их продают торговцы.",
+  uses=["MERCHANT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("AMMO_EMPTY",
+  de="Keine Munition mehr dabei. Nachschub gibt es beim Händler.",
+  en="You are out of ammo. Merchants sell more.",
+  fr="Vous n’avez plus de munitions. Les marchands en vendent.",
+  es="Te has quedado sin munición. Los mercaderes venden más.",
+  pt="Você está sem munição. Os mercadores vendem mais.",
+  ru="Боеприпасы кончились. Их продают торговцы.",
+  uses=["SPELL_FAILED_NO_AMMO", "MERCHANT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("STABLE_HEADER", gs="MINIMAP_TRACKING_STABLEMASTER",
+  note="Stable master, verbatim from the client.")
+
+T("STABLE_KNOWN",
+  de="Mentor kennt %d Stallmeister. Sie stehen als Markierung auf der Weltkarte.",
+  en="Mentor knows %d stable masters. They are marked on the world map.",
+  fr="Mentor connaît %d maîtres des écuries. Ils sont indiqués sur la carte du monde.",
+  es="Mentor conoce %d maestros de establos. Están marcados en el mapa del mundo.",
+  pt="O Mentor conhece %d mestres de estábulo. Eles estão marcados no mapa-múndi.",
+  ru="Mentor знает хозяев стойл: %d. Они отмечены на карте мира.",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("STABLE_NONE_KNOWN",
+  de="Noch kein Stallmeister bekannt. Sprich einen an, dann merkt Mentor ihn sich.",
+  en="No stable master known yet. Speak to one and Mentor remembers them.",
+  fr="Aucun maître des écuries connu pour l’instant. Parlez à l’un d’eux et Mentor le retient.",
+  es="Aún no se conoce ningún maestro de establos. Habla con uno y Mentor lo recordará.",
+  pt="Nenhum mestre de estábulo conhecido ainda. Fale com um e o Mentor o guarda.",
+  ru="Хозяева стойл пока не известны. Поговорите с одним из них, и Mentor его запомнит.",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("STABLE_FIND",
+  de="Stallmeister finden", en="Find stable master", fr="Trouver un maître des écuries",
+  es="Buscar maestro de establos", pt="Encontrar mestre de estábulo", ru="Найти хозяина стойл",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"])
+
+T("STABLE_ONLY_HUNTER",
+  de="Stallmeister braucht nur der Jäger.", en="Only hunters need stable masters.",
+  fr="Seuls les chasseurs ont besoin des maîtres des écuries.", es="Solo los cazadores necesitan maestros de establos.",
+  pt="Só caçadores precisam de mestres de estábulo.", ru="Хозяева стойл нужны только охотникам.",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Class name fixed as in TRAINER_PET_ONLY_HUNTER.")
+
+T("STABLE_FOUND",
+  de="Nächster Stallmeister: %s, %s, %d Meter entfernt.",
+  en="Nearest stable master: %s, %s, %d yards away.",
+  fr="Maître des écuries le plus proche : %s, %s, à %d mètres.",
+  es="Maestro de establos más cercano: %s, %s, a %d metros.",
+  pt="Mestre de estábulo mais próximo: %s, %s, a %d metros.",
+  ru="Ближайший хозяин стойл: %s, %s, в %d м.",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"],
+  note="As TRAINER_FOUND: %s = NPC name, %s = zone and coordinates, %d = distance.")
+
+T("STABLE_FOUND_ROUTE",
+  de="Nächster Stallmeister: %s, %s.", en="Nearest stable master: %s, %s.",
+  fr="Maître des écuries le plus proche : %s, %s.", es="Maestro de establos más cercano: %s, %s.",
+  pt="Mestre de estábulo mais próximo: %s, %s.", ru="Ближайший хозяин стойл: %s, %s.",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"],
+  note="As ROUTE_FOUND; the route steps follow in chat.")
+
+T("STABLE_NONE_ON_CONTINENT",
+  de="Auf diesem Kontinent ist kein Stallmeister bekannt. Der nächste ist in %s.",
+  en="No stable master is known on this continent. The nearest one is in %s.",
+  fr="Aucun maître des écuries n’est connu sur ce continent. Le plus proche est à %s.",
+  es="No se conoce ningún maestro de establos en este continente. El más cercano está en %s.",
+  pt="Nenhum mestre de estábulo conhecido neste continente. O mais próximo está em %s.",
+  ru="На этом континенте хозяин стойл не известен. Ближайший находится здесь: %s.",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("STABLE_PIN",
+  de="Stallmeister: %s", en="Stable master: %s", fr="Maître des écuries : %s", es="Maestro de establos: %s",
+  pt="Mestre de estábulo: %s", ru="Хозяин стойл: %s",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"])
+
+T("STABLE_SEEN",
+  de="Von dir besucht", en="Visited by you", fr="Visité par vous", es="Visitado por ti", pt="Visitado por você",
+  ru="Вы его посещали",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("SETTINGS_MAP_STABLE",
+  de="Stallmeister auf der Weltkarte (Jäger)", en="Stable masters on the world map (Hunter)",
+  fr="Maîtres des écuries sur la carte du monde (Chasseur)", es="Maestros de establos en el mapa del mundo (Cazador)",
+  pt="Mestres de estábulo no mapa-múndi (Caçador)", ru="Хозяева стойл на карте мира (Охотник)",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"],
+  note="Class name in parentheses as in SETTINGS_TAMING_TAB.")
+
+T("SETTINGS_PET_REMIND",
+  de="Erinnern, wenn der Begleiter nicht mehr glücklich ist (Jäger)",
+  en="Remind me when my pet is no longer happy (Hunter)",
+  fr="Me prévenir quand mon familier n’est plus heureux (Chasseur)",
+  es="Avisarme cuando mi mascota ya no esté feliz (Cazador)",
+  pt="Avisar quando meu ajudante não estiver mais feliz (Caçador)",
+  ru="Напоминать, когда питомец больше не счастлив (Охотник)",
+  uses=["PET_HAPPINESS3"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("SETTINGS_AMMO_REMIND",
+  de="Erinnern, wenn die Munition knapp wird (Jäger)", en="Remind me when ammo runs low (Hunter)",
+  fr="Me prévenir quand les munitions s’épuisent (Chasseur)", es="Avisarme cuando quede poca munición (Cazador)",
+  pt="Avisar quando a munição estiver acabando (Caçador)", ru="Напоминать, когда боеприпасы на исходе (Охотник)",
+  uses=["AMMOSLOT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("TOOL_STABLE_NAME",
+  de="Stallmeister", en="Stable", fr="Écuries", es="Establo", pt="Estábulo", ru="Стойла",
+  uses=["STABLES"],
+  note="Macro name, at most 16 bytes.")
+
+T("TOOL_STABLE_HINT",
+  de="Markiert den nächsten Stallmeister, den Mentor kennt, auf der Karte.",
+  en="Marks the nearest stable master Mentor knows on the map.",
+  fr="Indique sur la carte le maître des écuries connu de Mentor le plus proche.",
+  es="Marca en el mapa el maestro de establos más cercano que conoce Mentor.",
+  pt="Marca no mapa o mestre de estábulo mais próximo que o Mentor conhece.",
+  ru="Отмечает на карте ближайшего хозяина стойл, известного Mentor.",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
 # ===========================================================================
 # core texts (keys from Core/LocaleDefaults.lua, names unchanged)
 # ===========================================================================
@@ -2703,3 +3048,127 @@ T("IMPORT_ERR_badValue",
   de="%s: unbekannter Wert „%s“.", en="%s: unknown value “%s”.", fr="%s : valeur inconnue « %s ».",
   es="%s: valor desconocido «%s».", pt="%s: valor desconhecido “%s”.", ru="%s: неизвестное значение «%s».",
   note="%s = place in the guide such as playstyle.stats[1].order, %s = the value.")
+
+# ---------------------------------------------------------------------------
+section("Core: class quests (Core/ClassQuests.lua)")
+
+T("WINDOW_TAB_QUESTS", gs="QUESTS_LABEL",
+  note="Tab name, keep it short (about 80 pixels).")
+
+T("CLASSQUEST_TITLE",
+  de="Klassenquests", en="Class quests", fr="Quêtes de classe", es="Misiones de clase",
+  pt="Missões de classe", ru="Классовые задания",
+  uses=["QUESTS_LABEL", "CLASS"])
+
+T("CLASSQUEST_INTRO",
+  de="Die Questreihen deiner Klasse nach Stufe, Schritt für Schritt. Den Fortschritt liest Mentor aus deinem Questlog. „Ziel setzen“ markiert, wohin du als Nächstes musst.",
+  en="Your class's quest lines by level, step by step. Mentor reads your progress from your quest log. “Set waypoint” marks where you need to go next.",
+  fr="Les suites de quêtes de votre classe par niveau, étape par étape. Mentor lit votre progression dans votre journal des quêtes. « Destination » marque où aller ensuite.",
+  es="Las cadenas de misiones de tu clase por nivel, paso a paso. Mentor lee tu progreso en tu registro de misiones. «Marcar destino» marca adónde ir después.",
+  pt="As sequências de missões da sua classe por nível, passo a passo. O Mentor lê o seu progresso no seu registro de missões. “Marcar destino” marca para onde ir em seguida.",
+  ru="Цепочки заданий вашего класса по уровням, шаг за шагом. Mentor берет прогресс из вашего журнала заданий. «Отметить цель» показывает, куда идти дальше.",
+  uses=["QUEST_LOG", "MAP_PIN"])
+
+T("CLASSQUEST_NONE",
+  de="Für deine Klasse und dein Volk sind noch keine Klassenquests hinterlegt.",
+  en="There are no class quests for your class and race yet.",
+  fr="Aucune quête de classe n’est encore enregistrée pour votre classe et votre race.",
+  es="Todavía no hay misiones de clase para tu clase y raza.",
+  pt="Ainda não há missões de classe para a sua classe e raça.",
+  ru="Для вашего класса и расы классовых заданий пока нет.",
+  uses=["CLASS", "RACE"])
+
+T("CLASSQUEST_HEADER",
+  de="Stufe %d · %s", en="Level %d · %s", fr="Niveau %d · %s", es="Nivel %d · %s", pt="Nível %d · %s",
+  ru="%d-й уровень · %s",
+  uses=["UNIT_LEVEL_TEMPLATE"], note="%d = level, %s = quest name from the game.")
+
+T("CLASSQUEST_FROM_LEVEL",
+  de="Ab Stufe %d", en="From level %d", fr="À partir du niveau %d", es="Desde el nivel %d",
+  pt="A partir do nível %d", ru="С %d-го уровня",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("CLASSQUEST_ACCEPT",
+  de="Annehmen bei %s", en="Accept from %s", fr="À accepter auprès de %s", es="Acéptala de %s",
+  pt="Aceite com %s", ru="Взять у NPC: %s",
+  note="%s = NPC name from the game.")
+
+T("CLASSQUEST_TALK",
+  de="Sprich mit %s", en="Talk to %s", fr="Parlez à %s", es="Habla con %s", pt="Fale com %s",
+  ru="Поговорите: %s",
+  note="%s = NPC name from the game.")
+
+T("CLASSQUEST_TURNIN",
+  de="Abgeben bei %s", en="Turn in to %s", fr="À rendre à %s", es="Entrégala a %s", pt="Entregue para %s",
+  ru="Сдать задание: %s",
+  uses=["TURN_IN_QUEST"], note="%s = NPC name from the game.")
+
+T("CLASSQUEST_TAME",
+  de="Zähme: %s", en="Tame: %s", fr="Domptez : %s", es="Doma: %s", pt="Dome: %s", ru="Приручите: %s",
+  uses=["TAMEABLE"], note="%s = beast name from the game.")
+
+T("CLASSQUEST_ITEMS",
+  de="Besorge: %s", en="Get: %s", fr="Obtenez : %s", es="Consigue: %s", pt="Obtenha: %s", ru="Добудьте: %s",
+  uses=["ITEMS"], note="%s = list of items, e.g. 2 × name.")
+
+T("CLASSQUEST_ITEM_COUNT",
+  de="%d × %s", en="%d × %s", fr="%d × %s", es="%d × %s", pt="%d × %s", ru="%d × %s",
+  note="%d = count, %s = item name from the game.")
+
+T("CLASSQUEST_ITEM_ID",
+  de="Gegenstand %d", en="Item %d", fr="Objet %d", es="Objeto %d", pt="Item %d", ru="Предмет %d",
+  uses=["ITEMS"], note="Shown until the game has loaded the item name; %d = item ID.")
+
+T("CLASSQUEST_KILL",
+  de="Besiege die Ziele, die dein Questlog nennt.",
+  en="Defeat the targets your quest log names.",
+  fr="Vainquez les cibles indiquées dans votre journal des quêtes.",
+  es="Derrota a los objetivos que indica tu registro de misiones.",
+  pt="Derrote os alvos indicados no seu registro de missões.",
+  ru="Победите цели, указанные в журнале заданий.",
+  uses=["QUEST_LOG"])
+
+T("CLASSQUEST_START_ITEM",
+  de="Beginnt mit dem Gegenstand %s.", en="Starts with the item %s.", fr="Commence avec l’objet %s.",
+  es="Empieza con el objeto %s.", pt="Começa com o item %s.", ru="Начинается с предмета: %s.",
+  uses=["ITEMS"], note="%s = item name from the game.")
+
+T("CLASSQUEST_FROM_TRAINER",
+  de="Die Quest gibt es bei den Lehrern deiner Klasse.",
+  en="Your class trainers give this quest.",
+  fr="Les maîtres de votre classe donnent cette quête.",
+  es="Los instructores de tu clase dan esta misión.",
+  pt="Os instrutores da sua classe dão esta missão.",
+  ru="Это задание дают учителя вашего класса.",
+  uses=["CLASS"])
+
+T("CLASSQUEST_DUNGEON",
+  de="Ein Schritt führt in einen Dungeon.", en="One step takes you into a dungeon.",
+  fr="Une étape vous mène dans un donjon.", es="Un paso te lleva a una mazmorra.",
+  esMX="Un paso te lleva a un calabozo.", pt="Uma etapa leva você a uma masmorra.",
+  ru="Один из этапов проходит в подземелье.",
+  uses=["LFG_TYPE_DUNGEON"])
+
+T("CLASSQUEST_REWARDS",
+  de="Belohnungen zur Wahl: %s", en="Rewards to choose from: %s", fr="Récompenses au choix : %s",
+  es="Recompensas a elegir: %s", pt="Recompensas à escolha: %s", ru="Награды на выбор: %s",
+  uses=["REWARDS"], note="%s = item names from the game.")
+
+T("CLASSQUEST_DONE", gs="QUEST_COMPLETE")
+
+T("CLASSQUEST_FINISHED", gs="GOAL_COMPLETED", note="Header above the finished quest lines.")
+
+T("CLASSQUEST_CHAIN_DONE",
+  de="Alle Schritte erledigt (Stufe %d).", en="All steps done (level %d).",
+  fr="Toutes les étapes sont faites (niveau %d).", es="Todos los pasos hechos (nivel %d).",
+  pt="Todas as etapas concluídas (nível %d).", ru="Все этапы пройдены (%d-й уровень).",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("CLASSQUEST_CLOSED",
+  de="Noch nicht spielbar: Der nötige Schlachtzug ist in WoW Forever noch nicht geöffnet (Stand %s).",
+  en="Not playable yet: the raid it needs is not open in WoW Forever yet (as of %s).",
+  fr="Pas encore jouable : le raid nécessaire n’est pas encore ouvert dans WoW Forever (au %s).",
+  es="Aún no se puede jugar: la banda necesaria todavía no está abierta en WoW Forever (a %s).",
+  pt="Ainda não jogável: o raide necessário ainda não está aberto no WoW Forever (em %s).",
+  ru="Пока недоступно: нужный рейд в WoW Forever еще не открыт (на %s).",
+  uses=["RAID"], note="%s = date of the statement (YYYY-MM-DD).")

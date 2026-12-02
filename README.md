@@ -20,11 +20,12 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 
 **Available now**
 
-- **Guide window** that detects your class and level automatically. Tabs: *Now*, *Levels*, *Macros*, *Tips*. Movable and resizable.
+- **Guide window** that detects your class and level automatically. Tabs: *Now*, *Levels*, *Macros*, *Tips*, *Quests*. Movable and resizable.
+- **Class quests by level.** The *Quests* tab lists the quest lines of your class step by step: what to do next, where, and a button for a waypoint. Progress comes from your quest log. First content: all hunter class quests (taming quests of every hunter race, Ogtinc's quests, the epic bow line). Quest, NPC and item names come from your game.
 - **Catch-up list.** Everything open up to your level, oldest first: talent points, trainer visits, macros.
 - **Done tasks disappear on their own.** Mentor reads the game: talents you spent, spells you learned and macros you created drop off the list.
 - **Macros with one click.** Creates or updates the macro for your character and lets you drag it to your action bar. Spell names come from the game in your language.
-- **Mentor tools on your action bar.** In the Macros tab, under *Mentor tools*, you can drag the guide window, Find trainer and (hunters) Find pet trainer and the Taming tab onto your action bar as macros.
+- **Mentor tools on your action bar.** In the Macros tab, under *Mentor tools*, you can drag the guide window, Find trainer and (hunters) Find pet trainer, the Taming tab and Find stable master onto your action bar as macros.
 - **Import and export.** Guides are text starting with `!MENTOR1!`. The import checks everything and points to the exact line if something is wrong, including spells that don't exist in the game.
 - **Write your own guide with an AI.** The settings contain step-by-step instructions and a ready-made prompt. Paste it into an AI chat, answer its questions, and import the result. Writing one by hand or checking one before you share it: see the [guide checklist](docs/writing-guides.md).
 - **Class guides, level 1 to 60:** Hunter (Beast Mastery), Warrior (Arms), Paladin (Retribution), Priest (Shadow) and Rogue (Combat). The Warrior, Paladin, Priest and Rogue guides also have an endgame part (raids, talents, stats, preparation). Each class is a separate module that only loads for that class. The standard guides cover every race of the class: race-specific notes and spells only show for your race.
@@ -37,6 +38,8 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 - **Guide version and editions.** The window, the guide list and the import preview show the date and game version a guide is based on; the *Now* tab warns when your game is on a newer patch or the guide is more than 120 days old. A new edition of a guide never replaces the one you play: older editions stay selectable in the settings.
 - **Preview before switching guides.** Before *Use*, Mentor shows how many talent points you would reset, which trainer spells are missing and roughly what they cost (prices remembered from your trainer visits), and which key items you lack. Trainer tasks show their cost, and talents spent differently from the guide get a red frame.
 - **Trainer advisor.** At your class trainer (and the pet trainer for hunters), every spell gets a frame in the guide's colours: green learn now, orange catch up, silver optional, red skip, gold learned, grey not yet available, with the status as a word on each spell. The tooltip says what to do and why, with the guide's note, and one button learns everything recommended that you can afford. Can be switched off in the settings.
+- **Pets tab for hunters.** The *Pets* tab shows your summoned pet's happiness and diet and the food in your bags it eats, and for every pet, also those in your stable, which pet abilities from your guide it knows and which are missing. Below: your ammo supply with the merchant ammo for your level, your quiver or ammo pouch, and the stable masters you know. Chat reminders when your pet is no longer happy or your ammo runs low (both can be turned off).
+- **Stable masters on the world map (hunters).** Mentor remembers every stable master you talk to, marks them on the world map and finds the nearest one (`/mentor stable` or a tool macro).
 - **Pet abilities for hunters.** The hunter guide lists the pet trainer ranks (Growl, Great Stamina, Natural Armor, resistances) and Bite and Claw. The level book shows for every rank whether it comes from the pet trainer or from taming, which beasts teach it, the pet level and training points it needs, and which families can learn it.
 - **Feedback from the game.** The letter button at the top right of the guide window, the *Feedback* button in the settings and `/mentor feedback` show a link to a short form (no account needed), a link to GitHub issues and an info block with version, class, level, race, language and guide, but no character names. Copy a link with Ctrl+C and open it in your browser; the form link already carries the info block.
 - **Talent builds from talentsforever.com.** Paste a talent link into the import window: Mentor takes the talents and their order from it and keeps the trainer, macros and tips of your guide. Links without an order get one from top to bottom, which you can check on the *Levels* tab.
@@ -53,8 +56,8 @@ Mentor Forever consists of several folders that belong together:
 |---|---|
 | `MentorForever` | Core: window, import, settings, languages, graphics |
 | `MentorForever_<Class>` | Guide for one class (e.g. `MentorForever_Hunter`, `MentorForever_Warrior`), loads only for that class |
-| `MentorForever_Hunter` | Also the hunter features: "Taming" tab and taming spots on the world map |
-| `MentorForever_Data` | Trainer and tame spot data and the talent trees of all classes, loads on demand |
+| `MentorForever_Hunter` | Also the hunter features: "Taming" and "Pets" tabs, taming spots and stable masters on the world map |
+| `MentorForever_Data` | Trainer and tame spot data, class quests and the talent trees of all classes, loads on demand |
 
 1. Download `MentorForever-<version>.zip` from the [latest release](https://github.com/DocCr0c/mentor-forever/releases/latest) (CurseForge page coming soon).
 2. Unpack it into the `Interface/AddOns` folder of your WoW Forever client, so all `MentorForever…` folders sit directly inside `AddOns`.
@@ -73,14 +76,17 @@ To build the zip yourself from this repository: `python3 tools/package.py` (resu
 | `/mentor options` | Open the settings |
 | `/mentor levels` | Open the window on the *Levels* tab |
 | `/mentor macros` | Open the window on the *Macros* tab |
+| `/mentor quests` | Open the window on the *Quests* tab (class quests) |
 | `/mentor trainer` | Mark the nearest class trainer |
 | `/mentor pettrainer` | Mark the nearest pet trainer (hunters) |
+| `/mentor pets` | Open the window on the *Pets* tab (hunters) |
+| `/mentor stable` | Mark the nearest stable master you know (hunters) |
 | `/mentor talents` | Show your talent tree as text (helps map guides to the game) |
 | `/mentor feedback` | Links to the feedback form and GitHub, with an info block for bug reports |
 | `/mentor debug` | Show diagnostic info to copy into a bug report |
 | `/mentor reset` | Reset window position and size |
 
-German aliases work too: `optionen`, `stufen`, `makros`, `talente`, `lehrer`, `tierlehrer`.
+German aliases work too: `optionen`, `stufen`, `makros`, `talente`, `lehrer`, `tierlehrer`, `begleiter`, `stall`.
 
 ## Languages
 
@@ -134,11 +140,12 @@ Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 
 **Schon da**
 
-- **Guide-Fenster**, das Klasse und Stufe selbst erkennt. Reiter: *Jetzt*, *Stufen*, *Makros*, *Tipps*. Verschiebbar und in der Größe änderbar. Rahmen in den Guide-Farben (Grün jetzt, Orange nachholen, Grau noch nicht verfügbar, Gold erlernt), der nächste Schritt pulsiert.
+- **Guide-Fenster**, das Klasse und Stufe selbst erkennt. Reiter: *Jetzt*, *Stufen*, *Makros*, *Tipps*, *Quests*. Verschiebbar und in der Größe änderbar. Rahmen in den Guide-Farben (Grün jetzt, Orange nachholen, Grau noch nicht verfügbar, Gold erlernt), der nächste Schritt pulsiert.
+- **Klassenquests nach Stufe.** Der Reiter *Quests* zeigt die Questreihen deiner Klasse Schritt für Schritt: was als Nächstes zu tun ist, wo, und eine Schaltfläche für ein Ziel auf der Karte. Den Fortschritt liest Mentor aus deinem Questlog. Erster Inhalt: alle Jäger-Klassenquests (Zähm-Quests aller Jäger-Völker, Ogtincs Aufträge, die epische Bogen-Questreihe). Namen von Quests, NPCs und Gegenständen kommen aus deinem Spiel.
 - **Nachhol-Liste.** Alles Offene bis zu deiner Stufe, das Älteste zuerst: Talentpunkte, Lehrerbesuche, Makros.
 - **Erledigtes verschwindet von selbst.** Mentor liest aus dem Spiel, welche Talente verteilt, welche Zauber gelernt und welche Makros angelegt sind, und nimmt sie aus der Liste.
 - **Makros mit einem Klick.** Legt das Makro für deinen Charakter an oder aktualisiert es, und du ziehst es auf die Aktionsleiste. Zaubernamen kommen in deiner Sprache aus dem Spiel.
-- **Mentor-Werkzeuge in der Aktionsleiste.** Im Reiter Makros, Abschnitt *Mentor-Werkzeuge*, ziehst du das Guide-Fenster, Lehrer finden und (Jäger) Tierausbilder finden und den Reiter Zähmen als Makro in deine Aktionsleiste.
+- **Mentor-Werkzeuge in der Aktionsleiste.** Im Reiter Makros, Abschnitt *Mentor-Werkzeuge*, ziehst du das Guide-Fenster, Lehrer finden und (Jäger) Tierausbilder finden, den Reiter Zähmen und Stallmeister finden als Makro in deine Aktionsleiste.
 - **Import und Export.** Guides sind Text, der mit `!MENTOR1!` beginnt. Der Import prüft alles und nennt bei Fehlern die genaue Zeile, auch wenn es einen Zauber im Spiel nicht gibt.
 - **Eigenen Guide mit einer KI schreiben.** In den Einstellungen stehen eine Anleitung und ein fertiger Prompt. Einfach in einen KI-Chat einfügen, die Fragen beantworten und das Ergebnis importieren. Wer einen Guide von Hand schreibt oder vor dem Weitergeben prüfen will: [Checkliste für Guides](docs/writing-guides.md#deutsch).
 - **Klassen-Guides, Stufe 1 bis 60:** Jäger (Tierherrschaft), Krieger (Waffen), Paladin (Vergeltung), Priester (Schatten) und Schurke (Kampf). Krieger, Paladin, Priester und Schurke haben zusätzlich einen Endgame-Teil (Schlachtzüge, Talente, Werte, Vorbereitung). Jede Klasse ist ein eigenes Modul, das nur für diese Klasse geladen wird. Die Standard-Guides decken alle Völker der Klasse ab: Hinweise und Zauber nur für ein Volk siehst du nur mit diesem Volk.
@@ -151,6 +158,8 @@ Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 - **Guide-Stand und Fassungen.** Fenster, Guide-Liste und Import-Vorschau zeigen Datum und Spielstand eines Guides; der Reiter *Jetzt* warnt, wenn dein Spiel auf einem neueren Patch ist oder der Guide älter als 120 Tage. Eine neue Fassung ersetzt nie die, die du spielst: Ältere Fassungen bleiben in den Einstellungen wählbar.
 - **Vorschau vor dem Guide-Wechsel.** Vor *Verwenden* zeigt Mentor, wie viele Talentpunkte du zurücksetzen würdest, welche Lehrer-Zauber fehlen und was sie etwa kosten (Preise von deinen Lehrerbesuchen), und welche Schlüssel-Gegenstände dir fehlen. Lehrer-Aufgaben zeigen ihre Kosten, und Talente, die anders liegen als im Guide, bekommen einen roten Rahmen.
 - **Lehrer-Ratgeber.** Beim Klassenlehrer (und beim Tierausbilder für Jäger) bekommt jeder Zauber einen Rahmen in den Farben des Guides: Grün jetzt erlernen, Orange nachholen, Silber optional, Rot überspringen, Gold erlernt, Grau noch nicht verfügbar, dazu der Status als Wort an jedem Zauber. Der Tooltip sagt, was zu tun ist und warum, mit dem Hinweis aus dem Guide, und ein Knopf erlernt alles Empfohlene, was dein Geld hergibt. Lässt sich in den Einstellungen abschalten.
+- **Reiter „Begleiter“ für Jäger.** Der Reiter *Begleiter* zeigt Zufriedenheit und Ernährung deines gerufenen Begleiters und das Futter in deinen Taschen, das er frisst, und für jedes Tier, auch im Stall, welche Begleiter-Fähigkeiten aus deinem Guide es kann und welche fehlen. Darunter: dein Munitionsvorrat mit der Händler-Munition für deine Stufe, dein Köcher oder Munitionsbeutel und die Stallmeister, die du kennst. Erinnerungen im Chat, wenn dein Begleiter nicht mehr glücklich ist oder die Munition knapp wird (beides abschaltbar).
+- **Stallmeister auf der Weltkarte (Jäger).** Mentor merkt sich jeden Stallmeister, den du ansprichst, markiert ihn auf der Weltkarte und findet den nächsten (`/mentor stall` oder ein Werkzeug-Makro).
 - **Begleiter-Fähigkeiten für Jäger.** Der Jäger-Guide führt die Ränge vom Tierausbilder (Knurren, Große Ausdauer, Natürliche Rüstung, Widerstände) sowie Biss und Klaue. Das Stufenbuch zeigt zu jedem Rang, ob es ihn beim Tierausbilder oder durch Zähmen gibt, welche Tiere ihn lehren, welche Begleiterstufe und wie viele Ausbildungspunkte er braucht und welche Familien ihn lernen können.
 - **Feedback aus dem Spiel.** Der Brief-Knopf oben rechts im Guide-Fenster, der Knopf *Feedback* in den Einstellungen und `/mentor feedback` zeigen einen Link zu einem kurzen Formular (ohne Konto), einen Link zu den GitHub-Issues und einen Infoblock mit Version, Klasse, Stufe, Volk, Sprache und Guide, aber ohne Charakternamen. Link mit Strg+C kopieren und im Browser öffnen; der Formular-Link bringt den Infoblock schon mit.
 - **Talentverteilung von talentsforever.com.** Talent-Link ins Import-Fenster einfügen: Mentor übernimmt Talente und Reihenfolge daraus, Lehrer, Makros und Tipps deines Guides bleiben. Links ohne Reihenfolge bekommen eine von oben nach unten, die du im Reiter *Stufen* prüfen kannst.
@@ -167,8 +176,8 @@ Mentor Forever besteht aus mehreren Ordnern, die zusammengehören:
 |---|---|
 | `MentorForever` | Kern: Fenster, Import, Einstellungen, Sprachen, Grafiken |
 | `MentorForever_<Klasse>` | Guide für eine Klasse (z. B. `MentorForever_Hunter`, `MentorForever_Warrior`), wird nur für diese Klasse geladen |
-| `MentorForever_Hunter` | Zusätzlich die Jäger-Funktionen: Reiter „Zähmen“ und Zähm-Orte auf der Weltkarte |
-| `MentorForever_Data` | Daten zu Lehrern und Zähm-Orten und die Talentbäume aller Klassen, wird bei Bedarf geladen |
+| `MentorForever_Hunter` | Zusätzlich die Jäger-Funktionen: Reiter „Zähmen“ und „Begleiter“, Zähm-Orte und Stallmeister auf der Weltkarte |
+| `MentorForever_Data` | Daten zu Lehrern und Zähm-Orten, Klassenquests und die Talentbäume aller Klassen, wird bei Bedarf geladen |
 
 1. `MentorForever-<Version>.zip` aus der [neuesten Version](https://github.com/DocCr0c/mentor-forever/releases/latest) herunterladen (CurseForge-Seite folgt).
 2. In den Ordner `Interface/AddOns` deines WoW-Forever-Clients entpacken, sodass alle `MentorForever…`-Ordner direkt in `AddOns` liegen.
@@ -187,14 +196,17 @@ Die Zip-Datei selbst bauen: `python3 tools/package.py` (Ergebnis in `dist/`).
 | `/mentor optionen` | Einstellungen öffnen |
 | `/mentor stufen` | Fenster mit dem Reiter *Stufen* öffnen |
 | `/mentor makros` | Fenster mit dem Reiter *Makros* öffnen |
+| `/mentor klassenquests` | Fenster mit dem Reiter *Quests* öffnen (Klassenquests) |
 | `/mentor lehrer` | Nächsten Klassenlehrer markieren |
 | `/mentor tierlehrer` | Nächsten Tierausbilder markieren (Jäger) |
+| `/mentor begleiter` | Fenster auf dem Reiter *Begleiter* öffnen (Jäger) |
+| `/mentor stall` | Nächsten bekannten Stallmeister markieren (Jäger) |
 | `/mentor talente` | Talentbaum als Text ausgeben (hilft, Guides dem Spiel zuzuordnen) |
 | `/mentor feedback` | Links zum Feedback-Formular und zu GitHub, mit Infoblock für Fehlermeldungen |
 | `/mentor debug` | Infos zur Fehlersuche zum Kopieren in eine Fehlermeldung |
 | `/mentor reset` | Position und Größe des Fensters zurücksetzen |
 
-Die englischen Befehle (`options`, `levels`, `macros`, `talents`, `trainer`, `pettrainer`) gehen auch.
+Die englischen Befehle (`options`, `levels`, `macros`, `talents`, `trainer`, `pettrainer`, `pets`, `stable`) gehen auch.
 
 ## Sprachen
 

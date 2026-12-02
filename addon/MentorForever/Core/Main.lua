@@ -68,22 +68,8 @@ local function rememberTrainer()
   local Advisor = ns.TrainerAdvisor
   -- Beast Training is the pet's window, not a trainer with a location.
   if Advisor and Advisor.IsBeastTraining() then return end
-  local guid = UnitGUID and UnitGUID("npc")
-  if not guid then return end
-  local npc = tonumber(select(6, strsplit("-", guid)) or "")
-  if not npc then return end
   local trade = (IsTradeskillTrainer and IsTradeskillTrainer()) and true or nil
-  local kind = (Advisor and Advisor.IsPetShop()) and "pet" or "class"
-  -- Arrived: remove the "find trainer" marker.
-  if ns.Travel and ns.Travel.active then ns.Travel.Arrived(npc, (not trade) and kind or nil) end
-  local map = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
-  local pos = map and C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(map, "player")
-  local x, y
-  if pos and pos.GetXY then x, y = pos:GetXY() end
-  MentorForeverDB.trainersSeen[npc] = { name = UnitName("npc"), map = map, x = x, y = y,
-    faction = UnitFactionGroup and UnitFactionGroup("player"), class = Game.Class(),
-    seen = date and date("%Y-%m-%d") or nil,
-    trade = trade, kind = kind }
+  ns.Trainers.Remember((Advisor and Advisor.IsPetShop()) and "pet" or "class", trade)
 end
 
 -- Dump the talent tree from the game, to match guides against it

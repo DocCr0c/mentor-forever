@@ -3,7 +3,8 @@
 
 Usage:  python3 tests/test_data.py
 Requires: pip install lupa
-Loads Trainers.lua, Taming.lua, TamingRanks.lua, TamingSpecial.lua, PetAbilities.lua, Families.lua, Travel.lua
+Loads Trainers.lua, Taming.lua, TamingRanks.lua, TamingSpecial.lua, PetAbilities.lua, Families.lua, Travel.lua,
+ClassQuests.lua
 in TOC order and checks every entry against the format in docs/mentor/schnittstellen.md (section "Daten-Modul").
 """
 import pathlib
@@ -97,6 +98,106 @@ def check_common(where, e, sources, keys):
     if e.get("verified"):
         fail(f"{where}: verified may only be set after confirmation in the game")
     check_place(where, e)
+
+
+RACES = {"HUMAN", "DWARF", "NIGHTELF", "GNOME", "ORC", "UNDEAD", "TAUREN", "TROLL", "SKYBORNE"}
+CQ_NPC_KEYS = {"npc", "map", "x", "y", "name", "src", "loc", "check"}
+CQ_CHAIN_KEYS = {"key", "class", "races", "level", "title", "src", "check", "closed", "steps"}
+CQ_STEP_KEYS = {"quest", "quests", "giver", "turnin", "tame", "items", "startItem", "fromTrainer", "kill", "dungeon",
+                "rewards", "name", "check"}
+
+
+def check_class_quests(cq, sources, trainers):
+    """ClassQuests.lua: chains of class quests (format in docs/mentor/schnittstellen.md)."""
+    npcs = cq.get("Npcs") or {}
+    chains = cq.get("Chains") or []
+    if not chains:
+        fail("ClassQuests: no chains")
+    known = {e.get("npc") for e in trainers}
+    for k, n in npcs.items():
+        w = f"ClassQuests.Npcs.{k}"
+        for f in n:
+            if f not in CQ_NPC_KEYS:
+                fail(f"{w}: unknown field {f}")
+        if not isinstance((n.get("name") or {}).get("enUS"), str):
+            fail(f"{w}: name.enUS missing")
+        for f in ("src", "loc"):
+            if f in n and n[f] not in sources:
+                fail(f"{w}: source {n[f]} not in Sources")
+        if "src" not in n:
+            fail(f"{w}: src missing")
+        if "npc" in n:
+            if not isinstance(n["npc"], int) or n["npc"] <= 0:
+                fail(f"{w}: npc {n['npc']}")
+            known.add(n["npc"])
+        if "map" in n and n["map"] not in MAPS:
+            fail(f"{w}: unknown map {n['map']}")
+        if ("x" in n) != ("y" in n) or ("x" in n and "map" not in n):
+            fail(f"{w}: x and y need each other and a map")
+        if "x" in n:
+            check_place(w, n)
+
+    def ref_ok(ref):
+        return (isinstance(ref, str) and ref in npcs) or (isinstance(ref, int) and ref in known)
+
+    keys, quests = set(), {}
+    for i, c in enumerate(chains, 1):
+        w = f"ClassQuests.Chains[{i}] {c.get('key')}"
+        for f in c:
+            if f not in CQ_CHAIN_KEYS:
+                fail(f"{w}: unknown field {f}")
+        if not isinstance(c.get("key"), str) or c["key"] in keys:
+            fail(f"{w}: key missing or duplicate")
+        keys.add(c.get("key"))
+        if c.get("class") not in CLASSES:
+            fail(f"{w}: class {c.get('class')}")
+        for r in c.get("races") or []:
+            if r not in RACES:
+                fail(f"{w}: race {r}")
+        if not (isinstance(c.get("level"), int) and 1 <= c["level"] <= 60):
+            fail(f"{w}: level {c.get('level')}")
+        if c.get("src") not in sources:
+            fail(f"{w}: src missing or not in Sources")
+        closed = c.get("closed")
+        if closed is not None and (not closed.get("date") or closed.get("src") not in sources):
+            fail(f"{w}: closed needs a date and a source")
+        steps = c.get("steps") or []
+        if not steps:
+            fail(f"{w}: no steps")
+        ids_in_chain = set()
+        for j, st in enumerate(steps, 1):
+            ws = f"{w} step {j}"
+            for f in st:
+                if f not in CQ_STEP_KEYS:
+                    fail(f"{ws}: unknown field {f}")
+            ids = st.get("quests") if "quests" in st else [st.get("quest")]
+            if ("quest" in st) == ("quests" in st) or not ids or not all(isinstance(q, int) and q > 0 for q in ids):
+                fail(f"{ws}: needs quest or quests (IDs)")
+            for q in ids or []:
+                if q in quests:
+                    fail(f"{ws}: quest {q} also in {quests[q]}")
+                quests[q] = c.get("key")
+                ids_in_chain.add(q)
+            for f in ("giver", "turnin"):
+                if f in st and not ref_ok(st[f]):
+                    fail(f"{ws}: {f} {st[f]} neither a trainer nor in Npcs")
+            if "giver" not in st and "turnin" not in st:
+                fail(f"{ws}: needs giver or turnin")
+            if "tame" in st and st["tame"] not in npcs:
+                fail(f"{ws}: tame {st['tame']} not in Npcs")
+            for it in st.get("items") or []:
+                if not (isinstance(it.get("id"), int) and isinstance(it.get("count"), int) and it["count"] > 0):
+                    fail(f"{ws}: item needs id and count")
+            for r in st.get("rewards") or []:
+                if not isinstance(r, int):
+                    fail(f"{ws}: reward {r} is not an item ID")
+            if "startItem" in st and not isinstance(st["startItem"], int):
+                fail(f"{ws}: startItem is not an item ID")
+            if not isinstance((st.get("name") or {}).get("enUS"), str):
+                fail(f"{ws}: name.enUS missing")
+        if c.get("title") not in ids_in_chain:
+            fail(f"{w}: title {c.get('title')} is not a quest of the chain")
+    return len(chains), len(quests)
 
 
 TRAVEL_KINDS = {"boat", "zeppelin", "skycutter", "tram", "portal"}
@@ -293,10 +394,12 @@ def main():
         if e.get("npc") not in base and not isinstance(e.get("map"), int):
             fail(f"TamingSpecial npc={e.get('npc')}: map missing (PetAbilityTamers needs it)")
     links = check_travel(d.get("Travel") or {}, sources)
+    n_chains, n_quests = check_class_quests(d.get("ClassQuests") or {}, sources, trainers)
     trainer_only = sorted({p["name"] for p in pets if p.get("source") == "trainer"})
     print(f"{len(pets)} pet ability ranks, at the pet trainer: {', '.join(trainer_only)}")
     print(f"{len(trainers)} trainers, {len(taming)} taming spots, {len(special)} special pets, "
-          f"{len(families)} pet families, {links} travel routes, {len(sources)} sources checked")
+          f"{len(families)} pet families, {links} travel routes, {n_chains} class quest chains with {n_quests} quests, "
+          f"{len(sources)} sources checked")
     if FAILS:
         print(f"{len(FAILS)} errors")
         sys.exit(1)

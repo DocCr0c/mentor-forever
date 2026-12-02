@@ -450,7 +450,13 @@ function Game.PetKey()
   local name = UnitName and UnitName("pet")
   if type(name) ~= "string" or name == "" or name == UNKNOWNOBJECT then return nil end
   local family = UnitCreatureFamily and UnitCreatureFamily("pet")
-  return name .. "|" .. tostring(family or "")
+  return Game.PetKeyOf(name, family)
+end
+
+-- Key of any pet from its name and family name in the client language (as UnitCreatureFamily and the stable
+-- give it), so pets in the stable share the list of the summoned pet.
+function Game.PetKeyOf(name, family)
+  return tostring(name) .. "|" .. tostring(family or "")
 end
 
 -- List of abilities the summoned pet has learned (spell ID -> true), or nil without a pet.
@@ -469,6 +475,14 @@ local function petLearned(create)
   return char.petsLearned[key]
 end
 Game.PetLearnedList = petLearned
+
+-- What Mentor remembers a pet has learned, by its key (Game.PetKeyOf), also for pets in the stable.
+-- Returns the list (spell ID -> true) or nil.
+function Game.PetLearnedByKey(key)
+  local char = MentorForeverCharDB
+  local list = char and type(char.petsLearned) == "table" and char.petsLearned[key]
+  return type(list) == "table" and list or nil
+end
 
 -- Does the summoned pet know this ability? true or nil, never false: the game does not reliably tell
 -- whether a rank is learned. So Mentor remembers per pet what the Beast Training window shows as learned
