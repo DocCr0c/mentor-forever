@@ -22,6 +22,29 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.1.0 (2026-12-02)
+
+The hunter features now live in the hunter module, which talks to the core through a fixed module interface. It is still one download, and your settings are carried over.
+
+### Changed
+
+- The "Taming" tab, the taming spots on the world map, their two options, `/mentor tame` and the "Taming" tool macro come from the hunter module (MentorForever_Hunter) instead of the core.
+- Your taming settings (map spots, taming tab, chosen view) move to the hunter module automatically.
+
+### New
+
+- If the module with your class guide is missing from the AddOns folder, the "Now" tab says which one and how to get it back.
+- /mentor debug lists the loaded modules.
+
+### Deutsch
+
+Die Jäger-Funktionen stecken jetzt im Jäger-Modul, das über eine feste Modul-Schnittstelle mit dem Kern spricht. Es bleibt ein Download, und deine Einstellungen werden übernommen.
+
+- Der Reiter „Zähmen“, die Zähm-Orte auf der Weltkarte, ihre beiden Optionen, `/mentor tame` und das Werkzeug-Makro „Zähmen“ kommen aus dem Jäger-Modul (MentorForever_Hunter) statt aus dem Kern.
+- Deine Zähm-Einstellungen (Orte auf der Karte, Reiter Zähmen, gewählte Ansicht) ziehen automatisch ins Jäger-Modul um.
+- Fehlt das Modul mit dem Guide deiner Klasse im AddOns-Ordner, sagt der Reiter „Jetzt“, welches es ist und wie du es zurückbekommst.
+- /mentor debug nennt die geladenen Module.
+
 ## 1.0.2 (2026-12-02)
 
 Code-quality release. Almost nothing changes in the game; the code now follows fixed coding guidelines (docs/coding-guidelines.md in the repository).

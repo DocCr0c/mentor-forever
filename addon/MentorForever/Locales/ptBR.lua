@@ -197,7 +197,6 @@ L.TAMING_EMPTY = "Ainda não há feras especiais registradas para sua facção."
 L.TAMING_ERR_COMBAT = "O Mentor Forever não consegue carregar os dados de doma em combate. Abra a aba de novo depois."
 L.TAMING_PREVIEW_WAIT = "O modelo 3D aparece assim que o jogo conhecer esta fera."  -- terms: MODEL
 L.BTN_WAYPOINT = "Marcar destino"  -- terms: MAP_PIN
-L.TAMING_ONLY_HUNTER = "Só caçadores podem domar feras."  -- terms: PETTAME_UNITSCANTTAME
 L.TAMING_TAB_OFF = "A aba “Domar” está desativada nas opções do Mentor Forever."
 L.SETTINGS_TAMING_TAB = "Aba “Domar” com feras especiais na janela (Caçador)"
 
@@ -216,6 +215,8 @@ L.WINDOW_SETTINGS = "Configurações"  -- GlobalStrings SETTINGS
 L.WINDOW_ALL_DONE = "Tudo feito até o nível %d."
 L.WINDOW_NO_GUIDE = "Ainda não há guia para sua classe. Em Configurações, você pode importar um ou pedir que criem um."  -- terms: SETTINGS, CLASS
 L.WINDOW_MODULE_OFF = "O módulo %s está desativado. Ative-o na lista de AddOns e recarregue a interface."  -- terms: ADDON_LIST, ADDON_DISABLED, RELOADUI
+L.WINDOW_MODULE_MISSING = "O guia embutido da sua classe fica no módulo %s. Ele vem no download do Mentor Forever, mas não está instalado. Reinstale o Mentor Forever para recuperá-lo."  -- terms: CLASS
+L.MODULE_NEEDS_UPDATE = "O módulo %s precisa de uma versão mais nova do Mentor Forever e fica desativado. Atualize o Mentor Forever."
 L.WINDOW_UNKNOWN_HINT = "O jogo não fornece informações sobre isso. Verifique você mesmo."
 L.CLOSE = "Fechar"  -- GlobalStrings CLOSE
 L.RESET_DONE = "Tamanho e posição da janela redefinidos."  -- terms: RESET

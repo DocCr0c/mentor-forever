@@ -197,7 +197,6 @@ L.TAMING_EMPTY = "Aucune bête particulière n’est encore répertoriée pour v
 L.TAMING_ERR_COMBAT = "Mentor Forever ne peut pas charger les données de domptage en combat. Rouvrez l’onglet ensuite."
 L.TAMING_PREVIEW_WAIT = "Le modèle 3D apparaît dès que le jeu connaît cette bête."  -- terms: MODEL
 L.BTN_WAYPOINT = "Destination"  -- terms: MAP_PIN
-L.TAMING_ONLY_HUNTER = "Seuls les chasseurs peuvent dompter des bêtes."  -- terms: PETTAME_UNITSCANTTAME
 L.TAMING_TAB_OFF = "L’onglet « Domptage » est désactivé dans les options de Mentor Forever."
 L.SETTINGS_TAMING_TAB = "Onglet « Domptage » avec des bêtes particulières dans la fenêtre (Chasseur)"
 
@@ -216,6 +215,8 @@ L.WINDOW_SETTINGS = "Réglages"  -- GlobalStrings SETTINGS
 L.WINDOW_ALL_DONE = "Tout est fait jusqu’au niveau %d."
 L.WINDOW_NO_GUIDE = "Il n’existe pas encore de guide pour votre classe. Dans les Réglages, vous pouvez en importer un ou en faire créer un."  -- terms: SETTINGS, CLASS
 L.WINDOW_MODULE_OFF = "Le module %s est désactivé. Activez-le dans la liste des add-ons et rechargez l’interface."  -- terms: ADDON_LIST, ADDON_DISABLED, RELOADUI
+L.WINDOW_MODULE_MISSING = "Le guide intégré de votre classe se trouve dans le module %s. Il fait partie du téléchargement de Mentor Forever, mais n’est pas installé. Réinstallez Mentor Forever pour le récupérer."  -- terms: CLASS
+L.MODULE_NEEDS_UPDATE = "Le module %s nécessite une version plus récente de Mentor Forever et reste désactivé. Veuillez mettre à jour Mentor Forever."
 L.WINDOW_UNKNOWN_HINT = "Le jeu ne fournit aucune information à ce sujet. Vérifiez par vous-même."
 L.CLOSE = "Fermer"  -- GlobalStrings CLOSE
 L.RESET_DONE = "Taille et position de la fenêtre réinitialisées."  -- terms: RESET

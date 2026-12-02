@@ -51,6 +51,7 @@ Mentor Forever consists of several folders that belong together:
 |---|---|
 | `MentorForever` | Core: window, import, settings, languages, graphics |
 | `MentorForever_<Class>` | Guide for one class (e.g. `MentorForever_Hunter`, `MentorForever_Warrior`), loads only for that class |
+| `MentorForever_Hunter` | Also the hunter features: "Taming" tab and taming spots on the world map |
 | `MentorForever_Data` | Trainer and tame spot data and the talent trees of all classes, loads on demand |
 
 1. Download `MentorForever-<version>.zip` from the [latest release](https://github.com/DocCr0c/mentor-forever/releases/latest) (CurseForge page coming soon).
@@ -162,6 +163,7 @@ Mentor Forever besteht aus mehreren Ordnern, die zusammengehören:
 |---|---|
 | `MentorForever` | Kern: Fenster, Import, Einstellungen, Sprachen, Grafiken |
 | `MentorForever_<Klasse>` | Guide für eine Klasse (z. B. `MentorForever_Hunter`, `MentorForever_Warrior`), wird nur für diese Klasse geladen |
+| `MentorForever_Hunter` | Zusätzlich die Jäger-Funktionen: Reiter „Zähmen“ und Zähm-Orte auf der Weltkarte |
 | `MentorForever_Data` | Daten zu Lehrern und Zähm-Orten und die Talentbäume aller Klassen, wird bei Bedarf geladen |
 
 1. `MentorForever-<Version>.zip` aus der [neuesten Version](https://github.com/DocCr0c/mentor-forever/releases/latest) herunterladen (CurseForge-Seite folgt).

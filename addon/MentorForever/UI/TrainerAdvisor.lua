@@ -589,6 +589,7 @@ function Advisor.UpdateFrame()
   local picked = Advisor.PickPurchases(services, budget())
   ui.button:SetEnabled(#picked > 0)
   ui.button.symbol:SetDesaturated(#picked == 0)
+  if ns.Modules then ns.Modules.TrainerWindow() end
 end
 
 -- Re-mark all visible rows (after a guide change or setting).

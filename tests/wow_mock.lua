@@ -111,7 +111,8 @@ C_Timer = { After = function(_, f) table.insert(MOCK.timers, f) end }
 MOCK.timers = {}
 function MOCK.runTimers() local n = 0 while #MOCK.timers > 0 and n < 50 do local f = table.remove(MOCK.timers, 1); f(); n = n + 1 end end
 C_AddOns = { IsAddOnLoaded = function(name) return MOCK.loaded and MOCK.loaded[name] end,
-  LoadAddOn = function(name) if MOCK.loadModule then MOCK.loadModule(name) end return true end }
+  LoadAddOn = function(name) if MOCK.loadModule then MOCK.loadModule(name) end return true end,
+  GetAddOnMetadata = function(name, field) return MOCK.metadata and MOCK.metadata[name .. "|" .. field] end }
 C_Spell = {
   GetSpellName = function(id) return "Zauber" .. id end,
   GetSpellSubtext = function(id) return "Rang 1" end,

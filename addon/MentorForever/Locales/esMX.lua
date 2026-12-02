@@ -197,7 +197,6 @@ L.TAMING_EMPTY = "Todavía no hay bestias especiales registradas para tu facció
 L.TAMING_ERR_COMBAT = "Mentor Forever no puede cargar los datos de doma en combate. Vuelve a abrir la pestaña después."
 L.TAMING_PREVIEW_WAIT = "El modelo 3D aparece en cuanto el juego conoce a esta bestia."  -- terms: MODEL
 L.BTN_WAYPOINT = "Marcar destino"  -- terms: MAP_PIN
-L.TAMING_ONLY_HUNTER = "Solo los cazadores pueden domar bestias."  -- terms: PETTAME_UNITSCANTTAME
 L.TAMING_TAB_OFF = "La pestaña «Doma» está desactivada en las opciones de Mentor Forever."
 L.SETTINGS_TAMING_TAB = "Pestaña «Doma» con bestias especiales en la ventana (Cazador)"
 
@@ -216,6 +215,8 @@ L.WINDOW_SETTINGS = "Configuración"  -- GlobalStrings SETTINGS
 L.WINDOW_ALL_DONE = "Todo hecho hasta el nivel %d."
 L.WINDOW_NO_GUIDE = "Todavía no hay ninguna guía para tu clase. En Configuración puedes importar una o pedir que te creen una."  -- terms: SETTINGS, CLASS
 L.WINDOW_MODULE_OFF = "El módulo %s está desactivado. Actívalo en Accesorios y recarga la interfaz."  -- terms: ADDON_LIST, ADDON_DISABLED, RELOADUI
+L.WINDOW_MODULE_MISSING = "La guía integrada de tu clase está en el módulo %s. Viene con la descarga de Mentor Forever, pero no está instalado. Vuelve a instalar Mentor Forever para recuperarlo."  -- terms: CLASS
+L.MODULE_NEEDS_UPDATE = "El módulo %s necesita una versión más reciente de Mentor Forever y queda desactivado. Actualiza Mentor Forever."
 L.WINDOW_UNKNOWN_HINT = "El juego no da información sobre esto. Compruébalo tú."
 L.CLOSE = "Cerrar"  -- GlobalStrings CLOSE
 L.RESET_DONE = "Se restablecieron el tamaño y la posición de la ventana."  -- terms: RESET

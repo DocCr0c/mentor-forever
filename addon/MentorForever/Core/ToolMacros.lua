@@ -1,4 +1,4 @@
--- Mentor Forever: tool macros. Mentor functions (window, find trainer, find pet trainer, taming) as a macro
+-- Mentor Forever: tool macros. Mentor functions (window, find trainer, find pet trainer) as a macro
 -- to drag onto the action bar. The macro only calls the slash command; it is created like the guide macros
 -- (Game.EnsureMacro, only out of combat). Commands in English so they are the same in every client language.
 local _, ns = ...
@@ -8,7 +8,7 @@ local ToolMacros = {}
 ns.ToolMacros = ToolMacros
 
 -- Icons: file IDs of spell icons from the game data (tools/guides/gamedata.json):
--- 132172 Eagle Eye, 132212 Hunter's Mark, 132164 Tame Beast, 132328 Track Beasts.
+-- 132172 Eagle Eye, 132212 Hunter's Mark, 132164 Tame Beast. Modules add their own tools (module interface).
 ToolMacros.LIST = {
   { key = "window", body = "/mentor", icon = 132172, name = "TOOL_WINDOW_NAME", title = "TOOL_WINDOW",
     hint = "TOOL_WINDOW_HINT" },
@@ -16,16 +16,18 @@ ToolMacros.LIST = {
     hint = "TOOL_TRAINER_HINT" },
   { key = "pettrainer", body = "/mentor pettrainer", icon = 132164, name = "TOOL_PET_TRAINER_NAME",
     title = "BTN_FIND_PET_TRAINER", hint = "TOOL_PET_TRAINER_HINT", class = "HUNTER" },
-  { key = "tame", body = "/mentor tame", icon = 132328, name = "TOOL_TAME_NAME", title = "TOOL_TAME",
-    hint = "TOOL_TAME_HINT", class = "HUNTER" },
 }
 
 -- Tools for this class (pet trainer only for hunters).
 function ToolMacros.Available(class)
   local out = {}
-  for _, t in ipairs(ToolMacros.LIST) do
-    if not t.class or t.class == class then out[#out + 1] = t end
+  local function add(list)
+    for _, t in ipairs(list) do
+      if not t.class or t.class == class then out[#out + 1] = t end
+    end
   end
+  add(ToolMacros.LIST)
+  add(ns.Modules and ns.Modules.tools or {})
   return out
 end
 

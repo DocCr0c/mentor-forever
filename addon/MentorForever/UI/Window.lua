@@ -1,7 +1,6 @@
 -- Mentor Forever: the guide window. Movable and resizable; position and size are saved.
--- Tabs: Now (open tasks), Levels (level book 1–60), Macros, Tips and, for hunters, Taming with two views:
--- "Learn abilities" (which beast teaches which pet ability rank) and "Special beasts" (rare beasts etc.),
--- each with location, 3D preview and waypoint button. Can be turned off via MentorForeverDB.tamingTab.
+-- Tabs: Now (open tasks), Levels (level book 1–60), Macros, Tips, plus the tabs modules register through the
+-- module interface (Core/Modules.lua), e.g. "Taming" from the hunter module.
 -- Top right: Feedback, Find trainer, Options.
 local _, ns = ...
 local L = ns.L
@@ -11,9 +10,9 @@ local Window = {}
 ns.Window = Window
 
 local DEFAULT = { w = 440, h = 540 }
-local TABS = { "now", "levels", "macros", "tips", "tame" }
+local TABS = { "now", "levels", "macros", "tips" }
 local TAB_TEXT = { now = "WINDOW_TAB_NOW", levels = "WINDOW_TAB_LEVELS", macros = "WINDOW_TAB_MACROS",
-  tips = "WINDOW_TAB_TIPS", tame = "WINDOW_TAB_TAMING" }
+  tips = "WINDOW_TAB_TIPS" }
 local TAB_WIDTH, TAB_GAP = 92, 4
 local ICON = 28
 local PAD = 8
@@ -389,176 +388,28 @@ function build.tips(g, out)
   end
 end
 
--- Taming: special beasts from MentorForever_Data.TamingSpecial (logic in UI/MapPins.lua)
+-- Tabs of modules (module interface, e.g. "Taming" from the hunter module) ----------
 
--- "Taming" tab only for hunters and only while it is not turned off (on by default).
-function Window.TamingEnabled()
-  if Game.Class() ~= "HUNTER" or not ns.MapPins then return false end
-  return not (MentorForeverDB and MentorForeverDB.tamingTab == false)
-end
+local function moduleTab(t) return ns.Modules and ns.Modules.Tab(t) end
 
-function Window.SetTamingEnabled(on)
-  if MentorForeverDB then MentorForeverDB.tamingTab = on and true or false end
-  if not on and Window.tab == "tame" then Window.tab = "now" end
-  Window.Refresh(true)
-end
-
+-- A tab of a module that is not loaded (e.g. a saved "tame" on another class) counts as hidden.
 local function tabVisible(t)
-  if t == "tame" then return Window.TamingEnabled() end
-  return true
+  if TAB_TEXT[t] then return true end
+  local m = moduleTab(t)
+  return m ~= nil and (not m.visible or m.visible() == true)
 end
 
-local function placeText(e)
-  local map, x, y = ns.MapPins.BestSpot(e)
-  if not map then return "" end
-  return ("%s %.1f, %.1f"):format(ns.Data.MapName(map), x * 100, y * 100)
+-- Core tabs first, then the tabs of loaded modules in the order they registered.
+local function allTabs()
+  local out = {}
+  for _, t in ipairs(TABS) do out[#out + 1] = t end
+  for _, m in ipairs(ns.Modules and ns.Modules.tabs or {}) do out[#out + 1] = m.key end
+  return out
 end
 
-local function tameEntry(e)
-  local MapPins = ns.MapPins
-  local family, icon = MapPins.FamilyName(e.family)
-  local tooHigh = MapPins.TooHigh(e)
-  local head = { MapPins.LevelText(e), family }
-  if tooHigh then head[1] = "|cffff4040" .. head[1] .. "|r" end
-  local lines = { table.concat(head, " · "), placeText(e) }
-  local tags = MapPins.TagsText(e)
-  if tags ~= "" then lines[#lines + 1] = tags end
-  if e.note then lines[#lines + 1] = MapPins.NoteText(e) end
-  local abilities = MapPins.AbilitiesText(e)
-  if abilities then lines[#lines + 1] = abilities end
-  if not e.verified then lines[#lines + 1] = "|cffaaaaaa" .. L.TRAINER_UNVERIFIED .. "|r" end
-  return { icon = icon or ns.Media("icon", "zaehm-ort"), frame = tooHigh and "gesperrt" or "empfohlen",
-    title = MapPins.CreatureName(e), detail = table.concat(lines, "\n"), preview = e, place = placeText(e),
-    action = { L.BTN_WAYPOINT, function()
-      local map, x, y = MapPins.BestSpot(e)
-      if map then MapPins.SetWaypoint(map, x, y, e) end
-    end } }
-end
-
-local function specialEntries(out)
-  local list, why = ns.MapPins.SpecialList()
-  if not list then
-    out[#out + 1] = { detail = why == "combat" and L.TAMING_ERR_COMBAT or L.TRAINER_ERR_DATA }
-    return
-  end
-  local level = Game.Level()
-  local now, later = {}, {}
-  for _, e in ipairs(list) do
-    if e.minLevel <= level then now[#now + 1] = e else later[#later + 1] = e end
-  end
-  -- Tameable now: the player's level first; later: the nearest levels first
-  table.sort(now, function(a, b)
-    if a.minLevel ~= b.minLevel then return a.minLevel > b.minLevel end
-    return a.npc < b.npc
-  end)
-  table.sort(later, function(a, b)
-    if a.minLevel ~= b.minLevel then return a.minLevel < b.minLevel end
-    return a.npc < b.npc
-  end)
-  if #now > 0 then
-    out[#out + 1] = { header = L.TAMING_NOW }
-    for _, e in ipairs(now) do out[#out + 1] = tameEntry(e) end
-  end
-  if #later > 0 then
-    out[#out + 1] = { header = L.TAMING_LATER }
-    for _, e in ipairs(later) do out[#out + 1] = tameEntry(e) end
-  end
-  if #list == 0 then out[#out + 1] = { detail = L.TAMING_EMPTY } end
-end
-
--- One rank of a pet ability with the best beast that teaches it when tamed.
-local function rankEntry(p, level)
-  local MapPins = ns.MapPins
-  local known = Game.PetAbilityKnown(p.spell) == true
-  local tamer = MapPins.BestTamer(p.spell)
-  local lines = { L.PET_RANK_FROM_LEVEL:format(p.level or 1) }
-  local src = Window.PetSource(p.spell)
-  if src ~= "" then lines[#lines + 1] = src end
-  local e = { icon = Game.SpellIcon(p.spell) or ns.Media("icon", "begleiter"), spell = p.spell,
-    title = Game.SpellLabel(p.spell),
-    frame = known and "gelernt" or ((p.level or 1) <= level and "empfohlen" or "gesperrt") }
-  if tamer then
-    local place = placeText(tamer)
-    lines[#lines + 1] = L.PET_BEST_TAMER:format(MapPins.CreatureName(tamer), place)
-    if MapPins.TooHigh(tamer) then
-      lines[#lines + 1] = "|cffff4040" .. L.MAP_PIN_TOO_HIGH:format(tamer.minLevel) .. "|r"
-    end
-    if not tamer.verified then lines[#lines + 1] = "|cffaaaaaa" .. L.TRAINER_UNVERIFIED .. "|r" end
-    e.preview, e.place = tamer, place
-    e.action = { L.BTN_WAYPOINT, function()
-      local map, x, y = MapPins.BestSpot(tamer)
-      if map then MapPins.SetWaypoint(map, x, y, tamer) end
-    end }
-  end
-  e.detail = table.concat(lines, "\n")
-  return e
-end
-
--- Per ability the best rank up to the player's level and the next rank. Only ranks available through taming.
-local function learnEntries(out)
-  local ok, why = ns.MapPins.Load()
-  local d = ok and ns.Data.Load()
-  if not d or type(d.PetAbilities) ~= "table" then
-    out[#out + 1] = { detail = why == "combat" and L.TAMING_ERR_COMBAT or L.TRAINER_ERR_DATA }
-    return
-  end
-  local level = Game.Level()
-  local byName = {}
-  for _, p in ipairs(d.PetAbilities) do
-    if type(p) == "table" and p.source == "tame" and type(p.spell) == "number" and type(p.name) == "string" then
-      byName[p.name] = byName[p.name] or {}
-      table.insert(byName[p.name], p)
-    end
-  end
-  local now, nextRanks = {}, {}
-  for _, ranks in pairs(byName) do
-    table.sort(ranks, function(a, b) return (a.rank or 0) < (b.rank or 0) end)
-    local best, nxt
-    for _, p in ipairs(ranks) do
-      if (p.level or 1) <= level then best = p elseif not nxt then nxt = p end
-    end
-    if best then now[#now + 1] = best end
-    if nxt then nextRanks[#nextRanks + 1] = nxt end
-  end
-  local function byLevelDesc(a, b)
-    if a.level ~= b.level then return (a.level or 0) > (b.level or 0) end
-    return a.name < b.name
-  end
-  local function byLevelAsc(a, b)
-    if a.level ~= b.level then return (a.level or 0) < (b.level or 0) end
-    return a.name < b.name
-  end
-  table.sort(now, byLevelDesc)
-  table.sort(nextRanks, byLevelAsc)
-  if #now > 0 then
-    out[#out + 1] = { header = L.PET_LEARN_NOW }
-    for _, p in ipairs(now) do out[#out + 1] = rankEntry(p, level) end
-  end
-  if #nextRanks > 0 then
-    out[#out + 1] = { header = L.PET_LEARN_NEXT }
-    for _, p in ipairs(nextRanks) do out[#out + 1] = rankEntry(p, level) end
-  end
-end
-
--- View in the "Taming" tab: "learn" (default) or "special", saved in MentorForeverDB.tameView.
-function Window.TameView()
-  local v = MentorForeverDB and MentorForeverDB.tameView
-  return v == "special" and "special" or "learn"
-end
-
-function Window.SetTameView(v)
-  if MentorForeverDB then MentorForeverDB.tameView = v end
-  Window.Refresh(true)
-end
-
-function build.tame(_, out)
-  local view = Window.TameView()
-  local other = view == "learn" and "special" or "learn"
-  local name = { learn = L.TAMING_VIEW_LEARN, special = L.TAMING_VIEW_SPECIAL }
-  out[#out + 1] = { icon = ns.Media("icon", view == "learn" and "begleiter" or "zaehm-ort"), title = name[view],
-    detail = view == "learn" and L.TAMING_LEARN_INTRO or L.TAMING_INTRO,
-    action = { name[other], function() Window.SetTameView(other) end }, actionWidth = 130 }
-  if view == "learn" then learnEntries(out) else specialEntries(out) end
+local function tabText(t)
+  local m = moduleTab(t)
+  return L[m and m.text or TAB_TEXT[t]]
 end
 
 -- Rows -----------------------------------------------------------------------
@@ -593,7 +444,7 @@ local function newRow()
   r:SetScript("OnClick", function(self) if self.dragFunc then self.dragFunc() end end)
   r:SetScript("OnEnter", function(self)
     if self.preview and ns.ModelPreview then
-      ns.ModelPreview.Show(frame, self.preview, self.place)
+      ns.ModelPreview.Show(frame, self.preview, self.place, self.previewName, self.previewIcon)
     elseif self.spell then
       GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
       if GameTooltip.SetSpellByID then GameTooltip:SetSpellByID(self.spell) end
@@ -704,7 +555,7 @@ local function render(entries)
       r.dragFunc = e.drag
       r.spell = e.spell
       r.tip = e.tooltip
-      r.preview, r.place = e.preview, e.place
+      r.preview, r.place, r.previewName, r.previewIcon = e.preview, e.place, e.previewName, e.previewIcon
       r:Show()
       y = y + h + 2
     end
@@ -737,24 +588,30 @@ end
 local function setTab(name)
   Window.tab = name
   if MentorForeverDB then MentorForeverDB.tab = name end
-  for _, t in ipairs(TABS) do
-    local b = frame.tabs[t]
-    if t == name then b:LockHighlight() else b:UnlockHighlight() end
-  end
   Window.Refresh(true)
+end
+
+-- Tab buttons are made on demand, so tabs of modules that load after the window get one too.
+local function tabButton(t)
+  if not frame.tabs[t] then
+    local b = W.Button(frame, tabText(t), TAB_WIDTH)
+    b:SetScript("OnClick", function() setTab(t) end)
+    frame.tabs[t] = b
+  end
+  return frame.tabs[t]
 end
 
 -- Tabs side by side; with five tabs they get narrower so they fit in the window.
 local function layoutTabs()
   local shown = {}
-  for _, t in ipairs(TABS) do
-    if tabVisible(t) then shown[#shown + 1] = t else frame.tabs[t]:Hide() end
+  for _, t in ipairs(allTabs()) do
+    if tabVisible(t) then shown[#shown + 1] = t else tabButton(t):Hide() end
   end
   local avail = (frame:GetWidth() or DEFAULT.w) - 24
   local w = math.min(TAB_WIDTH, math.floor((avail - TAB_GAP * (#shown - 1)) / #shown))
   local prev
   for _, t in ipairs(shown) do
-    local b = frame.tabs[t]
+    local b = tabButton(t)
     b:ClearAllPoints()
     -- Fixed width for W.Button: the text gets smaller or truncated if needed, the button does not get wider.
     b.minWidth, b.maxWidth = w, w
@@ -822,11 +679,7 @@ local function create()
   frame.sub:SetPoint("RIGHT", frame.feedback, "LEFT", -6, 0)
 
   frame.tabs = {}
-  for _, t in ipairs(TABS) do
-    local b = W.Button(frame, L[TAB_TEXT[t]], TAB_WIDTH)
-    b:SetScript("OnClick", function() setTab(t) end)
-    frame.tabs[t] = b
-  end
+  for _, t in ipairs(TABS) do tabButton(t) end
 
   scroll = CreateFrame("ScrollFrame", nil, frame, "UIPanelScrollFrameTemplate")
   scroll:SetPoint("TOPLEFT", 10, -82)
@@ -857,11 +710,15 @@ end
 function Window.Entries(tab)
   local g = guide()
   local entries = {}
-  if tab == "tame" then
-    build.tame(g, entries) -- needs no guide
+  local m = moduleTab(tab)
+  if m then
+    m.build(entries) -- module tabs need no guide
+  elseif tab and not TAB_TEXT[tab] then
+    return entries -- tab of a module that is not loaded
   elseif not g then
     local msg = L.WINDOW_NO_GUIDE
     if ns.moduleProblem then msg = L.WINDOW_MODULE_OFF:format(ns.moduleProblem) .. "\n\n" .. msg end
+    if ns.moduleMissing then msg = L.WINDOW_MODULE_MISSING:format(ns.moduleMissing) .. "\n\n" .. msg end
     entries[1] = { icon = ns.Media("icon", "mentor"), detail = msg,
       action = { L.WINDOW_SETTINGS, function() ns.Settings.Open() end } }
   else
@@ -886,9 +743,10 @@ function Window.Refresh(now)
   frame.logo:SetTexture(ns.Media("icon", "mentor"))
   frame.trainer.icon:SetTexture(ns.Media("icon", "lehrer-finden"))
   frame.feedback.icon:SetTexture(ns.Media("icon", "feedback"))
-  for _, t in ipairs(TABS) do
-    frame.tabs[t]:SetText(L[TAB_TEXT[t]])
-    if t == Window.tab then frame.tabs[t]:LockHighlight() else frame.tabs[t]:UnlockHighlight() end
+  for _, t in ipairs(allTabs()) do
+    local b = tabButton(t)
+    b:SetText(tabText(t))
+    if t == Window.tab then b:LockHighlight() else b:UnlockHighlight() end
   end
   local g = guide()
   frame.sub:SetText(L.WINDOW_HEADER:format(Game.Level(), Game.ClassName() or "")

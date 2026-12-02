@@ -1019,11 +1019,6 @@ T("BTN_WAYPOINT",
   ru="Отметить цель",
   uses=["MAP_PIN"], note="Button, at most about 96 pixels wide.")
 
-T("TAMING_ONLY_HUNTER",
-  de="Zähmen können nur Jäger.", en="Only hunters can tame beasts.",
-  fr="Seuls les chasseurs peuvent dompter des bêtes.", es="Solo los cazadores pueden domar bestias.",
-  pt="Só caçadores podem domar feras.", ru="Приручать зверей могут только охотники.",
-  uses=["PETTAME_UNITSCANTTAME"])
 
 T("TAMING_TAB_OFF",
   de="Der Reiter „Zähmen“ ist in den Optionen von Mentor Forever ausgeschaltet.",
@@ -1112,6 +1107,24 @@ T("WINDOW_MODULE_OFF",
   pt="O módulo %s está desativado. Ative-o na lista de AddOns e recarregue a interface.",
   ru="Модуль %s отключен. Включите его в списке модификаций и перезагрузите интерфейс.",
   uses=["ADDON_LIST", "ADDON_DISABLED", "RELOADUI"])
+
+T("WINDOW_MODULE_MISSING",
+  de="Der eingebaute Guide für deine Klasse steckt im Modul %s. Es gehört zum Download von Mentor Forever, ist aber nicht installiert. Installiere Mentor Forever neu, dann ist es wieder da.",
+  en="The built-in guide for your class is in the module %s. It comes with the Mentor Forever download but is not installed. Reinstall Mentor Forever to get it back.",
+  fr="Le guide intégré de votre classe se trouve dans le module %s. Il fait partie du téléchargement de Mentor Forever, mais n’est pas installé. Réinstallez Mentor Forever pour le récupérer.",
+  es="La guía integrada de tu clase está en el módulo %s. Viene con la descarga de Mentor Forever, pero no está instalado. Vuelve a instalar Mentor Forever para recuperarlo.",
+  pt="O guia embutido da sua classe fica no módulo %s. Ele vem no download do Mentor Forever, mas não está instalado. Reinstale o Mentor Forever para recuperá-lo.",
+  ru="Встроенное руководство для вашего класса находится в модуле %s. Он входит в загрузку Mentor Forever, но не установлен. Переустановите Mentor Forever, чтобы вернуть его.",
+  uses=["CLASS"], note="%s is the folder name, e.g. MentorForever_Hunter.")
+
+T("MODULE_NEEDS_UPDATE",
+  de="Das Modul %s braucht eine neuere Version von Mentor Forever und bleibt aus. Bitte aktualisiere Mentor Forever.",
+  en="The module %s needs a newer version of Mentor Forever and stays off. Please update Mentor Forever.",
+  fr="Le module %s nécessite une version plus récente de Mentor Forever et reste désactivé. Veuillez mettre à jour Mentor Forever.",
+  es="El módulo %s necesita una versión más reciente de Mentor Forever y queda desactivado. Actualiza Mentor Forever.",
+  pt="O módulo %s precisa de uma versão mais nova do Mentor Forever e fica desativado. Atualize o Mentor Forever.",
+  ru="Модулю %s нужна более новая версия Mentor Forever, поэтому он отключен. Обновите Mentor Forever.",
+  note="Chat line. %s is the module name, e.g. hunter.")
 
 T("WINDOW_UNKNOWN_HINT",
   de="Das Spiel gibt dazu keine Auskunft. Prüfe es selbst.",
