@@ -22,6 +22,36 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.0.1 (2026-12-02)
+
+Bug-fix release. No new features.
+
+### Fixed
+
+- Pet abilities only count as due once your pet is high enough level, not just you. Until then they are greyed out under "Waiting for your pet" with "From pet level 12. Your pet is level 11.", and Mentor no longer sends you to the pet trainer for them. With no pet out, Mentor asks you to call it first. At the pet trainer such ranks are marked unavailable and "Learn recommended" skips them.
+- What your pet has learned is now remembered per pet instead of per character, so a newly tamed pet no longer counts as knowing its predecessor's ranks. Your existing list goes to the first pet Mentor sees after the update.
+- The "Now" tab only shows what fits your current level, also below level 10. Things from earlier levels you have not done yet are in the catch-up list.
+- Guide macros no longer overwrite your own macros with the same name (such as "Pet" or "Traps"); Mentor tells you to rename yours instead. A macro of your own with that name no longer counts as done. Macros Mentor created in 1.0.0 are recognised automatically.
+- At the trainer, the status word no longer covers the "Requires" line. Rows now show a small status icon on the spell icon; the status with the guide level is in the tooltip.
+- The active guide in Settings is marked with an icon instead of an empty box.
+- The waypoint or TomTom arrow from "Find trainer" disappears once you talk to the trainer. A waypoint you set yourself stays.
+- Deleting an imported guide asks for confirmation first.
+- An old imported copy of a built-in guide no longer hides the newer built-in guide. The imported copy only wins if its date is newer; the import preview says which one will be used.
+
+### Deutsch
+
+Fehlerkorrektur. Keine neuen Funktionen.
+
+- Begleiter-Fähigkeiten sind erst fällig, wenn auch dein Begleiter die nötige Stufe hat, nicht nur du. Bis dahin stehen sie grau unter „Wartet auf deinen Begleiter“ mit „Ab Begleiterstufe 12. Dein Begleiter ist Stufe 11.“, und Mentor schickt dich dafür nicht mehr zum Tierausbilder. Ohne gerufenen Begleiter bittet Mentor, ihn zu rufen. Beim Tierausbilder sind solche Ränge gesperrt, und „Empfohlenes erlernen“ lässt sie aus.
+- Was dein Begleiter gelernt hat, merkt sich Mentor jetzt je Tier statt je Charakter. Ein neu gezähmtes Tier gilt nicht mehr als eins, das die Ränge des vorigen schon kann. Die bisherige Liste geht an den ersten Begleiter, den Mentor nach dem Update sieht.
+- Der Reiter „Jetzt“ zeigt nur, was zu deiner aktuellen Stufe passt, auch unter Stufe 10. Was von früheren Stufen noch fehlt, steht unter „Nachholen“.
+- Guide-Makros überschreiben keine eigenen Makros gleichen Namens mehr (etwa „Tier“ oder „Fallen“); Mentor bittet stattdessen, deins umzubenennen. Ein eigenes Makro mit dem Namen gilt nicht mehr als erledigt. Makros, die Mentor in 1.0.0 angelegt hat, erkennt es von selbst.
+- Beim Lehrer verdeckt das Status-Wort nicht mehr die Zeile „Benötigt“. Die Zeilen zeigen jetzt ein kleines Statussymbol am Zaubersymbol; Status und Guide-Stufe stehen im Tooltip.
+- Der aktive Guide in den Einstellungen ist mit einem Symbol markiert statt mit einem leeren Kästchen.
+- Die Markierung oder der TomTom-Pfeil von „Lehrer finden“ verschwindet, sobald du den Lehrer ansprichst. Eine selbst gesetzte Markierung bleibt.
+- Ein importierter Guide wird erst nach einer Rückfrage gelöscht.
+- Eine alte importierte Kopie eines eingebauten Guides verdeckt den neueren eingebauten Guide nicht mehr. Die Kopie gilt nur, wenn ihr Datum neuer ist; die Import-Vorschau sagt, welcher verwendet wird.
+
 ## 1.0.0 (2026-12-01)
 
 First release. Tested in game with a level 12 hunter.
