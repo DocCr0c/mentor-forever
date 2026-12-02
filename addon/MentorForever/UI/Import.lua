@@ -33,13 +33,20 @@ local function showResult(g, rep, extra)
     lines[#lines + 1] = "|cff7fd17f" .. L.IMPORT_OK:format(Util.Text(g.title), className(g.class), countOrder(g),
       #(g.trainer or {}), #(g.macros or {})) .. "|r"
     for _, x in ipairs(extra or {}) do lines[#lines + 1] = x end
-    if MentorForeverDB and MentorForeverDB.guides and MentorForeverDB.guides[g.id] then
-      lines[#lines + 1] = L.IMPORT_REPLACES
+    local stamp = ns.Guides.StampText(g)
+    if stamp then lines[#lines + 1] = stamp end
+    local old = MentorForeverDB and MentorForeverDB.guides and MentorForeverDB.guides[g.id]
+    if old then
+      -- A different edition never replaces anything (Guides.Store); say what happens to which one.
+      local eNew, eOld = ns.Guides.Edition(g), ns.Guides.Edition(old)
+      if eNew == eOld then lines[#lines + 1] = L.IMPORT_REPLACES
+      elseif eNew > eOld then lines[#lines + 1] = L.IMPORT_KEEPS_EDITION:format(eOld)
+      else lines[#lines + 1] = "|cffff9020" .. L.IMPORT_OLDER_EDITION:format(eNew, eOld) .. "|r" end
     end
     -- Same ID as a built-in guide: say which one applies afterwards.
     local builtin = ns.Guides.Builtin(g.id)
     if builtin then
-      local date = type(builtin.updated) == "string" and builtin.updated or "?"
+      local date = ns.Guides.FormatDate(builtin.updated)
       if ns.Guides.ImportNewer(g, builtin) then
         lines[#lines + 1] = "|cffffd100" .. L.IMPORT_REPLACES_BUILTIN:format(date) .. "|r"
       else lines[#lines + 1] = "|cffff9020" .. L.IMPORT_OLDER_THAN_BUILTIN:format(date) .. "|r" end
@@ -114,7 +121,9 @@ local function apply()
   if not parsed then return end
   local ok = ns.Guides.Store(parsed)
   if ok then
-    if parsed.class == Game.Class() then ns.Guides.SetActive(parsed.id); ns.SelectGuide() end
+    if parsed.class == Game.Class() then
+      ns.Guides.SetActive(parsed.id, ns.Guides.Edition(parsed)); ns.SelectGuide()
+    end
     Util.Print(L.IMPORT_SAVED, Util.Text(parsed.title))
     frame:Hide()
     if ns.Settings then ns.Settings.Refresh() end

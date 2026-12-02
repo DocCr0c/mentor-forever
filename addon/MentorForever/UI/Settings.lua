@@ -237,33 +237,47 @@ function Settings_.Refresh()
 
   -- Guides of the player's class
   panel.guideHeader:SetText(L.SETTINGS_GUIDES)
-  local list = ns.Guides.ForClass(Game.Class())
+  -- One row per guide, below it one row per older edition (they stay selectable, maintainer's rule).
+  local list = {}
+  for _, g in ipairs(ns.Guides.ForClass(Game.Class())) do
+    list[#list + 1] = { guide = g }
+    for _, ed in ipairs(ns.Guides.Editions(g.id)) do
+      if not ed.current then list[#list + 1] = { guide = ed.guide, edition = ed.edition } end
+    end
+  end
   local active = ns.activeGuide and (ns.activeGuide.source or ns.activeGuide)
   for _, r in ipairs(guideRows) do r:Hide() end
-  for i, g in ipairs(list) do
+  for i, entry in ipairs(list) do
+    local g, old = entry.guide, entry.edition
     local r = guideRow(i)
     r:ClearAllPoints()
     r:SetPoint("TOPLEFT", 0, -(i - 1) * 28)
     r:SetPoint("RIGHT", panel.guideList, "RIGHT", 0, 0)
-    local builtin = ns.Guides.IsBuiltin(g)
-    local label = Util.Text(g.title) .. "  |cff999999("
-      .. (builtin and L.SETTINGS_BUILTIN or L.SETTINGS_IMPORTED) .. ")|r"
+    local builtin = ns.Guides.IsBuiltin(g) or (old and ns.Guides.archived[g.id]
+      and ns.Guides.archived[g.id][old] == g) or false
+    local kind = old and L.SETTINGS_OLD_EDITION or (builtin and L.SETTINGS_BUILTIN or L.SETTINGS_IMPORTED)
+    local label = (old and "    " or "") .. Util.Text(g.title) .. "  |cff999999(" .. kind .. ")|r"
+    local stamp = ns.Guides.StampText(g)
+    if stamp then label = label .. "  |cff999999" .. stamp .. "|r" end
+    local isActive = active and active.id == g.id and ns.Guides.Edition(active) == ns.Guides.Edition(g)
     -- Marks the active guide with a small texture: the game font has no glyph like "►" (empty box).
-    if g == active then
+    if isActive then
       label = "|T" .. ns.Media("iconSmall", "status-erledigt") .. ":14:14|t " .. label .. "  |cff7fd17f"
         .. L.SETTINGS_ACTIVE .. "|r"
     end
     r.text:SetText(label)
     r.use:SetText(L.SETTINGS_USE)
     -- An imported copy older than the built-in guide with the same ID does not apply (Guides.Get).
-    local shadowed = not builtin and ns.Guides.Get(g.id) ~= g
-    r.use:SetEnabled(g ~= active and not shadowed)
-    r.use:SetScript("OnClick", function() ns.Guides.SetActive(g.id); ns.SelectGuide(); Settings_.Refresh() end)
+    local shadowed = not old and not builtin and ns.Guides.Get(g.id) ~= g
+    r.use:SetEnabled(not isActive and not shadowed)
+    r.use:SetScript("OnClick", function()
+      ns.Guides.SetActive(g.id, ns.Guides.Edition(g)); ns.SelectGuide(); Settings_.Refresh()
+    end)
     r.export:SetText(L.SETTINGS_EXPORT)
     r.export:SetScript("OnClick", function() Settings_.Export(g) end)
     r.delete:SetText(L.SETTINGS_DELETE)
     r.delete:SetShown(not builtin)
-    r.delete:SetScript("OnClick", function() Settings_.ConfirmDelete(g) end)
+    r.delete:SetScript("OnClick", function() Settings_.ConfirmDelete(g, old) end)
     r:Show()
   end
   panel.guideList:SetHeight(math.max(1, #list * 28))
@@ -290,17 +304,17 @@ function Settings_.Export(g)
 end
 
 local POPUP = "MENTORFOREVER_DELETE_GUIDE"
-function Settings_.ConfirmDelete(g)
+function Settings_.ConfirmDelete(g, edition)
   if not (StaticPopupDialogs and StaticPopup_Show) then return end
   StaticPopupDialogs[POPUP] = StaticPopupDialogs[POPUP] or {
     button1 = DELETE or YES, button2 = CANCEL or NO,
     OnAccept = function(_, data)
-      if data and data.id then ns.Guides.Remove(data.id); ns.SelectGuide(); Settings_.Refresh() end
+      if data and data.id then ns.Guides.Remove(data.id, data.edition); ns.SelectGuide(); Settings_.Refresh() end
     end,
     timeout = 0, whileDead = true, hideOnEscape = true, showAlert = true, preferredIndex = 3,
   }
   StaticPopupDialogs[POPUP].text = L.SETTINGS_DELETE_CONFIRM
-  StaticPopup_Show(POPUP, Util.Text(g.title), nil, { id = g.id })
+  StaticPopup_Show(POPUP, Util.Text(g.title), nil, { id = g.id, edition = edition })
 end
 
 function Settings_.Init()

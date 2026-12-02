@@ -31,7 +31,7 @@ GENERATED = {
 }
 
 # Data tables and text tables: one record or one text per line, never wrapped (rule F1 exception).
-F1_DATA = ("addon/MentorForever_Data/", "addon/MentorForever/Core/LocaleDefaults.lua")
+F1_DATA = ("addon/MentorForever_Data/", "addon/MentorForever_Archive/", "addon/MentorForever/Core/LocaleDefaults.lua")
 
 # Built-in guides, hand-written or generated (rule N4).
 GUIDE_ID = re.compile(r"^[a-z]+-[a-z]+-standard$")
@@ -181,6 +181,9 @@ def test_w4_generated_headers():
             head = "\n".join(p.read_text(encoding="utf-8").splitlines()[:5])
             check(tool in head, "W4 %s: header does not name %s" % (r, tool))
         check((ROOT / tool).exists(), "W4 generator %s is missing" % tool)
+    for p in sorted(ADDON.glob("MentorForever_Archive/*.lua")):  # archived guide editions
+        head = "\n".join(p.read_text(encoding="utf-8").splitlines()[:5])
+        check("tools/guides/archive_guide.py" in head, "W4 %s: header does not name the archive tool" % rel(p))
 
 
 # N · Names -------------------------------------------------------------------------------------------------

@@ -26,7 +26,7 @@ python3 tests/run.py
 
 Use `classes/warrior.py` as the model. A source is a Python module with `GUIDE = {...}`:
 
-- **Header:** `id`, `class` (WARRIOR, PALADIN, …), `updated`, `title`. `author` is "Mentor Forever" if not set.
+- **Header:** `id`, `class` (WARRIOR, PALADIN, …), `updated`, `title`. `author` is "Mentor Forever" if not set. `edition` (default 1) counts the published editions; the generator writes `game` (the game version from `gamedata.json`) itself.
 - **Texts:** `T(de=…, en=…, fr=…, es=…, pt=…, ru=…)`; de and en are required, a standard guide has all six. `es` covers esES and esMX, `pt` covers ptBR.
 - **Never translate game names yourself:** `{Heroic Strike}` in a text is replaced per language by the official name from the client. This works for the class's spells and talents, racial abilities (`{Stoneform}`) and races (`{NIGHTELF}`). An unknown name stops the build. Write stat terms (Strength, Hit rating, …) as in the client's GlobalStrings.
 - **talents:** `key: (English talent name, reason)`. The generator sets position, ranks, `spell` and names. Every talent needs at least one point.
@@ -37,6 +37,17 @@ Use `classes/warrior.py` as the model. A source is a Python module with `GUIDE =
 - **tips:** `(level, text)` or `(level, text, [races])`. **notes:** `(title, text)` or `(title, text, [races])`; `RACE_TITLE("TROLL")` gives "Race: Troll" in all languages.
 - **Places and items:** `{place:Westfall}` inserts the official name of an instance or zone (English name as in `gamedata.json` under `places`), `{item:12345}` that of an item. Items are in `items.json`; after adding new `{item:ID}` run `python3 tools/guides/fetch_gamedata.py --items` once. NPC and quest names are not in the client: only with evidence for the language in question (e.g. a localized database page), otherwise the English name and "to verify".
 - **Races:** HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. The generator rejects a race that cannot play the class in Forever. Every race of the class should get a note on its racial abilities.
+
+## New edition of a guide
+
+Players keep the edition they chose until they switch, so an older edition must stay in the download:
+
+```
+python3 tools/guides/archive_guide.py warrior   # 1. copies the current Guide.lua to addon/MentorForever_Archive/
+# 2. in classes/warrior.py: raise edition by one, set updated to today, change the content
+python3 tools/guides/build_guides.py warrior    # 3. rebuild
+python3 tests/run.py                            # 4. checks that every older edition is archived
+```
 
 ## Evidence
 
@@ -80,7 +91,7 @@ python3 tests/run.py
 
 Vorbild ist `classes/warrior.py`. Eine Quelle ist ein Python-Modul mit `GUIDE = {...}`:
 
-- **Kopf:** `id`, `class` (WARRIOR, PALADIN, …), `updated`, `title`. `author` ist „Mentor Forever“, wenn nicht gesetzt.
+- **Kopf:** `id`, `class` (WARRIOR, PALADIN, …), `updated`, `title`. `author` ist „Mentor Forever“, wenn nicht gesetzt. `edition` (ohne Angabe 1) zählt die veröffentlichten Fassungen; `game` (Spielstand aus `gamedata.json`) setzt der Generator selbst.
 - **Texte:** `T(de=…, en=…, fr=…, es=…, pt=…, ru=…)`, de und en sind Pflicht, ein Standard-Guide hat alle sechs. `es` gilt für esES und esMX, `pt` für ptBR.
 - **Spielnamen nie selbst übersetzen:** `{Heroic Strike}` im Text wird je Sprache durch den offiziellen Namen aus dem Client ersetzt. Das geht für Zauber und Talente der Klasse, Volksfähigkeiten (`{Stoneform}`) und Völker (`{NIGHTELF}`). Ein unbekannter Name bricht den Bau ab. Werte-Begriffe (Stärke, Trefferwert, …) nach den GlobalStrings des Clients schreiben.
 - **talents:** `key: (englischer Talentname, Begründung)`. Lage, Ränge, `spell` und Namen setzt der Generator. Jedes Talent braucht mindestens einen Punkt.
@@ -91,6 +102,17 @@ Vorbild ist `classes/warrior.py`. Eine Quelle ist ein Python-Modul mit `GUIDE = 
 - **tips:** `(Stufe, Text)` oder `(Stufe, Text, [Völker])`. **notes:** `(Titel, Text)` oder `(Titel, Text, [Völker])`; `RACE_TITLE("TROLL")` ergibt „Volk: Troll“ in allen Sprachen.
 - **Orte und Gegenstände:** `{place:Westfall}` setzt den offiziellen Namen einer Instanz oder eines Gebiets ein (englischer Name wie in `gamedata.json` unter `places`), `{item:12345}` den eines Gegenstands. Gegenstände stehen in `items.json`; nach neuen `{item:ID}` einmal `python3 tools/guides/fetch_gamedata.py --items` laufen lassen. NPC- und Questnamen stehen nicht im Client: nur mit Beleg für die jeweilige Sprache (z. B. lokalisierte Datenbankseite), sonst den englischen Namen und „zu prüfen“.
 - **Völker:** HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. Der Generator lehnt ein Volk ab, das die Klasse in Forever nicht spielen kann. Jedes Volk der Klasse sollte eine Notiz zu seinen Volksfähigkeiten bekommen.
+
+## Neue Fassung eines Guides
+
+Spieler behalten die gewählte Fassung, bis sie wechseln. Darum muss die ältere Fassung im Download bleiben:
+
+```
+python3 tools/guides/archive_guide.py warrior   # 1. kopiert die aktuelle Guide.lua nach addon/MentorForever_Archive/
+# 2. in classes/warrior.py: edition um eins erhöhen, updated auf heute, Inhalt ändern
+python3 tools/guides/build_guides.py warrior    # 3. neu bauen
+python3 tests/run.py                            # 4. prüft, dass jede ältere Fassung archiviert ist
+```
 
 ## Belege
 

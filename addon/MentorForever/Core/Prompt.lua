@@ -21,7 +21,7 @@ FELDER
 - "id": Kennung aus Kleinbuchstaben, Ziffern und Bindestrichen, z. B. "mage-frost-anna"
 - "class": WARRIOR, PALADIN, HUNTER, ROGUE, PRIEST, SHAMAN, MAGE, WARLOCK oder DRUID
 - "title": {"de": "…", "en": "…"}  (jeder Text ist so ein Objekt mit Sprachcodes; mindestens eine Sprache)
-- "author": mein Name, "updated": Datum "JJJJ-MM-TT"
+- "author": mein Name, "updated": Datum "JJJJ-MM-TT", "game": "{BUILD}" (genau so übernehmen, das ist mein Spielstand), "edition": 1 (bei einer überarbeiteten Fassung desselben Guides um 1 erhöhen)
 - "talents": Liste aller Talente, die im Guide vorkommen:
   {"key": "kurz", "tree": 1-3, "row": 1-9, "col": 1-4, "max": Ränge 1-5, "name": {"de": "offizieller deutscher Name", "en": "official English name"}, "note": {"de": "warum"}}
   Optional "spell": Zauber-ID des Talents in WoW Forever, nur wenn du sie sicher kennst (dann findet Mentor das Talent in jeder Sprache).
@@ -44,7 +44,7 @@ BEISPIEL (verkürzt)
 !MENTOR1!
 {
   "format": "mentor-guide", "version": 1, "id": "hunter-beispiel", "class": "HUNTER",
-  "title": {"de": "Jäger Beispiel", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01",
+  "title": {"de": "Jäger Beispiel", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01", "game": "{BUILD}", "edition": 1,
   "talents": [{"key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "name": {"de": "Tödliche Aspekte", "en": "Deadly Aspects"}}],
   "talentOrder": ["da", "da"],
   "trainer": [{"level": 4, "items": [{"do": "learn", "spells": [13163]}, {"do": "info", "note": {"de": "Erste Klassenquest annehmen."}}]}],
@@ -70,7 +70,7 @@ FIELDS
 - "id": lowercase letters, digits and hyphens, e.g. "mage-frost-anna"
 - "class": WARRIOR, PALADIN, HUNTER, ROGUE, PRIEST, SHAMAN, MAGE, WARLOCK or DRUID
 - "title": {"en": "…", "de": "…"}  (every text is such an object with language codes; at least one language)
-- "author": my name, "updated": date "YYYY-MM-DD"
+- "author": my name, "updated": date "YYYY-MM-DD", "game": "{BUILD}" (copy exactly, this is my game version), "edition": 1 (raise by 1 for a revised edition of the same guide)
 - "talents": every talent used in the guide:
   {"key": "short", "tree": 1-3, "row": 1-9, "col": 1-4, "max": ranks 1-5, "name": {"en": "official English name", "de": "offizieller deutscher Name"}, "note": {"en": "why"}}
   Optional "spell": the talent's spell ID in WoW Forever, only if you know it for sure (then Mentor finds the talent in every language).
@@ -93,7 +93,7 @@ EXAMPLE (shortened)
 !MENTOR1!
 {
   "format": "mentor-guide", "version": 1, "id": "hunter-example", "class": "HUNTER",
-  "title": {"en": "Hunter example", "de": "Jäger Beispiel"}, "author": "Anna", "updated": "2026-12-01",
+  "title": {"en": "Hunter example", "de": "Jäger Beispiel"}, "author": "Anna", "updated": "2026-12-01", "game": "{BUILD}", "edition": 1,
   "talents": [{"key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "name": {"en": "Deadly Aspects", "de": "Tödliche Aspekte"}}],
   "talentOrder": ["da", "da"],
   "trainer": [{"level": 4, "items": [{"do": "learn", "spells": [13163]}, {"do": "info", "note": {"en": "Pick up the first class quest."}}]}],
@@ -121,7 +121,7 @@ CHAMPS
 - "id" : lettres minuscules, chiffres et tirets, p. ex. "mage-frost-anna"
 - "class" : WARRIOR, PALADIN, HUNTER, ROGUE, PRIEST, SHAMAN, MAGE, WARLOCK ou DRUID
 - "title" : {"fr": "…", "en": "…"}  (chaque texte est un tel objet avec des codes de langue ; au moins une langue)
-- "author" : mon nom, "updated" : date "AAAA-MM-JJ"
+- "author" : mon nom, "updated" : date "AAAA-MM-JJ", "game" : "{BUILD}" (à recopier tel quel, c’est ma version du jeu), "edition" : 1 (augmenter de 1 pour une version révisée du même guide)
 - "talents" : tous les talents utilisés dans le guide :
   {"key": "court", "tree": 1-3, "row": 1-9, "col": 1-4, "max": rangs 1-5, "name": {"en": "official English name", "fr": "nom officiel français"}, "note": {"fr": "pourquoi"}}
   Facultatif, "spell": l’ID de sort du talent dans WoW Forever, seulement si tu en es sûr (Mentor trouve alors le talent dans toutes les langues).
@@ -144,7 +144,7 @@ EXEMPLE (abrégé)
 !MENTOR1!
 {
   "format": "mentor-guide", "version": 1, "id": "hunter-exemple", "class": "HUNTER",
-  "title": {"fr": "Exemple chasseur", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01",
+  "title": {"fr": "Exemple chasseur", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01", "game": "{BUILD}", "edition": 1,
   "talents": [{"key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "name": {"en": "Deadly Aspects", "de": "Tödliche Aspekte"}}],
   "talentOrder": ["da", "da"],
   "trainer": [{"level": 4, "items": [{"do": "learn", "spells": [13163]}, {"do": "info", "note": {"fr": "Accepter la première quête de classe."}}]}],
@@ -170,7 +170,7 @@ CAMPOS
 - "id": letras minúsculas, cifras y guiones, p. ej. "mage-frost-anna"
 - "class": WARRIOR, PALADIN, HUNTER, ROGUE, PRIEST, SHAMAN, MAGE, WARLOCK o DRUID
 - "title": {"es": "…", "en": "…"}  (cada texto es un objeto así con códigos de idioma; al menos un idioma)
-- "author": mi nombre, "updated": fecha "AAAA-MM-DD"
+- "author": mi nombre, "updated": fecha "AAAA-MM-DD", "game": "{BUILD}" (cópialo tal cual, es mi versión del juego), "edition": 1 (súmale 1 en una edición revisada de la misma guía)
 - "talents": todos los talentos que aparecen en la guía:
   {"key": "corto", "tree": 1-3, "row": 1-9, "col": 1-4, "max": rangos 1-5, "name": {"en": "official English name", "es": "nombre oficial en español"}, "note": {"es": "por qué"}}
   Opcional, "spell": el ID de hechizo del talento en WoW Forever, solo si lo sabes con seguridad (así Mentor encuentra el talento en cualquier idioma).
@@ -193,7 +193,7 @@ EJEMPLO (abreviado)
 !MENTOR1!
 {
   "format": "mentor-guide", "version": 1, "id": "hunter-ejemplo", "class": "HUNTER",
-  "title": {"es": "Ejemplo de cazador", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01",
+  "title": {"es": "Ejemplo de cazador", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01", "game": "{BUILD}", "edition": 1,
   "talents": [{"key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "name": {"en": "Deadly Aspects", "de": "Tödliche Aspekte"}}],
   "talentOrder": ["da", "da"],
   "trainer": [{"level": 4, "items": [{"do": "learn", "spells": [13163]}, {"do": "info", "note": {"es": "Acepta la primera misión de clase."}}]}],
@@ -219,7 +219,7 @@ CAMPOS
 - "id": letras minúsculas, números e hifens, p. ex. "mage-frost-anna"
 - "class": WARRIOR, PALADIN, HUNTER, ROGUE, PRIEST, SHAMAN, MAGE, WARLOCK ou DRUID
 - "title": {"pt": "…", "en": "…"}  (cada texto é um objeto assim com códigos de idioma; pelo menos um idioma)
-- "author": meu nome, "updated": data "AAAA-MM-DD"
+- "author": meu nome, "updated": data "AAAA-MM-DD", "game": "{BUILD}" (copie exatamente, é a minha versão do jogo), "edition": 1 (aumente em 1 numa edição revisada do mesmo guia)
 - "talents": todos os talentos usados no guia:
   {"key": "curto", "tree": 1-3, "row": 1-9, "col": 1-4, "max": graus 1-5, "name": {"en": "official English name", "pt": "nome oficial em português"}, "note": {"pt": "por quê"}}
   Opcional, "spell": o ID de feitiço do talento no WoW Forever, só se você tiver certeza (assim o Mentor encontra o talento em qualquer idioma).
@@ -242,7 +242,7 @@ EXEMPLO (resumido)
 !MENTOR1!
 {
   "format": "mentor-guide", "version": 1, "id": "hunter-exemplo", "class": "HUNTER",
-  "title": {"pt": "Exemplo de caçador", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01",
+  "title": {"pt": "Exemplo de caçador", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01", "game": "{BUILD}", "edition": 1,
   "talents": [{"key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "name": {"en": "Deadly Aspects", "de": "Tödliche Aspekte"}}],
   "talentOrder": ["da", "da"],
   "trainer": [{"level": 4, "items": [{"do": "learn", "spells": [13163]}, {"do": "info", "note": {"pt": "Aceite a primeira missão de classe."}}]}],
@@ -268,7 +268,7 @@ local RU = [[Помоги мне составить руководство по 
 - "id": строчные латинские буквы, цифры и дефисы, например "mage-frost-anna"
 - "class": WARRIOR, PALADIN, HUNTER, ROGUE, PRIEST, SHAMAN, MAGE, WARLOCK или DRUID
 - "title": {"ru": "…", "en": "…"}  (каждый текст — такой объект с кодами языков; минимум один язык)
-- "author": мое имя, "updated": дата "ГГГГ-ММ-ДД"
+- "author": мое имя, "updated": дата "ГГГГ-ММ-ДД", "game": "{BUILD}" (скопируйте как есть, это моя версия игры), "edition": 1 (увеличьте на 1 для исправленной версии того же руководства)
 - "talents": все таланты, которые встречаются в руководстве:
   {"key": "кратко", "tree": 1-3, "row": 1-9, "col": 1-4, "max": ранги 1-5, "name": {"en": "official English name", "ru": "официальное русское название"}, "note": {"ru": "зачем"}}
   Необязательное "spell": ID заклинания таланта в WoW Forever, только если ты точно его знаешь (тогда Mentor найдет талант на любом языке).
@@ -291,7 +291,7 @@ ID ЗАКЛИНАНИЙ
 !MENTOR1!
 {
   "format": "mentor-guide", "version": 1, "id": "hunter-primer", "class": "HUNTER",
-  "title": {"ru": "Пример охотника", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01",
+  "title": {"ru": "Пример охотника", "en": "Hunter example"}, "author": "Anna", "updated": "2026-12-01", "game": "{BUILD}", "edition": 1,
   "talents": [{"key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "name": {"en": "Deadly Aspects", "de": "Tödliche Aspekte"}}],
   "talentOrder": ["da", "da"],
   "trainer": [{"level": 4, "items": [{"do": "learn", "spells": [13163]}, {"do": "info", "note": {"ru": "Возьмите первое классовое задание."}}]}],
@@ -308,10 +308,17 @@ function Prompt.GameVersion()
   return type(version) == "string" and version ~= "" and version or "?"
 end
 
+-- Patch and build, e.g. "1.60.1.71139", for the "game" field of the guide (Guides.ClientGame).
+function Prompt.GameBuild()
+  local build = ns.Guides and ns.Guides.ClientGame and ns.Guides.ClientGame()
+  return build or Prompt.GameVersion()
+end
+
 function Prompt.Text(code)
   code = code or ns.Util.LanguageCode()
-  local version = Prompt.GameVersion()
-  return ((BY_CODE[code] or EN):gsub("{GAME}", function() return version end))
+  local version, build = Prompt.GameVersion(), Prompt.GameBuild()
+  return ((BY_CODE[code] or EN):gsub("{GAME}", function() return version end)
+    :gsub("{BUILD}", function() return build end))
 end
 
 -- For tests: all language codes that have their own prompt.

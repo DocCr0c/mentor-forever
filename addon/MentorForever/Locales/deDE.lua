@@ -324,6 +324,21 @@ L.IMPORT_WARNINGS = "%d Hinweise:"
 L.IMPORT_LINE = "Zeile %d: %s"
 L.GUIDE_REJECTED = "Der eingebaute Guide %s ist fehlerhaft und wurde nicht geladen. Details: /mentor debug"
 
+-- Core: guide version and editions (Core/Guides.lua)
+L.DATE_FORMAT = "{d}.{m}.{y}"
+L.GUIDE_STAMP = "Stand %s · WoW Forever %s"
+L.GUIDE_STAMP_DATE = "Stand %s"
+L.GUIDE_STAMP_GAME = "WoW Forever %s"
+L.GUIDE_EDITION = "Fassung %d"
+L.GUIDE_STALE_CLIENT = "Dieser Guide beruht auf WoW Forever %s, dein Spiel ist schon auf %s. Manches kann sich geändert haben."
+L.GUIDE_STALE_AGE = "Dieser Guide ist %d Tage alt (Stand %s). Manches kann sich seitdem geändert haben."
+L.GUIDE_STALE_UNKNOWN = "Dieser Guide nennt weder Datum noch Spielstand. Ob er noch passt, ist unklar."
+L.GUIDE_NEW_EDITION = "Neue Fassung %d vom %s ist da. Du spielst weiter mit Fassung %d; wechseln kannst du in den Einstellungen."  -- terms: SETTINGS
+L.GUIDE_PIN_MISSING = "Deine eingestellte Fassung %d ist nicht installiert. Mentor zeigt solange Fassung %d."
+L.SETTINGS_OLD_EDITION = "alte Fassung"
+L.IMPORT_KEEPS_EDITION = "Neue Fassung. Deine bisherige Fassung %d bleibt als alte Fassung erhalten."
+L.IMPORT_OLDER_EDITION = "Das ist eine ältere Fassung (%d). Sie wird als alte Fassung abgelegt, die aktuelle Fassung %d bleibt."
+
 -- Core: import errors (Core/Format.lua, Core/Json.lua)
 L.IMPORT_ERR_empty = "Das Feld ist leer."
 L.IMPORT_ERR_header = "Die Kennung !MENTOR1! fehlt. Kopiere den ganzen Text."
@@ -349,6 +364,7 @@ L.IMPORT_ERR_id = "„id“ fehlt oder ist ungültig (nur Kleinbuchstaben, Ziffe
 L.IMPORT_ERR_class = "Unbekannte Klasse „%s“."  -- terms: CLASS, UNKNOWN
 L.IMPORT_ERR_otherClass = "Der Guide ist für %s, nicht für deine Klasse. Er erscheint nur bei passenden Charakteren."  -- terms: CLASS
 L.IMPORT_ERR_date = "„%s“ ist kein Datum im Format JJJJ-MM-TT."
+L.IMPORT_ERR_game = "„%s“ ist keine Spielversion im Format 1.60.1.71139."
 L.IMPORT_ERR_missing = "„%s“ fehlt."  -- terms: ADDON_MISSING
 L.IMPORT_ERR_type = "„%s“ hat den falschen Typ (erwartet: %s)."
 L.IMPORT_ERR_emptyText = "„%s“ ist leer."

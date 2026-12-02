@@ -22,6 +22,33 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.3.0 (2026-12-02)
+
+Every guide shows which game version and date it is based on, and older editions of a guide stay available.
+
+### New
+
+- The guide window, the guide list in the settings and the import preview show the date and the game version a guide is based on, e.g. "As of 2026-12-01 · WoW Forever 1.60.1".
+- The "Now" tab warns when your game is on a newer patch than the guide, or when the guide is more than 120 days old.
+- Guides can have editions. A new edition never replaces the one you play: Mentor tells you once that a new edition exists, and you switch in the settings when you want. Older editions stay listed there and can be used or exported.
+- Importing a different edition of one of your guides keeps the previous edition instead of overwriting it.
+- The AI prompt and the talent link import fill in your game version and the edition.
+
+### Changed
+
+- The feedback info block names the edition and game version of the active guide.
+
+### Deutsch
+
+Jeder Guide zeigt, auf welchem Spielstand und Datum er beruht, und ältere Fassungen eines Guides bleiben abrufbar.
+
+- Guide-Fenster, Guide-Liste in den Einstellungen und Import-Vorschau zeigen Datum und Spielstand eines Guides, z. B. „Stand 01.12.2026 · WoW Forever 1.60.1“.
+- Der Reiter „Jetzt“ weist darauf hin, wenn dein Spiel auf einem neueren Patch ist als der Guide oder der Guide älter als 120 Tage ist.
+- Guides können Fassungen haben. Eine neue Fassung ersetzt nie die, die du spielst: Mentor sagt einmal Bescheid, dass es eine neue gibt, und du wechselst in den Einstellungen, wann du willst. Ältere Fassungen bleiben dort aufgeführt und lassen sich verwenden oder exportieren.
+- Importierst du eine andere Fassung eines deiner Guides, bleibt die bisherige erhalten, statt überschrieben zu werden.
+- Der KI-Prompt und der Talent-Link-Import tragen deinen Spielstand und die Fassung ein.
+- Der Infoblock fürs Feedback nennt Fassung und Spielstand des aktiven Guides.
+
 ## 1.2.0 (2026-12-02)
 
 Easier to use: shorter export texts, waypoints in capitals, and Mentor in the AddOn menu at the minimap.

@@ -324,6 +324,21 @@ L.IMPORT_WARNINGS = "Remarques (%d) :"
 L.IMPORT_LINE = "Ligne %d : %s"
 L.GUIDE_REJECTED = "Le guide intégré %s contient des erreurs et n’a pas été chargé. Détails : /mentor debug"
 
+-- Core: guide version and editions (Core/Guides.lua)
+L.DATE_FORMAT = "{d}/{m}/{y}"
+L.GUIDE_STAMP = "Version du %s · WoW Forever %s"
+L.GUIDE_STAMP_DATE = "Version du %s"
+L.GUIDE_STAMP_GAME = "WoW Forever %s"
+L.GUIDE_EDITION = "Édition %d"
+L.GUIDE_STALE_CLIENT = "Ce guide est basé sur WoW Forever %s, votre jeu est déjà en %s. Certaines choses ont pu changer."
+L.GUIDE_STALE_AGE = "Ce guide a %d jours (version du %s). Certaines choses ont pu changer depuis."
+L.GUIDE_STALE_UNKNOWN = "Ce guide n’indique ni date ni version du jeu. Impossible de savoir s’il est encore à jour."
+L.GUIDE_NEW_EDITION = "Une nouvelle édition %d du %s est disponible. Vous gardez l’édition %d ; vous pouvez changer dans les options."  -- terms: SETTINGS
+L.GUIDE_PIN_MISSING = "L’édition %d que vous avez choisie n’est pas installée. Mentor affiche l’édition %d en attendant."
+L.SETTINGS_OLD_EDITION = "ancienne édition"
+L.IMPORT_KEEPS_EDITION = "Nouvelle édition. Votre édition précédente %d est conservée comme ancienne édition."
+L.IMPORT_OLDER_EDITION = "Il s’agit d’une ancienne édition (%d). Elle est rangée parmi les anciennes ; l’édition actuelle %d reste."
+
 -- Core: import errors (Core/Format.lua, Core/Json.lua)
 L.IMPORT_ERR_empty = "Le champ est vide."
 L.IMPORT_ERR_header = "L’en-tête !MENTOR1! est manquant. Copiez le texte en entier."
@@ -349,6 +364,7 @@ L.IMPORT_ERR_id = "« id » est manquant ou non valide (uniquement des minuscule
 L.IMPORT_ERR_class = "Classe inconnue « %s »."  -- terms: CLASS, UNKNOWN
 L.IMPORT_ERR_otherClass = "Ce guide est prévu pour %s, pas pour votre classe. Il n’apparaît que pour les personnages concernés."  -- terms: CLASS
 L.IMPORT_ERR_date = "« %s » n’est pas une date au format AAAA-MM-JJ."
+L.IMPORT_ERR_game = "« %s » n’est pas une version du jeu au format 1.60.1.71139."
 L.IMPORT_ERR_missing = "« %s » est manquant."  -- terms: ADDON_MISSING
 L.IMPORT_ERR_type = "« %s » n’a pas le bon type (attendu : %s)."
 L.IMPORT_ERR_emptyText = "« %s » est vide."

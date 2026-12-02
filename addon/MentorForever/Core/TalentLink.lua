@@ -174,6 +174,9 @@ function TalentLink.ToGuide(link, tbl, base)
   for code, text in pairs(base and base.title or { en = link.class }) do title[code] = text .. " · talentsforever" end
   g.title = title
   g.updated = date and date("%Y-%m-%d") or nil
+  -- Stamped with the player's own game version; always edition 1, so a new link replaces the last one.
+  g.game = ns.Guides and ns.Guides.ClientGame and ns.Guides.ClientGame() or nil
+  g.edition = nil
   g.talents, g.talentOrder = talents, order
   g.wowhead = nil
   return g

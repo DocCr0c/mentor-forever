@@ -42,6 +42,133 @@ end
 
 local function db() return MentorForeverDB end
 
+-- Older editions of built-in guides, from the LoadOnDemand module MentorForever_Archive:
+-- archived[id][edition] = guide. The module only exists once a built-in guide has an edition 2.
+Guides.archived = {}
+Guides.ARCHIVE_MODULE = "MentorForever_Archive"
+
+-- Called from MentorForever_Archive. Same check as RegisterGuide; an archived guide never becomes the
+-- current one by itself, a character only gets it by choosing that edition.
+function ns.RegisterArchivedGuide(g)
+  local rep = ns.Format.Validate(g)
+  if #rep.errors > 0 then return false end
+  Guides.archived[g.id] = Guides.archived[g.id] or {}
+  Guides.archived[g.id][g.edition or 1] = g
+  return true
+end
+
+-- Loads the archive module once, out of combat. Missing is normal (no archived editions yet).
+function Guides.LoadArchive()
+  if Guides.archiveTried then return end
+  if not (C_AddOns and C_AddOns.LoadAddOn) then return end
+  if C_AddOns.IsAddOnLoaded(Guides.ARCHIVE_MODULE) then Guides.archiveTried = true; return end
+  if InCombatLockdown and InCombatLockdown() then return end
+  Guides.archiveTried = true
+  C_AddOns.LoadAddOn(Guides.ARCHIVE_MODULE)
+end
+
+-- Edition of a guide (a missing field means 1). Works on race views too (they copy all fields).
+function Guides.Edition(g)
+  local src = g and (g.source or g)
+  return src and tonumber(src.edition) or 1
+end
+
+-- When a guide counts as old (days since "updated"). Decided by the maintainer on 2026-12-02.
+Guides.STALE_DAYS = 120
+
+-- "1.60.1.71139" -> { 1, 60, 1, 71139 }; nil if it is not such a string.
+function Guides.ParseGame(s)
+  if type(s) ~= "string" then return nil end
+  local parts = {}
+  for n in s:gmatch("%d+") do parts[#parts + 1] = tonumber(n) end
+  if #parts < 3 or not s:match("^[%d%.]+$") then return nil end
+  return parts
+end
+
+-- Compares the patch (first three parts) of two game versions: -1, 0 or 1, nil if one cannot be read.
+-- The build number is left out on purpose: hotfix builds come often and rarely change a guide.
+function Guides.ComparePatch(a, b)
+  local pa, pb = Guides.ParseGame(a), Guides.ParseGame(b)
+  if not pa or not pb then return nil end
+  for i = 1, 3 do
+    if pa[i] ~= pb[i] then return pa[i] < pb[i] and -1 or 1 end
+  end
+  return 0
+end
+
+-- Game version of the running client as "1.60.1.71139" (rule W2: never hard-coded).
+function Guides.ClientGame()
+  if not GetBuildInfo then return nil end
+  local version, build = GetBuildInfo()
+  if not version then return nil end
+  return build and (version .. "." .. build) or version
+end
+
+local function dayNumber(iso)
+  if type(iso) ~= "string" then return nil end
+  local y, m, d = iso:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)$")
+  if not y then return nil end
+  y, m, d = tonumber(y), tonumber(m), tonumber(d)
+  -- Days since a fixed day (proleptic Gregorian calendar); pure arithmetic, works without os.time.
+  if m <= 2 then y, m = y - 1, m + 12 end
+  return 365 * y + math.floor(y / 4) - math.floor(y / 100) + math.floor(y / 400)
+    + math.floor((153 * (m - 3) + 2) / 5) + d
+end
+
+-- Days from one date ("YYYY-MM-DD") to another; nil if one cannot be read.
+function Guides.DaysBetween(from, to)
+  local a, b = dayNumber(from), dayNumber(to)
+  return a and b and (b - a) or nil
+end
+
+-- Version stamp of a guide for display: date, game version (patch only), build, edition.
+function Guides.Stamp(g)
+  local src = g and (g.source or g) or {}
+  local parts = Guides.ParseGame(src.game)
+  return {
+    date = type(src.updated) == "string" and src.updated or nil,
+    game = parts and (parts[1] .. "." .. parts[2] .. "." .. parts[3]) or nil,
+    build = parts and parts[4] or nil,
+    edition = Guides.Edition(src),
+  }
+end
+
+-- Date "YYYY-MM-DD" in the order of the player's language (text DATE_FORMAT with {d}, {m}, {y}).
+function Guides.FormatDate(iso)
+  local y, m, d
+  if type(iso) == "string" then y, m, d = iso:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)$") end
+  if not y then return tostring(iso or "?") end
+  return (ns.L.DATE_FORMAT:gsub("{d}", d):gsub("{m}", m):gsub("{y}", y))
+end
+
+-- One line for the window header, the guide list and the import preview, e.g.
+-- "As of 2026-12-01 · WoW Forever 1.60.1 · Edition 2" (edition only from 2 on). nil without date and game.
+function Guides.StampText(g)
+  local st = Guides.Stamp(g)
+  local L = ns.L
+  local text
+  if st.date and st.game then text = L.GUIDE_STAMP:format(Guides.FormatDate(st.date), st.game)
+  elseif st.date then text = L.GUIDE_STAMP_DATE:format(Guides.FormatDate(st.date))
+  elseif st.game then text = L.GUIDE_STAMP_GAME:format(st.game) end
+  if st.edition > 1 then text = (text and (text .. " · ") or "") .. L.GUIDE_EDITION:format(st.edition) end
+  return text
+end
+
+-- Is the guide possibly out of date? Returns nil (fine) or { reason = "client" } (the client is on a newer
+-- patch than the guide), { reason = "age", days = n } (older than maxDays) or { reason = "unknown" }
+-- (neither date nor game version). clientGame and today come from the caller, so tests need no game.
+function Guides.Staleness(g, clientGame, today, maxDays)
+  local src = g and (g.source or g)
+  if not src then return nil end
+  if not src.updated and not src.game then return { reason = "unknown" } end
+  if src.game and clientGame and Guides.ComparePatch(clientGame, src.game) == 1 then
+    return { reason = "client" }
+  end
+  local days = src.updated and today and Guides.DaysBetween(src.updated, today)
+  if days and days > (maxDays or Guides.STALE_DAYS) then return { reason = "age", days = days } end
+  return nil
+end
+
 -- Loads the class module for the player's class if it is installed and enabled.
 -- Returns true (loaded) or false (missing or disabled), plus a reason.
 function Guides.LoadClassModule(class)
@@ -89,20 +216,77 @@ function Guides.ImportNewer(imported, builtin)
   return a > b
 end
 
-function Guides.Get(id)
-  if not id then return nil end
+local function current(id)
   local imported = db() and db().guides and db().guides[id]
   local builtin = Guides.Builtin(id)
   if imported and Guides.ImportNewer(imported, builtin) then return imported end
   return builtin or imported
 end
 
--- The character's active guide: the chosen one, otherwise the first that fits.
+local function importedArchive(id)
+  local a = db() and db().guideArchive
+  return a and a[id]
+end
+
+-- A guide by ID. Without edition: the current one. With edition: exactly that edition (the current one, an
+-- older imported one kept by Guides.Store, or an older built-in one from the archive module), else nil.
+function Guides.Get(id, edition)
+  if not id then return nil end
+  local g = current(id)
+  if not edition or (g and Guides.Edition(g) == edition) then return g end
+  local old = importedArchive(id)
+  if old and old[edition] then return old[edition] end
+  Guides.LoadArchive()
+  return Guides.archived[id] and Guides.archived[id][edition] or nil
+end
+
+-- All editions of a guide, newest first: { { edition = n, guide = g, current = true|nil }, ... }
+function Guides.Editions(id)
+  local seen, out = {}, {}
+  local function add(g, isCurrent)
+    local e = Guides.Edition(g)
+    if g and not seen[e] then
+      seen[e] = true
+      out[#out + 1] = { edition = e, guide = g, current = isCurrent or nil }
+    end
+  end
+  add(current(id), true)
+  for _, g in pairs(importedArchive(id) or {}) do add(g) end
+  Guides.LoadArchive()
+  for _, g in pairs(Guides.archived[id] or {}) do add(g) end
+  table.sort(out, function(a, b) return a.edition > b.edition end)
+  return out
+end
+
+-- The character's active guide: the chosen one in the chosen edition, otherwise the first that fits.
+-- The first time a guide is seen, its edition is pinned, so a later edition never replaces it on its own
+-- (maintainer's rule: the guide a player set up stays active until they switch).
 function Guides.Active(class)
   local char = MentorForeverCharDB
-  local g = char and Guides.Get(char.guide)
-  if g and g.class == class then return g end
+  Guides.pinMissing = nil
+  if char and char.guide then
+    local g = Guides.Get(char.guide, char.edition)
+    if not g and char.edition then
+      -- The pinned edition is gone (e.g. archive module not installed): use the current one and say so.
+      g = Guides.Get(char.guide)
+      Guides.pinMissing = g and char.edition or nil
+    end
+    if g and g.class == class then
+      if not char.edition then char.edition = Guides.Edition(g) end
+      return g
+    end
+  end
+  -- Nothing chosen yet: the first guide that fits, always in its current edition.
   return Guides.ForClass(class)[1]
+end
+
+-- A newer edition than the one the character uses, or nil.
+function Guides.NewerEdition(g)
+  if not g then return nil end
+  local src = g.source or g
+  local cur = current(src.id)
+  if cur and Guides.Edition(cur) > Guides.Edition(src) then return cur end
+  return nil
 end
 
 local function fits(e, race)
@@ -147,24 +331,97 @@ function Guides.ForRace(g, race)
   return v
 end
 
-function Guides.SetActive(id)
-  if MentorForeverCharDB then MentorForeverCharDB.guide = id end
+-- Chooses a guide for the character. Without edition: the current edition (pinned from then on).
+function Guides.SetActive(id, edition)
+  local char = MentorForeverCharDB
+  if not char then return end
+  char.guide = id
+  local g = Guides.Get(id, edition)
+  char.edition = edition or (g and Guides.Edition(g)) or nil
 end
 
--- Saves an imported guide. The same id replaces the old version.
--- An imported guide with the id of a built-in one overrides it for the whole account, but only while it is
--- newer (Guides.ImportNewer).
+-- Saves an imported guide. The same ID and edition replaces it. A different edition never replaces
+-- anything: the older one goes to MentorForeverDB.guideArchive[id][edition] and stays selectable (rule S3).
+-- An imported guide with the ID of a built-in one overrides it for the whole account, but only while it is
+-- newer (Guides.ImportNewer). Returns true, replaced (same edition was there), archived (edition moved away).
 function Guides.Store(g)
   local d = db()
   if not d then return false end
   d.guides = d.guides or {}
-  local replaced = d.guides[g.id] ~= nil
+  local old = d.guides[g.id]
+  if old and Guides.Edition(old) ~= Guides.Edition(g) then
+    d.guideArchive = d.guideArchive or {}
+    d.guideArchive[g.id] = d.guideArchive[g.id] or {}
+    if Guides.Edition(g) < Guides.Edition(old) then
+      -- An older edition imported later is kept in the archive; the current one stays current.
+      d.guideArchive[g.id][Guides.Edition(g)] = g
+      return true, false, Guides.Edition(g)
+    end
+    d.guideArchive[g.id][Guides.Edition(old)] = old
+    d.guides[g.id] = g
+    return true, false, Guides.Edition(old)
+  end
   d.guides[g.id] = g
-  return true, replaced
+  return true, old ~= nil
 end
 
-function Guides.Remove(id)
+-- Deletes an imported guide (only after asking, UI/Settings.lua). With edition: only that archived edition.
+-- Deleting the current edition promotes the newest archived imported one, so older editions stay usable.
+local function unpin(id, edition)
+  -- The character used exactly the deleted edition: pin again on the next Guides.Active.
+  local char = MentorForeverCharDB
+  if char and char.guide == id and char.edition == edition then char.edition = nil end
+end
+
+function Guides.Remove(id, edition)
   local d = db()
-  if d and d.guides and d.guides[id] then d.guides[id] = nil; return true end
-  return false
+  if not d then return false end
+  local arch = d.guideArchive and d.guideArchive[id]
+  if edition and arch and arch[edition] and not (d.guides and d.guides[id]
+      and Guides.Edition(d.guides[id]) == edition) then
+    arch[edition] = nil
+    if next(arch) == nil then d.guideArchive[id] = nil end
+    unpin(id, edition)
+    return true
+  end
+  if not (d.guides and d.guides[id]) then return false end
+  unpin(id, Guides.Edition(d.guides[id]))
+  d.guides[id] = nil
+  if arch then
+    local best
+    for e in pairs(arch) do if not best or e > best then best = e end end
+    if best then
+      d.guides[id] = arch[best]
+      arch[best] = nil
+      if next(arch) == nil then d.guideArchive[id] = nil end
+    end
+  end
+  return true
+end
+
+-- Hints for the top of the "Now" tab: guide possibly out of date, newer edition available, pinned edition
+-- missing. Returns a list of texts (empty if all is well).
+function Guides.Notices(g)
+  local out, L = {}, ns.L
+  if not g then return out end
+  local src = g.source or g
+  local today = date and date("%Y-%m-%d") or nil
+  local client = Guides.ClientGame()
+  local st = Guides.Staleness(src, client, today)
+  if st and st.reason == "client" then
+    out[#out + 1] = L.GUIDE_STALE_CLIENT:format(Guides.Stamp(src).game, Guides.Stamp({ game = client }).game or "?")
+  elseif st and st.reason == "age" then
+    out[#out + 1] = L.GUIDE_STALE_AGE:format(st.days, Guides.FormatDate(src.updated))
+  elseif st then
+    out[#out + 1] = L.GUIDE_STALE_UNKNOWN
+  end
+  local newer = Guides.NewerEdition(src)
+  if newer then
+    out[#out + 1] = L.GUIDE_NEW_EDITION:format(Guides.Edition(newer), Guides.FormatDate(newer.updated),
+      Guides.Edition(src))
+  end
+  if Guides.pinMissing then
+    out[#out + 1] = L.GUIDE_PIN_MISSING:format(Guides.pinMissing, Guides.Edition(src))
+  end
+  return out
 end

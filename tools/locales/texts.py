@@ -1727,6 +1727,98 @@ T("GUIDE_REJECTED",
   ru="Встроенное руководство %s содержит ошибки и не загружено. Подробности: /mentor debug")
 
 # ---------------------------------------------------------------------------
+section("Core: guide version and editions (Core/Guides.lua)")
+
+T("DATE_FORMAT",
+  de="{d}.{m}.{y}", en="{y}-{m}-{d}", fr="{d}/{m}/{y}", es="{d}/{m}/{y}", pt="{d}/{m}/{y}", ru="{d}.{m}.{y}",
+  note="Order of a date; {d} day, {m} month, {y} year are replaced by Guides.FormatDate.")
+
+T("GUIDE_STAMP",
+  de="Stand %s · WoW Forever %s", en="As of %s · WoW Forever %s", fr="Version du %s · WoW Forever %s",
+  es="Versión del %s · WoW Forever %s", pt="Versão de %s · WoW Forever %s", ru="Версия от %s · WoW Forever %s",
+  note="First %s = date of the guide, second %s = game version it is based on (e.g. 1.60.1).")
+
+T("GUIDE_STAMP_DATE",
+  de="Stand %s", en="As of %s", fr="Version du %s", es="Versión del %s", pt="Versão de %s", ru="Версия от %s",
+  note="%s = date of the guide; used when the guide names no game version.")
+
+T("GUIDE_STAMP_GAME",
+  de="WoW Forever %s", en="WoW Forever %s", fr="WoW Forever %s", es="WoW Forever %s", pt="WoW Forever %s",
+  ru="WoW Forever %s", note="%s = game version; used when the guide has no date.")
+
+T("GUIDE_EDITION",
+  de="Fassung %d", en="Edition %d", fr="Édition %d", es="Edición %d", pt="Edição %d", ru="Редакция %d",
+  note="%d = edition number of the guide (shown from 2 on).")
+
+T("GUIDE_STALE_CLIENT",
+  de="Dieser Guide beruht auf WoW Forever %s, dein Spiel ist schon auf %s. Manches kann sich geändert haben.",
+  en="This guide is based on WoW Forever %s, your game is already on %s. Some things may have changed.",
+  fr="Ce guide est basé sur WoW Forever %s, votre jeu est déjà en %s. Certaines choses ont pu changer.",
+  es="Esta guía se basa en WoW Forever %s y tu juego ya está en %s. Puede que algunas cosas hayan cambiado.",
+  pt="Este guia é baseado no WoW Forever %s, e o seu jogo já está na %s. Algumas coisas podem ter mudado.",
+  ru="Это руководство основано на WoW Forever %s, а ваша игра уже на версии %s. Что-то могло измениться.",
+  note="First %s = game version of the guide, second %s = game version of the client.")
+
+T("GUIDE_STALE_AGE",
+  de="Dieser Guide ist %d Tage alt (Stand %s). Manches kann sich seitdem geändert haben.",
+  en="This guide is %d days old (as of %s). Some things may have changed since.",
+  fr="Ce guide a %d jours (version du %s). Certaines choses ont pu changer depuis.",
+  es="Esta guía tiene %d días (versión del %s). Puede que algunas cosas hayan cambiado desde entonces.",
+  pt="Este guia tem %d dias (versão de %s). Algumas coisas podem ter mudado desde então.",
+  ru="Этому руководству %d дн. (версия от %s). С тех пор что-то могло измениться.",
+  note="%d = age in days (more than 120), %s = date of the guide.")
+
+T("GUIDE_STALE_UNKNOWN",
+  de="Dieser Guide nennt weder Datum noch Spielstand. Ob er noch passt, ist unklar.",
+  en="This guide names neither a date nor a game version. It is unclear whether it is still up to date.",
+  fr="Ce guide n’indique ni date ni version du jeu. Impossible de savoir s’il est encore à jour.",
+  es="Esta guía no indica ni fecha ni versión del juego. No está claro si sigue al día.",
+  pt="Este guia não indica nem data nem versão do jogo. Não está claro se ainda está atualizado.",
+  ru="В этом руководстве не указаны ни дата, ни версия игры. Неясно, актуально ли оно.")
+
+T("GUIDE_NEW_EDITION",
+  de="Neue Fassung %d vom %s ist da. Du spielst weiter mit Fassung %d; wechseln kannst du in den Einstellungen.",
+  en="New edition %d from %s is available. You keep playing edition %d; you can switch in the settings.",
+  fr="Une nouvelle édition %d du %s est disponible. Vous gardez l’édition %d ; vous pouvez changer dans les options.",
+  es="Hay una nueva edición %d del %s. Sigues con la edición %d; puedes cambiar en la configuración.",
+  pt="Há uma nova edição %d de %s. Você continua com a edição %d; é possível trocar nas configurações.",
+  ru="Доступна новая редакция %d от %s. Вы продолжаете с редакцией %d; сменить можно в настройках.",
+  uses=["SETTINGS"],
+  note="First %d = new edition, %s = its date, second %d = the edition the character uses.")
+
+T("GUIDE_PIN_MISSING",
+  de="Deine eingestellte Fassung %d ist nicht installiert. Mentor zeigt solange Fassung %d.",
+  en="Your chosen edition %d is not installed. Mentor shows edition %d for now.",
+  fr="L’édition %d que vous avez choisie n’est pas installée. Mentor affiche l’édition %d en attendant.",
+  es="La edición %d que elegiste no está instalada. Mentor muestra la edición %d mientras tanto.",
+  pt="A edição %d que você escolheu não está instalada. O Mentor mostra a edição %d por enquanto.",
+  ru="Выбранная вами редакция %d не установлена. Пока Mentor показывает редакцию %d.",
+  note="First %d = pinned edition, second %d = edition shown instead.")
+
+T("SETTINGS_OLD_EDITION",
+  de="alte Fassung", en="older edition", fr="ancienne édition", es="edición anterior", pt="edição anterior",
+  ru="прежняя редакция")
+
+T("IMPORT_KEEPS_EDITION",
+  de="Neue Fassung. Deine bisherige Fassung %d bleibt als alte Fassung erhalten.",
+  en="New edition. Your previous edition %d is kept as an older edition.",
+  fr="Nouvelle édition. Votre édition précédente %d est conservée comme ancienne édition.",
+  es="Nueva edición. Tu edición anterior %d se conserva como edición anterior.",
+  pt="Nova edição. A sua edição anterior %d fica guardada como edição anterior.",
+  ru="Новая редакция. Ваша прежняя редакция %d сохранится как прежняя.",
+  note="%d = edition that is moved to the older editions.")
+
+T("IMPORT_OLDER_EDITION",
+  de="Das ist eine ältere Fassung (%d). Sie wird als alte Fassung abgelegt, die aktuelle Fassung %d bleibt.",
+  en="This is an older edition (%d). It is kept as an older edition; the current edition %d stays.",
+  fr="Il s’agit d’une ancienne édition (%d). Elle est rangée parmi les anciennes ; l’édition actuelle %d reste.",
+  es="Es una edición anterior (%d). Se guarda como edición anterior; la edición actual %d se mantiene.",
+  pt="É uma edição anterior (%d). Ela fica guardada como edição anterior; a edição atual %d continua.",
+  ru="Это прежняя редакция (%d). Она сохранится как прежняя, текущая редакция %d останется.",
+  note="First %d = imported edition, second %d = current edition.")
+
+
+# ---------------------------------------------------------------------------
 section("Core: import errors (Core/Format.lua, Core/Json.lua)")
 # Field names in quotes ("do", "key", "format", "talents" ...) and values such as
 # learn/skip/optional/info belong to the import format and stay the same in all languages.
@@ -1879,6 +1971,14 @@ T("IMPORT_ERR_date",
   es="\"%s\" no es una fecha con el formato AAAA-MM-DD.",
   pt="\"%s\" não é uma data no formato AAAA-MM-DD.",
   ru="«%s» не является датой в формате ГГГГ-ММ-ДД.")
+
+T("IMPORT_ERR_game",
+  de="„%s“ ist keine Spielversion im Format 1.60.1.71139.",
+  en="\"%s\" is not a game version in the format 1.60.1.71139.",
+  fr="« %s » n’est pas une version du jeu au format 1.60.1.71139.",
+  es="\"%s\" no es una versión del juego con el formato 1.60.1.71139.",
+  pt="\"%s\" não é uma versão do jogo no formato 1.60.1.71139.",
+  ru="«%s» не является версией игры в формате 1.60.1.71139.")
 
 T("IMPORT_ERR_missing",
   de="„%s“ fehlt.", en="\"%s\" is missing.", fr="« %s » est manquant.", es="Falta \"%s\".",

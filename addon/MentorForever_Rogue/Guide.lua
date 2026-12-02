@@ -9,6 +9,7 @@ MentorForever.RegisterGuide({
   title = { de = "Schurke: Kampf 1–60 (Nachtelf)", en = "Rogue: Combat 1–60 (Night Elf)", fr = "Voleur : Combat 1–60 (elfe de la nuit)", es = "Pícaro: Combate 1–60 (elfo de la noche)", pt = "Ladino: Combate 1–60 (elfo noturno)", ru = "Разбойник: Бой 1–60 (ночной эльф)" },
   author = "Mentor Forever",
   updated = "2026-12-01",
+  game = "1.60.1.71139", -- rule W2: game version this guide is based on
   talents = {
     {
       key = "es",

@@ -118,6 +118,12 @@ def test_format(lua):
         return e
 
     bad('"class": "HUNTER"', '"class": "JAEGER"', "class@")
+    # 1.3.0: game version and edition
+    bad('"class": "HUNTER"', '"class": "HUNTER", "edition": 0', "range@")
+    g, r = parse(MINIMAL.replace('"class": "HUNTER"', '"class": "HUNTER", "game": "1.60"'))
+    check(g is not None and "game" in warns(r), "an unreadable game version is only a warning: " + warns(r))
+    g, r = parse(MINIMAL.replace('"class": "HUNTER"', '"class": "HUNTER", "game": "1.60.1.71139", "edition": 2'))
+    check(g is not None and "unknownField" not in warns(r) and g["edition"] == 2, "game and edition are accepted")
     bad('"talentOrder": [ "a", "a" ]', '"talentOrder": [ "a", "a", "a" ]', "overMax@")
     bad('"talentOrder": [ "a", "a" ]', '"talentOrder": [ "a", "b" ]', "unknownTalent@")
     bad('"spells": [13163]', '"spells": []', "needsSpells@")
@@ -411,6 +417,118 @@ def test_migrate(lua):
           and db["tameView"] is None, "migration moves the taming settings into the hunter module's area")
 
 
+def test_editions(lua):
+    """1.3.0: version stamp (date, game version), staleness and editions of guides (Core/Guides.lua)."""
+    print("Guide stamp and editions")
+    G = lua.eval("MOCK_NS.Guides")
+    t = lua.table_from
+    # Dates and game versions
+    check(G.DaysBetween("2026-12-01", "2027-03-31") == 120, "120 days from 2026-12-01 to 2027-03-31")
+    check(G.DaysBetween("2028-02-28", "2028-03-01") == 2, "leap year counted")
+    check(G.DaysBetween("2026-12-01", "x") is None, "unreadable date gives nil")
+    check(G.ComparePatch("1.60.2.70000", "1.60.1.71139") == 1, "newer patch wins, the build does not count")
+    check(G.ComparePatch("1.60.1.79999", "1.60.1.71139") == 0, "same patch with another build counts as equal")
+    check(G.ComparePatch("1.60", "1.60.1.71139") is None, "unreadable version gives nil")
+    st = G.Stamp(t({"updated": "2026-12-01", "game": "1.60.1.71139", "edition": 2}))
+    check(st["date"] == "2026-12-01" and st["game"] == "1.60.1" and st["build"] == 71139 and st["edition"] == 2,
+          "stamp reads date, patch, build and edition")
+    check(G.Stamp(t({}))["edition"] == 1, "a guide without edition is edition 1")
+    # Staleness: newer client patch, age over 120 days, nothing known
+    g = t({"updated": "2026-12-01", "game": "1.60.1.71139"})
+    check(G.Staleness(g, "1.60.1.71200", "2027-03-31") is None, "same patch, 120 days: not stale")
+    check(G.Staleness(g, "1.61.0.72000", "2026-12-02")["reason"] == "client", "newer client patch: stale")
+    age = G.Staleness(g, "1.60.1.71139", "2027-04-01")
+    check(age["reason"] == "age" and age["days"] == 121, "121 days old: stale by age")
+    check(G.STALE_DAYS == 120, "deadline is 120 days")
+    check(G.Staleness(t({}), "1.60.1.71139", "2026-12-02")["reason"] == "unknown", "no date and no game: unknown")
+    # Editions of imported guides: a new edition keeps the old one, an older one goes to the archive
+    run = lua.eval("""function()
+      local G = MOCK_NS.Guides
+      local out = {}
+      MentorForeverDB = { guides = {} }
+      MentorForeverCharDB = {}
+      local function guide(e, date) return { id = 'x-test-me', class = 'HUNTER', title = { en = 'X' },
+        edition = e, updated = date } end
+      local e1, e2, e3 = guide(1, '2026-12-01'), guide(2, '2026-12-05'), guide(3, '2026-12-09')
+      G.Store(e1)
+      G.SetActive('x-test-me')
+      out.pinned = MentorForeverCharDB.edition
+      local _, replaced, archived = G.Store(e2)
+      out.keep = (archived == 1 and not replaced and MentorForeverDB.guides['x-test-me'] == e2
+        and MentorForeverDB.guideArchive['x-test-me'][1] == e1)
+      out.stays = G.Active('HUNTER') == e1
+      out.newer = G.NewerEdition(e1) == e2
+      out.get = G.Get('x-test-me') == e2 and G.Get('x-test-me', 1) == e1 and G.Get('x-test-me', 9) == nil
+      G.Store(e3)
+      local older = guide(2, '2026-12-05')
+      local _, _, arch = G.Store(older)
+      out.older = arch == 2 and MentorForeverDB.guides['x-test-me'] == e3
+      local eds = G.Editions('x-test-me')
+      out.list = #eds == 3 and eds[1].edition == 3 and eds[1].current and eds[3].edition == 1
+      G.SetActive('x-test-me', 3)
+      out.switch = G.Active('HUNTER') == e3
+      -- Deleting the current edition promotes the newest older one; the pin follows.
+      G.Remove('x-test-me')
+      out.promote = MentorForeverDB.guides['x-test-me'] == older and MentorForeverCharDB.edition == nil
+      G.Remove('x-test-me', 1)
+      out.removeOld = MentorForeverDB.guideArchive['x-test-me'] == nil
+      -- A pinned edition that is gone: the current one is shown and the pin is reported.
+      MentorForeverCharDB.edition = 7
+      out.missing = G.Active('HUNTER') == older and G.pinMissing == 7
+      MentorForeverDB, MentorForeverCharDB = nil, nil
+      return out
+    end""")
+    o = run()
+    check(o["pinned"] == 1, "choosing a guide pins its edition")
+    check(o["keep"], "a new imported edition keeps the old one in the archive")
+    check(o["stays"], "the pinned edition stays active after a new edition")
+    check(o["newer"], "the newer edition is reported")
+    check(o["get"], "Get with and without edition")
+    check(o["older"], "an older edition imported later goes to the archive, the current one stays")
+    check(o["list"], "Editions lists every edition, newest first")
+    check(o["switch"], "switching to another edition")
+    check(o["promote"], "deleting the current edition promotes the newest older one and unpins")
+    check(o["removeOld"], "deleting an older edition")
+    check(o["missing"], "a missing pinned edition falls back to the current one and is reported")
+
+
+def test_archive(lua):
+    """1.3.0: older editions of built-in guides stay in MentorForever_Archive (tools/guides/archive_guide.py)."""
+    print("Archived guide editions")
+    sys.path.insert(0, str(ROOT / "tools" / "guides"))
+    import archive_guide
+    folder = ROOT / "addon" / archive_guide.ARCHIVE
+    files = {p.name for p in folder.glob("*.lua")} if folder.is_dir() else set()
+    toc = folder / (archive_guide.ARCHIVE + ".toc")
+    listed = set(re.findall(r"^(\S+\.lua)\s*$", toc.read_text(encoding="utf-8"), flags=re.M)) if toc.exists() else set()
+    check(files == listed, "archive TOC lists exactly the archived files %s" % sorted(files))
+    for guide in sorted((ROOT / "addon").glob("MentorForever_*/Guide.lua")):
+        gid, edition = archive_guide.read_stamp(guide.read_text(encoding="utf-8"))
+        gaps = ["%s-e%d.lua" % (gid, e) for e in range(1, edition) if "%s-e%d.lua" % (gid, e) not in files]
+        check(not gaps, "%s edition %d: older editions archived (missing %s)" % (gid, edition, gaps))
+    G = lua.eval("MOCK_NS.Guides")
+    for name in sorted(files):
+        gid, edition = re.match(r"(.+)-e(\d+)\.lua$", name).groups()
+        lua.execute((folder / name).read_text(encoding="utf-8"))
+        g = G.Get(gid, int(edition))
+        check(g is not None and G.Edition(g) == int(edition), "%s registers edition %s of %s" % (name, edition, gid))
+    # The tool turns a class guide into an archive file that registers as an older edition.
+    text = (ROOT / "addon" / "MentorForever_Hunter" / "Guide.lua").read_text(encoding="utf-8")
+    current = archive_guide.read_stamp(text)[1]
+    test_ed = current + 5
+    text = re.sub(r"^  edition = \d+,\n", "", text, flags=re.M)
+    text = re.sub(r'^(  id = "[^"]+",\n)', r"\g<1>  edition = %d,\n" % test_ed, text, count=1, flags=re.M)
+    gid, edition, content = archive_guide.archive_text(text, "Hunter")
+    check(gid == "hunter-bm-standard" and edition == test_ed, "archive tool reads id and edition")
+    check("RegisterArchivedGuide(" in content and "MentorForever.RegisterGuide(" not in content,
+          "archive file registers as archived, not as current guide")
+    lua.execute(content)
+    g = G.Get(gid, test_ed)
+    check(g is not None and G.Edition(g) == test_ed, "archived edition is found by Guides.Get(id, edition)")
+    check(G.Edition(G.Get(gid)) == current, "the current edition stays the current guide")
+    lua.execute("MOCK_NS.Guides.archived['hunter-bm-standard'][%d] = nil" % test_ed)
+
+
 def test_shipped():
     """Guides.SHIPPED (classes whose module comes with the download) matches the class module folders."""
     print("Shipped class modules")
@@ -418,7 +536,7 @@ def test_shipped():
     m = re.search(r"Guides\.SHIPPED = \{([^}]*)\}", text)
     shipped = set(re.findall(r"([A-Z]+) = true", m.group(1))) if m else set()
     folders = {p.name.split("_", 1)[1].upper() for p in (ROOT / "addon").glob("MentorForever_*")
-               if p.name != "MentorForever_Data" and (p / (p.name + ".toc")).exists()}
+               if p.name not in ("MentorForever_Data", "MentorForever_Archive") and (p / (p.name + ".toc")).exists()}
     check(shipped == folders, "Guides.SHIPPED %s matches the module folders %s" % (sorted(shipped), sorted(folders)))
 
 
@@ -460,6 +578,8 @@ def smoke():
     def load_module(name):
         """Loads every Lua file of a module in TOC order, with one private namespace per module, like the game."""
         folder = ROOT / "addon" / name
+        if not (folder / (name + ".toc")).exists():
+            return False  # like the game: the addon is not installed (LoadAddOn reports MISSING)
         toc = (folder / (name + ".toc")).read_text(encoding="utf-8")
         module_ns = lua.eval("{}")
         for f in [line.strip() for line in toc.splitlines() if line.strip() and not line.startswith("#")]:
@@ -902,12 +1022,19 @@ def smoke():
         assert(NS.activeGuide.id == 'hunter-beispiel', 'import not active')
       end)
       step('Settings', function() NS.Settings.Open(); NS.Settings.Refresh() end)
+      step('Guide stamp', function()
+        local text = NS.Guides.StampText({ updated = '2026-12-01', game = '1.60.1.71139', edition = 2 })
+        assert(text == 'Stand 01.12.2026 · WoW Forever 1.60.1 · Fassung 2', 'stamp text: ' .. tostring(text))
+        assert(NS.Guides.StampText({}) == nil, 'stamp without date and game')
+        local notes = NS.Guides.Notices({ id = 'x', updated = '2000-01-01', game = '1.60.1.71139' })
+        assert(#notes == 1 and notes[1]:find('Tage alt', 1, true), 'old guide: ' .. table.concat(notes, ' | '))
+      end)
       step('Feedback', function()
         local F, FF = NS.Feedback, nil
         local info = F.Info()
         for _, want in ipairs({ 'Mentor Forever ' .. NS.VERSION, 'Game: 1.60.1 (71139), Interface 16001',
           'Language: client deDE', 'Character: HUNTER, level ', 'DWARF, Alliance',
-          'Guide: ' .. NS.activeGuide.id .. ', 2026-12-01, imported' }) do
+          'Guide: ' .. NS.activeGuide.id .. ', 2026-12-01, edition 1, game 1.60.1.71139, imported' }) do
           assert(info:find(want, 1, true), 'info block without ' .. want .. ':\n' .. info)
         end
         assert(F.Encode('a b\n&=?ä~') == 'a%20b%0A%26%3D%3F%C3%A4~', 'encoding: ' .. F.Encode('a b\n&=?ä~'))
@@ -1358,11 +1485,11 @@ def smoke():
       step('Module interface: hunter module', function()
         local M = NS.Modules
         local h = M.Get('hunter')
-        assert(h and h.api == 1 and h.version == '1.2.0', 'hunter module not registered with its TOC version')
+        assert(h and h.api == 1 and h.version == NS.VERSION, 'hunter module not registered with its TOC version')
         assert(M.Tab('tame') and #M.settings >= 2 and #WorldMapFrame.dataProviders == 1, 'hunter hooks missing')
         assert(M.Storage('hunter') == MentorForeverDB.modules.hunter, 'storage area not in MentorForeverDB.modules')
         assert(M.CharStorage('hunter') == MentorForeverCharDB.modules.hunter, 'character storage area missing')
-        assert(M.Summary():find('hunter 1.2.0', 1, true), 'debug summary: ' .. M.Summary())
+        assert(M.Summary():find('hunter ' .. NS.VERSION, 1, true), 'debug summary: ' .. M.Summary())
         NS.Settings.Refresh()
         local box
         for _, f in ipairs(MOCK.frames) do
@@ -1577,6 +1704,8 @@ def main():
     test_tasks(lua)
     test_prompt(lua)
     test_migrate(lua)
+    test_editions(lua)
+    test_archive(lua)
     test_shipped()
     test_pkgmeta()
     test_toc_icons()

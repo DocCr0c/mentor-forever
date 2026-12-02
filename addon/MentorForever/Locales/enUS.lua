@@ -324,6 +324,21 @@ L.IMPORT_WARNINGS = "Notes (%d):"
 L.IMPORT_LINE = "Line %d: %s"
 L.GUIDE_REJECTED = "The built-in guide %s is faulty and was not loaded. Details: /mentor debug"
 
+-- Core: guide version and editions (Core/Guides.lua)
+L.DATE_FORMAT = "{y}-{m}-{d}"
+L.GUIDE_STAMP = "As of %s · WoW Forever %s"
+L.GUIDE_STAMP_DATE = "As of %s"
+L.GUIDE_STAMP_GAME = "WoW Forever %s"
+L.GUIDE_EDITION = "Edition %d"
+L.GUIDE_STALE_CLIENT = "This guide is based on WoW Forever %s, your game is already on %s. Some things may have changed."
+L.GUIDE_STALE_AGE = "This guide is %d days old (as of %s). Some things may have changed since."
+L.GUIDE_STALE_UNKNOWN = "This guide names neither a date nor a game version. It is unclear whether it is still up to date."
+L.GUIDE_NEW_EDITION = "New edition %d from %s is available. You keep playing edition %d; you can switch in the settings."  -- terms: SETTINGS
+L.GUIDE_PIN_MISSING = "Your chosen edition %d is not installed. Mentor shows edition %d for now."
+L.SETTINGS_OLD_EDITION = "older edition"
+L.IMPORT_KEEPS_EDITION = "New edition. Your previous edition %d is kept as an older edition."
+L.IMPORT_OLDER_EDITION = "This is an older edition (%d). It is kept as an older edition; the current edition %d stays."
+
 -- Core: import errors (Core/Format.lua, Core/Json.lua)
 L.IMPORT_ERR_empty = "The field is empty."
 L.IMPORT_ERR_header = "The !MENTOR1! marker is missing. Copy the whole text."
@@ -349,6 +364,7 @@ L.IMPORT_ERR_id = "\"id\" is missing or invalid (only lowercase letters, digits 
 L.IMPORT_ERR_class = "Unknown class \"%s\"."  -- terms: CLASS, UNKNOWN
 L.IMPORT_ERR_otherClass = "This guide is for %s, not for your class. It only appears for matching characters."  -- terms: CLASS
 L.IMPORT_ERR_date = "\"%s\" is not a date in the format YYYY-MM-DD."
+L.IMPORT_ERR_game = "\"%s\" is not a game version in the format 1.60.1.71139."
 L.IMPORT_ERR_missing = "\"%s\" is missing."  -- terms: ADDON_MISSING
 L.IMPORT_ERR_type = "\"%s\" has the wrong type (expected: %s)."
 L.IMPORT_ERR_emptyText = "\"%s\" is empty."

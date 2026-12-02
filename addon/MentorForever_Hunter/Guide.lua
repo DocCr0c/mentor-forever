@@ -10,6 +10,7 @@ MentorForever.RegisterGuide({
   title = { de = "Jäger: Tierherrschaft 1–60", en = "Hunter: Beast Mastery 1–60", fr = "Chasseur : Maîtrise des bêtes 1–60", es = "Cazador: Dominio de bestias 1–60", pt = "Caçador: Domínio das Feras 1–60", ru = "Охотник: Повелитель зверей 1–60" },
   author = "DocCr0c",
   updated = "2026-12-01",
+  game = "1.60.1.71139", -- rule W2: game version this guide is based on
   talents = {
     {
       key = "da",

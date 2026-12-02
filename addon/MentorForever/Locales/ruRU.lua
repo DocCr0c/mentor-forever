@@ -324,6 +324,21 @@ L.IMPORT_WARNINGS = "Замечания (%d):"
 L.IMPORT_LINE = "Строка %d: %s"
 L.GUIDE_REJECTED = "Встроенное руководство %s содержит ошибки и не загружено. Подробности: /mentor debug"
 
+-- Core: guide version and editions (Core/Guides.lua)
+L.DATE_FORMAT = "{d}.{m}.{y}"
+L.GUIDE_STAMP = "Версия от %s · WoW Forever %s"
+L.GUIDE_STAMP_DATE = "Версия от %s"
+L.GUIDE_STAMP_GAME = "WoW Forever %s"
+L.GUIDE_EDITION = "Редакция %d"
+L.GUIDE_STALE_CLIENT = "Это руководство основано на WoW Forever %s, а ваша игра уже на версии %s. Что-то могло измениться."
+L.GUIDE_STALE_AGE = "Этому руководству %d дн. (версия от %s). С тех пор что-то могло измениться."
+L.GUIDE_STALE_UNKNOWN = "В этом руководстве не указаны ни дата, ни версия игры. Неясно, актуально ли оно."
+L.GUIDE_NEW_EDITION = "Доступна новая редакция %d от %s. Вы продолжаете с редакцией %d; сменить можно в настройках."  -- terms: SETTINGS
+L.GUIDE_PIN_MISSING = "Выбранная вами редакция %d не установлена. Пока Mentor показывает редакцию %d."
+L.SETTINGS_OLD_EDITION = "прежняя редакция"
+L.IMPORT_KEEPS_EDITION = "Новая редакция. Ваша прежняя редакция %d сохранится как прежняя."
+L.IMPORT_OLDER_EDITION = "Это прежняя редакция (%d). Она сохранится как прежняя, текущая редакция %d останется."
+
 -- Core: import errors (Core/Format.lua, Core/Json.lua)
 L.IMPORT_ERR_empty = "Поле пустое."
 L.IMPORT_ERR_header = "Нет метки !MENTOR1!. Скопируйте текст целиком."
@@ -349,6 +364,7 @@ L.IMPORT_ERR_id = "«id» отсутствует или недопустим (т
 L.IMPORT_ERR_class = "Неизвестный класс «%s»."  -- terms: CLASS, UNKNOWN
 L.IMPORT_ERR_otherClass = "Это руководство для класса «%s», а не для вашего. Оно появится только у подходящих персонажей."  -- terms: CLASS
 L.IMPORT_ERR_date = "«%s» не является датой в формате ГГГГ-ММ-ДД."
+L.IMPORT_ERR_game = "«%s» не является версией игры в формате 1.60.1.71139."
 L.IMPORT_ERR_missing = "Отсутствует «%s»."  -- terms: ADDON_MISSING
 L.IMPORT_ERR_type = "У «%s» неверный тип (ожидается: %s)."
 L.IMPORT_ERR_emptyText = "Поле «%s» пустое."
