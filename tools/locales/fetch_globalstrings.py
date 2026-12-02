@@ -1,16 +1,16 @@
 #!/usr/bin/env python3
-"""Holt die Spielbegriffe aus Blizzards GlobalStrings für WoW Forever.
+"""Fetches the game terms from Blizzard's GlobalStrings for WoW Forever.
 
-Quelle: wago.tools (DB2-Tabelle GlobalStrings, Produkt wowf = WoW Forever).
-Gespeichert wird nur ein Auszug: die Schlüssel, die tools/locales/texts.py
-benutzt (gs= und uses=), in allen sieben Sprachen. So bleibt nachvollziehbar,
-woher jeder Begriff stammt, ohne die ganze Datei ins Repo zu legen.
+Source: wago.tools (DB2 table GlobalStrings, product wowf = WoW Forever).
+Only an extract is stored: the keys that tools/locales/texts.py uses
+(gs= and uses=), in all seven languages. That keeps the origin of every
+term traceable without putting the whole file into the repo.
 
-Aufruf (Mac und Windows gleich, Python 3.9+, Internet nötig):
-    python3 tools/locales/fetch_globalstrings.py            # Build aus texts.py
-    python3 tools/locales/fetch_globalstrings.py 1.60.2.xxxxx  # neuer Build
-Danach BUILD in texts.py anpassen und build_locales.py laufen lassen.
-Den aktuellen Forever-Build zeigt https://wago.tools/api/builds unter "wowf".
+Usage (same on Mac and Windows, Python 3.9+, needs internet):
+    python3 tools/locales/fetch_globalstrings.py            # build from texts.py
+    python3 tools/locales/fetch_globalstrings.py 1.60.2.xxxxx  # new build
+Then update BUILD in texts.py and run build_locales.py.
+https://wago.tools/api/builds lists the current Forever build under "wowf".
 """
 import csv
 import io
@@ -61,9 +61,9 @@ def main():
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    print("%d Schlüssel gespeichert in %s" % (len(keys), OUT))
-    for k, l in missing:
-        print("FEHLT im Client: %s (%s)" % (k, l))
+    print("%d keys saved to %s" % (len(keys), OUT))
+    for k, loc in missing:
+        print("MISSING in the client: %s (%s)" % (k, loc))
     return 1 if missing else 0
 
 

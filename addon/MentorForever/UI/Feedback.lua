@@ -1,5 +1,5 @@
--- Mentor Forever: Fenster „Feedback“. Zeigt den Link zum Formular (ohne Anmeldung), den Link zu GitHub und den
--- Infoblock, alles markierbar zum Kopieren. Links öffnen kann das Spiel nicht. Nichts hier ist im Kampf gesperrt.
+-- Mentor Forever: the "Feedback" window. Shows the link to the form (no sign-in), the link to GitHub and the
+-- info block, all selectable for copying, because the game cannot open links. Nothing here is blocked in combat.
 local _, ns = ...
 local L = ns.L
 local W = ns.Widgets
@@ -20,7 +20,7 @@ local function label(anchor, gap)
   return fs
 end
 
--- Link-Feld mit Knopf „Alles auswählen“ rechts daneben
+-- Link field with a "Select all" button to its right
 local function linkRow(anchor)
   local box = W.LinkBox(frame)
   box:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 6, -4)
@@ -53,7 +53,7 @@ local function create()
   frame.intro:SetJustifyH("LEFT")
   frame.intro:SetWordWrap(true)
 
-  -- Formular
+  -- Form
   frame.formLabel = label(frame.intro, 14)
   frame.formBox, frame.formSelect = linkRow(frame.formLabel)
   frame.formMissing = frame:CreateFontString(nil, "OVERLAY", "GameFontDisable")
@@ -65,7 +65,7 @@ local function create()
   frame.ghLabel = label(frame.formLabel, 40)
   frame.ghBox, frame.ghSelect = linkRow(frame.ghLabel)
 
-  -- Infoblock
+  -- Info block
   frame.infoLabel = label(frame.ghLabel, 40)
   frame.infoNote = frame:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   frame.infoNote:SetPoint("TOPLEFT", frame.infoLabel, "BOTTOMLEFT", 0, -4)
@@ -88,7 +88,7 @@ local function create()
   frame:SetScript("OnHide", clearCopyHint)
 end
 
--- Texte und Links neu setzen (beim Öffnen und nach einem Sprachwechsel)
+-- Set texts and links again (on opening and after a language change)
 function FeedbackUI.Refresh()
   if not frame then return end
   local F = ns.Feedback

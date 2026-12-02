@@ -1,0 +1,11 @@
+# Ruff settings for tools/ and tests/ (coding guidelines Q4, F2).
+line-length = 120
+target-version = "py310"
+
+[lint]
+select = ["E", "F", "W", "I", "B"]
+
+[lint.per-file-ignores]
+# Guide and translation texts are data: one sentence per string, never wrapped (rule F1 exception).
+"tools/guides/classes/*.py" = ["E501"]
+"tools/locales/texts.py" = ["E501"]

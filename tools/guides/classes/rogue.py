@@ -1,17 +1,18 @@
-# Schurke: Kampf 1–60 mit Nachtelf-Schwerpunkt (Standard-Guide von Mentor Forever).
-# Quelle für tools/guides/build_guides.py. Texte in de, en, fr, es, pt, ru; {Name} = offizieller Spielname
-# (Zauber, Talent, Volk, Volksfähigkeit, englisch geschrieben), {place:Name} = Ort, {item:ID} = Gegenstand,
-# {spell:Name} im Makro = Zauber-ID.
-# Werte in den Talentnotizen: talentsforever.com (CC BY 4.0), Tooltip-Stand nach den Klassenänderungen vom 2. Nov.; Zauber-Tooltips aus deren spell_desc.
-# „(zu prüfen)“ markiert Angaben, die nur eine Quelle hat oder die sich Quellen widersprechen.
-from build_guides import T, RACE_TITLE
+# Rogue: Combat 1–60 with a Night Elf focus (standard guide of Mentor Forever).
+# Source for tools/guides/build_guides.py. Texts in de, en, fr, es, pt, ru; {Name} = official game name
+# (spell, talent, race, racial ability, written in English), {place:Name} = place, {item:ID} = item,
+# {spell:Name} in a macro = spell ID.
+# Values in the talent notes: talentsforever.com (CC BY 4.0), tooltips as of the class changes of 2 Nov;
+# spell tooltips from their spell_desc.
+# "(zu prüfen)" / "(to be checked)" marks claims with only one source or where sources disagree.
+from build_guides import RACE_TITLE, T
 
 CHECK = T(de="(zu prüfen)", en="(to be checked)", fr="(à vérifier)", es="(por comprobar)",
           pt="(a verificar)", ru="(требует проверки)")
 
 
 def checked(t):
-    """Hängt an jeden Text den Prüfvermerk an."""
+    """Appends the to-check marker to every language of the text."""
     return {k: v + " " + CHECK[k] for k, v in t.items()}
 
 
@@ -47,7 +48,7 @@ GUIDE = {
                fr="Voleur : Combat 1–60 (elfe de la nuit)", es="Pícaro: Combate 1–60 (elfo de la noche)",
                pt="Ladino: Combate 1–60 (elfo noturno)", ru="Разбойник: Бой 1–60 (ночной эльф)"),
 
-    # key: (englischer Talentname, Begründung)
+    # key: (English talent name, reason)
     "talents": {
         "es": ("Efficient Strikes", T(
             de="−3 Energie für {Sinister Strike} auf Rang 1, 2/2: −5 (45 → 40). Dein Hauptangriff wird von Stufe 10 an billiger.",
@@ -190,7 +191,7 @@ GUIDE = {
             pt="+5 de energia máxima por grau (2/2: +10). Mais margem para {Adrenaline Rush} e o início do combate.",
             ru="+5 к максимуму энергии за ранг (2/2: +10). Больше запаса для «{Adrenaline Rush}» и начала боя.")),
     },
-    # Stufe 10 bis 60, key:Anzahl. Kampf 36, Meucheln 15 (Verteilung 15/36/0 wie der verbreitete Kampf-Levelpfad).
+    # levels 10 to 60, key:count. Combat 36, Assassination 15 (15/36/0 like the common Combat leveling path).
     "order": ("es:2 cdg:3 defl:3 prec:2 rip prec end:2 comp fe aggr:3 comp "
               "bf dws:2 hs:5 fos:2 ar fos:3 we:2 "
               "mal:5 ruth:3 isnd:3 leth:2 vig:2"),
@@ -451,7 +452,7 @@ GUIDE = {
         {"key": "M09", "level": 40, "races": ["NIGHTELF"],
          "name": T(de="Burst", en="Burst", fr="Rafale", es="Ráfaga", pt="Explosão", ru="Рывок"),
          "body": "#showtooltip {spell:Adrenaline Rush}\n/cast {spell:Elune's Light}\n/cast {spell:Adrenaline Rush}",
-         # Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+         # Internal: macro not yet tested in the game (as of 2026-12-01).
          "note": T(de="{Elune's Light} (+10 % kritische Trefferchance) und {Adrenaline Rush} zusammen für schwere Gegner. Löst nur eines aus, ein zweites Mal drücken.",
                    en="{Elune's Light} (+10% critical strike chance) and {Adrenaline Rush} together for hard enemies. If only one fires, press it again.",
                    fr="{Elune's Light} (+10 % de chances de coup critique) et {Adrenaline Rush} ensemble contre les ennemis coriaces. Si un seul se déclenche, appuyez une seconde fois.",
@@ -461,7 +462,7 @@ GUIDE = {
         {"key": "M10", "level": 40, "races": ["ORC"],
          "name": T(de="Burst", en="Burst", fr="Rafale", es="Ráfaga", pt="Explosão", ru="Рывок"),
          "body": "#showtooltip {spell:Adrenaline Rush}\n/cast {spell:Blood Fury}\n/cast {spell:Adrenaline Rush}",
-         # Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+         # Internal: macro not yet tested in the game (as of 2026-12-01).
          "note": T(de="{Blood Fury} (+10 % Angriffskraft) und {Adrenaline Rush} zusammen. Löst nur eines aus, ein zweites Mal drücken.",
                    en="{Blood Fury} (+10% Attack Power) and {Adrenaline Rush} together. If only one fires, press it again.",
                    fr="{Blood Fury} (+10 % de puissance d’attaque) et {Adrenaline Rush} ensemble. Si un seul se déclenche, appuyez une seconde fois.",
@@ -471,7 +472,7 @@ GUIDE = {
         {"key": "M11", "level": 40, "races": ["TROLL"],
          "name": T(de="Burst", en="Burst", fr="Rafale", es="Ráfaga", pt="Explosão", ru="Рывок"),
          "body": "#showtooltip {spell:Adrenaline Rush}\n/cast {spell:Berserking}\n/cast {spell:Adrenaline Rush}",
-         # Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+         # Internal: macro not yet tested in the game (as of 2026-12-01).
          "note": T(de="{Berserking} (+10 % Angriffstempo) und {Adrenaline Rush} zusammen. Löst nur eines aus, ein zweites Mal drücken.",
                    en="{Berserking} (+10% attack speed) and {Adrenaline Rush} together. If only one fires, press it again.",
                    fr="{Berserking} (+10 % de vitesse d’attaque) et {Adrenaline Rush} ensemble. Si un seul se déclenche, appuyez une seconde fois.",
@@ -481,7 +482,7 @@ GUIDE = {
         {"key": "M12", "level": 40, "races": ["GNOME"],
          "name": T(de="Burst", en="Burst", fr="Rafale", es="Ráfaga", pt="Explosão", ru="Рывок"),
          "body": "#showtooltip {spell:Adrenaline Rush}\n/cast {spell:Eureka!}\n/cast {spell:Adrenaline Rush}",
-         # Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+         # Internal: macro not yet tested in the game (as of 2026-12-01).
          "note": T(de="{Eureka!} (8 Sek. 10 % billiger und 10 % mehr Schaden) und {Adrenaline Rush} zusammen. Löst nur eines aus, ein zweites Mal drücken.",
                    en="{Eureka!} (8 sec of 10% lower cost and 10% more damage) and {Adrenaline Rush} together. If only one fires, press it again.",
                    fr="{Eureka!} (8 s : coût −10 %, dégâts +10 %) et {Adrenaline Rush} ensemble. Si un seul se déclenche, appuyez une seconde fois.",

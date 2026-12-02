@@ -1,11 +1,11 @@
--- Mentor Forever: Prompt, mit dem eine KI einen eigenen Guide als Import-Text erstellt.
--- Er beschreibt das Format und die Prüfregeln aus Format.lua. Ändert sich das Format, muss der Prompt mit.
--- Ein eigener Prompt je Sprache: Deutsch, Englisch, Französisch, Spanisch, Portugiesisch, Russisch.
+-- Mentor Forever: prompt with which an AI creates a custom guide as an import text.
+-- It describes the format and the check rules from Format.lua. If the format changes, the prompt must follow.
+-- One prompt per language: German, English, French, Spanish, Portuguese, Russian.
 local _, ns = ...
 local Prompt = {}
 ns.Prompt = Prompt
 
-local DE = [[Du hilfst mir, einen Levelguide für das WoW-Addon „Mentor Forever“ zu erstellen. Das Spiel ist World of Warcraft: Forever (Patch 1.60.1), nicht Retail und nicht Classic Era. Forever hat eigene Talente, Ränge und Lernstufen; verlass dich nicht auf Classic-Wissen, wenn du unsicher bist.
+local DE = [[Du hilfst mir, einen Levelguide für das WoW-Addon „Mentor Forever“ zu erstellen. Das Spiel ist World of Warcraft: Forever (Patch {GAME}), nicht Retail und nicht Classic Era. Forever hat eigene Talente, Ränge und Lernstufen; verlass dich nicht auf Classic-Wissen, wenn du unsicher bist.
 
 ABLAUF
 1. Frag mich zuerst nacheinander: Klasse, Spielweise/Spezialisierung, Volk und Fraktion, ob ich allein oder in der Gruppe levele, worauf ich Wert lege (z. B. Gold sparen, schnell leveln, Dungeons), in welchen Sprachen die Texte sein sollen (de, en, fr, es, pt, ru).
@@ -53,7 +53,7 @@ BEISPIEL (verkürzt)
   "notes": []
 }]]
 
-local EN = [[You are helping me create a leveling guide for the WoW addon "Mentor Forever". The game is World of Warcraft: Forever (patch 1.60.1), not Retail and not Classic Era. Forever has its own talents, ranks and training levels; do not rely on Classic knowledge when unsure.
+local EN = [[You are helping me create a leveling guide for the WoW addon "Mentor Forever". The game is World of Warcraft: Forever (patch {GAME}), not Retail and not Classic Era. Forever has its own talents, ranks and training levels; do not rely on Classic knowledge when unsure.
 Write all guide texts in the language(s) I choose, using the official in-game terms of that language.
 
 STEPS
@@ -102,9 +102,9 @@ EXAMPLE (shortened)
   "notes": []
 }]]
 
--- Französisch, Spanisch, Portugiesisch, Russisch: aus EN übersetzt (2026-12-01), zu prüfen durch Muttersprachler.
--- Feldnamen, Werte in Großbuchstaben, !MENTOR1! und das JSON-Beispiel bleiben in allen Sprachen gleich.
-local FR = [[Tu m’aides à créer un guide de montée en niveau pour l’addon WoW « Mentor Forever ». Le jeu est World of Warcraft: Forever (patch 1.60.1), ni Retail ni Classic Era. Forever a ses propres talents, rangs et niveaux d’apprentissage ; ne te fie pas à tes connaissances de Classic en cas de doute.
+-- French, Spanish, Portuguese, Russian: translated from EN (2026-12-01), to be checked by native speakers.
+-- Field names, upper-case values, !MENTOR1! and the JSON example stay the same in every language.
+local FR = [[Tu m’aides à créer un guide de montée en niveau pour l’addon WoW « Mentor Forever ». Le jeu est World of Warcraft: Forever (patch {GAME}), ni Retail ni Classic Era. Forever a ses propres talents, rangs et niveaux d’apprentissage ; ne te fie pas à tes connaissances de Classic en cas de doute.
 Parle-moi en français. Rédige tous les textes du guide dans la ou les langues que je choisis, avec les termes officiels du jeu dans cette langue.
 
 DÉROULEMENT
@@ -153,7 +153,7 @@ EXEMPLE (abrégé)
   "notes": []
 }]]
 
-local ES = [[Me ayudas a crear una guía de subida de nivel para el addon de WoW «Mentor Forever». El juego es World of Warcraft: Forever (parche 1.60.1), ni Retail ni Classic Era. Forever tiene sus propios talentos, rangos y niveles de aprendizaje; no te fíes de lo que sabes de Classic si tienes dudas.
+local ES = [[Me ayudas a crear una guía de subida de nivel para el addon de WoW «Mentor Forever». El juego es World of Warcraft: Forever (parche {GAME}), ni Retail ni Classic Era. Forever tiene sus propios talentos, rangos y niveles de aprendizaje; no te fíes de lo que sabes de Classic si tienes dudas.
 Háblame en español. Escribe todos los textos de la guía en el idioma o idiomas que yo elija, con los términos oficiales del juego en ese idioma.
 
 PASOS
@@ -202,7 +202,7 @@ EJEMPLO (abreviado)
   "notes": []
 }]]
 
-local PT = [[Você vai me ajudar a criar um guia de evolução de nível para o addon de WoW "Mentor Forever". O jogo é World of Warcraft: Forever (patch 1.60.1), nem Retail nem Classic Era. Forever tem talentos, graus e níveis de treinamento próprios; não confie no que sabe do Classic quando tiver dúvida.
+local PT = [[Você vai me ajudar a criar um guia de evolução de nível para o addon de WoW "Mentor Forever". O jogo é World of Warcraft: Forever (patch {GAME}), nem Retail nem Classic Era. Forever tem talentos, graus e níveis de treinamento próprios; não confie no que sabe do Classic quando tiver dúvida.
 Fale comigo em português. Escreva todos os textos do guia no idioma ou idiomas que eu escolher, com os termos oficiais do jogo nesse idioma.
 
 ETAPAS
@@ -251,7 +251,7 @@ EXEMPLO (resumido)
   "notes": []
 }]]
 
-local RU = [[Помоги мне составить руководство по прокачке для аддона WoW «Mentor Forever». Игра — World of Warcraft: Forever (патч 1.60.1), не Retail и не Classic Era. В Forever свои таланты, ранги и уровни обучения; если сомневаешься, не полагайся на знания о Classic.
+local RU = [[Помоги мне составить руководство по прокачке для аддона WoW «Mentor Forever». Игра — World of Warcraft: Forever (патч {GAME}), не Retail и не Classic Era. В Forever свои таланты, ранги и уровни обучения; если сомневаешься, не полагайся на знания о Classic.
 Говори со мной по-русски. Пиши все тексты руководства на выбранном мной языке или языках, используя официальные игровые термины этого языка.
 
 ПОРЯДОК
@@ -302,12 +302,19 @@ ID ЗАКЛИНАНИЙ
 
 local BY_CODE = { de = DE, en = EN, fr = FR, es = ES, pt = PT, ru = RU }
 
-function Prompt.Text(code)
-  code = code or ns.Util.LanguageCode()
-  return BY_CODE[code] or EN
+-- The game version comes from the client, so the prompt never goes stale after a Forever patch (rule W2).
+function Prompt.GameVersion()
+  local version = GetBuildInfo and GetBuildInfo()
+  return type(version) == "string" and version ~= "" and version or "?"
 end
 
--- Für Tests: alle Sprachcodes, für die es einen eigenen Prompt gibt.
+function Prompt.Text(code)
+  code = code or ns.Util.LanguageCode()
+  local version = Prompt.GameVersion()
+  return ((BY_CODE[code] or EN):gsub("{GAME}", function() return version end))
+end
+
+-- For tests: all language codes that have their own prompt.
 function Prompt.Codes()
   local out = {}
   for k in pairs(BY_CODE) do out[#out + 1] = k end

@@ -1,24 +1,26 @@
--- Mentor Forever: Werkzeug-Makros. Mentor-Funktionen (Fenster, Lehrer finden, Tierausbilder finden, Zähmen) als Makro,
--- das man in die Aktionsleiste zieht. Das Makro ruft nur den Slash-Befehl auf; angelegt wird es wie die Guide-Makros
--- (Game.EnsureMacro, nur außerhalb des Kampfes). Befehle auf Englisch, damit sie in jeder Client-Sprache gleich sind.
+-- Mentor Forever: tool macros. Mentor functions (window, find trainer, find pet trainer, taming) as a macro
+-- to drag onto the action bar. The macro only calls the slash command; it is created like the guide macros
+-- (Game.EnsureMacro, only out of combat). Commands in English so they are the same in every client language.
 local _, ns = ...
 local L, Util, Game = ns.L, ns.Util, ns.Game
 
 local ToolMacros = {}
 ns.ToolMacros = ToolMacros
 
--- Symbole: Datei-IDs von Zaubersymbolen aus den Spieldaten (tools/guides/gamedata.json):
--- 132172 Adlerauge, 132212 Mal des Jägers, 132164 Wildtier zähmen, 132328 Wildtiere aufspüren.
+-- Icons: file IDs of spell icons from the game data (tools/guides/gamedata.json):
+-- 132172 Eagle Eye, 132212 Hunter's Mark, 132164 Tame Beast, 132328 Track Beasts.
 ToolMacros.LIST = {
-  { key = "window", body = "/mentor", icon = 132172, name = "TOOL_WINDOW_NAME", title = "TOOL_WINDOW", hint = "TOOL_WINDOW_HINT" },
-  { key = "trainer", body = "/mentor trainer", icon = 132212, name = "TOOL_TRAINER_NAME", title = "BTN_FIND_TRAINER", hint = "TOOL_TRAINER_HINT" },
-  { key = "pettrainer", body = "/mentor pettrainer", icon = 132164, name = "TOOL_PET_TRAINER_NAME", title = "BTN_FIND_PET_TRAINER",
-    hint = "TOOL_PET_TRAINER_HINT", class = "HUNTER" },
-  { key = "tame", body = "/mentor tame", icon = 132328, name = "TOOL_TAME_NAME", title = "TOOL_TAME", hint = "TOOL_TAME_HINT",
-    class = "HUNTER" },
+  { key = "window", body = "/mentor", icon = 132172, name = "TOOL_WINDOW_NAME", title = "TOOL_WINDOW",
+    hint = "TOOL_WINDOW_HINT" },
+  { key = "trainer", body = "/mentor trainer", icon = 132212, name = "TOOL_TRAINER_NAME", title = "BTN_FIND_TRAINER",
+    hint = "TOOL_TRAINER_HINT" },
+  { key = "pettrainer", body = "/mentor pettrainer", icon = 132164, name = "TOOL_PET_TRAINER_NAME",
+    title = "BTN_FIND_PET_TRAINER", hint = "TOOL_PET_TRAINER_HINT", class = "HUNTER" },
+  { key = "tame", body = "/mentor tame", icon = 132328, name = "TOOL_TAME_NAME", title = "TOOL_TAME",
+    hint = "TOOL_TAME_HINT", class = "HUNTER" },
 }
 
--- Werkzeuge für diese Klasse (Tierausbilder nur für Jäger).
+-- Tools for this class (pet trainer only for hunters).
 function ToolMacros.Available(class)
   local out = {}
   for _, t in ipairs(ToolMacros.LIST) do
@@ -33,8 +35,8 @@ local function saved()
   return MentorForeverCharDB.toolMacros
 end
 
--- Makro-Tabelle im Format der Guide-Makros. Der Name folgt der Sprache; der Name, unter dem Mentor das Makro
--- zuletzt angelegt hat, zählt beim Suchen mit, damit ein Sprachwechsel kein zweites Makro anlegt.
+-- Macro table in the guide macro format. The name follows the language; the name Mentor last created the macro
+-- under also counts when searching, so a language change does not create a second macro.
 function ToolMacros.Macro(t)
   local names = { [Util.LanguageCode()] = L[t.name] }
   local db = saved()
@@ -42,7 +44,8 @@ function ToolMacros.Macro(t)
   return { key = "tool_" .. t.key, name = names, body = t.body, icon = t.icon }
 end
 
--- Gehört ein vorhandenes Makro mit diesem Namen dem Spieler selbst (ruft nicht /mentor auf)? Dann rührt Mentor es nicht an.
+-- Does an existing macro with this name belong to the player (does not call /mentor)? Then Mentor leaves it
+-- alone.
 local function foreign(m)
   local idx = Game.FindMacro(m)
   if not idx or not GetMacroInfo then return false end
@@ -50,8 +53,8 @@ local function foreign(m)
   return type(body) == "string" and not body:find("/mentor", 1, true)
 end
 
--- Legt das Makro an oder aktualisiert es. Gibt (index) oder (nil, grund, makro) zurück wie Game.EnsureMacro,
--- zusätzlich Grund "taken", wenn ein eigenes Makro des Spielers schon so heißt.
+-- Creates or updates the macro. Returns (index) or (nil, reason, macro) like Game.EnsureMacro,
+-- plus reason "taken" if a macro of the player's own already has this name.
 function ToolMacros.Ensure(t)
   local m = ToolMacros.Macro(t)
   if foreign(m) then return nil, "taken", m end
@@ -63,7 +66,7 @@ function ToolMacros.Ensure(t)
   return idx, why, m
 end
 
--- Anlegen und an den Mauszeiger hängen.
+-- Create it and attach it to the cursor.
 function ToolMacros.Pickup(t)
   local idx, why, m = ToolMacros.Ensure(t)
   if idx and PickupMacro then PickupMacro(idx) end

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
-<!-- Projekt-Logo Mentor Forever: Kompassrose aus dem Addon-Symbol, eigene Zeichnung, ohne Schrift. -->
+<!-- Project logo of Mentor Forever: compass rose from the addon icon, our own drawing, no lettering. -->
 <defs>
   <radialGradient id="bg" cx="38%" cy="30%" r="85%"><stop offset="0" stop-color="#3f86b0"/><stop offset=".48" stop-color="#15405e"/><stop offset="1" stop-color="#050f18"/></radialGradient>
   <radialGradient id="vig" cx="50%" cy="47%" r="64%"><stop offset=".58" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".66"/></radialGradient>
@@ -47,7 +47,7 @@
 <g clip-path="url(#clip)">
   <rect width="1024" height="1024" fill="url(#bg)" filter="url(#paint)"/>
   <circle cx="512" cy="512" r="470" fill="url(#halo)"/>
-  <!-- Zifferblatt: zwei Ringe und Striche -->
+  <!-- dial: two rings and tick marks -->
   <g filter="url(#embRing)" fill="none" stroke="url(#ring)">
     <circle cx="512" cy="512" r="392" stroke-width="22"/>
     <circle cx="512" cy="512" r="346" stroke-width="7"/>
@@ -78,7 +78,7 @@
     <line x1="351.0" y1="233.1" x2="344.0" y2="221.0" stroke-width="6"/>
     <line x1="428.7" y1="201.0" x2="425.0" y2="187.4" stroke-width="6"/>
   </g>
-  <!-- Kompassrose -->
+  <!-- compass rose -->
   <g filter="url(#emb)">
     <g transform="translate(512 512) scale(1.42) translate(-256 -256)" fill="url(#ink)">
       <path d="M256 24L292 220L488 256L292 292L256 488L220 292L24 256L220 220Z"/>
@@ -87,7 +87,7 @@
     </g>
   </g>
   <rect width="1024" height="1024" fill="url(#vig)"/>
-  <!-- Rahmen mit abgeschrägten Ecken -->
+  <!-- frame with bevelled corners -->
   <path d="M48 0H976L1024 48V976L976 1024H48L0 976V48Z" fill="none" stroke="#000" stroke-width="40" opacity=".9"/>
   <path d="M42 20H982L1004 42V982L982 1004H42L20 982V42Z" fill="none" stroke="url(#frame)" stroke-width="14"/>
   <path d="M38 958V60L60 38H966" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5"/>

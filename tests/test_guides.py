@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Prüft die eingebauten Klassen-Guides (addon/MentorForever_<Klasse>/Guide.lua) und Talents.lua.
+"""Checks the built-in class guides (addon/MentorForever_<Class>/Guide.lua) and Talents.lua.
 
-Aufruf:  python3 tests/test_guides.py   (läuft auch in tests/run.py mit)
-Voraussetzung: pip install lupa
+Usage:  python3 tests/test_guides.py   (also runs as part of tests/run.py)
+Requires: pip install lupa
 
-Je Klassenmodul: meldet sich an, passt zur Klasse des Ordners, besteht die Import-Prüfung ohne Fehler und
-Hinweise, übersteht Export und Import, jede Zauber-ID und jedes Talent stimmt mit tools/guides/gamedata.json
-überein, und jedes Volk der Klasse bekommt eine brauchbare gefilterte Fassung. Für erzeugte Guides
-(tools/guides/classes/<klasse>.py) muss die Datei genau dem entsprechen, was der Generator heute schreibt.
+Per class module: it registers, matches the class of its folder, passes the import check without errors or
+warnings, survives export and import, every spell ID and talent matches tools/guides/gamedata.json, and every
+race of the class gets a usable filtered version. For generated guides (tools/guides/classes/<class>.py) the
+file must match exactly what the generator writes today.
 """
 import json
 import pathlib
@@ -44,7 +44,7 @@ def runtime():
         if p.exists():
             err = loader(p.read_text(encoding="utf-8"), f, "MentorForever")
             if err:
-                raise SystemExit("Kern lädt nicht: %s" % err)
+                raise SystemExit("Core does not load: %s" % err)
     lua.execute("MentorForever = NS")
     return lua, loader
 
@@ -59,7 +59,7 @@ def class_modules():
 
 
 def main_part(check):
-    print("Klassen-Guides")
+    print("Class guides")
     game = json.loads((GUIDES / "gamedata.json").read_text(encoding="utf-8"))
     import build_guides
     tokens = {v: k for k, v in build_guides.MODULE.items()}
@@ -67,24 +67,26 @@ def main_part(check):
         cls = tokens.get(folder.name[len("MentorForever_"):])
         lua, loader = runtime()
         err = loader((folder / "Guide.lua").read_text(encoding="utf-8"), "Guide.lua", folder.name)
-        check(err is None, "%s lädt: %s" % (folder.name, err))
+        check(err is None, "%s loads: %s" % (folder.name, err))
         n = lua.eval("function() return NS.Guides and #NS.Guides.builtin or 0 end")()
-        check(n == 1, "%s: genau ein Guide angemeldet (%d)" % (folder.name, n))
+        check(n == 1, "%s: exactly one guide registered (%d)" % (folder.name, n))
         if n != 1:
             continue
         g = lua.eval("function() return NS.Guides.builtin[1] end")()
-        check(g["class"] == cls, "%s: Klasse %s passt zum Ordner" % (folder.name, g["class"]))
+        check(g["class"] == cls, "%s: class %s matches the folder" % (folder.name, g["class"]))
         rep = lua.eval("""function(g) local r = NS.Format.Validate(g) local out = {}
-          for _, e in ipairs(r.errors) do out[#out+1] = 'E ' .. e.code .. ':' .. table.concat((function() local a = {} for i, x in ipairs(e.args) do a[i] = tostring(x) end return a end)(), ',') end
-          for _, e in ipairs(r.warnings) do out[#out+1] = 'W ' .. e.code .. ':' .. table.concat((function() local a = {} for i, x in ipairs(e.args) do a[i] = tostring(x) end return a end)(), ',') end
+          for _, e in ipairs(r.errors) do out[#out+1] = 'E ' .. e.code .. ':' .. table.concat((function()
+            local a = {} for i, x in ipairs(e.args) do a[i] = tostring(x) end return a end)(), ',') end
+          for _, e in ipairs(r.warnings) do out[#out+1] = 'W ' .. e.code .. ':' .. table.concat((function()
+            local a = {} for i, x in ipairs(e.args) do a[i] = tostring(x) end return a end)(), ',') end
           return table.concat(out, ' | ') end""")(g)
-        check(rep == "", "%s: Import-Prüfung ohne Fehler und Hinweise: %s" % (folder.name, rep))
+        check(rep == "", "%s: import check without errors or warnings: %s" % (folder.name, rep))
         rt = lua.eval("""function(g) local s = NS.Format.Export(g) local g2 = NS.Format.Parse(s)
           return g2 ~= nil and NS.Json.Encode(g2) == NS.Json.Encode(g), #s end""")
         ok, size = rt(g)
-        check(ok, "%s: übersteht Export und erneuten Import" % folder.name)
+        check(ok, "%s: survives export and re-import" % folder.name)
 
-        # Abgleich mit den Spieldaten
+        # Compare with the game data
         c = game["classes"][cls]
         spell_ids = {s["id"] for s in c["spells"]}
         bad = []
@@ -93,21 +95,24 @@ def main_part(check):
                 for sid in (it["spells"] or {}).values() if it["spells"] else []:
                     if sid not in spell_ids:
                         bad.append(str(sid))
-        check(not bad, "%s: alle Lehrer-Zauber-IDs aus den Spieldaten der Klasse: %s" % (folder.name, ", ".join(bad)))
+        check(not bad, "%s: all trainer spell IDs come from the class's game data: %s" % (folder.name, ", ".join(bad)))
         cells = {(t["tree"], t["row"], t["col"]): t for t in c["talents"]}
         bad = []
         for t in g["talents"].values():
             d = cells.get((t["tree"], t["row"], t["col"]))
-            if not d or d["max"] != t["max"] or d["name"].get("en") != t["name"]["en"] or (t["spell"] and t["spell"] != d.get("spell")):
+            if (not d or d["max"] != t["max"] or d["name"].get("en") != t["name"]["en"]
+                    or (t["spell"] and t["spell"] != d.get("spell"))):
                 bad.append(t["key"])
-        check(not bad, "%s: Talente stimmen mit dem Forever-Baum überein: %s" % (folder.name, ", ".join(bad)))
+        check(not bad, "%s: talents match the Forever tree: %s" % (folder.name, ", ".join(bad)))
 
-        # Völker: gefilterte Fassung je Volk der Klasse
+        # Races: a filtered version for every race of the class
         for race in c["races"]:
-            v = lua.eval("function(g, r) local v = NS.Guides.ForRace(g, r) return v, #v.trainer, #v.notes end")(g, race)
-            check(v[1] >= 20 and v[2] >= 1, "%s: Fassung für %s hat Lehrerstufen (%d) und Notizen (%d)" % (folder.name, race, v[1], v[2]))
+            v = lua.eval("function(g, r) local v = NS.Guides.ForRace(g, r) return v, #v.trainer, #v.notes end")(
+                g, race)
+            check(v[1] >= 20 and v[2] >= 1, "%s: version for %s has trainer levels (%d) and notes (%d)"
+                  % (folder.name, race, v[1], v[2]))
 
-        # Erzeugte Guides: Datei entspricht dem Generator
+        # Generated guides: the file matches the generator
         src = GUIDES / "classes" / (folder.name[len("MentorForever_"):].lower() + ".py")
         if src.exists():
             mod = build_guides.load_source(src.stem)
@@ -115,25 +120,28 @@ def main_part(check):
             text = (folder / "Guide.lua").read_text(encoding="utf-8")
             body = text[text.index("MentorForever.RegisterGuide("):]
             check(body == "MentorForever.RegisterGuide(" + build_guides.to_lua(built) + ")\n",
-                  "%s: Guide.lua ist aktuell (python3 tools/guides/build_guides.py)" % folder.name)
-        print("  %s: %d Lehrerstufen, Import-Text %d Zeichen" % (folder.name, len(g["trainer"]), size))
+                  "%s: Guide.lua is up to date (python3 tools/guides/build_guides.py)" % folder.name)
+        print("  %s: %d trainer levels, import text %d characters" % (folder.name, len(g["trainer"]), size))
 
     smoke(check, game)
 
-    # Talents.lua für den Talent-Link-Import
+    # Talents.lua for the talent link import
     lua, loader = runtime()
-    err = loader((ADDON / "MentorForever_Data" / "Talents.lua").read_text(encoding="utf-8"), "Talents.lua", "MentorForever_Data")
-    check(err is None, "Talents.lua lädt: %s" % err)
+    err = loader((ADDON / "MentorForever_Data" / "Talents.lua").read_text(encoding="utf-8"), "Talents.lua",
+                 "MentorForever_Data")
+    check(err is None, "Talents.lua loads: %s" % err)
     toc = (ADDON / "MentorForever_Data" / "MentorForever_Data.toc").read_text(encoding="utf-8")
-    check("\nTalents.lua" in toc, "Talents.lua steht in der TOC des Datenmoduls")
+    check("\nTalents.lua" in toc, "Talents.lua is listed in the data module's TOC")
     counts = lua.eval("""function() local out = {}
-      for cls, trees in pairs(MentorForever_Data.Talents) do out[#out+1] = cls .. '=' .. #trees[1] .. '/' .. #trees[2] .. '/' .. #trees[3] end
+      for cls, trees in pairs(MentorForever_Data.Talents) do
+        out[#out+1] = cls .. '=' .. #trees[1] .. '/' .. #trees[2] .. '/' .. #trees[3]
+      end
       table.sort(out) return table.concat(out, ' ') end""")()
     want = []
     for cls, c in sorted(game["classes"].items()):
         n = [sum(1 for t in c["talents"] if t["tree"] == i) for i in (1, 2, 3)]
         want.append("%s=%d/%d/%d" % (cls, n[0], n[1], n[2]))
-    check(counts == " ".join(want), "Talents.lua hat je Klasse alle Talente: %s" % counts)
+    check(counts == " ".join(want), "Talents.lua has all talents for every class: %s" % counts)
 
 
 CLIENT_RACE = {"HUMAN": "Human", "DWARF": "Dwarf", "NIGHTELF": "NightElf", "GNOME": "Gnome", "ORC": "Orc",
@@ -141,12 +149,12 @@ CLIENT_RACE = {"HUMAN": "Human", "DWARF": "Dwarf", "NIGHTELF": "NightElf", "GNOM
 
 
 def smoke(check, game):
-    """Ganzes Addon im nachgebildeten Spiel, je erzeugtem Klassenmodul mit einer Figur jedes Volkes der Klasse."""
+    """Whole addon in the mock game: per generated class module, one character of every race of the class."""
     import build_guides
     tokens = {v: k for k, v in build_guides.MODULE.items()}
     core_dir = ADDON / "MentorForever"
     toc = (core_dir / "MentorForever.toc").read_text(encoding="utf-8")
-    files = [l.strip().replace("\\", "/") for l in toc.splitlines() if l.strip() and not l.startswith("#")]
+    files = [line.strip().replace("\\", "/") for line in toc.splitlines() if line.strip() and not line.startswith("#")]
     for folder in class_modules():
         src = GUIDES / "classes" / (folder.name[len("MentorForever_"):].lower() + ".py")
         if not src.exists():
@@ -171,13 +179,14 @@ def smoke(check, game):
                 if p.exists() and p.suffix != ".xml":
                     err = loader(p.read_text(encoding="utf-8"), f, "MentorForever", lua.globals().NS)
                     if err:
-                        check(False, "Rauchtest %s: Laden %s: %s" % (cls, f, err))
+                        check(False, "Smoke test %s: loading %s: %s" % (cls, f, err))
             data_dir = ADDON / "MentorForever_Data"
 
-            def load_module(name):
+            # Bound as defaults: ruff B023 (the mock calls it only within this iteration, with one argument)
+            def load_module(name, loader=loader, guide=guide, folder=folder, lua=lua, data_dir=data_dir):
                 if name == "MentorForever_Data":
                     dtoc = (data_dir / "MentorForever_Data.toc").read_text(encoding="utf-8")
-                    for f in [l.strip() for l in dtoc.splitlines() if l.strip() and not l.startswith("#")]:
+                    for f in [line.strip() for line in dtoc.splitlines() if line.strip() and not line.startswith("#")]:
                         loader((data_dir / f).read_text(encoding="utf-8"), f, name, lua.eval("{}"))
                 elif name == folder.name:
                     loader(guide, "Guide.lua", name, lua.eval("{}"))
@@ -191,32 +200,46 @@ def smoke(check, game):
                 local ok, e = pcall(f)
                 if not ok then errors[#errors+1] = name .. ': ' .. tostring(e) end
               end
-              step('Start', function() MOCK.fire('ADDON_LOADED', 'MentorForever'); MOCK.fire('PLAYER_LOGIN'); MOCK.runTimers() end)
-              step('Guide aktiv', function() assert(NS.activeGuide and NS.activeGuide.id == gid, 'Guide nicht aktiv: ' .. tostring(NS.activeGuide and NS.activeGuide.id)) end)
-              step('Volk gefiltert', function()
-                for _, list in ipairs({ NS.activeGuide.notes or {}, NS.activeGuide.tips or {}, NS.activeGuide.macros or {} }) do
+              step('Start', function()
+                MOCK.fire('ADDON_LOADED', 'MentorForever'); MOCK.fire('PLAYER_LOGIN'); MOCK.runTimers()
+              end)
+              step('Guide active', function()
+                assert(NS.activeGuide and NS.activeGuide.id == gid,
+                  'guide not active: ' .. tostring(NS.activeGuide and NS.activeGuide.id))
+              end)
+              step('Race filtered', function()
+                for _, list in ipairs({ NS.activeGuide.notes or {}, NS.activeGuide.tips or {},
+                                        NS.activeGuide.macros or {} }) do
                   for _, e in ipairs(list) do
-                    if e.races then local hit = false for _, r in ipairs(e.races) do if r == race then hit = true end end assert(hit, 'fremder Volkseintrag sichtbar') end
+                    if e.races then
+                      local hit = false
+                      for _, r in ipairs(e.races) do if r == race then hit = true end end
+                      assert(hit, 'entry for another race visible')
+                    end
                   end
                 end
               end)
-              step('Fenster', function() SlashCmdList.MENTORFOREVER(''); MOCK.runTimers(); assert(NS.Window.IsShown(), 'Fenster nicht offen') end)
+              step('Window', function()
+                SlashCmdList.MENTORFOREVER(''); MOCK.runTimers(); assert(NS.Window.IsShown(), 'window not open')
+              end)
               for _, lvl in ipairs({ 1, 10, 20, 40, 60 }) do
                 MOCK.level = lvl
                 for _, tab in ipairs({ 'now', 'levels', 'macros', 'tips' }) do
-                  step('Stufe ' .. lvl .. ' Reiter ' .. tab, function() MentorForeverFrame.tabs[tab]:Click(); MOCK.runTimers() end)
+                  step('Level ' .. lvl .. ' tab ' .. tab, function()
+                    MentorForeverFrame.tabs[tab]:Click(); MOCK.runTimers()
+                  end)
                 end
               end
-              step('Makros anlegen', function()
+              step('Create macros', function()
                 for _, m in ipairs(NS.activeGuide.macros) do
                   local idx, why = NS.Game.EnsureMacro(m, NS.activeGuide)
-                  assert(idx, m.key .. ' nicht angelegt: ' .. tostring(why))
+                  assert(idx, m.key .. ' not created: ' .. tostring(why))
                 end
               end)
               return table.concat(errors, ' | ')
             end""")(gid, race)
-            check(errs == "", "Rauchtest %s als %s: %s" % (cls, race, errs))
-        print("  Rauchtest %s: %d Völker" % (cls, len(game["classes"][cls]["races"])))
+            check(errs == "", "Smoke test %s as %s: %s" % (cls, race, errs))
+        print("  Smoke test %s: %d races" % (cls, len(game["classes"][cls]["races"])))
 
 
 if __name__ == "__main__":
@@ -225,7 +248,7 @@ if __name__ == "__main__":
     def check(cond, msg):
         if not cond:
             fails.append(msg)
-            print("  FEHLER:", msg)
+            print("  ERROR:", msg)
     main_part(check)
-    print("%d Fehler" % len(fails))
+    print("%d errors" % len(fails))
     sys.exit(1 if fails else 0)

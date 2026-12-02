@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
-"""Prüft die Sprachdateien von Mentor Forever außerhalb des Spiels.
+"""Checks the Mentor Forever language files outside the game.
 
-Aufruf (Mac und Windows gleich):  pip install lupa  ;  python3 tests/test_locales.py
-Läuft auch über tests/run.py, wenn dieser test_*.py-Dateien einsammelt.
+Usage (same on Mac and Windows):  pip install lupa  ;  python3 tests/test_locales.py
+Also runs via tests/run.py when it collects test_*.py files.
 
-Geprüft wird:
-- alle Dateien in Locales/ laden in Lua 5.1 ohne Fehler,
-- die erzeugten Dateien passen zu tools/locales/texts.py (nichts von Hand geändert),
-- jede Sprache hat genau die Schlüssel von Deutsch, kein Text ist leer,
-- Platzhalter (%s, %d) stimmen in Art und Reihenfolge mit Deutsch überein,
-- kein einzelnes "|" (Steuerzeichen des Spiels) außer Farbcodes aus GlobalStrings,
-- Begriffe mit gs= stimmen mit dem GlobalStrings-Auszug überein, uses= existieren dort,
-- Rückfall: aktive Sprache -> Englisch (außer bei Deutsch) -> Deutsch -> ns.LDefaults
-  -> (bei Deutsch) Englisch -> Schlüssel,
-- Sprachwahl "auto" nach GetLocale(), Umschalten und Rückruf.
+Checked:
+- all files in Locales/ load in Lua 5.1 without errors,
+- the generated files match tools/locales/texts.py (nothing edited by hand),
+- every language has exactly the keys of German, no text is empty,
+- placeholders (%s, %d) match German in kind and order,
+- no single "|" (the game's control character) except colour codes from GlobalStrings,
+- terms with gs= match the GlobalStrings extract, uses= exist there,
+- fallback: active language -> English (except for German) -> German -> ns.LDefaults
+  -> (for German) English -> key,
+- language choice "auto" via GetLocale(), switching and callback.
 """
 import json
 import os
@@ -29,12 +29,12 @@ sys.path.insert(0, TOOLS)
 import texts  # noqa: E402
 
 try:
-    from lupa.lua51 import LuaRuntime
+    from lupa.lua51 import LuaError, LuaRuntime
 except ImportError:  # pragma: no cover
-    print("lupa fehlt: pip install lupa")
+    print("lupa missing: pip install lupa")
     raise
 
-FILES = ["Locales.lua"] + [l + ".lua" for l in texts.LANGS]
+FILES = ["Locales.lua"] + [lang + ".lua" for lang in texts.LANGS]
 SPEC = re.compile(r"%(%|[-+ #0]*\d*(?:\.\d+)?[sdifgxXc])")
 
 
@@ -44,7 +44,7 @@ def read(name):
 
 
 def load_addon(client_locale="deDE"):
-    """Lädt die Dateien wie das Spiel: jede bekommt (Addonname, Namensraum) als ...)."""
+    """Loads the files like the game does: each one gets (addon name, namespace) as ...."""
     lua = LuaRuntime(unpack_returned_tuples=True)
     lua.execute('function GetLocale() return %s end' % json.dumps(client_locale))
     ns = lua.table()
@@ -62,7 +62,7 @@ class LocaleFiles(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.lua, cls.ns = load_addon()
-        cls.tables = {l: dict(cls.ns.Locales[l].items()) for l in texts.LANGS}
+        cls.tables = {lang: dict(cls.ns.Locales[lang].items()) for lang in texts.LANGS}
         with open(os.path.join(TOOLS, "globalstrings.json"), encoding="utf-8") as f:
             cls.gs = json.load(f)
 
@@ -82,7 +82,7 @@ class LocaleFiles(unittest.TestCase):
         for lang, t in self.tables.items():
             for key, value in t.items():
                 with self.subTest(lang=lang, key=key):
-                    self.assertTrue(isinstance(value, str) and value.strip(), "leer")
+                    self.assertTrue(isinstance(value, str) and value.strip(), "empty")
 
     def test_placeholders_match_german(self):
         for lang in texts.LANGS:
@@ -130,7 +130,7 @@ class LocaleFiles(unittest.TestCase):
 class Fallback(unittest.TestCase):
     def setUp(self):
         self.lua, self.ns = load_addon("deDE")
-        # Testeintrag nur in bestimmten Sprachen, um die Kette sichtbar zu machen
+        # Test entries only in some languages, so the fallback chain becomes visible
         L = self.ns.Locales
         L.deDE["T_DE"] = "de"
         L.enUS["T_EN"] = "en"
@@ -152,7 +152,7 @@ class Fallback(unittest.TestCase):
     def test_german_falls_back_to_german_not_english(self):
         self.ns.SetLanguage("deDE")
         self.assertEqual(self.get("T_BOTH"), "de")
-        # LDefaults (deutsch) kommt vor Englisch; Englisch nur noch vor dem nackten Schlüssel
+        # LDefaults (German) comes before English; English only comes before the bare key
         self.ns.LDefaults = self.lua.table_from({"T_BOTH": "kern", "T_EN": "kern"})
         self.assertEqual(self.get("T_BOTH"), "de")
         self.assertEqual(self.get("T_EN"), "kern")
@@ -179,7 +179,7 @@ class Fallback(unittest.TestCase):
         self.ns.OnLanguageChanged(wrap(lambda code: seen.append(code)))
         self.assertEqual(self.ns.SetLanguage("ruRU"), "ruRU")
         self.assertEqual(self.get("WINDOW_TAB_MACROS"), "Макросы")
-        self.ns.SetLanguage("ruRU")  # keine Änderung, kein zweiter Rückruf
+        self.ns.SetLanguage("ruRU")  # no change, so no second callback
         self.assertEqual(self.ns.SetLanguage("auto"), "deDE")
         self.assertEqual(self.get("WINDOW_TAB_MACROS"), "Makros")
         self.assertEqual(self.ns.SetLanguage("xxXX"), "deDE")
@@ -192,7 +192,7 @@ class Fallback(unittest.TestCase):
         self.assertTrue(all(x["name"] for x in langs))
 
     def test_l_is_read_only(self):
-        with self.assertRaises(Exception):
+        with self.assertRaises(LuaError):
             self.lua.eval("function(L) L.FOO = 1 end")(self.ns.L)
 
 

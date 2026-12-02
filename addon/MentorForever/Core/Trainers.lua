@@ -1,5 +1,6 @@
--- Mentor Forever: nächsten Klassen- oder Tierlehrer finden und das Ziel setzen.
--- Quellen: Datenmodul MentorForever_Data (Trainers) und eigene Lehrerbesuche (MentorForeverDB.trainersSeen).
+-- Mentor Forever: find the nearest class or pet trainer and set the waypoint.
+-- Sources: data module MentorForever_Data (Trainers) and the player's own trainer visits
+-- (MentorForeverDB.trainersSeen).
 local _, ns = ...
 local L = ns.L
 local Util, Game, Data = ns.Util, ns.Game, ns.Data
@@ -7,7 +8,7 @@ local Util, Game, Data = ns.Util, ns.Game, ns.Data
 local Trainers = {}
 ns.Trainers = Trainers
 
--- Lehrer im Startgebiet lehren nur bis etwa Stufe 6; ab dieser Stufe werden sie übersprungen.
+-- Starting-zone trainers only teach up to about level 6; from this level on they are skipped.
 Trainers.STARTER_UNTIL = 7
 
 local function playerFaction()
@@ -18,8 +19,8 @@ local function factionFits(f, mine)
   return f == nil or f == "Neutral" or mine == nil or f == mine
 end
 
--- Alle bekannten Lehrer einer Art: Datenmodul plus eigene Besuche (Besuche korrigieren den Ort).
--- kind: "class" oder "pet". Gibt eine Liste { npc, map, x, y, name, starter, check, verified, seen } zurück.
+-- All known trainers of one kind: data module plus own visits (visits correct the location).
+-- kind: "class" or "pet". Returns a list { npc, map, x, y, name, starter, check, verified, seen }.
 function Trainers.List(kind, class)
   local d, why = Data.Load()
   local list, byNpc, known = {}, {}, {}
@@ -41,29 +42,30 @@ function Trainers.List(kind, class)
     if npc and type(s) == "table" and Data.ValidPlace(s.map, s.x, s.y) and not s.trade then
       local e = byNpc[npc]
       if e then
-        -- Im Spiel gesehen: Ort und Name von dort übernehmen
+        -- Seen in the game: take location and name from there
         e.map, e.x, e.y, e.seen = s.map, s.x, s.y, true
         if s.name then e.localName = s.name end
       elseif not known[npc] and (s.kind or "class") == kind and (kind ~= "class" or s.class == class) then
-        list[#list + 1] = { npc = npc, map = s.map, x = s.x, y = s.y, faction = s.faction, localName = s.name, seen = true }
+        list[#list + 1] = { npc = npc, map = s.map, x = s.x, y = s.y, faction = s.faction, localName = s.name,
+          seen = true }
       end
     end
   end
   return list, (not d) and why or nil
 end
 
--- Anzeigename: im Spiel gesehen > vom Client geliefert > englischer Name aus den Daten.
+-- Display name: seen in the game > provided by the client > English name from the data.
 function Trainers.Name(e)
   return e.localName or Data.NpcName(e.npc) or e.name or ("NPC " .. tostring(e.npc))
 end
 
--- Sucht den nächsten Lehrer. Gibt den Eintrag, die Entfernung in Yards, einen Hinweis und die Wegschritte zurück:
---   e, dist, nil, {}        zu Fuß erreichbar (dist = Luftlinie)
---   e, nil, "route", steps  mit Schiff, Zeppelin, Portal oder Bahn (steps aus Travel.Route)
---   e, dist, nil            kein belegter Weg, aber derselbe Kontinent (Luftlinie wie bisher)
---   e, nil, "continent"     nur auf einem anderen Kontinent;  e, nil, "position"  eigener Ort unbekannt
--- oder nil und einen Grund: "data", "combat", "none".
--- Lehrer in Zonen weit über der eigenen Stufe zählen weiter weg (Travel.LevelPenalty).
+-- Finds the nearest trainer. Returns the entry, the distance in yards, a hint and the route steps:
+--   e, dist, nil, {}        reachable on foot (dist = straight line)
+--   e, nil, "route", steps  by ship, zeppelin, portal or tram (steps from Travel.Route)
+--   e, dist, nil            no known route, but the same continent (straight line as before)
+--   e, nil, "continent"     only on another continent;  e, nil, "position"  own location unknown
+-- or nil and a reason: "data", "combat", "none".
+-- Trainers in zones far above the player's level count as farther away (Travel.LevelPenalty).
 function Trainers.Nearest(kind, opts)
   opts = opts or {}
   local class = opts.class or Game.Class()
@@ -76,7 +78,7 @@ function Trainers.Nearest(kind, opts)
     if factionFits(e.faction, mine) then fits[#fits + 1] = e end
   end
   if #fits == 0 then return nil, "none" end
-  -- Startgebiet-Lehrer nur, solange man darunter ist oder es keine anderen gibt
+  -- Starting-zone trainers only while below that level or if there are no others
   if level >= Trainers.STARTER_UNTIL then
     local grown = {}
     for _, e in ipairs(fits) do if not e.starter then grown[#grown + 1] = e end end
@@ -86,7 +88,7 @@ function Trainers.Nearest(kind, opts)
   local pc, pwx, pwy
   if pmap then pc, pwx, pwy = Data.WorldPos(pmap, px, py) end
   if not pc then
-    -- Ohne eigenen Ort (z. B. in einer Instanz): bestätigte Einträge zuerst
+    -- Without an own location (e.g. in an instance): confirmed entries first
     table.sort(fits, function(a, b)
       local sa, sb = (a.seen or a.verified) and true or false, (b.seen or b.verified) and true or false
       if sa ~= sb then return sa end
@@ -122,8 +124,8 @@ function Trainers.Nearest(kind, opts)
   return other, nil, "continent"
 end
 
--- Sucht und markiert den nächsten Lehrer, schreibt das Ergebnis in den Chat.
--- kind: "class" (Standard) oder "pet" (nur für Jäger).
+-- Finds and marks the nearest trainer and writes the result to chat.
+-- kind: "class" (default) or "pet" (hunters only).
 function Trainers.FindAndMark(kind)
   kind = kind or "class"
   if kind == "pet" and Game.Class() ~= "HUNTER" then Util.Print(L.TRAINER_PET_ONLY_HUNTER); return end
@@ -146,7 +148,7 @@ function Trainers.FindAndMark(kind)
     Util.Print(L.MAP_PIN_TRAINER:format(name .. ", " .. place))
   end
   if e.check and not e.seen and not e.verified then Util.Print("|cffaaaaaa(" .. L.TRAINER_UNVERIFIED .. ")|r") end
-  -- Mit Weg: Schritte in den Chat, die Markierung zeigt auf den ersten und rückt nach jeder Fahrt weiter.
+  -- With a route: steps go to chat, the marker points at the first one and moves on after each trip.
   local how = ns.Travel.Start(note == "route" and steps or nil, e.map, e.x, e.y, name, { npc = e.npc, kind = kind })
   if how then Util.Print(L.TRAINER_WAYPOINT_SET:format(name)) else Util.Print(L.MAP_PIN_FAILED) end
   return e, how

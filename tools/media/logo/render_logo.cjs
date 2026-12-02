@@ -1,4 +1,5 @@
-// Rendert logo.svg mit Chromium (Playwright) zu PNG. Aufruf: node tools/media/logo/render_logo.cjs tools/media/logo/logo.svg docs/images/logo-1024.png
+// Renders logo.svg to PNG with Chromium (Playwright).
+// Usage: node tools/media/logo/render_logo.cjs tools/media/logo/logo.svg docs/images/logo-1024.png
 const { chromium } = require('playwright');
 const fs = require('fs');
 (async () => {

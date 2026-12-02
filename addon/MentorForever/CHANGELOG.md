@@ -22,6 +22,24 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.0.2 (2026-12-02)
+
+Code-quality release. Almost nothing changes in the game; the code now follows fixed coding guidelines (docs/coding-guidelines.md in the repository).
+
+### Changed
+
+- The AI prompt in the settings names the game version of your client instead of a fixed "1.60.1", so it stays right after a Forever patch.
+- The built-in hunter guide has a new ID (hunter-bm-standard), like the other built-in guides. Your chosen guide is carried over automatically.
+- The trainer line in /mentor debug is in English like the rest of the debug output.
+
+### Deutsch
+
+Code-Qualität. Im Spiel ändert sich fast nichts; der Code folgt jetzt festen Code-Regeln (docs/coding-guidelines.md im Repository).
+
+- Der KI-Prompt in den Einstellungen nennt die Spielversion deines Clients statt eines festen „1.60.1“ und stimmt so auch nach einem Forever-Patch.
+- Der eingebaute Jäger-Guide hat eine neue Kennung (hunter-bm-standard), wie die anderen eingebauten Guides. Dein gewählter Guide wird automatisch übernommen.
+- Die Lehrer-Zeile in /mentor debug ist englisch wie die übrige Debug-Ausgabe.
+
 ## 1.0.1 (2026-12-02)
 
 Bug-fix release. No new features.

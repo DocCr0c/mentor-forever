@@ -12,7 +12,6 @@ These rules apply to every change to Mentor Forever, whoever makes it. They are 
 
 **Check** says how a rule is enforced: **test** means `tests/run.py` checks it, **review** means whoever reviews the pull request checks it.
 
-Known exceptions until version 1.0.2: the tests for A1, W2, W3, N4, S2, T1, Q3, Q4, F1, F2 and the generator check of W4 are not written yet, so these rules are checked by review. Comments are still in German (K1), and the hunter guide still has the ID `hunter-bm-doccr0c` (N4).
 
 ### How the rules change
 
@@ -75,7 +74,7 @@ Four principles:
 
 | ID | Rule | Check |
 | --- | --- | --- |
-| T1 | Every visible text goes through `ns.L` with a key, including `/mentor debug` and error messages. | test (rough) |
+| T1 | Every visible text goes through `ns.L` with a key, including error messages. Exception: the diagnostic output of `/mentor debug` and the info block of `/mentor feedback` stay in English, so maintainers can read every report. | test (rough) |
 | T2 | Texts are maintained only in `tools/locales/texts.py`, always in all seven languages. Anything unverified gets `check=[...]`. | test |
 | T3 | No game names in code or language files: spells, talents, items, classes, zones and NPCs by ID from the game. | review |
 | T4 | Official terms from Blizzard's GlobalStrings of the Forever client. Never translate word for word, never take texts from other addons. | review |
@@ -109,7 +108,7 @@ Four principles:
 | ID | Rule | Check |
 | --- | --- | --- |
 | K1 | Comments in English. They say why something is the way it is, not what the line does. | review |
-| K2 | Public documentation in English first, then German. Internal working notes, test plans and names of people do not belong in the repository. | review |
+| K2 | English is the main language of the repository, German the second. Code, comments, commits, pull request titles and answers on GitHub are in English; public documentation, the CHANGELOG, templates and pull request descriptions are in English first, then German. Internal working notes, test plans and names of people do not belong in the repository. | review |
 | K3 | Every change players notice goes into the CHANGELOG under "Unreleased" or the new version, English first, from the player's point of view. | review |
 
 ### Q · Tests
@@ -125,7 +124,7 @@ Four principles:
 
 | ID | Rule | Check |
 | --- | --- | --- |
-| F1 | Lua indented with 2 spaces, no tabs, no trailing spaces, lines at most 120 characters (except long texts and generated files). UTF-8, LF line endings. | test |
+| F1 | Lua indented with 2 spaces, no tabs, no trailing spaces, lines at most 120 characters (except long texts, data tables such as `MentorForever_Data` and guides, and generated files). UTF-8, LF line endings. | test |
 | F2 | Python follows PEP 8 with 4 spaces, lines at most 120 characters. | test (Ruff) |
 
 ### V · Branches, pull requests and versions
@@ -141,6 +140,9 @@ Four principles:
 
 | Date | Rule | Change | Reason |
 | --- | --- | --- | --- |
+| 2026-12-02 | K2 | English is the main language, German the second, for everything public in the repository. | Maintainer's decision. |
+| 2026-12-02 | T1 | Exception for `/mentor debug` and the feedback info block: they stay in English. | Bug reports must be readable for maintainers in every language. |
+| 2026-12-02 | F1 | Clarified: data tables and guides count as long texts. Tests for A1, W2, W3, W4, N4, S2, T1, Q3, Q4, F1, F2 added in `tests/test_rules.py` (version 1.0.2). | Data records are one entry per line, like texts. |
 | 2026-12-02 | all | First version: rules collected from CONTRIBUTING, the interfaces and the language README, plus the review of 1.0.0. | Fixed rules every contribution can rely on. |
 
 ---
@@ -155,7 +157,6 @@ Diese Regeln gelten für jede Änderung an Mentor Forever, egal von wem. Sie sin
 
 **Prüfung** sagt, wie eine Regel durchgesetzt wird: **Test** heißt, `tests/run.py` prüft sie, **Durchsicht** heißt, wer den Pull Request durchsieht, prüft sie.
 
-Bekannte Abweichungen bis Version 1.0.2: Die Tests für A1, W2, W3, N4, S2, T1, Q3, Q4, F1, F2 und die Generator-Prüfung von W4 fehlen noch, bis dahin gilt für diese Regeln die Durchsicht. Die Kommentare sind noch deutsch (K1), und der Jäger-Guide hat noch die Kennung `hunter-bm-doccr0c` (N4).
 
 ### So ändern sich die Regeln
 
@@ -218,7 +219,7 @@ Vier Grundsätze:
 
 | Kennung | Regel | Prüfung |
 | --- | --- | --- |
-| T1 | Jeder sichtbare Text läuft über `ns.L` mit Schlüssel, auch in `/mentor debug` und in Fehlermeldungen. | Test (grob) |
+| T1 | Jeder sichtbare Text läuft über `ns.L` mit Schlüssel, auch Fehlermeldungen. Ausnahme: Die Fehlersuch-Ausgabe von `/mentor debug` und der Infoblock von `/mentor feedback` bleiben englisch, damit jede Meldung lesbar ist. | Test (grob) |
 | T2 | Texte nur in `tools/locales/texts.py` pflegen, immer in allen sieben Sprachen. Unbelegtes bekommt `check=[...]`. | Test |
 | T3 | Keine Spielnamen in Code oder Sprachdateien: Zauber, Talente, Gegenstände, Klassen, Zonen und NPCs per ID aus dem Spiel. | Durchsicht |
 | T4 | Offizielle Begriffe aus Blizzards GlobalStrings des Forever-Clients. Nie Wort für Wort übersetzen, nie Texte aus anderen Addons übernehmen. | Durchsicht |
@@ -252,7 +253,7 @@ Vier Grundsätze:
 | Kennung | Regel | Prüfung |
 | --- | --- | --- |
 | K1 | Kommentare auf Englisch. Sie sagen, warum etwas so ist, nicht was die Zeile tut. | Durchsicht |
-| K2 | Öffentliche Doku Englisch zuerst, dann Deutsch. Interne Arbeitsnotizen, Testpläne und Namen von Personen gehören nicht ins Repository. | Durchsicht |
+| K2 | Englisch ist die Hauptsprache des Repositorys, Deutsch die Zweitsprache. Code, Kommentare, Commits, Titel von Pull Requests und Antworten auf GitHub sind englisch; öffentliche Doku, CHANGELOG, Vorlagen und Beschreibungen von Pull Requests stehen zuerst auf Englisch, dann auf Deutsch. Interne Arbeitsnotizen, Testpläne und Namen von Personen gehören nicht ins Repository. | Durchsicht |
 | K3 | Jede Änderung, die Spieler bemerken, steht im CHANGELOG unter „Unreleased“ oder der neuen Version, Englisch zuerst, aus Sicht der Spieler. | Durchsicht |
 
 ### Q · Tests
@@ -268,7 +269,7 @@ Vier Grundsätze:
 
 | Kennung | Regel | Prüfung |
 | --- | --- | --- |
-| F1 | Lua mit 2 Leerzeichen eingerückt, keine Tabs, keine Leerzeichen am Zeilenende, Zeilen höchstens 120 Zeichen (ausgenommen lange Texte und erzeugte Dateien). UTF-8, Zeilenende LF. | Test |
+| F1 | Lua mit 2 Leerzeichen eingerückt, keine Tabs, keine Leerzeichen am Zeilenende, Zeilen höchstens 120 Zeichen (ausgenommen lange Texte, Datentabellen wie `MentorForever_Data` und Guides sowie erzeugte Dateien). UTF-8, Zeilenende LF. | Test |
 | F2 | Python nach PEP 8 mit 4 Leerzeichen, Zeilen höchstens 120 Zeichen. | Test (Ruff) |
 
 ### V · Zweige, Pull Requests und Versionen
@@ -284,4 +285,7 @@ Vier Grundsätze:
 
 | Datum | Regel | Änderung | Grund |
 | --- | --- | --- | --- |
+| 2026-12-02 | K2 | Englisch ist Hauptsprache, Deutsch Zweitsprache für alles Öffentliche im Repository. | Entscheidung des Maintainers. |
+| 2026-12-02 | T1 | Ausnahme für `/mentor debug` und den Feedback-Infoblock: bleiben englisch. | Fehlermeldungen müssen für Maintainer in jeder Sprache lesbar sein. |
+| 2026-12-02 | F1 | Klargestellt: Datentabellen und Guides zählen als lange Texte. Tests für A1, W2, W3, W4, N4, S2, T1, Q3, Q4, F1, F2 in `tests/test_rules.py` (Version 1.0.2). | Datensätze stehen je einer pro Zeile, wie Texte. |
 | 2026-12-02 | alle | Erste Fassung: Regeln aus CONTRIBUTING, Schnittstellen und Sprachen-README gesammelt, ergänzt um die Prüfung von 1.0.0. | Feste Regeln, auf die sich jeder Beitrag verlassen kann. |

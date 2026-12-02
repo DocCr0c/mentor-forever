@@ -1,24 +1,25 @@
 #!/usr/bin/env python3
-"""Holt die Spieldaten für die Standard-Guides und legt einen Auszug in tools/guides/gamedata.json ab.
+"""Fetches the game data for the standard guides and stores an extract in tools/guides/gamedata.json.
 
-Quellen:
-- talentsforever.com/data.json (CC BY 4.0): Talentbäume, Lehrerzauber je Klasse mit Rang, Stufe und Zauber-ID,
-  dazu, welche Ränge nicht beim Klassenlehrer zu haben sind (Portal-Lehrer, Buch/Quest, Talent).
-- Blizzards Client-Tabellen aus WoW Forever (Produkt wowf) über wago.tools: die Talentbäume (Trait-Tabellen,
-  ein Baum je Klasse) und SpellName in allen Sprachen. Die Namen sind die offiziellen Namen aus dem Client;
-  über sie ordnet Mentor die Talente im Spiel zu (Game.TalentNode). Die alte Tabelle Talent ist in Forever
-  ein Classic-Rest und wird nicht benutzt.
+Sources:
+- talentsforever.com/data.json (CC BY 4.0): talent trees, trainer spells per class with rank, level and spell ID,
+  plus which ranks the class trainer does not sell (portal trainer, book/quest, talent).
+- Blizzard's client tables from WoW Forever (product wowf) via wago.tools: the talent trees (Trait tables,
+  one tree per class) and SpellName in all languages. These are the official client names; Mentor uses
+  them to match talents in the game (Game.TalentNode). The old Talent table is a Classic leftover in
+  Forever and is not used.
 
-Gespeichert werden nur IDs, Lage, Stufen und Namen, keine Tooltip-Texte.
+Only IDs, positions, levels and names are stored, no tooltip texts.
 
-Dazu Symbole der Zauber (SpellMisc) als Standard-Symbol für Makros, Orte (Instanzen aus Map, Gebiete aus AreaTable) für {place:Name} in Guide-Texten und, mit --items,
-die Namen aller Gegenstände, die eine Quelle als {item:ID} nennt (tools/guides/items.json).
+Also spell icons (SpellMisc) as the default macro icon, places (instances from Map, zones from AreaTable)
+for {place:Name} in guide texts and, with --items, the names of all items a source names as {item:ID}
+(tools/guides/items.json).
 
-Aufruf (Mac und Windows gleich, Python 3.9+, Internet nötig):
-    python3 tools/guides/fetch_gamedata.py              # Build aus tools/locales/texts.py
+Usage (same on Mac and Windows, Python 3.9+, needs internet):
+    python3 tools/guides/fetch_gamedata.py              # build from tools/locales/texts.py
     python3 tools/guides/fetch_gamedata.py 1.60.2.xxxxx
-    python3 tools/guides/fetch_gamedata.py --items      # nur items.json neu (nach neuen {item:ID})
-Danach: python3 tools/guides/build_guides.py
+    python3 tools/guides/fetch_gamedata.py --items      # only rebuild items.json (after new {item:ID})
+Then: python3 tools/guides/build_guides.py
 """
 import csv
 import io
@@ -40,10 +41,10 @@ ITEMS = os.path.join(HERE, "items.json")
 SKIP_PLACE = re.compile(r"UNUSED|DELETE|\*\*\*|Test|Prototype|^Unused$|^City$|^Nine$|^Crafting$|GM Island", re.I)
 UA = {"User-Agent": "mentor-forever-tools"}
 
-# Guide-Sprachcode -> Client-Sprache. "es" nimmt esES; esMX wird verglichen und Abweichungen gemeldet.
+# guide language code -> client locale. "es" takes esES; esMX is compared and differences are reported.
 LANG = {"de": "deDE", "en": "enUS", "fr": "frFR", "es": "esES", "pt": "ptBR", "ru": "ruRU"}
 ALL_LANG = dict(LANG, mx="esMX")
-# Volk bei talentsforever -> Kennung im Guide-Format (Format.RACES; UnitRace, Scourge heißt UNDEAD)
+# race on talentsforever -> token in the guide format (Format.RACES; UnitRace, Scourge becomes UNDEAD)
 RACE_TOKEN = {"Human": "HUMAN", "Dwarf": "DWARF", "Night Elf": "NIGHTELF", "Gnome": "GNOME", "Orc": "ORC",
               "Undead": "UNDEAD", "Tauren": "TAUREN", "Troll": "TROLL", "Skyborne (High Order)": "SKYBORNE",
               "Skyborne (Windshaper)": "SKYBORNE"}
@@ -63,7 +64,7 @@ def table(name, build, locale="enUS"):
 
 
 def places(build):
-    """Instanzen (Map, Dungeon/Schlachtzug) und Gebiete der beiden Kontinente (AreaTable) mit Namen je Sprache."""
+    """Instances (Map, dungeon/raid) and zones of both continents (AreaTable) with names per language."""
     out = {}
     for code, loc in LANG.items():
         for r in table("Map", build, loc):
@@ -83,7 +84,7 @@ def places(build):
 
 
 def fetch_items(build):
-    """Namen der Gegenstände, die eine Klassen-Quelle als {item:ID} nennt (ItemSparse je Sprache)."""
+    """Names of the items a class source names as {item:ID} (ItemSparse per language)."""
     ids = set()
     cdir = os.path.join(HERE, "classes")
     for fn in sorted(os.listdir(cdir)):
@@ -100,9 +101,9 @@ def fetch_items(build):
     with open(ITEMS, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"build": build, "items": items}, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    print("Gespeichert: %s (%d Gegenstände)" % (os.path.relpath(ITEMS, ROOT), len(items)))
+    print("Saved: %s (%d items)" % (os.path.relpath(ITEMS, ROOT), len(items)))
     for m in missing:
-        print("ABWEICHUNG: Gegenstand %d nicht im Client" % m)
+        print("MISMATCH: item %d not in the client" % m)
 
 
 def main():
@@ -121,9 +122,10 @@ def main():
             if tok in set(RACE_TOKEN.values()) and int(r["PlayableRaceBit"]) >= 0:
                 race_names.setdefault(tok, {})[code] = r["Name_lang"]
                 race_bits.setdefault(tok, int(r["PlayableRaceBit"]))
-    # Talente im Spiel: ein Trait-Baum je Klasse; Name = OverrideName der Definition, sonst Zaubername
+    # talents in the game: one Trait tree per class; name = OverrideName of the definition, else the spell name
     defs = {code: {r["ID"]: r for r in table("TraitDefinition", build, loc)} for code, loc in ALL_LANG.items()}
-    spell = {code: {int(r["ID"]): r["Name_lang"] for r in table("SpellName", build, loc)} for code, loc in ALL_LANG.items()}
+    spell = {code: {int(r["ID"]): r["Name_lang"] for r in table("SpellName", build, loc)}
+             for code, loc in ALL_LANG.items()}
     nodes = {r["ID"]: r for r in table("TraitNode", build)}
     entries = {r["ID"]: r for r in table("TraitNodeEntry", build)}
     trees = {}
@@ -142,8 +144,8 @@ def main():
     def loc_spell(sid):
         return {code: spell[code].get(sid, "") for code in LANG}
 
-    out = {"source": "talentsforever.com data.json (CC BY 4.0, %s) und Client-Tabellen WoW Forever (wowf) %s via wago.tools"
-           % (tf.get("generated", "?"), build), "build": build, "classes": {}}
+    out = {"source": "talentsforever.com data.json (CC BY 4.0, %s) and client tables WoW Forever (wowf) %s"
+                     " via wago.tools" % (tf.get("generated", "?"), build), "build": build, "classes": {}}
     problems = []
     for cname, (token, _mask) in CLASSES.items():
         tf_trees = tf["talents"][cname]["trees"]
@@ -157,7 +159,8 @@ def main():
                 item = {"tree": ti, "row": t["row"], "col": t["col"], "max": t["max"], "req": t.get("req"),
                         "en": t["name"], "name": {"en": t["name"]}}
                 if not hits:
-                    problems.append("%s: Talent %s (%d/%d/%d) nicht im Client-Baum %s (Server-Hotfix?)" % (cname, t["name"], ti, t["row"], t["col"], tid))
+                    problems.append("%s: talent %s (%d/%d/%d) not in client tree %s (server hotfix?)"
+                                    % (cname, t["name"], ti, t["row"], t["col"], tid))
                 else:
                     h = hits[0]
                     item["spell"] = h["spell"]
@@ -165,10 +168,11 @@ def main():
                     if h["names"]["mx"] and h["names"]["mx"] != h["names"]["es"]:
                         item["name_mx"] = h["names"]["mx"]
                     if h["max"] != t["max"]:
-                        problems.append("%s: %s hat bei talentsforever %d Ränge, im Client %d" % (cname, t["name"], t["max"], h["max"]))
+                        problems.append("%s: %s has %d ranks on talentsforever, %d in the client"
+                                        % (cname, t["name"], t["max"], h["max"]))
                 talents.append(item)
         for n in sorted(set(client) - all_names):
-            problems.append("%s: %s nur im Client-Baum %s, nicht bei talentsforever" % (cname, n, tid))
+            problems.append("%s: %s only in client tree %s, not on talentsforever" % (cname, n, tid))
         spells = []
         for key, v in tf["spell_desc"].items():
             cls, sname, rank = key.split("|")
@@ -179,13 +183,14 @@ def main():
                 continue
             rk = re.match(r"Rank (\d+)", rank or "")
             sid = int(v["id"])
-            s = {"en": sname, "rank": int(rk.group(1)) if rk else 0, "id": sid, "level": int(m.group(1)), "name": loc_spell(sid)}
+            s = {"en": sname, "rank": int(rk.group(1)) if rk else 0, "id": sid, "level": int(m.group(1)),
+                 "name": loc_spell(sid)}
             for k in ("nt", "ns"):
                 if v.get(k):
                     s[k] = v[k]
             spells.append(s)
             if not spell["en"].get(sid):
-                problems.append("%s: Zauber %s %s (ID %d) fehlt im Client" % (cname, sname, rank, sid))
+                problems.append("%s: spell %s %s (ID %d) missing from the client" % (cname, sname, rank, sid))
         tabbed = {x[0] for tab in tf["spellbooks"][cname]["tabs"] for x in tab["spells"]}
         race_spells = {}
         for race, lst in tf.get("class_racials", {}).get(cname, {}).get("races", {}).items():
@@ -202,8 +207,8 @@ def main():
                                  "races": sorted(RACE_TOKEN[r["race"]] for f in tf["racials"].values() for r in f
                                                  if cname in r["classes"] and RACE_TOKEN[r["race"]]),
                                  "talents": talents, "spells": spells}
-    # Völker: Namen aus dem Client. Volksfähigkeiten: Zauber gleichen Namens, der in SkillLineAbility für dieses
-    # Volk eingetragen ist (RaceMask); ohne Treffer der einzige dort eingetragene, sonst die kleinste ID.
+    # Races: names from the client. Racial abilities: the spell of the same name that SkillLineAbility lists for
+    # this race (RaceMask); without a hit the only one listed there, otherwise the smallest ID.
     by_name = {}
     for sid, n in sorted(spell["en"].items()):
         by_name.setdefault(n, sid)
@@ -224,7 +229,7 @@ def main():
             return ids[0]
         return by_name.get(name)
     races = {}
-    for faction, lst in tf["racials"].items():
+    for lst in tf["racials"].values():
         for r in lst:
             tok = RACE_TOKEN[r["race"]]
             entry = races.setdefault(tok, {"name": race_names[tok], "classes": [], "abilities": []})
@@ -234,10 +239,10 @@ def main():
                 if a[0] not in [x["en"] for x in entry["abilities"]]:
                     entry["abilities"].append({"en": a[0], "id": sid, "name": loc_spell(sid) if sid else {"en": a[0]}})
                 if not sid:
-                    problems.append("Volksfähigkeit %s (%s) nicht im Client gefunden" % (a[0], r["race"]))
+                    problems.append("racial ability %s (%s) not found in the client" % (a[0], r["race"]))
     out["races"] = races
     out["places"] = places(build)
-    # Symbole (FileDataID aus SpellMisc) für Makros, die kein eigenes Symbol angeben
+    # icons (FileDataID from SpellMisc) for macros that set no icon of their own
     icons = {int(r["SpellID"]): int(r["SpellIconFileDataID"]) for r in table("SpellMisc", build)
              if r["DifficultyID"] == "0" and int(r["SpellIconFileDataID"] or 0)}
     for c in out["classes"].values():
@@ -252,9 +257,9 @@ def main():
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         json.dump(out, f, ensure_ascii=False, indent=1, sort_keys=True)
         f.write("\n")
-    print("Gespeichert: %s" % os.path.relpath(OUT, ROOT))
+    print("Saved: %s" % os.path.relpath(OUT, ROOT))
     for p in problems:
-        print("ABWEICHUNG: " + p)
+        print("MISMATCH: " + p)
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
-# Krieger: Waffen 1–60 (Standard-Guide von Mentor Forever).
-# Quelle für tools/guides/build_guides.py. Texte in de, en, fr, es, pt, ru; {Name} = offizieller Spielname
-# (Zauber, Talent, Volk, Volksfähigkeit, englisch geschrieben), {spell:Name} im Makro = Zauber-ID.
-# Werte in den Talentnotizen: talentsforever.com (CC BY 4.0), Tooltip-Stand WoW Forever 1.60.1 mit Server-Hotfixes.
-# Jede Aussage ist mit Quellen belegt (Stand 2026-12-01); Unbelegtes trägt „(zu prüfen)“.
-# Talentpfad nach dem Arms-Guide 1–60 von LudiDeo (mobalytics, 11.11.2026), abgeglichen mit icy-veins,
-# method.gg, mobalytics (Kargoz, Oli) und warcrafttavern.
-from build_guides import T, RACE_TITLE
+# Warrior: Arms 1–60 (standard guide of Mentor Forever).
+# Source for tools/guides/build_guides.py. Texts in de, en, fr, es, pt, ru; {Name} = official game name
+# (spell, talent, race, racial ability, written in English), {spell:Name} in a macro = spell ID.
+# Values in the talent notes: talentsforever.com (CC BY 4.0), tooltips as of WoW Forever 1.60.1 with server hotfixes.
+# Every statement is backed by sources (as of 2026-12-01); anything unverified carries "(zu prüfen)" / "(to verify)".
+# Talent path after the Arms guide 1–60 by LudiDeo (mobalytics, 11 Nov 2026), compared with icy-veins,
+# method.gg, mobalytics (Kargoz, Oli) and warcrafttavern.
+from build_guides import RACE_TITLE, T
 
 GUIDE = {
     "id": "warrior-arms-standard",
@@ -14,7 +14,7 @@ GUIDE = {
     "title": T(de="Krieger: Waffen 1–60", en="Warrior: Arms 1–60", fr="Guerrier : Armes 1–60",
                es="Guerrero: Armas 1–60", pt="Guerreiro: Armas 1–60", ru="Воин: Оружие 1–60"),
 
-    # key: (englischer Talentname, Begründung)
+    # key: (English talent name, reason)
     "talents": {
         "ir": ("Improved Rend", T(
             de="+12/23/35 % Blutungsschaden von {Rend}. {Rend} skaliert in Forever stark mit der Angriffskraft. Voraussetzung für {Deep Wounds}.",
@@ -150,12 +150,12 @@ GUIDE = {
             pt="1/3: você regenera 1% da vida em 6 s após sofrer um acerto crítico ou um golpe de mais de 20% da sua vida. O último ponto.",
             ru="1/3: восполняет 1% здоровья за 6 сек. после полученного крит. удара или удара больше 20% вашего здоровья. Последнее очко.")),
     },
-    # Stufe 10 bis 60, key:Anzahl (LudiDeo, mobalytics 11.11.2026)
+    # levels 10 to 60, key:count (LudiDeo, mobalytics 11 Nov 2026)
     "order": "ir:3 defl:2 iop:2 itm:3 am dw:3 defl ths:3 imp:2 ss bt:2 wm:2 isl wm:3 isl ms cru:5 spst defl:2 uw:5 enr:5 rs bc",
 
     "trainer": {
         "spells": {
-            # Klassenquests (warcraft.wiki.gg Warrior abilities (Forever), warcrafttavern, method.gg)
+            # class quests (warcraft.wiki.gg Warrior abilities (Forever), warcrafttavern, method.gg)
             "Defensive Stance": ("quest", T(
                 de="Die Quest ab Stufe 10 beginnt in deinem Startgebiet; sie bringt auch {Taunt} und {Sunder Armor}, eine Folgequest eine Einhandwaffe zur Wahl.",
                 en="The quest from level 10 starts in your starting area; it also teaches {Taunt} and {Sunder Armor}, and a follow-up quest gives a one-handed weapon of your choice.",
@@ -191,7 +191,7 @@ GUIDE = {
                 es="Llega con la misión de {Berserker Stance}; rangos 2 y 3 con el instructor.",
                 pt="Vem com a missão de {Berserker Stance}; graus 2 e 3 com o instrutor.",
                 ru="Дается вместе с заданием на «{Berserker Stance}»; ранги 2 и 3 — у учителя.")),
-            # Nur mit Schild oder nur zum Tanken (Tooltips); optional statt skip, weil Guides einen Schild mitführen
+            # shield-only or tanking-only (tooltips); optional rather than skip because guides carry a shield
             "Shield Bash": ("optional", T(
                 de="Braucht einen Schild ({Battle Stance} oder {Defensive Stance}). Lohnt sich, wenn du einen Schild zum Unterbrechen mitnimmst; sonst unterbrichst du ab 38 mit {Pummel}.",
                 en="Needs a shield ({Battle Stance} or {Defensive Stance}). Worth it if you carry a shield to interrupt; otherwise you interrupt with {Pummel} from 38.",
@@ -532,7 +532,7 @@ GUIDE = {
            pt="Como guerreiro você causa dano corpo a corpo ou tanqueia. {Battle Shout} aumenta o Poder de Ataque de toda a raide, {Sunder Armor} reduz a armadura do alvo até cinco vezes, {Demoralizing Shout} enfraquece o Poder de Ataque inimigo e {Thunder Clap} deixa os ataques inimigos mais lentos.",
            ru="Воин наносит урон в ближнем бою или танкует. «{Battle Shout}» повышает силу атаки всего рейда, «{Sunder Armor}» до пяти раз снижает броню цели, «{Demoralizing Shout}» ослабляет силу атаки врагов, а «{Thunder Clap}» замедляет их атаки.")),
 
-        # Völker (Volksfähigkeiten laut talentsforever.com / Client)
+        # races (racial abilities per talentsforever.com / client)
         (RACE_TITLE("HUMAN"),
          T(de="{Will to Survive} löst sofort jede Betäubung (3 Min.); {Ruthless} gibt dauerhaft +1 % kritische Trefferchance, gut für {Deep Wounds}.",
            en="{Will to Survive} breaks any stun instantly (3 min); {Ruthless} gives a permanent +1% critical strike chance, good for {Deep Wounds}.",

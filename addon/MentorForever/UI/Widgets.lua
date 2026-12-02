@@ -1,12 +1,12 @@
--- Mentor Forever: wiederverwendbare Bausteine der Oberfläche.
+-- Mentor Forever: reusable UI building blocks.
 local _, ns = ...
 local W = {}
 ns.Widgets = W
 
--- Einfacher Knopf im Spielstil. Der Knopf passt sich seinem Text an, damit lange Übersetzungen nicht
--- über den Rand ragen: erst breiter (von width bis maxWidth), dann kleinere Schrift, zuletzt gekürzt mit „…“.
--- Ohne maxWidth bleibt die Breite fest. Die Breite gilt nach jedem SetText (b:GetWidth()).
-local FIT_PAD = 20 -- Platz für die Knopfenden links und rechts
+-- Simple game-style button. It adapts to its text so long translations do not
+-- overflow: first wider (from width up to maxWidth), then a smaller font, finally truncated with "…".
+-- Without maxWidth the width stays fixed. The width is valid after each SetText (b:GetWidth()).
+local FIT_PAD = 20 -- room for the button ends on the left and right
 
 local function textWidth(fs)
   if fs.GetUnboundedStringWidth then return fs:GetUnboundedStringWidth() or 0 end
@@ -48,7 +48,7 @@ function W.Button(parent, text, width, maxWidth)
   return b
 end
 
--- Mehrzeiliges Textfeld mit Bildlauf. readOnly: Text lässt sich markieren und kopieren, aber nicht ändern.
+-- Multi-line scrolling text box. readOnly: the text can be selected and copied, but not changed.
 function W.TextBox(parent, readOnly)
   local scroll = CreateFrame("ScrollFrame", nil, parent, "UIPanelScrollFrameTemplate")
   local bg = scroll:CreateTexture(nil, "BACKGROUND")
@@ -83,8 +83,8 @@ function W.TextBox(parent, readOnly)
   return scroll
 end
 
--- Einzeiliges Feld für einen Link: lässt sich markieren und kopieren, aber nicht ändern.
--- Beim Anklicken ist der ganze Link markiert, damit Strg+C reicht.
+-- Single-line field for a link: can be selected and copied, but not changed.
+-- Clicking it selects the whole link, so Ctrl+C is enough.
 function W.LinkBox(parent)
   local edit = CreateFrame("EditBox", nil, parent, "InputBoxTemplate")
   edit:SetAutoFocus(false)
@@ -107,7 +107,7 @@ function W.LinkBox(parent)
   return edit
 end
 
--- Fenster zum Kopieren eines Textes (Export, Talent-Auslese, Fehlersuche)
+-- Window for copying a text (export, talent readout, debugging)
 local copy
 function W.ShowCopy(title, text)
   if not copy then
@@ -141,7 +141,7 @@ function W.ShowCopy(title, text)
   copy.box:SelectAll()
 end
 
--- Tooltip-Helfer
+-- Tooltip helpers
 function W.Tooltip(frame, lines)
   frame:SetScript("OnEnter", function(self)
     GameTooltip:SetOwner(self, "ANCHOR_RIGHT")

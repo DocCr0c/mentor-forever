@@ -1,24 +1,24 @@
--- Mentor Forever: Sprachmechanik. Lädt als erste Datei (siehe MentorForever.toc).
+-- Mentor Forever: language mechanics. Loads as the first file (see MentorForever.toc).
 --
--- Zugriff im Kern:   local L = ns.L ; L.CLOSE ; L.LEVEL_HEADER:format(12)
--- Sprache wählen:     ns.SetLanguage("auto" | "deDE" | "enUS" | "frFR" | "esES" | "esMX" | "ptBR" | "ruRU")
--- Abfragen:           ns.GetLanguage() -> aktive Sprache, ns.GetLanguageSetting() -> Einstellung
--- Auswahlliste:       ns.GetLanguages() -> { { code = "deDE", name = "Deutsch" }, ... }
--- Rückruf:            ns.OnLanguageChanged(function(code) ... end)
+-- Access in the core:  local L = ns.L ; L.CLOSE ; L.LEVEL_HEADER:format(12)
+-- Choose language:     ns.SetLanguage("auto" | "deDE" | "enUS" | "frFR" | "esES" | "esMX" | "ptBR" | "ruRU")
+-- Query:               ns.GetLanguage() -> active language, ns.GetLanguageSetting() -> setting
+-- Choice list:         ns.GetLanguages() -> { { code = "deDE", name = "Deutsch" }, ... }
+-- Callback:            ns.OnLanguageChanged(function(code) ... end)
 --
--- Suche nach einem Text:
---   aktive Sprache -> Englisch (nur wenn die aktive Sprache nicht Deutsch ist)
---   -> Deutsch -> ns.LDefaults (Kern, Core/LocaleDefaults.lua)
---   -> Englisch (nur bei Deutsch, als letzte Rettung vor dem Schlüssel) -> der Schlüssel selbst.
--- Im deutschen Client fällt also alles still auf Deutsch zurück, sonst auf Englisch.
--- ns.LDefaults wird bei jeder Suche neu gelesen, weil der Kern die Tabelle erst nach
--- diesen Dateien anlegt.
+-- Lookup of a text:
+--   active language -> English (only if the active language is not German)
+--   -> German -> ns.LDefaults (core, Core/LocaleDefaults.lua)
+--   -> English (only for German, as a last resort before the key) -> the key itself.
+-- So in the German client everything silently falls back to German, otherwise to English.
+-- ns.LDefaults is read again on every lookup because the core creates the table only after
+-- these files.
 
 local _, ns = ...
 
 local ORDER = { "deDE", "enUS", "frFR", "esES", "esMX", "ptBR", "ruRU" }
 
--- Namen in der jeweiligen Sprache selbst, wie in Sprachauswahlen üblich.
+-- Names in their own language, as usual in language pickers.
 local NAMES = {
   deDE = "Deutsch",
   enUS = "English",
@@ -29,7 +29,7 @@ local NAMES = {
   ruRU = "Русский",
 }
 
--- Client-Sprachen, die wir nicht eigens haben, auf die nächste vorhandene abbilden.
+-- Map client languages we do not have to the closest one we do.
 local CLIENT_MAP = {
   enGB = "enUS",
   enCN = "enUS",
@@ -45,9 +45,9 @@ local missing = {}
 
 ns.Locales = tables
 
--- Legt die Tabelle einer Sprache an (aus den erzeugten Dateien Locales/<code>.lua).
+-- Creates the table of a language (from the generated files Locales/<code>.lua).
 function ns.NewLocale(code)
-  assert(NAMES[code], "Mentor Forever: unbekannte Sprache " .. tostring(code))
+  assert(NAMES[code], "Mentor Forever: unknown language " .. tostring(code))
   local t = tables[code]
   if not t then
     t = {}
@@ -102,7 +102,8 @@ ns.L = setmetatable({}, {
     return lookup(key)
   end,
   __newindex = function(_, key)
-    error("Mentor Forever: ns.L ist nur zum Lesen da. Neue Texte gehören nach Core/LocaleDefaults.lua (Kern) bzw. tools/locales/texts.py (Schlüssel " .. tostring(key) .. ").", 2)
+    error("Mentor Forever: ns.L is read-only. New texts belong in Core/LocaleDefaults.lua (core) or tools/locales/texts.py (key " -- rule F1: long text
+      .. tostring(key) .. ").", 2)
   end,
 })
 
@@ -116,7 +117,7 @@ local function notify()
   end
 end
 
--- code: "auto" oder einer der sieben Sprachcodes. Unbekanntes gilt als "auto".
+-- code: "auto" or one of the seven language codes. Anything unknown counts as "auto".
 function ns.SetLanguage(code)
   if code ~= "auto" and not NAMES[code] then
     code = "auto"
@@ -148,12 +149,12 @@ function ns.GetLanguages()
 end
 
 function ns.OnLanguageChanged(func)
-  assert(type(func) == "function", "Mentor Forever: OnLanguageChanged braucht eine Funktion")
+  assert(type(func) == "function", "Mentor Forever: OnLanguageChanged needs a function")
   listeners[#listeners + 1] = func
 end
 
--- Für /mentor debug: Schlüssel, die in keiner Tabelle standen (nur seit dem Laden).
--- Und je Sprache die Schlüssel, die in Deutsch stehen, dort aber fehlen.
+-- For /mentor debug: keys that were in no table (since loading only).
+-- And per language the keys that exist in German but are missing there.
 function ns.GetMissingTexts(code)
   if code == nil then
     local list = {}

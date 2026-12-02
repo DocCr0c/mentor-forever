@@ -1,5 +1,5 @@
--- Mentor Forever: Einstellungen im Spielmenü (Optionen › AddOns › Mentor Forever).
--- Sprache, Guides wählen/löschen/als Text ausgeben, Import, Minikarten-Knopf, Feedback und die Anleitung mit KI-Prompt.
+-- Mentor Forever: settings in the game menu (Options › AddOns › Mentor Forever).
+-- Language, choose/delete/export guides, import, minimap button, feedback and the guide with AI prompt.
 local _, ns = ...
 local L = ns.L
 local Util, Game, W = ns.Util, ns.Game, ns.Widgets
@@ -89,30 +89,37 @@ local function create()
   panel.feedback:SetScript("OnClick", function() ns.FeedbackUI.Open() end)
   W.Tooltip(panel.feedback, function() return { L.FEEDBACK_BUTTON, L.FEEDBACK_TOOLTIP } end)
 
-  -- Sprache
+  -- Language
   panel.langHeader = header("", title, 16)
   panel.langButtons = {}
 
-  -- Schalter
-  panel.minimap = checkbox("SETTINGS_MINIMAP", panel.langHeader, function() return not (MentorForeverDB.minimap and MentorForeverDB.minimap.hide) end,
-    function(v) MentorForeverDB.minimap = MentorForeverDB.minimap or {}; MentorForeverDB.minimap.hide = not v; if ns.Minimap then ns.Minimap.Update() end end)
+  -- Toggles
+  panel.minimap = checkbox("SETTINGS_MINIMAP", panel.langHeader,
+    function() return not (MentorForeverDB.minimap and MentorForeverDB.minimap.hide) end,
+    function(v) MentorForeverDB.minimap = MentorForeverDB.minimap or {}; MentorForeverDB.minimap.hide = not v;
+      if ns.Minimap then ns.Minimap.Update() end end)
   panel.minimap:ClearAllPoints()
   panel.minimap:SetPoint("TOPLEFT", panel.langHeader, "BOTTOMLEFT", -2, -40)
-  panel.openOnLevel = checkbox("SETTINGS_OPEN_ON_LEVEL", panel.minimap, function() return MentorForeverDB.openOnLevelUp == true end,
+  panel.openOnLevel = checkbox("SETTINGS_OPEN_ON_LEVEL", panel.minimap,
+    function() return MentorForeverDB.openOnLevelUp == true end,
     function(v) MentorForeverDB.openOnLevelUp = v and true or false end)
-  panel.tomtom = checkbox("SETTINGS_TOMTOM", panel.openOnLevel, function() return MentorForeverDB.useTomTom ~= false end,
+  panel.tomtom = checkbox("SETTINGS_TOMTOM", panel.openOnLevel,
+    function() return MentorForeverDB.useTomTom ~= false end,
     function(v) MentorForeverDB.useTomTom = v end)
-  -- Zähm-Orte auf der Weltkarte (nur Jäger, UI/MapPins.lua)
-  panel.mapTaming = checkbox("SETTINGS_MAP_TAMING", panel.tomtom, function() return ns.MapPins and ns.MapPins.Enabled() end,
+  -- Taming spots on the world map (hunters only, UI/MapPins.lua)
+  panel.mapTaming = checkbox("SETTINGS_MAP_TAMING", panel.tomtom,
+    function() return ns.MapPins and ns.MapPins.Enabled() end,
     function(v) if ns.MapPins then ns.MapPins.SetEnabled(v) end end)
-  -- Reiter „Zähmen“ mit besonderen Tieren im Fenster (nur Jäger, UI/Window.lua)
+  -- "Taming" tab with special beasts in the window (hunters only, UI/Window.lua)
   panel.tamingTab = checkbox("SETTINGS_TAMING_TAB", panel.mapTaming, function() return ns.Window.TamingEnabled() end,
     function(v) ns.Window.SetTamingEnabled(v) end)
-  -- Lehrer-Ratgeber (UI/TrainerAdvisor.lua); nil gilt als eingeschaltet
-  panel.trainerAdvisor = checkbox("SETTINGS_TRAINER_COLORS", panel.tamingTab, function() return MentorForeverDB.trainerAdvisor ~= false end,
+  -- Trainer advisor (UI/TrainerAdvisor.lua); nil counts as on
+  panel.trainerAdvisor = checkbox("SETTINGS_TRAINER_COLORS", panel.tamingTab,
+    function() return MentorForeverDB.trainerAdvisor ~= false end,
     function(v) MentorForeverDB.trainerAdvisor = v; if ns.TrainerAdvisor then ns.TrainerAdvisor.Refresh() end end)
-  -- Talentfenster nach dem Guide markieren (UI/TalentAdvisor.lua); nil gilt als eingeschaltet
-  panel.talentAdvisor = checkbox("SETTINGS_TALENT_COLORS", panel.trainerAdvisor, function() return MentorForeverDB.talentAdvisor ~= false end,
+  -- Mark the talent window according to the guide (UI/TalentAdvisor.lua); nil counts as on
+  panel.talentAdvisor = checkbox("SETTINGS_TALENT_COLORS", panel.trainerAdvisor,
+    function() return MentorForeverDB.talentAdvisor ~= false end,
     function(v) MentorForeverDB.talentAdvisor = v; if ns.TalentAdvisor then ns.TalentAdvisor.Refresh() end end)
 
   -- Guides
@@ -126,7 +133,7 @@ local function create()
   panel.import:SetPoint("TOPLEFT", panel.guideList, "BOTTOMLEFT", 0, -8)
   panel.import:SetScript("OnClick", function() ns.Import.Open() end)
 
-  -- Eigenen Guide erstellen
+  -- Create your own guide
   panel.createHeader = header("", panel.import, 24)
   panel.howto = inner:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
   panel.howto:SetPoint("TOPLEFT", panel.createHeader, "BOTTOMLEFT", 0, -8)
@@ -141,7 +148,9 @@ local function create()
   panel.prompt:SetPoint("TOPLEFT", panel.select, "BOTTOMLEFT", 4, -10)
   panel.prompt:SetPoint("RIGHT", inner, "RIGHT", -36, 0)
   panel.prompt:SetHeight(260)
-  panel.select:SetScript("OnClick", function() panel.prompt:SelectAll(); panel.copyHint:SetText(L.SETTINGS_PROMPT_COPY_HINT) end)
+  panel.select:SetScript("OnClick", function()
+    panel.prompt:SelectAll(); panel.copyHint:SetText(L.SETTINGS_PROMPT_COPY_HINT)
+  end)
   panel.prompt.edit:HookScript("OnEditFocusLost", function() panel.copyHint:SetText("") end)
 
   panel:SetScript("OnShow", function() Settings_.Refresh() end)
@@ -177,7 +186,7 @@ function Settings_.Refresh()
   panel.logo:SetTexture(ns.Media("icon", "mentor"))
   panel.feedback:SetText(L.FEEDBACK_BUTTON)
 
-  -- Sprachknöpfe: Breite nach Text, Umbruch am rechten Rand
+  -- Language buttons: width from the text, wrap at the right edge
   panel.langHeader:SetText(L.SETTINGS_LANGUAGE)
   for _, b in ipairs(panel.langButtons) do b:Hide() end
   local x, y = 0, -8
@@ -222,7 +231,7 @@ function Settings_.Refresh()
   panel.guideHeader:ClearAllPoints()
   panel.guideHeader:SetPoint("TOPLEFT", panel.talentAdvisor, "BOTTOMLEFT", 2, -20)
 
-  -- Guides der eigenen Klasse
+  -- Guides of the player's class
   panel.guideHeader:SetText(L.SETTINGS_GUIDES)
   local list = ns.Guides.ForClass(Game.Class())
   local active = ns.activeGuide and (ns.activeGuide.source or ns.activeGuide)
@@ -233,12 +242,16 @@ function Settings_.Refresh()
     r:SetPoint("TOPLEFT", 0, -(i - 1) * 28)
     r:SetPoint("RIGHT", panel.guideList, "RIGHT", 0, 0)
     local builtin = ns.Guides.IsBuiltin(g)
-    local label = Util.Text(g.title) .. "  |cff999999(" .. (builtin and L.SETTINGS_BUILTIN or L.SETTINGS_IMPORTED) .. ")|r"
-    -- Markierung des aktiven Guides als kleine Grafik: Zeichen wie „►“ hat die Spielschrift nicht (leeres Kästchen).
-    if g == active then label = "|T" .. ns.Media("iconSmall", "status-erledigt") .. ":14:14|t " .. label .. "  |cff7fd17f" .. L.SETTINGS_ACTIVE .. "|r" end
+    local label = Util.Text(g.title) .. "  |cff999999("
+      .. (builtin and L.SETTINGS_BUILTIN or L.SETTINGS_IMPORTED) .. ")|r"
+    -- Marks the active guide with a small texture: the game font has no glyph like "►" (empty box).
+    if g == active then
+      label = "|T" .. ns.Media("iconSmall", "status-erledigt") .. ":14:14|t " .. label .. "  |cff7fd17f"
+        .. L.SETTINGS_ACTIVE .. "|r"
+    end
     r.text:SetText(label)
     r.use:SetText(L.SETTINGS_USE)
-    -- Eine importierte Kopie, die älter ist als der eingebaute Guide gleicher Kennung, gilt nicht (Guides.Get).
+    -- An imported copy older than the built-in guide with the same ID does not apply (Guides.Get).
     local shadowed = not builtin and ns.Guides.Get(g.id) ~= g
     r.use:SetEnabled(g ~= active and not shadowed)
     r.use:SetScript("OnClick", function() ns.Guides.SetActive(g.id); ns.SelectGuide(); Settings_.Refresh() end)
@@ -252,15 +265,15 @@ function Settings_.Refresh()
   panel.guideList:SetHeight(math.max(1, #list * 28))
   panel.import:SetText(L.SETTINGS_IMPORT)
 
-  -- Anleitung und Prompt
+  -- How-to and prompt
   panel.createHeader:SetText(L.SETTINGS_CREATE_TITLE)
   panel.howto:SetText(L.SETTINGS_CREATE_HOWTO)
   panel.select:SetText(L.SETTINGS_PROMPT_SELECT)
   panel.prompt:SetText(ns.Prompt.Text())
 end
 
--- Importierten Guide erst nach Rückfrage löschen (Fenster des Spiels, wie beim Zerstören eines Gegenstands).
--- Ohne StaticPopup (anderer Client) wird nicht gelöscht.
+-- Delete an imported guide only after asking (game dialog, as when destroying an item).
+-- Without StaticPopup (other client) nothing is deleted.
 local POPUP = "MENTORFOREVER_DELETE_GUIDE"
 function Settings_.ConfirmDelete(g)
   if not (StaticPopupDialogs and StaticPopup_Show) then return end

@@ -1,6 +1,6 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
-	<!-- Mentor Forever: Vorlage für die Zähm-Ort-Markierungen auf der Weltkarte (UI/MapPins.lua).
-	     WorldMapFrame:AcquirePin braucht eine benannte Vorlage; Aussehen und Verhalten setzt die Mixin-Tabelle. -->
+	<!-- Mentor Forever: template for the taming spot markers on the world map (UI/MapPins.lua).
+	     WorldMapFrame:AcquirePin needs a named template; the mixin table sets look and behaviour. -->
 	<Frame name="MentorForeverTamingPinTemplate" mixin="MentorForeverTamingPinMixin" enableMouse="true" virtual="true">
 		<Size x="30" y="30"/>
 	</Frame>

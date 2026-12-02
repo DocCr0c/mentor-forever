@@ -1,5 +1,5 @@
--- Mentor Forever: Zugriff auf das Datenmodul MentorForever_Data (Lehrer, Zähm-Orte).
--- Das Modul ist LoadOnDemand und wird erst geladen, wenn eine Funktion es braucht.
+-- Mentor Forever: access to the data module MentorForever_Data (trainers, taming spots).
+-- The module is LoadOnDemand and is only loaded once a function needs it.
 local _, ns = ...
 local Game = ns.Game
 
@@ -8,7 +8,7 @@ ns.Data = Data
 
 Data.ADDON = "MentorForever_Data"
 
--- Gibt die Datentabelle zurück oder nil und einen Grund: "combat", "missing", "disabled".
+-- Returns the data table, or nil and a reason: "combat", "missing", "disabled".
 function Data.Load()
   if type(MentorForever_Data) == "table" and MentorForever_Data.Trainers then return MentorForever_Data end
   if Game.InCombat() then return nil, "combat" end
@@ -21,13 +21,13 @@ function Data.Load()
   return MentorForever_Data
 end
 
--- Prüft einen Ort: Karte als Zahl, x und y von 0 bis 1.
+-- Checks a place: map as a number, x and y from 0 to 1.
 function Data.ValidPlace(map, x, y)
   return type(map) == "number" and type(x) == "number" and type(y) == "number"
     and x >= 0 and x <= 1 and y >= 0 and y <= 1
 end
 
--- Weltposition eines Kartenpunkts: Kontinent, x, y (in Yards) oder nil.
+-- World position of a map point: continent, x, y (in yards), or nil.
 function Data.WorldPos(map, x, y)
   if not (C_Map and C_Map.GetWorldPosFromMapPos and CreateVector2D) then return nil end
   local ok, continent, pos = pcall(C_Map.GetWorldPosFromMapPos, map, CreateVector2D(x, y))
@@ -38,7 +38,7 @@ function Data.WorldPos(map, x, y)
   return continent, wx, wy
 end
 
--- Position der Spielfigur: Karte, x, y (0 bis 1) oder nil (z. B. in Instanzen).
+-- Player position: map, x, y (0 to 1), or nil (e.g. in instances).
 function Data.PlayerPlace()
   if not (C_Map and C_Map.GetBestMapForUnit) then return nil end
   local map = C_Map.GetBestMapForUnit("player")
@@ -50,13 +50,13 @@ function Data.PlayerPlace()
   return map, x, y
 end
 
--- Name einer Karte oder Zone in der Sprache des Spiels.
+-- Name of a map or zone in the game's language.
 function Data.MapName(map)
   local info = C_Map and C_Map.GetMapInfo and C_Map.GetMapInfo(map)
   return info and info.name or ("#" .. tostring(map))
 end
 
--- Name eines NPCs in der Sprache des Spiels, sonst nil. Nutzt die Tooltip-Daten des Clients.
+-- Name of an NPC in the game's language, otherwise nil. Uses the client's tooltip data.
 local npcNames = {}
 function Data.NpcName(npc)
   if npcNames[npc] then return npcNames[npc] end
@@ -68,11 +68,13 @@ function Data.NpcName(npc)
   return nil
 end
 
--- Begleiter-Fähigkeiten (PetAbilities.lua) und wer sie beim Zähmen lehrt (Taming.lua, TamingRanks.lua, TamingSpecial.lua) ---
+-- Pet abilities (PetAbilities.lua) and who teaches them via taming
+-- (Taming.lua, TamingRanks.lua, TamingSpecial.lua) ---
 
 local petIndex, tamerIndex
 
--- Ein Rang aus PetAbilities.lua ({ name, rank, spell, level, petLevel, tp, source, families, notFamilies, check }) oder nil.
+-- One rank from PetAbilities.lua or nil:
+-- { name, rank, spell, level, petLevel, tp, source, families, notFamilies, check }
 function Data.PetAbility(id)
   local d = Data.Load()
   if not d or type(d.PetAbilities) ~= "table" then return nil end
@@ -85,7 +87,7 @@ function Data.PetAbility(id)
   return petIndex[id]
 end
 
--- Tiere, die diesen Rang beim Zähmen lehren, für die eigene Fraktion, niedrigste Stufe zuerst.
+-- Beasts that teach this rank when tamed, for the player's faction, lowest level first.
 function Data.PetAbilityTamers(id)
   local d = Data.Load()
   if not d then return {} end
@@ -106,7 +108,7 @@ function Data.PetAbilityTamers(id)
         add(e)
       end
     end
-    -- Besondere Tiere, die nicht in Taming stehen, aber Ränge lehren (TamingSpecial.lua)
+    -- Special beasts that are not in Taming but still teach ranks (TamingSpecial.lua)
     for _, e in ipairs(d.TamingSpecial or {}) do
       if type(e) == "table" and type(e.npc) == "number" and not inTaming[e.npc] and type(e.abilities) == "table"
         and type(e.map) == "number" and type(e.minLevel) == "number" then
@@ -126,7 +128,7 @@ function Data.PetAbilityTamers(id)
   return out
 end
 
--- Name einer Tierfamilie in der Sprache des Spiels (Families.lua), sonst der englische Schlüssel.
+-- Name of a pet family in the game's language (Families.lua), otherwise the English key.
 function Data.FamilyName(key)
   local d = Data.Load()
   local f = d and d.Families and d.Families[key]

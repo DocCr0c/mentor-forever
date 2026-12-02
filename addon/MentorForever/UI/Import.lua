@@ -1,4 +1,4 @@
--- Mentor Forever: Guide importieren. Text einfügen, prüfen, Vorschau lesen, übernehmen.
+-- Mentor Forever: import a guide. Paste text, check it, read the preview, apply it.
 local _, ns = ...
 local L = ns.L
 local Util, Game, W = ns.Util, ns.Game, ns.Widgets
@@ -8,7 +8,7 @@ ns.Import = Import
 
 local frame, parsed
 
--- Meldung aus dem Bericht in Text der aktiven Sprache
+-- Turns a report message into text in the active language
 local function messageText(e)
   local tmpl = L["IMPORT_ERR_" .. e.code]
   local args = {}
@@ -30,14 +30,18 @@ end
 local function showResult(g, rep, extra)
   local lines = {}
   if g then
-    lines[#lines + 1] = "|cff7fd17f" .. L.IMPORT_OK:format(Util.Text(g.title), className(g.class), countOrder(g), #(g.trainer or {}), #(g.macros or {})) .. "|r"
+    lines[#lines + 1] = "|cff7fd17f" .. L.IMPORT_OK:format(Util.Text(g.title), className(g.class), countOrder(g),
+      #(g.trainer or {}), #(g.macros or {})) .. "|r"
     for _, x in ipairs(extra or {}) do lines[#lines + 1] = x end
-    if MentorForeverDB and MentorForeverDB.guides and MentorForeverDB.guides[g.id] then lines[#lines + 1] = L.IMPORT_REPLACES end
-    -- Gleiche Kennung wie ein eingebauter Guide: sagen, welcher danach gilt.
+    if MentorForeverDB and MentorForeverDB.guides and MentorForeverDB.guides[g.id] then
+      lines[#lines + 1] = L.IMPORT_REPLACES
+    end
+    -- Same ID as a built-in guide: say which one applies afterwards.
     local builtin = ns.Guides.Builtin(g.id)
     if builtin then
       local date = type(builtin.updated) == "string" and builtin.updated or "?"
-      if ns.Guides.ImportNewer(g, builtin) then lines[#lines + 1] = "|cffffd100" .. L.IMPORT_REPLACES_BUILTIN:format(date) .. "|r"
+      if ns.Guides.ImportNewer(g, builtin) then
+        lines[#lines + 1] = "|cffffd100" .. L.IMPORT_REPLACES_BUILTIN:format(date) .. "|r"
       else lines[#lines + 1] = "|cffff9020" .. L.IMPORT_OLDER_THAN_BUILTIN:format(date) .. "|r" end
     end
   end
@@ -68,7 +72,7 @@ local function gameCheck(g, rep)
   }, rep)
 end
 
--- Talent-Link von talentsforever.com: ersetzt den Talentteil des Guides dieser Klasse.
+-- Talent link from talentsforever.com: replaces the talent part of this class's guide.
 local function checkLink(text)
   local parts = ns.TalentLink.Split(text)
   local base = parts and ns.Guides.Active(parts.class) or nil
@@ -94,7 +98,9 @@ Import.CheckLink = checkLink
 local function check()
   parsed = nil
   local text = frame.box:GetText()
-  if ns.TalentLink and ns.TalentLink.IsLink(text) and not text:find(ns.Format.HEADER, 1, true) then return checkLink(text) end
+  if ns.TalentLink and ns.TalentLink.IsLink(text) and not text:find(ns.Format.HEADER, 1, true) then
+    return checkLink(text)
+  end
   local g, rep = ns.Format.Parse(text)
   if g then
     rep = gameCheck(g, rep)
@@ -161,7 +167,9 @@ local function create()
   frame.check:SetScript("OnClick", check)
   frame.clear = W.Button(frame, "", 90, 170)
   frame.clear:SetPoint("LEFT", frame.check, "RIGHT", 6, 0)
-  frame.clear:SetScript("OnClick", function() frame.box:SetText(""); frame.result:SetText(""); frame.apply:Disable(); parsed = nil end)
+  frame.clear:SetScript("OnClick", function()
+    frame.box:SetText(""); frame.result:SetText(""); frame.apply:Disable(); parsed = nil
+  end)
   frame.apply = W.Button(frame, "", 130, 220)
   frame.apply:SetPoint("BOTTOMRIGHT", -12, 12)
   frame.apply:SetScript("OnClick", apply)

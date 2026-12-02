@@ -24,7 +24,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched).",
   "note": {
    "de": "Angriffstempo 1,0: eines der schnellsten zähmbaren Tiere.",
    "en": "Attack speed 1.0: one of the fastest tameable beasts.",
@@ -65,7 +65,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). classicdb führt ihn als Rare-Elite, Petopia und Warcraft DB Forever als Rare.",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). classicdb lists it as Rare Elite, Petopia and Warcraft DB Forever as Rare.",
   "note": {
    "de": "Bekannter seltener Wolf. Den Schattenschaden aus Classic hat er in Forever nicht mehr; Angriffstempo 2,0.",
    "en": "Well-known rare wolf. It no longer deals its Classic shadow damage in Forever; attack speed 2.0.",
@@ -104,7 +104,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Stufe: Petopia Forever 57, classicdb 59.",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). Level: Petopia Forever 57, classicdb 59.",
   "note": {
    "de": "Katze mit türkisem Fell; Angriffstempo 1,5.",
    "en": "Cat with turquoise fur; attack speed 1.5.",
@@ -145,7 +145,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). warcraft.wiki.gg beschreibt einen Wanderweg quer durch Mittel-Mulgore; classicdb hat nur einen Punkt.",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). warcraft.wiki.gg describes a patrol path across central Mulgore; classicdb has only one point.",
   "note": {
    "de": "Einziger zähmbarer Weitschreiter mit rosa Gefieder.",
    "en": "The only tameable tallstrider with pink plumage.",
@@ -187,7 +187,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched).",
   "note": {
    "de": "Seltener schwarzer Wolf.",
    "en": "Rare black wolf.",
@@ -226,7 +226,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Einstufung widersprüchlich: Petopia Forever \"Elite\" (nicht in der Rare-Liste), Warcraft DB Forever und classicdb \"Rare Elite\", Wowhead-Forever-Guide zählt ihn zu den Rares.",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). Classification conflicts: Petopia Forever \"Elite\" (not in the rare list), Warcraft DB Forever and classicdb \"Rare Elite\", the Wowhead Forever guide counts it among the rares.",
   "note": {
    "de": "Bekannter seltener Elite-Löwe mit schwarzer Mähne; Angriffstempo 1,3.",
    "en": "Well-known rare elite lion with a black mane; attack speed 1.3.",
@@ -278,7 +278,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Wanderweg aus 9 Classic-Punkten, hier 3 davon.",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). Patrol path of 9 Classic points, 3 of them used here.",
   "note": {
    "de": "Weißer Elite-Bär. Einer von nur zwei Lehrern für {ab:Swipe 5}; Angriffstempo 2,4.",
    "en": "White elite bear. One of only two beasts that teach {ab:Swipe 5}; attack speed 2.4.",
@@ -325,7 +325,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Petopia: Unterzone The Golden Plains.",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). Petopia: subzone The Golden Plains.",
   "note": {
    "de": "Goldener Löwe mit Angriffstempo 1,2, sehr schnell für eine Katze.",
    "en": "Golden lion with attack speed 1.2, very fast for a cat.",
@@ -365,7 +365,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Stufe: Petopia Forever 53, classicdb 59–60 (classicdb-Respawn \"2 min\" unplausibel, daher nicht übernommen).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). Level: Petopia Forever 53, classicdb 59–60 (classicdb respawn \"2 min\" is implausible, so not used).",
   "note": {
    "de": "Wolf mit Angriffstempo 1,2, der schnellste Wolf in der offenen Welt.",
    "en": "Wolf with attack speed 1.2, the fastest wolf in the open world.",
@@ -406,7 +406,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Stufe: Petopia Forever 52, classicdb 60.",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). Level: Petopia Forever 52, classicdb 60.",
   "note": {
    "de": "Einziger Aasvogel mit Angriffstempo 1,2 (sonst 2,0).",
    "en": "The only carrion bird with attack speed 1.2 (others 2.0).",
@@ -448,7 +448,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched).",
   "note": {
    "de": "Schnellste Hyäne: Angriffstempo 1,3 (meist 2,0).",
    "en": "Fastest hyena: attack speed 1.3 (usually 2.0).",
@@ -493,7 +493,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched).",
   "note": {
    "de": "Wolf mit Angriffstempo 1,3 (die meisten Wölfe: 2,0); behält seinen Namen.",
    "en": "Wolf with attack speed 1.3 (most wolves: 2.0); keeps its name.",
@@ -531,7 +531,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched).",
   "note": {
    "de": "Seltene goldene Löwin; Angriffstempo 1,4.",
    "en": "Rare golden lioness; attack speed 1.4.",
@@ -569,7 +569,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Startgebiet, in Forever evtl. umgebaut.",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). Starting zone, possibly rebuilt in Forever.",
   "note": {
    "de": "Seltene schwarz gefleckte Katze, schon ab Stufe 9; Angriffstempo 1,4.",
    "en": "Rare black-spotted cat, already at level 9; attack speed 1.4.",
@@ -611,7 +611,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Startgebiet, in Forever evtl. umgebaut.",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). Starting zone, possibly rebuilt in Forever.",
   "note": {
    "de": "Einziger Skorpid mit Angriffstempo 1,6 (sonst 2,0).",
    "en": "The only scorpid with attack speed 1.6 (others 2.0).",
@@ -652,7 +652,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched).",
   "note": {
    "de": "Einziger weißer Gorilla.",
    "en": "The only white gorilla.",
@@ -696,7 +696,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Einstufung: Petopia Forever \"Rare Elite\", Warcraft DB Forever \"Rare\".",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). Classification: Petopia Forever \"Rare Elite\", Warcraft DB Forever \"Rare\".",
   "note": {
    "de": "Einziger türkisfarbener Weitschreiter.",
    "en": "The only turquoise tallstrider.",
@@ -740,7 +740,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched).",
   "note": {
    "de": "Einziger zähmbarer Wolf mit dunkelgrauem Worg-Fell.",
    "en": "The only tameable wolf with dark grey worg fur.",
@@ -783,7 +783,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched).",
   "note": {
    "de": "Einziges Tier, das {ab:Demoralizing Screech 4} lehrt.",
    "en": "The only beast that teaches {ab:Demoralizing Screech 4}.",
@@ -825,7 +825,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched).",
   "note": {
    "de": "Einer von nur zwei Lehrern für {ab:Charge 5}.",
    "en": "One of only two beasts that teach {ab:Charge 5}.",
@@ -874,7 +874,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Warcraft DB Forever kennt die NPC-ID 16117 nicht (\"Not Found\"), Petopia Forever führt sie als zähmbar.",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). Warcraft DB Forever does not know NPC ID 16117 (\"Not Found\"), Petopia Forever lists it as tameable.",
   "note": {
    "de": "Einziger Eber mit Untoten-Aussehen und einziger Lehrer für {ab:Charge 6}.",
    "en": "The only boar with an undead look and the only beast that teaches {ab:Charge 6}.",
@@ -922,7 +922,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar). Petopia: Osten der Zone (The Marshlands).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched). Petopia: east of the zone (The Marshlands).",
   "note": {
    "de": "Einzige Quelle in der offenen Welt für {ab:Savage Rend 5}. Den Rang selbst lernen, bevor du das Tier wegschickst: es ist zu niedrigstufig, um ihn zu behalten.",
    "en": "The only open-world source of {ab:Savage Rend 5}. Learn the rank yourself before you dismiss the beast: its level is too low to keep it.",
@@ -968,7 +968,7 @@
   "src": "petopia",
   "loc": "cdb",
   "check": true,
-  "check_reason": "Koordinaten aus Classic-Daten (classicdb); Petopia Forever nennt dieselbe Zone, die genaue Position in Forever ist aber nicht bestätigt (Wowhead-Forever-NPC-Seiten nicht abrufbar).",
+  "check_reason": "Coordinates from Classic data (classicdb); Petopia Forever names the same zone, but the exact position in Forever is not confirmed (Wowhead Forever NPC pages could not be fetched).",
   "note": {
    "de": "Einziges zähmbares Tier mit lavendelfarbenem Frostsäbler-Fell; Angriffstempo 1,5.",
    "en": "The only tameable beast with lavender frostsaber fur; attack speed 1.5.",
@@ -1112,7 +1112,7 @@
   "src": "petopia",
   "loc": "wiki",
   "check": true,
-  "check_reason": "Einstufung: Petopia Forever \"Rare Elite\", warcraft.wiki.gg und Warcraft DB Forever \"Rare\".",
+  "check_reason": "Classification: Petopia Forever \"Rare Elite\", warcraft.wiki.gg and Warcraft DB Forever \"Rare\".",
   "note": {
    "de": "Neu in Forever: einziger zähmbarer Geisterwolf; Angriffstempo 1,5.",
    "en": "New in Forever: the only tameable spectral wolf; attack speed 1.5.",
@@ -1197,7 +1197,7 @@
   "src": "petopia",
   "loc": "wiki",
   "check": true,
-  "check_reason": "Stufe/Einstufung widersprüchlich: Petopia Forever Stufe 10 Rare; warcraft.wiki.gg Stufe 6 Rare Elite; Warcraft DB Forever Rare Elite.",
+  "check_reason": "Level/classification conflicts: Petopia Forever level 10 Rare; warcraft.wiki.gg level 6 Rare Elite; Warcraft DB Forever Rare Elite.",
   "note": {
    "de": "Neue Familie Fuchs: einziger goldener Slyvern; Angriffstempo 1,5.",
    "en": "New fox family: the only golden slyvern; attack speed 1.5.",
@@ -1430,7 +1430,7 @@
   "src": "petopia",
   "loc": "wiki",
   "check": true,
-  "check_reason": "Einstufung: Petopia Forever und Warcraft DB Forever \"Rare\", warcraft.wiki.gg (SoD-Seite) \"Elite\". Koordinate nur ungefähr (\"around 53,55\").",
+  "check_reason": "Classification: Petopia Forever and Warcraft DB Forever \"Rare\", warcraft.wiki.gg (SoD page) \"Elite\". Coordinate only approximate (\"around 53,55\").",
   "note": {
    "de": "Weißer Krokilisk im Süden des Sees; in Forever zähmbar.",
    "en": "White crocolisk in the south of the loch; tameable in Forever.",
@@ -1478,7 +1478,7 @@
   "src": "petopia",
   "loc": "wiki",
   "check": true,
-  "check_reason": "Koordinaten sind die beiden Enden des Spawnbereichs laut Petopia (\"around\"). warcraft.wiki.gg (SoD-Seite) nennt nur \"Elite\".",
+  "check_reason": "Coordinates are the two ends of the spawn area per Petopia (\"around\"). warcraft.wiki.gg (SoD page) only says \"Elite\".",
   "note": {
    "de": "Einziger weißer Aasvogel",
    "en": "The only white carrion bird",
@@ -1525,7 +1525,7 @@
   "src": "petopia",
   "loc": "wiki",
   "check": true,
-  "check_reason": "Beschworenes Tier, keine feste Einstufung. Laterne: Petopia 26,8/63,7, Icy Veins 27,0/63,6, warcraft.wiki.gg ca. 26/65. Stufe: Petopia 57, Wiki 57–58.",
+  "check_reason": "Summoned beast, no fixed classification. Lantern: Petopia 26.8/63.7, Icy Veins 27.0/63.6, warcraft.wiki.gg about 26/65. Level: Petopia 57, wiki 57–58.",
   "note": {
    "de": "Neu in Forever: einzige grün-orange gestreifte Katze, Angriffstempo 1,0. Erscheint an einer einsamen Laterne, wenn du eine verderbte Katzenfigur aus den Teufelspfützen in der Nähe mitbringst.",
    "en": "New in Forever: the only green and orange striped cat, attack speed 1.0. Appears at a lonely lantern when you bring a corrupted cat figurine from the nearby fel pools.",
@@ -1575,7 +1575,7 @@
   "src": "petopia",
   "loc": "wiki",
   "check": true,
-  "check_reason": "Zwei leicht abweichende Punkte: Petopia ca. 59,28 (am Wasserfall), warcraft.wiki.gg 58,8/32,8.",
+  "check_reason": "Two slightly different points: Petopia about 59,28 (at the waterfall), warcraft.wiki.gg 58.8/32.8.",
   "note": {
    "de": "Neu in Forever: Schildkröte, die ihre grüne Giftwolke nach dem Zähmen behält.",
    "en": "New in Forever: turtle that keeps its green poison cloud after taming.",
@@ -1625,7 +1625,7 @@
   "src": "petopia",
   "loc": "wiki",
   "check": false,
-  "check_reason": "Petopia: in ganz Duskwood verbreitet.",
+  "check_reason": "Petopia: found all over Duskwood.",
   "note": {
    "de": "Neue Familie Fuchs: einziger zähmbarer schwarzer Fuchs; einer von nur zwei Lehrern der neuen Fuchs-Fähigkeit {ab:Trickster's Dance 1} (mehr Ausweichen und schnellere Angriffe für 12 Sekunden).",
    "en": "New fox family: the only tameable black fox; one of only two beasts that teach the new fox ability {ab:Trickster's Dance 1} (more dodge and faster attacks for 12 seconds).",
@@ -1668,7 +1668,7 @@
   "src": "petopia",
   "loc": "petopia",
   "check": true,
-  "check_reason": "Ort aus Petopia, von Wowhead Forever bestätigt (\"approximately 26,42\").",
+  "check_reason": "Position from Petopia, confirmed by Wowhead Forever (\"approximately 26,42\").",
   "note": {
    "de": "Neu in Forever: Wolf mit Angriffstempo 1,3; lehrt die Höchstränge {ab:Bite 8} und {ab:Furious Howl 4}.",
    "en": "New in Forever: wolf with attack speed 1.3; teaches the top ranks {ab:Bite 8} and {ab:Furious Howl 4}.",
@@ -1710,7 +1710,7 @@
   "src": "petopia",
   "loc": "wiki",
   "check": true,
-  "check_reason": "Stufe: Petopia 25–26, warcraft.wiki.gg 24–26.",
+  "check_reason": "Level: Petopia 25–26, warcraft.wiki.gg 24–26.",
   "note": {
    "de": "Neu in Forever: einzige Fledermaus mit grauem Körper und lila-roten Flügeln; einer von nur zwei Lehrern für {ab:Sonic Blast 2}.",
    "en": "New in Forever: the only bat with a grey body and purple-red wings; one of only two beasts that teach {ab:Sonic Blast 2}.",
@@ -1761,7 +1761,7 @@
   "src": "petopia",
   "loc": "wowhead",
   "check": true,
-  "check_reason": "Ort von Wowhead Forever (Petopias \"56, 80\" ist die Position auf der Kontinentkarte, nicht in der Zone). \"new\" abgeleitet aus Forever-ID-Bereich 27xxxx, nicht ausdrücklich belegt.",
+  "check_reason": "Position from Wowhead Forever (Petopia's \"56, 80\" is the position on the continent map, not in the zone). \"new\" inferred from the Forever ID range 27xxxx, not stated explicitly.",
   "note": {
    "de": "Krabbe mit dunklem Panzer, Stufe 60, und einziger Lehrer für {ab:Pinch 5}.",
    "en": "Crab with a dark shell, level 60, and the only beast that teaches {ab:Pinch 5}.",
@@ -1811,7 +1811,7 @@
   "src": "petopia",
   "loc": "petopia",
   "check": true,
-  "check_reason": "Ort aus Petopia, von Wowhead Forever bestätigt (5 Punkte, hier 3). \"new\" abgeleitet aus Forever-ID-Bereich, nicht ausdrücklich belegt.",
+  "check_reason": "Position from Petopia, confirmed by Wowhead Forever (5 points, 3 used here). \"new\" inferred from the Forever ID range, not stated explicitly.",
   "note": {
    "de": "Einziger Lehrer für {ab:Sonic Blast 5}.",
    "en": "The only beast that teaches {ab:Sonic Blast 5}.",
@@ -1857,7 +1857,7 @@
   "src": "petopia",
   "loc": "petopia",
   "check": true,
-  "check_reason": "Ort aus Petopia, von Wowhead Forever bestätigt; dritter Punkt (südwestlich des Flugpunkts) ohne Koordinate. \"new\" abgeleitet aus Forever-ID-Bereich.",
+  "check_reason": "Position from Petopia, confirmed by Wowhead Forever; third point (southwest of the flight point) has no coordinate. \"new\" inferred from the Forever ID range.",
   "note": {
    "de": "Einziger Lehrer für {ab:Dust Cloud 5}; lehrt auch {ab:Bite 8}.",
    "en": "The only beast that teaches {ab:Dust Cloud 5}; also teaches {ab:Bite 8}.",
@@ -1899,7 +1899,7 @@
   "src": "petopia",
   "loc": "petopia",
   "check": true,
-  "check_reason": "Ort nur aus Petopia. \"new\" abgeleitet aus Forever-ID-Bereich.",
+  "check_reason": "Position from Petopia only. \"new\" inferred from the Forever ID range.",
   "note": {
    "de": "Einziger Lehrer für {ab:Lightning Breath 6} außerhalb eines Schlachtzugs; steht auf einer Insel vor der Küste.",
    "en": "The only beast outside a raid that teaches {ab:Lightning Breath 6}; found on an island off the coast.",
@@ -1943,7 +1943,7 @@
   "src": "petopia",
   "loc": "petopia",
   "check": true,
-  "check_reason": "Punkte sind Mitten der von Petopia genannten Bereiche (Felblood Scar 42,85–46,89; Tainted Foothills 67,76–73,79).",
+  "check_reason": "Points are the centres of the areas Petopia names (Felblood Scar 42,85–46,89; Tainted Foothills 67,76–73,79).",
   "note": {
    "de": "Neu in Forever: einziger kranker Braunbär mit grüner Teufelsaura.",
    "en": "New in Forever: the only sickly brown bear with a green fel aura.",
@@ -1982,7 +1982,7 @@
   "src": "petopia",
   "loc": "petopia",
   "check": true,
-  "check_reason": "Beschworenes Tier; Ort nur aus Petopia (ca. 22,67). Ob neu in Forever, ist nicht belegt.",
+  "check_reason": "Summoned beast; position from Petopia only (about 22,67). Whether it is new in Forever is not documented.",
   "note": {
    "de": "Einziges Tier mit diesem roten Sturmkrähen-Aussehen; erscheint über eine Questreihe am großen Nest nördlich des Lagers.",
    "en": "The only beast with this red storm crow look; summoned through a quest chain at the large nest north of the camp.",

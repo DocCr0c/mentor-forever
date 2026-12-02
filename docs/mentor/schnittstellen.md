@@ -141,7 +141,7 @@ A guide is a Lua table (class module) or an import text (`!MENTOR1!` followed by
 ```json
 {
   "format": "mentor-guide", "version": 1,
-  "id": "hunter-bm-doccr0c", "class": "HUNTER",
+  "id": "hunter-bm-standard", "class": "HUNTER",
   "title": { "de": "...", "en": "..." }, "author": "...", "updated": "2026-12-01",
   "talents": [ { "key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "spell": 12345,
                  "name": { "de": "...", "en": "..." }, "note": { "de": "...", "en": "..." } } ],
@@ -321,7 +321,7 @@ Ein Guide ist eine Lua-Tabelle (Klassenmodul) oder ein Import-Text (`!MENTOR1!` 
 ```json
 {
   "format": "mentor-guide", "version": 1,
-  "id": "hunter-bm-doccr0c", "class": "HUNTER",
+  "id": "hunter-bm-standard", "class": "HUNTER",
   "title": { "de": "...", "en": "..." }, "author": "...", "updated": "2026-12-01",
   "talents": [ { "key": "da", "tree": 1, "row": 1, "col": 2, "max": 5, "spell": 12345,
                  "name": { "de": "...", "en": "..." }, "note": { "de": "...", "en": "..." } } ],

@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Erzeugt addon/MentorForever_Data/PetAbilities.lua: alle Begleiter-Fähigkeiten mit Rängen.
+"""Generates addon/MentorForever_Data/PetAbilities.lua: all pet abilities with their ranks.
 
-Quellen (nur Fakten, nichts geschätzt):
-- Zauber-ID, Rang und Lernstufe je Rang sowie die Tierfamilien, die eine Fähigkeit lernen können:
-  talentsforever.com/data.json (CC BY 4.0), dort aus den Spieldaten von WoW Forever
-  (Jäger-Zauberbuch, Reiter „Pets“).
-- Benötigte Begleiterstufe, Ausbildungspunkte und Herkunft (Tierlehrer oder Zähmen):
+Sources (facts only, nothing estimated):
+- Spell ID, rank and learn level per rank, and the pet families that can learn an ability:
+  talentsforever.com/data.json (CC BY 4.0), taken there from the WoW Forever game data
+  (hunter spellbook, tab "Pets").
+- Required pet level, training points and origin (pet trainer or taming):
   wow-petopia.com/forever/abilities.php.
 
-Weichen die beiden Quellen bei der Stufe ab, bekommt der Rang check = true („zu prüfen“),
-und die Datei nennt beide Werte. Welches Tier welchen Rang lehrt, steht in Taming.lua.
+If the two sources disagree on the level, the rank gets check = true ("to check")
+and the file names both values. Which beast teaches which rank is in Taming.lua.
 
-Aufruf (Mac und Windows gleich, Python 3.9+, Internet nötig):
+Usage (same on Mac and Windows, Python 3.9+, needs internet):
     python3 tools/data/build_pet_abilities.py
 """
 import html
@@ -26,7 +26,7 @@ FAMILIES = os.path.join(ROOT, "addon", "MentorForever_Data", "Families.lua")
 TF_URL = "https://talentsforever.com/data.json"
 PETOPIA_URL = "https://www.wow-petopia.com/forever/abilities.php"
 
-# Schreibweise in data.json → Schlüssel in Families.lua
+# Spelling in data.json → key in Families.lua
 FAMILY_FIX = {"Crocilisk": "Crocolisk"}
 
 
@@ -56,7 +56,7 @@ def parse_families(line, allowed):
     names = [FAMILY_FIX.get(n.strip(), n.strip()) for n in re.split(r",| and ", body) if n.strip()]
     unknown = [n for n in names if n not in allowed]
     if unknown:
-        raise SystemExit("Unbekannte Tierfamilie in data.json: " + ", ".join(unknown))
+        raise SystemExit("Unknown pet family in data.json: " + ", ".join(unknown))
     return mode, names
 
 
@@ -75,32 +75,38 @@ def main():
         r = int(rank.split()[-1]) if rank else 1
         e = tf["spell_desc"].get("Hunter|%s|%s" % (name, rank)) or {}
         if not isinstance(e.get("id"), int):
-            issues.append("%s %d: keine Zauber-ID in data.json" % (name, r))
+            issues.append("%s %d: no spell ID in data.json" % (name, r))
             continue
         lv = re.sub(r"\D", "", e.get("lv", ""))
         row = {"name": name, "rank": r, "spell": e["id"], "level": int(lv) if lv else None}
         for line in e.get("l", []):
             if line and isinstance(line[0], str) and line[0].startswith("Pet:"):
                 row["famMode"], row["families"] = parse_families(line[0], allowed)
-        m = re.search(re.escape(name) + r" %d : Pet Level (\d+), Cost (\d+) TP\..*?Can be learned (from trainers|by taming)" % r, text)
+        m = re.search(
+            re.escape(name)
+            + r" %d : Pet Level (\d+), Cost (\d+) TP\..*?Can be learned (from trainers|by taming)" % r,
+            text)
         if m:
             row["petLevel"], row["tp"] = int(m.group(1)), int(m.group(2))
             row["source"] = "trainer" if m.group(3) == "from trainers" else "tame"
-            # Petopia nennt die Begleiterstufe, data.json die Lernstufe. Ab Rang 2 sind beide gleich;
-            # weicht ein Rang davon ab, ist eine der Quellen falsch.
+            # Petopia gives the pet level, data.json the learn level. From rank 2 on they are equal,
+            # so if a rank differs, one of the sources is wrong.
             if r > 1 and row["level"] is not None and row["petLevel"] != row["level"]:
                 row["check"] = "Petopia: Begleiterstufe %d, data.json: Stufe %d" % (row["petLevel"], row["level"])
         else:
-            issues.append("%s %d: nicht bei Petopia gefunden" % (name, r))
+            issues.append("%s %d: not found on Petopia" % (name, r))
         rows.append(row)
 
     out = [
-        "-- Mentor Forever – Begleiter-Fähigkeiten. Erzeugt von tools/data/build_pet_abilities.py, nicht von Hand ändern.",
-        "-- Quellen: Zauber-ID, Rang, Lernstufe (level) und Tierfamilien: talentsforever.com/data.json (CC BY 4.0, Spieldaten Forever).",
-        "--          Begleiterstufe (petLevel), Ausbildungspunkte (tp) und Herkunft (source): wow-petopia.com/forever/abilities.php.",
-        "-- source = \"trainer\": beim Tierlehrer; \"tame\": durch Zähmen (welches Tier welchen Rang lehrt: Taming.lua).",
-        "-- families: nur diese Familien lernen die Fähigkeit; notFamilies: alle außer diesen. Ohne beides: alle Familien.",
-        "-- check: die Quellen weichen ab, Wert im Spiel prüfen.",
+        "-- Mentor Forever – pet abilities. Generated by tools/data/build_pet_abilities.py, do not edit by hand.",
+        "-- Sources: spell ID, rank, learn level (level) and pet families: talentsforever.com/data.json",
+        "--          (CC BY 4.0, Forever game data).",
+        "--          Pet level (petLevel), training points (tp) and origin (source):"
+        " wow-petopia.com/forever/abilities.php.",
+        "-- source = \"trainer\": from the pet trainer; \"tame\": by taming (which beast teaches which rank:"
+        " Taming.lua).",
+        "-- families: only these families learn the ability; notFamilies: all except these. Neither: all families.",
+        "-- check: the sources disagree, check the value in the game.",
         "",
         "MentorForever_Data = MentorForever_Data or {}",
         "MentorForever_Data.PetAbilities = {",
@@ -120,12 +126,12 @@ def main():
     out.append("}")
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(out) + "\n")
-    print("%d Ränge geschrieben nach %s" % (len(rows), os.path.relpath(OUT, ROOT)))
+    print("%d ranks written to %s" % (len(rows), os.path.relpath(OUT, ROOT)))
     for i in issues:
-        print("Hinweis:", i)
+        print("Note:", i)
     for row in rows:
         if "check" in row:
-            print("Zu prüfen: %s %d – %s" % (row["name"], row["rank"], row["check"]))
+            print("To check: %s %d – %s" % (row["name"], row["rank"], row["check"]))
 
 
 if __name__ == "__main__":

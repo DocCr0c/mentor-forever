@@ -1,11 +1,12 @@
--- Mentor Forever: Pfade zu den eigenen Grafiken, mit Spielsymbolen als Ersatz, solange eine Datei fehlt.
--- Welche Dateien fertig sind, meldet Media/Ready.lua (ns.MediaReady).
+-- Mentor Forever: paths to our own graphics, with game icons as fallback while a file is missing.
+-- Media/Ready.lua (ns.MediaReady) lists which files are finished.
 local _, ns = ...
 
 local BASE = "Interface\\AddOns\\MentorForever\\Media\\"
-local DIRS = { icon = "Icons\\", iconSmall = "Icons\\Small\\", frame = "Frames\\", glow = "Glow\\", flipbook = "Flipbooks\\" }
+local DIRS = { icon = "Icons\\", iconSmall = "Icons\\Small\\", frame = "Frames\\", glow = "Glow\\",
+  flipbook = "Flipbooks\\" }
 
--- Ersatz aus dem Spiel, falls die eigene Datei fehlt
+-- Game fallback in case our own file is missing
 local FALLBACK = {
   mentor = "Interface\\Icons\\INV_Misc_Book_09",
   minimap = "Interface\\Icons\\INV_Misc_Book_09",
@@ -18,7 +19,7 @@ local FALLBACK = {
   stufenaufstieg = "Interface\\Icons\\Achievement_Level_10",
   umskillen = "Interface\\Icons\\INV_Misc_Book_07",
   nachschlagen = "Interface\\Icons\\INV_Misc_Book_09",
-  feedback = "Interface\\Icons\\INV_Letter_15", -- noch kein eigenes Symbol
+  feedback = "Interface\\Icons\\INV_Letter_15", -- no own icon yet
   ["status-lernen"] = "Interface\\RaidFrame\\ReadyCheck-Ready",
   ["status-erledigt"] = "Interface\\RaidFrame\\ReadyCheck-Ready",
   ["status-ueberspringen"] = "Interface\\RaidFrame\\ReadyCheck-NotReady",
@@ -26,7 +27,7 @@ local FALLBACK = {
   ["status-nachholen"] = "Interface\\RaidFrame\\ReadyCheck-Waiting",
 }
 
--- kind: icon, iconSmall, frame, glow, flipbook. Gibt einen Pfad zurück oder nil (dann nichts anzeigen).
+-- kind: icon, iconSmall, frame, glow, flipbook. Returns a path, or nil (then show nothing).
 function ns.Media(kind, slug)
   local ready = ns.MediaReady and ns.MediaReady[kind]
   if ready and ready[slug] and DIRS[kind] then

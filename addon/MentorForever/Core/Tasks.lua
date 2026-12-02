@@ -1,11 +1,11 @@
--- Mentor: Aufgaben je Stufe aus einem Guide bauen und automatisch abhaken.
--- Keine Haken von Hand: Ob eine Aufgabe erledigt ist, liest Mentor aus dem Spiel
--- (Zauber bekannt, Talentrang, Makro vorhanden). Was sich nicht lesen lässt, zeigt Mentor als Hinweis.
+-- Mentor: builds per-level tasks from a guide and ticks them off automatically.
+-- No manual ticks: Mentor reads from the game whether a task is done
+-- (spell known, talent rank, macro present). What cannot be read is shown as a hint.
 local _, ns = ...
 local Tasks = {}
 ns.Tasks = Tasks
 
--- Schlüssel: p:<Stufe> Talentpunkt, t:<Stufe> Lehrer, a:<Stufe> Begleiter-Fähigkeiten, m:<Makro>
+-- Keys: p:<level> talent point, t:<level> trainer, a:<level> pet abilities, m:<macro>
 function Tasks.Build(g)
   local out = {}
   local byKey = {}
@@ -41,13 +41,13 @@ function Tasks.Build(g)
   return out
 end
 
--- Ist etwas aus dem Guide mit dieser Stufe schon dran? Nur, was zur eigenen Stufe passt: alles bis einschließlich
--- der eigenen Stufe, nichts darüber (auch unter Stufe 10). Gilt für den Reiter „Jetzt“ und das Stufenbuch gleich.
+-- Is something from the guide with this level due yet? Only what fits the player's level: everything up to and
+-- including the player's level, nothing above (also below level 10). Same for the "Now" tab and the level book.
 function Tasks.IsDue(taskLevel, level)
   return type(taskLevel) == "number" and type(level) == "number" and taskLevel <= level
 end
 
--- Fällige Aufgaben bis zur eigenen Stufe. Ein ersetztes Makro entfällt, sobald das ersetzende fällig ist.
+-- Due tasks up to the player's level. A replaced macro drops out as soon as its replacement is due.
 function Tasks.Due(g, tasks, level)
   local replacedBy = {}
   for _, m in ipairs(g.macros or {}) do if m.replaces then replacedBy[m.replaces] = m end end
@@ -61,29 +61,29 @@ function Tasks.Due(g, tasks, level)
   return out
 end
 
--- Wie eine Aufgabe ihre Zauber prüft: Begleiter-Fähigkeiten über petKnown, alles andere über spellKnown.
+-- How a task checks its spells: pet abilities via petKnown, everything else via spellKnown.
 local function knownCheck(t, state)
   if t.kind == "pet" then return state.petKnown end
   return state.spellKnown
 end
 
--- Zustand einer Aufgabe: "done", "open" oder "unknown" (Spiel gibt keine Auskunft).
--- state: { level, spellKnown(id) -> true/false/nil, petKnown(id) -> true/nil, talentRank(talent) -> Zahl/nil,
+-- State of a task: "done", "open" or "unknown" (the game gives no answer).
+-- state: { level, spellKnown(id) -> true/false/nil, petKnown(id) -> true/nil, talentRank(talent) -> number/nil,
 --          macroExists(macro) -> true/false/nil, macroOnBar(macro) -> true/false/nil,
---          petLevel (Stufe des gerufenen Begleiters oder nil), petNeed(id) -> nötige Begleiterstufe oder nil }
--- Begleiter-Aufgaben haben zusätzlich "teach" (gekauft, noch beibringen), "petlevel" (Begleiter noch zu jung)
--- und "nopet" (kein Begleiter gerufen).
--- Ein Makro ist erst erledigt, wenn es angelegt ist und auf einer Aktionsleiste liegt. Angelegt, aber nicht auf der
--- Leiste, bleibt es offen (Fenster bietet dann „Auf Leiste ziehen“ an). Ohne Auskunft über die Leisten zählt „angelegt“.
+--          petLevel (level of the summoned pet or nil), petNeed(id) -> required pet level or nil }
+-- Pet tasks also have "teach" (bought, still to teach), "petlevel" (pet still too young)
+-- and "nopet" (no pet summoned).
+-- A macro only counts as done once it is created and on an action bar. Created but not on a bar, it stays
+-- open (the window then offers "Drag to bar"). Without an answer about the bars, "created" counts.
 function Tasks.Status(t, state)
   if t.kind == "talent" then
     local r = state.talentRank and state.talentRank(t.talent)
     if r == nil then return "unknown" end
     return r >= t.rank and "done" or "open"
   elseif t.kind == "pet" then
-    -- Zwei Schritte: beim Tierausbilder kaufen (petBought), dann dem Begleiter beibringen (petKnown).
-    -- Beides geht erst, wenn der Begleiter die nötige Stufe hat (Tasks.PetWaiting). Ohne gerufenen Begleiter
-    -- kennt Mentor weder seine Stufe noch, was er schon kann: Status "nopet".
+    -- Two steps: buy from the pet trainer (petBought), then teach the pet (petKnown).
+    -- Both only work once the pet has the required level (Tasks.PetWaiting). Without a summoned pet
+    -- Mentor knows neither its level nor what it already knows: status "nopet".
     local missing, teach, waiting = Tasks.MissingSpells(t, state), Tasks.ToTeach(t, state), Tasks.PetWaiting(t, state)
     if #missing == 0 and #teach == 0 and #waiting == 0 then return "done" end
     if state.petLevel == nil and state.petNeed then return "nopet" end
@@ -112,7 +112,7 @@ function Tasks.Status(t, state)
   return "unknown"
 end
 
--- Offene fällige Aufgaben, älteste zuerst. Aufgaben ohne Auskunft zählen als offen.
+-- Open due tasks, oldest first. Tasks without an answer count as open.
 function Tasks.Open(g, tasks, state)
   local out = {}
   for _, t in ipairs(Tasks.Due(g, tasks, state.level)) do
@@ -122,17 +122,17 @@ function Tasks.Open(g, tasks, state)
   return out
 end
 
--- Reicht die Stufe des Begleiters für diese Begleiter-Fähigkeit? true, wenn das Spiel keine Auskunft gibt
--- (kein Begleiter da oder nötige Stufe unbekannt): dann entscheidet der Status "nopet" bzw. das Spiel selbst.
+-- Is the pet's level high enough for this pet ability? true if the game gives no answer
+-- (no pet out or required level unknown): then the "nopet" status or the game itself decides.
 local function petReady(id, state)
   local need = state.petNeed and state.petNeed(id)
   if type(need) ~= "number" or type(state.petLevel) ~= "number" then return true, need end
   return need <= state.petLevel, need
 end
 
--- Einzelne Zauber einer Lehrer-Aufgabe, die noch fehlen (für die Anzeige „noch zu lernen“).
--- Bei Begleiter-Fähigkeiten: noch nicht gekauft (weder gekauft noch dem Begleiter beigebracht) und für die Stufe
--- des Begleiters schon zu haben. Was auf eine höhere Begleiterstufe wartet, liefert Tasks.PetWaiting.
+-- Single spells of a trainer task that are still missing (for the "still to learn" display).
+-- For pet abilities: not bought yet (neither bought nor taught to the pet) and already available for the
+-- pet's level. Tasks.PetWaiting returns what waits for a higher pet level.
 function Tasks.MissingSpells(t, state)
   local out = {}
   local known = knownCheck(t, state)
@@ -146,14 +146,15 @@ function Tasks.MissingSpells(t, state)
   return out
 end
 
--- Begleiter-Fähigkeiten, die der Jäger schon gekauft, dem Begleiter aber noch nicht beigebracht hat
--- (nur solche, für die der Begleiter alt genug ist).
+-- Pet abilities the hunter has already bought but not yet taught to the pet
+-- (only those the pet is old enough for).
 function Tasks.ToTeach(t, state)
   local out = {}
   if t.kind ~= "pet" or not state.petBought then return out end
   for _, it in ipairs(t.items or {}) do
     for _, id in ipairs(it.spells or {}) do
-      if state.petBought(id) == true and not (state.petKnown and state.petKnown(id) == true) and petReady(id, state) then
+      if state.petBought(id) == true and not (state.petKnown and state.petKnown(id) == true)
+        and petReady(id, state) then
         out[#out + 1] = id
       end
     end
@@ -161,8 +162,8 @@ function Tasks.ToTeach(t, state)
   return out
 end
 
--- Begleiter-Fähigkeiten einer Aufgabe, für die der Begleiter noch zu jung ist (noch nicht beigebracht).
--- Gibt (Liste der Zauber-IDs, niedrigste nötige Begleiterstufe) zurück; leer ohne Begleiter oder ohne Stufenangabe.
+-- Pet abilities of a task the pet is still too young for (not taught yet).
+-- Returns (list of spell IDs, lowest required pet level); empty without a pet or without level data.
 function Tasks.PetWaiting(t, state)
   local out, minNeed = {}, nil
   if t.kind ~= "pet" then return out end
@@ -179,7 +180,7 @@ function Tasks.PetWaiting(t, state)
   return out, minNeed
 end
 
--- Alles, was der Guide zu einer Stufe sagt (für das Stufenbuch).
+-- Everything the guide says about one level (for the level book).
 function Tasks.Level(g, level)
   local res = { level = level, trainer = {}, pet = {}, macros = {}, tips = {} }
   local key = level >= 10 and g.talentOrder and g.talentOrder[level - 9]

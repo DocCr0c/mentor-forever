@@ -1,8 +1,8 @@
--- Mentor Forever: 3D-Vorschau eines Tiers neben dem Guide-Fenster (Reiter „Zähmen“).
--- Technik: PlayerModel:SetCreature(npcID). Die Funktion steht in der API-Beschreibung des Forever-Clients
--- (FrameAPICharacterModelBase). Kennt der Client das Tier noch nicht, fragt ns.Data.NpcName es beim Server an;
--- bis das Modell geladen ist (oder wenn es gar nicht kommt), zeigt die Vorschau das Symbol der Tierfamilie.
--- Eigene Bilddateien gibt es bewusst nicht: das Bild kommt aus dem Spiel.
+-- Mentor Forever: 3D preview of a beast next to the guide window ("Taming" tab).
+-- Uses PlayerModel:SetCreature(npcID), which is in the API documentation of the Forever client
+-- (FrameAPICharacterModelBase). If the client does not know the beast yet, ns.Data.NpcName asks the server;
+-- until the model has loaded (or if it never arrives), the preview shows the beast family's icon.
+-- No image files of our own on purpose: the picture comes from the game.
 local _, ns = ...
 local L = ns.L
 
@@ -10,8 +10,8 @@ local Preview = {}
 ns.ModelPreview = Preview
 
 local WIDTH, HEIGHT = 220, 250
-local TURN = 0.6        -- Drehung in Bogenmaß je Sekunde
-local RETRIES = 4       -- so oft nachfragen, wenn das Modell noch fehlt
+local TURN = 0.6        -- rotation in radians per second
+local RETRIES = 4       -- how often to ask again while the model is still missing
 local RETRY_DELAY = 0.4
 
 local frame, current
@@ -21,7 +21,7 @@ local function hasModel()
   return ok and id ~= nil and id ~= 0
 end
 
--- Das Modell bleibt sichtbar (nur durchsichtig), damit der Client es auch während des Wartens lädt.
+-- The model stays shown (just transparent) so the client keeps loading it while we wait.
 local function showModel(loaded)
   frame.model:SetAlpha(loaded and 1 or 0)
   frame.icon:SetShown(not loaded)
@@ -30,7 +30,7 @@ end
 
 local function load(npc, tries)
   if current ~= npc or not frame:IsShown() then return end
-  ns.Data.NpcName(npc) -- fragt die Kreatur beim Server an, falls der Client sie noch nicht kennt
+  ns.Data.NpcName(npc) -- asks the server for the creature in case the client does not know it yet
   pcall(frame.model.SetCreature, frame.model, npc)
   if hasModel() then showModel(true); return end
   if tries < RETRIES and C_Timer then
@@ -72,8 +72,8 @@ local function create()
   frame.place:SetJustifyH("CENTER")
 end
 
--- Zeigt die Vorschau neben owner (das Guide-Fenster): rechts davon, oder links, wenn rechts kein Platz ist.
--- e ist ein Zähm-Eintrag (npc, family, …), place ein fertiger Text für die Fußzeile.
+-- Shows the preview next to owner (the guide window): to its right, or to its left if there is no room on the right.
+-- e is a taming entry (npc, family, …), place a finished text for the footer.
 function Preview.Show(owner, e, place)
   if type(e) ~= "table" or type(e.npc) ~= "number" then return end
   if not frame then create() end
