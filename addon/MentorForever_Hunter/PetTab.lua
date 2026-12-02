@@ -48,7 +48,8 @@ end
 local function petTitle(name, level, family)
   local parts = { name }
   if type(level) == "number" and level > 0 then parts[#parts + 1] = L.PETS_LEVEL:format(level) end
-  if family and family ~= "" then parts[#parts + 1] = family end
+  -- An unnamed pet carries its family as name ("Raubvogel · Stufe 12 · Raubvogel"): name the family once.
+  if family and family ~= "" and family ~= name then parts[#parts + 1] = family end
   return table.concat(parts, " · ")
 end
 
@@ -165,7 +166,7 @@ local function stableMasterEntries(out)
   out[#out + 1] = { header = L.STABLE_HEADER }
   local n = #Stables.List()
   out[#out + 1] = { icon = core.Media("icon", "pin-lehrer"),
-    detail = n > 0 and L.STABLE_KNOWN:format(n) or L.STABLE_NONE_KNOWN,
+    detail = (n == 1 and L.STABLE_KNOWN_ONE) or (n > 1 and L.STABLE_KNOWN:format(n)) or L.STABLE_NONE_KNOWN,
     action = { L.STABLE_FIND, Stables.Find }, actionWidth = 130 }
 end
 

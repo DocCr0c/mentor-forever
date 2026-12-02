@@ -154,9 +154,17 @@ local function placeText(map, x, y)
   return ns.Data.MapName(map)
 end
 
+-- A name the game could not give: the English name from the data, marked as such on other clients.
+local function fallbackName(name)
+  if not name then return nil end
+  if Util.LanguageCode() == "en" then return name end
+  return L.CLASSQUEST_NAME_EN:format(name)
+end
+
 local function npcName(info)
   if not info then return "?" end
-  return (type(info.npc) == "number" and ns.Data.NpcName(info.npc)) or (info.name and info.name.enUS) or "?"
+  return (type(info.npc) == "number" and ns.Data.NpcName(info.npc)) or fallbackName(info.name and info.name.enUS)
+    or "?"
 end
 
 -- Quest and item data Mentor asked the game for: each ID once ("waiting", then "done"). Only an answer for one of
@@ -180,7 +188,7 @@ local function questName(step, id)
   local title = C_QuestLog and Util.Try(C_QuestLog.GetTitleForQuestID, id)
   if type(title) == "string" and title ~= "" then return title end
   if C_QuestLog then request("quest", id, C_QuestLog.RequestLoadQuestByID) end
-  return (step.name and step.name.enUS) or ("#" .. tostring(id))
+  return fallbackName(step.name and step.name.enUS) or ("#" .. tostring(id))
 end
 
 local function itemName(id)
@@ -273,8 +281,8 @@ local function stepEntry(d, chain, status, i, nextStep, states, ids)
   if isNext then e.frame = status == "now" and "naechster-schritt" or "gesperrt" end
   if ns.Data.ValidPlace(map, x, y) then
     local title = npcName(target)
-    -- A new target ends an older "Find trainer" route, so reaching a trainer later does not clear this marker.
-    e.action = { L.BTN_WAYPOINT, function() ns.Travel.Stop(); ns.Waypoint.Set(map, x, y, title) end }
+    -- A new target replaces an older "Find trainer" route, so reaching a trainer later does not clear this marker.
+    e.action = { L.BTN_WAYPOINT, function() ns.Travel.GoTo(map, x, y, title) end }
   end
   return e
 end
@@ -289,6 +297,9 @@ local function chainTitle(chain)
 end
 
 -- Tab -------------------------------------------------------------------------
+
+-- Chains the player unfolded in this session (chain key -> true); folded again after a reload.
+ClassQuests.unfolded = {}
 
 -- Visible when the data module has chains for the player's class. Cached per class once the data is loaded.
 local visibleFor = {}
@@ -329,14 +340,25 @@ function ClassQuests.Build(out, q)
       finished[#finished + 1] = chain
     else
       out[#out + 1] = { header = L.CLASSQUEST_HEADER:format(chain.level, chainTitle(chain)) }
-      if status == "closed" then
-        out[#out + 1] = { icon = ns.Media("icon", "status-ueberspringen"), frame = "gesperrt",
-          detail = "|cffaaaaaa" .. L.CLASSQUEST_CLOSED:format(chain.closed.date or "?") .. "|r" }
-      elseif status == "later" then
-        out[#out + 1] = { icon = ns.Media("icon", "stufenaufstieg"), frame = "gesperrt",
-          detail = L.CLASSQUEST_FROM_LEVEL:format(chain.level) }
+      -- Chains for later levels or not open yet stay folded: one line with the quest count, the steps on demand.
+      local folded = status ~= "now" and not ClassQuests.unfolded[chain.key]
+      if status ~= "now" then
+        local e = { frame = "gesperrt", detail = L.CLASSQUEST_FROM_LEVEL:format(chain.level),
+          icon = ns.Media("icon", "stufenaufstieg") }
+        if status == "closed" then
+          e.icon = ns.Media("icon", "status-ueberspringen")
+          e.detail = "|cffaaaaaa" .. L.CLASSQUEST_CLOSED:format(chain.closed.date or "?") .. "|r"
+        end
+        e.detail = e.detail .. "\n" .. L.CLASSQUEST_STEP_COUNT:format(#chain.steps)
+        e.action = { folded and L.CLASSQUEST_SHOW_STEPS or L.CLASSQUEST_HIDE_STEPS, function()
+          ClassQuests.unfolded[chain.key] = folded or nil
+          ns.Window.Refresh(true)
+        end }
+        out[#out + 1] = e
       end
-      for i = 1, #chain.steps do out[#out + 1] = stepEntry(d, chain, status, i, nextStep, states, ids) end
+      if not folded then
+        for i = 1, #chain.steps do out[#out + 1] = stepEntry(d, chain, status, i, nextStep, states, ids) end
+      end
     end
   end
   if #finished > 0 then

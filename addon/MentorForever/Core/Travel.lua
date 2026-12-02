@@ -184,6 +184,28 @@ end
 
 function Travel.Stop() Travel.active = nil end
 
+-- Guides to any place, e.g. a quest giver: the same route as for trainers from the player's position (ship,
+-- zeppelin, portal, tram), printed to chat; without a route or position only the marker. Returns like Start.
+-- First line in chat: where the target is (zone and coordinates), on the same continent also how far away
+-- (play test 1.10.0: a marker alone did not say how to get there).
+function Travel.GoTo(map, x, y, title)
+  local steps, dist
+  local pmap, px, py = Data.PlayerPlace()
+  if pmap then
+    local _, found = Travel.Route(pmap, px, py, map, x, y, UnitFactionGroup and UnitFactionGroup("player") or nil)
+    steps = found
+    local pc, pwx, pwy = Data.WorldPos(pmap, px, py)
+    local c, wx, wy = Data.WorldPos(map, x, y)
+    if pc and pc == c and not (steps and #steps > 0) then dist = math.sqrt((wx - pwx) ^ 2 + (wy - pwy) ^ 2) end
+  end
+  local place = ("%s %.1f, %.1f"):format(Data.MapName(map), x * 100, y * 100)
+  if dist then Util.Print(L.GOTO_TARGET_DIST:format(title, place, math.floor(dist + 0.5)))
+  else Util.Print(L.GOTO_TARGET:format(title, place)) end
+  local how = Travel.Start(steps, map, x, y, title)
+  if how then Util.Print(L.TRAINER_WAYPOINT_SET:format(title)) else Util.Print(L.MAP_PIN_FAILED) end
+  return how
+end
+
 -- When a trainer is spoken to (TRAINER_SHOW): if it is the target trainer or a trainer of the same kind, the player
 -- has arrived. Then the marker or TomTom arrow disappears and guiding ends. Returns true if so.
 -- npc: NPC ID of the trainer spoken to (or nil), kind: "class", "pet" or nil (profession trainer, Beast Training).

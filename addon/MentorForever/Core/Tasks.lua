@@ -1,6 +1,6 @@
 -- Mentor: builds per-level tasks from a guide and ticks them off automatically.
--- No manual ticks: Mentor reads from the game whether a task is done
--- (spell known, talent rank, macro present). What cannot be read is shown as a hint.
+-- Mentor reads from the game whether a task is done (spell known, talent rank, macro present). The player may
+-- also tick a task off by hand (Tasks.SetChecked), e.g. a spell they skip on purpose.
 local _, ns = ...
 local Tasks = {}
 ns.Tasks = Tasks
@@ -128,14 +128,46 @@ function Tasks.Status(t, state)
   return "unknown"
 end
 
--- Open due tasks, oldest first. Tasks without an answer count as open.
+-- Ticks set by hand: MentorForeverCharDB.checked[guide ID][task key] = true (rule S1: nil means none).
+local function checkedFor(g, create)
+  local char = MentorForeverCharDB
+  local id = type(g) == "table" and g.id
+  if not (char and id) then return nil end
+  if type(char.checked) ~= "table" then
+    if not create then return nil end
+    char.checked = {}
+  end
+  if type(char.checked[id]) ~= "table" then
+    if not create then return nil end
+    char.checked[id] = {}
+  end
+  return char.checked[id]
+end
+
+function Tasks.IsChecked(g, t)
+  local c = checkedFor(g)
+  return c ~= nil and type(t) == "table" and c[t.key] == true
+end
+
+function Tasks.SetChecked(g, t, on)
+  local c = checkedFor(g, on)
+  if c and type(t) == "table" and t.key then c[t.key] = on and true or nil end
+end
+
+-- Open due tasks, oldest first. Tasks without an answer count as open; tasks ticked off by hand do not.
+-- Second result: the due tasks ticked off by hand that the game does not report as done yet.
+-- A tick on a task the game reports as done is no longer needed and is removed.
 function Tasks.Open(g, tasks, state)
-  local out = {}
+  local out, checked = {}, {}
   for _, t in ipairs(Tasks.Due(g, tasks, state.level)) do
     local s = Tasks.Status(t, state)
-    if s ~= "done" then t.status = s; out[#out + 1] = t end
+    t.status = s
+    if s == "done" then
+      if Tasks.IsChecked(g, t) then Tasks.SetChecked(g, t, false) end
+    elseif Tasks.IsChecked(g, t) then checked[#checked + 1] = t
+    else out[#out + 1] = t end
   end
-  return out
+  return out, checked
 end
 
 -- Is the pet's level high enough for this pet ability? true if the game gives no answer

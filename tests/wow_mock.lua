@@ -35,7 +35,18 @@ local function newObject(kind)
   methods.SetHeight = function(self, h) self._h = h end
   methods.GetWidth = function(self) return self._w end
   methods.GetHeight = function(self) return self._h end
-  methods.GetStringHeight = function(self) return self._text ~= "" and 14 or 0 end
+  methods.GetStringHeight = function(self)
+    if self._text == "" then return 0 end
+    local _, breaks = tostring(self._text):gsub("\n", "")
+    return 14 * (breaks + 1)
+  end
+  -- Anchors are kept (last SetPoint first) so tests can check where something sits.
+  methods.SetPoint = function(self, ...)
+    local p = rawget(self, "_points") or {}
+    rawset(self, "_points", p)
+    table.insert(p, 1, { ... })
+  end
+  methods.ClearAllPoints = function(self) rawset(self, "_points", {}) end
   methods.GetCenter = function() return 100, 100 end
   methods.GetEffectiveScale = function() return 1 end
   methods.GetPoint = function() return "CENTER", nil, "CENTER", 0, 0 end

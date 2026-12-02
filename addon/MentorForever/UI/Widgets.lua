@@ -19,23 +19,35 @@ local function setFonts(b, small)
   b:SetDisabledFontObject(small and GameFontDisableSmall or GameFontDisable)
 end
 
+-- b.smallFont = true: always the small font (a row of buttons that should look alike, see the window tabs).
 function W.FitButton(b)
   local fs = b.GetFontString and b:GetFontString()
   if not fs then return end
-  setFonts(b, false)
+  local small = b.smallFont == true
+  setFonts(b, small)
   fs:ClearAllPoints()
   fs:SetPoint("CENTER")
   fs:SetWidth(0)
   local w = textWidth(fs)
   local width = math.max(b.minWidth, math.min(b.maxWidth, math.ceil(w + FIT_PAD)))
   b:SetWidth(width)
-  if w + FIT_PAD > width then
+  if not small and w + FIT_PAD > width then
     setFonts(b, true)
-    if textWidth(fs) + FIT_PAD > width then
-      fs:SetWordWrap(false)
-      fs:SetWidth(width - FIT_PAD)
-    end
+    small = true
   end
+  if small and textWidth(fs) + FIT_PAD > width then
+    fs:SetWordWrap(false)
+    fs:SetWidth(width - FIT_PAD)
+  end
+end
+
+-- Width a button needs for its text in the normal font (to give a row of buttons one common width).
+function W.NeededWidth(b)
+  local fs = b.GetFontString and b:GetFontString()
+  if not fs then return 0 end
+  setFonts(b, false)
+  fs:SetWidth(0)
+  return math.ceil(textWidth(fs) + FIT_PAD)
 end
 
 function W.Button(parent, text, width, maxWidth)

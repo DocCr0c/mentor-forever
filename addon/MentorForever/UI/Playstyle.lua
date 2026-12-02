@@ -17,6 +17,12 @@ local function guide() return ns.activeGuide end
 local function playstyle() local g = guide(); return g and g.playstyle end
 local function hintsOn() return not MentorForeverDB or MentorForeverDB.gearHints ~= false end
 local function owned(id) return Game.ItemOwned(id) end
+-- Worn item at least as good as a recommended one, by item level (nil while the game does not know one of them).
+local function atLeast(worn, recommended)
+  local a, b = Game.ItemLevel(worn), Game.ItemLevel(recommended)
+  if not (a and b) then return nil end
+  return a >= b
+end
 
 -- Texts ----------------------------------------------------------------------
 
@@ -162,7 +168,7 @@ local function markSlot(button)
   local tex = marked[button]
   local ps = playstyle()
   local mark
-  if ps and hintsOn() then mark = P.SlotMark(ps, Game.Level(), slot, Game.EquippedItem(slot), owned) end
+  if ps and hintsOn() then mark = P.SlotMark(ps, Game.Level(), slot, Game.EquippedItem(slot), owned, atLeast) end
   if not mark then
     if tex then tex:Hide() end
     return
@@ -187,7 +193,7 @@ local function slotLines(tooltip, slot)
   local ps = playstyle()
   if not (ps and hintsOn()) then return end
   local entries = P.SlotEntries(ps, Game.Level(), slot)
-  if #entries == 0 then return end
+  if #entries == 0 or P.WornIsBetter(entries, Game.EquippedItem(slot), atLeast) then return end
   tooltip:AddLine(" ")
   tooltip:AddLine(GREEN .. L.GEAR_TOOLTIP_SLOT .. "|r")
   for _, e in ipairs(entries) do

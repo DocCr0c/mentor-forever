@@ -25,6 +25,33 @@ Guides.SHIPPED = {
   SHAMAN = true, DRUID = true,
 }
 
+-- Guide texts may point to a macro by its key ("macro M02", "replaces M06"). Players see the macro's name in
+-- quotation marks of their language instead. Only for built-in guides: imported guides are saved data of the
+-- player and stay as they are (rule S3).
+local QUOTES = { de = "„%s“", en = "“%s”", fr = "« %s »", es = "«%s»", pt = "“%s”", ru = "«%s»" }
+function Guides.ResolveMacroRefs(g)
+  if type(g) ~= "table" or type(g.macros) ~= "table" then return end
+  local names = {}
+  for _, m in ipairs(g.macros) do
+    if type(m) == "table" and type(m.key) == "string" and m.name then names[m.key] = m.name end
+  end
+  if not next(names) then return end
+  local function fix(text, code)
+    return (text:gsub("%f[%w]M%d%d%f[%W]", function(key)
+      local name = names[key] and ns.Util.Text(names[key], code)
+      if not name or name == "" then return nil end
+      return QUOTES[code]:format(name)
+    end))
+  end
+  local function walk(t, depth)
+    for k, v in pairs(t) do
+      if type(v) == "table" and depth < 10 then walk(v, depth + 1)
+      elseif type(v) == "string" and QUOTES[k] then t[k] = fix(v, k) end
+    end
+  end
+  walk(g, 1)
+end
+
 -- Called from a class module. The guide is checked; a faulty guide is rejected.
 function ns.RegisterGuide(g)
   local rep = ns.Format.Validate(g)
@@ -33,6 +60,7 @@ function ns.RegisterGuide(g)
     Guides.rejected[#Guides.rejected + 1] = { id = type(g) == "table" and g.id or "?", report = rep }
     return false
   end
+  Guides.ResolveMacroRefs(g)
   for i, old in ipairs(Guides.builtin) do
     if old.id == g.id then Guides.builtin[i] = g; return true end
   end
@@ -55,6 +83,7 @@ Guides.ARCHIVE_MODULE = "MentorForever_Archive"
 function ns.RegisterArchivedGuide(g)
   local rep = ns.Format.Validate(g)
   if #rep.errors > 0 then return false end
+  Guides.ResolveMacroRefs(g)
   Guides.archived[g.id] = Guides.archived[g.id] or {}
   Guides.archived[g.id][g.edition or 1] = g
   return true
