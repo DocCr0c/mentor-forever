@@ -300,6 +300,7 @@ L.SETTINGS_BUILTIN = "integrado"
 L.SETTINGS_IMPORTED = "importado"
 L.SETTINGS_USE = "Usar"
 L.SETTINGS_EXPORT = "Como texto"
+L.EXPORT_ONE_LANGUAGE = "Só o meu idioma (bem mais curto)"
 L.SETTINGS_DELETE = "Excluir"  -- terms: DELETE
 L.SETTINGS_DELETE_CONFIRM = "Excluir o guia \"%s\"? Isso não pode ser desfeito."  -- terms: DELETE
 L.SETTINGS_IMPORT = "Importar guia…"  -- terms: HUD_EDIT_MODE_IMPORT_LAYOUT

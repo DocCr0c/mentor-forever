@@ -109,7 +109,8 @@ end
 
 -- Window for copying a text (export, talent readout, debugging)
 local copy
-function W.ShowCopy(title, text)
+-- option (optional): a checkbox below the text, { label = text, on = bool, toggle = function(on) -> new text }.
+function W.ShowCopy(title, text, option)
   if not copy then
     copy = CreateFrame("Frame", "MentorForeverCopyFrame", UIParent, "BasicFrameTemplateWithInset")
     copy:SetSize(560, 420)
@@ -131,7 +132,27 @@ function W.ShowCopy(title, text)
     copy.close = W.Button(copy, ns.L.CLOSE, 100, 180)
     copy.close:SetPoint("BOTTOMRIGHT", -12, 10)
     copy.close:SetScript("OnClick", function() copy:Hide() end)
+    copy.option = CreateFrame("CheckButton", nil, copy, "UICheckButtonTemplate")
+    copy.option:SetSize(24, 24)
+    copy.option:SetPoint("BOTTOMLEFT", 10, 8)
+    copy.option.label = copy.option.text or copy.option.Text
+      or copy.option:CreateFontString(nil, "OVERLAY", "GameFontHighlight")
+    copy.option.label:ClearAllPoints()
+    copy.option.label:SetPoint("LEFT", copy.option, "RIGHT", 2, 0)
+    copy.option:SetScript("OnClick", function(self)
+      local opt = copy.current
+      if not opt then return end
+      opt.on = self:GetChecked() and true or false
+      copy.box:SetText(opt.toggle(opt.on) or "")
+      copy.box:SelectAll()
+    end)
     tinsert(UISpecialFrames, "MentorForeverCopyFrame")
+  end
+  copy.current = option
+  copy.option:SetShown(option ~= nil)
+  if option then
+    copy.option.label:SetText(option.label)
+    copy.option:SetChecked(option.on == true)
   end
   copy.title:SetText(title or ns.L.COPY_TITLE)
   copy.hint:SetText(ns.L.COPY_HINT)

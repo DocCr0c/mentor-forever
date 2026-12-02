@@ -1582,6 +1582,12 @@ T("SETTINGS_USE",
 T("SETTINGS_EXPORT",
   de="Als Text", en="As text", fr="En texte", es="Como texto", pt="Como texto", ru="Как текст")
 
+T("EXPORT_ONE_LANGUAGE",
+  de="Nur meine Sprache (viel kürzer)", en="Only my language (much shorter)",
+  fr="Seulement ma langue (bien plus court)", es="Solo mi idioma (mucho más corto)",
+  pt="Só o meu idioma (bem mais curto)", ru="Только мой язык (намного короче)",
+  note="Checkbox under the export text. Unticked, the text holds every language of the guide.")
+
 T("SETTINGS_DELETE",
   de="Löschen", en="Delete", fr="Supprimer", es="Eliminar", pt="Excluir", ru="Удалить",
   uses=["DELETE"], note="French written out in full; GlobalStrings abbreviates it ('Suppr.').")

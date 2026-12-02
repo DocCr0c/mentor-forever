@@ -260,7 +260,7 @@ function Settings_.Refresh()
     r.use:SetEnabled(g ~= active and not shadowed)
     r.use:SetScript("OnClick", function() ns.Guides.SetActive(g.id); ns.SelectGuide(); Settings_.Refresh() end)
     r.export:SetText(L.SETTINGS_EXPORT)
-    r.export:SetScript("OnClick", function() W.ShowCopy(Util.Text(g.title), ns.Format.Export(g)) end)
+    r.export:SetScript("OnClick", function() Settings_.Export(g) end)
     r.delete:SetText(L.SETTINGS_DELETE)
     r.delete:SetShown(not builtin)
     r.delete:SetScript("OnClick", function() Settings_.ConfirmDelete(g) end)
@@ -278,6 +278,17 @@ end
 
 -- Delete an imported guide only after asking (game dialog, as when destroying an item).
 -- Without StaticPopup (other client) nothing is deleted.
+-- Export with the choice "only my language" (on by default: a built-in guide in all six languages is up to
+-- 220,000 characters long). The choice is remembered in MentorForeverDB.exportAllLanguages.
+function Settings_.Export(g)
+  local function text(one) return ns.Format.Export(g, one and Util.LanguageCode() or nil) end
+  local one = not (MentorForeverDB and MentorForeverDB.exportAllLanguages)
+  W.ShowCopy(Util.Text(g.title), text(one), { label = L.EXPORT_ONE_LANGUAGE, on = one, toggle = function(on)
+    if MentorForeverDB then MentorForeverDB.exportAllLanguages = not on or nil end
+    return text(on)
+  end })
+end
+
 local POPUP = "MENTORFOREVER_DELETE_GUIDE"
 function Settings_.ConfirmDelete(g)
   if not (StaticPopupDialogs and StaticPopup_Show) then return end

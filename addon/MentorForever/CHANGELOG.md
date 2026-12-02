@@ -22,6 +22,29 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.2.0 (2026-12-02)
+
+Easier to use: shorter export texts, waypoints in capitals, and Mentor in the AddOn menu at the minimap.
+
+### New
+
+- Exporting a guide offers "Only my language". It is on by default and makes the text much shorter; untick it to export every language.
+- Mentor Forever has an entry in the game's AddOn menu at the minimap (left click: window, right click: options). It stays there when you hide the minimap button.
+
+### Changed
+
+- If a city map does not allow a waypoint, Mentor sets it on the zone map around the city instead of giving up.
+- The minimap button follows square minimaps from other addons instead of floating beside them.
+
+### Deutsch
+
+Leichter zu bedienen: kürzere Export-Texte, Ziele in Hauptstädten und Mentor im AddOn-Menü an der Minikarte.
+
+- Beim Exportieren eines Guides gibt es „Nur meine Sprache“. Das ist voreingestellt und macht den Text viel kürzer; ohne Haken werden alle Sprachen exportiert.
+- Mentor Forever hat einen Eintrag im AddOn-Menü des Spiels an der Minikarte (Linksklick: Fenster, Rechtsklick: Optionen). Er bleibt, auch wenn du den Minikarten-Knopf ausblendest.
+- Erlaubt eine Stadtkarte keine Markierung, setzt Mentor sie auf der Zonenkarte um die Stadt, statt aufzugeben.
+- Der Minikarten-Knopf folgt eckigen Minikarten anderer Addons, statt daneben zu hängen.
+
 ## 1.1.0 (2026-12-02)
 
 The hunter features now live in the hunter module, which talks to the core through a fixed module interface. It is still one download, and your settings are carried over.
