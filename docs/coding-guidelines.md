@@ -115,7 +115,7 @@ Four principles:
 
 | ID | Rule | Check |
 | --- | --- | --- |
-| Q1 | Before every merge all tests pass locally, and the result is in the pull request. No GitHub Actions. | review |
+| Q1 | Before every merge all tests pass locally, and the result is in the pull request. GitHub Actions only run the release workflow `.github/workflows/release.yml`: a dry build without upload on pushes to `main`, packaging and upload on version tags (V6). No other workflows. | review |
 | Q2 | Changed logic gets a test. A fixed bug gets a test that fails without the fix. | review |
 | Q3 | `tests/requirements.txt` lists what the tests need; one command (`python3 tests/run.py`) runs all tests. | test |
 | Q4 | Python in `tools/` and `tests/` passes `ruff check` with the settings in the repository. | test |
@@ -136,11 +136,13 @@ Four principles:
 | V3 | Versions follow SemVer: bug fixes 1.0.Z, new features 1.Y.0. Every test package has its own version. | test (via W3) |
 | V4 | Pull requests from contributors outside the project are merged only after the maintainer's approval. The project's own pull requests are merged by their author as soon as all tests pass locally (Q1, V2). | review |
 | V5 | Every pull request description follows the template [`.github/pull_request_template.md`](../.github/pull_request_template.md): all sections, in the same order, filled in, English first, then German. Before you create the pull request (and before every later edit of its description), check the description with `python3 tests/test_pr.py --text description.md`; maintainers set `MENTOR_PRIVATE_TERMS` to the private terms file. The check rejects a real name instead of the GitHub login in the "Requested by" line, private e-mail addresses (only noreply addresses) and internal content (leak guard of `tests/test_public.py`). A description that fails is not sent. | test |
+| V6 | Releases come only from a version tag `vX.Y.Z` on `main`. The tag must match `## Version` in every TOC, and the CHANGELOG has a section `## [X.Y.Z] - YYYY-MM-DD`, from which the release notes for GitHub and CurseForge are cut; `python3 tests/test_release.py --tag vX.Y.Z` checks this (without `--tag` it runs in `tests/run.py`). Only the maintainer sets a tag or approves one in writing. | test |
 
 ### Change log
 
 | Date | Rule | Change | Reason |
 | --- | --- | --- | --- |
+| 2026-12-02 | Q1, V6 | GitHub Actions allowed for the release workflow only; new rule V6 for version tags. | Maintainer's decision: automatic releases on GitHub and CurseForge. The repository is public, so the standard runners cost no Actions minutes. |
 | 2026-12-02 | V5 | The description is checked before the pull request is created; `tests/test_pr.py --text` now also rejects real names, private e-mail addresses and internal content. | A real name reached pull request descriptions three times. |
 | 2026-12-02 | V4 | The project's own pull requests are merged as soon as all tests pass; only outside pull requests wait for approval. | Maintainer's decision. |
 | 2026-12-02 | V5 | New: fixed layout for pull request descriptions, checked by `tests/test_pr.py`. | Every pull request answers the same questions. |
@@ -264,7 +266,7 @@ Vier Grundsätze:
 
 | Kennung | Regel | Prüfung |
 | --- | --- | --- |
-| Q1 | Vor jedem Zusammenführen laufen alle Tests lokal grün, das Ergebnis steht im Pull Request. Keine GitHub Actions. | Durchsicht |
+| Q1 | Vor jedem Zusammenführen laufen alle Tests lokal grün, das Ergebnis steht im Pull Request. GitHub Actions führen nur den Release-Workflow `.github/workflows/release.yml` aus: ein Probe-Bau ohne Upload bei Pushes auf `main`, Paket und Upload bei Versions-Tags (V6). Keine anderen Workflows. | Durchsicht |
 | Q2 | Geänderte Logik bekommt einen Test. Ein behobener Fehler bekommt einen Test, der ohne die Behebung scheitert. | Durchsicht |
 | Q3 | `tests/requirements.txt` nennt, was die Tests brauchen; ein Befehl (`python3 tests/run.py`) startet alle Tests. | Test |
 | Q4 | Python in `tools/` und `tests/` besteht `ruff check` mit den Einstellungen im Repository. | Test |
@@ -285,11 +287,13 @@ Vier Grundsätze:
 | V3 | Versionen nach SemVer: Fehlerbehebung 1.0.Z, neue Funktion 1.Y.0. Jedes Testpaket hat seine eigene Version. | Test (über W3) |
 | V4 | Pull Requests von Mitwirkenden außerhalb des Projekts werden erst nach Freigabe des Maintainers zusammengeführt. Eigene Pull Requests des Projekts führt ihr Autor zusammen, sobald alle Tests lokal grün sind (Q1, V2). | Durchsicht |
 | V5 | Jede Beschreibung eines Pull Requests folgt der Vorlage [`.github/pull_request_template.md`](../.github/pull_request_template.md): alle Abschnitte, in derselben Reihenfolge, ausgefüllt, zuerst Englisch, dann Deutsch. Vor dem Anlegen des Pull Requests (und vor jeder späteren Änderung der Beschreibung) wird die Beschreibung mit `python3 tests/test_pr.py --text beschreibung.md` geprüft; Maintainer setzen `MENTOR_PRIVATE_TERMS` auf die Datei mit den privaten Begriffen. Die Prüfung lehnt einen Klarnamen statt des GitHub-Logins in der Zeile „Requested by“, private E-Mail-Adressen (nur Noreply-Adressen) und interne Inhalte ab (Leck-Schutz aus `tests/test_public.py`). Eine Beschreibung, die durchfällt, wird nicht abgeschickt. | Test |
+| V6 | Releases entstehen nur aus einem Versions-Tag `vX.Y.Z` auf `main`. Der Tag muss zu `## Version` in jeder TOC passen, und der CHANGELOG hat einen Abschnitt `## [X.Y.Z] - JJJJ-MM-TT`, aus dem die Versionshinweise für GitHub und CurseForge geschnitten werden; `python3 tests/test_release.py --tag vX.Y.Z` prüft das (ohne `--tag` läuft es in `tests/run.py`). Nur der Maintainer setzt einen Tag oder gibt ihn schriftlich frei. | Test |
 
 ### Änderungsprotokoll
 
 | Datum | Regel | Änderung | Grund |
 | --- | --- | --- | --- |
+| 2026-12-02 | Q1, V6 | GitHub Actions nur für den Release-Workflow erlaubt; neue Regel V6 für Versions-Tags. | Entscheidung des Maintainers: automatische Releases auf GitHub und CurseForge. Das Repository ist öffentlich, die Standard-Runner kosten daher keine Actions-Minuten. |
 | 2026-12-02 | V5 | Die Beschreibung wird vor dem Anlegen des Pull Requests geprüft; `tests/test_pr.py --text` lehnt jetzt auch Klarnamen, private E-Mail-Adressen und interne Inhalte ab. | Ein Klarname ist dreimal in Beschreibungen von Pull Requests gelandet. |
 | 2026-12-02 | V4 | Eigene Pull Requests werden zusammengeführt, sobald alle Tests grün sind; nur fremde Pull Requests warten auf Freigabe. | Entscheidung des Maintainers. |
 | 2026-12-02 | V5 | Neu: festes Schema für Beschreibungen von Pull Requests, geprüft von `tests/test_pr.py`. | Jeder Pull Request beantwortet dieselben Fragen. |
