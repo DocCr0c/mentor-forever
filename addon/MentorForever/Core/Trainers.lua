@@ -147,7 +147,7 @@ function Trainers.FindAndMark(kind)
   end
   if e.check and not e.seen and not e.verified then Util.Print("|cffaaaaaa(" .. L.TRAINER_UNVERIFIED .. ")|r") end
   -- Mit Weg: Schritte in den Chat, die Markierung zeigt auf den ersten und rückt nach jeder Fahrt weiter.
-  local how = ns.Travel.Start(note == "route" and steps or nil, e.map, e.x, e.y, name)
+  local how = ns.Travel.Start(note == "route" and steps or nil, e.map, e.x, e.y, name, { npc = e.npc, kind = kind })
   if how then Util.Print(L.TRAINER_WAYPOINT_SET:format(name)) else Util.Print(L.MAP_PIN_FAILED) end
   return e, how
 end

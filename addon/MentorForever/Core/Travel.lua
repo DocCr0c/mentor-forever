@@ -167,8 +167,9 @@ end
 
 -- Startet die Führung zum Ziel (map, x, y, title). Mit Schritten: druckt sie und markiert den ersten.
 -- Gibt das Ergebnis von Waypoint.Set zurück ("tomtom", "map" oder nil).
-function Travel.Start(steps, map, x, y, title)
-  Travel.active = { steps = steps or {}, i = 1, map = map, x = x, y = y, title = title }
+-- target (optional): { npc = NPC-Nummer, kind = "class"/"pet" } für Travel.Arrived.
+function Travel.Start(steps, map, x, y, title, target)
+  Travel.active = { steps = steps or {}, i = 1, map = map, x = x, y = y, title = title, target = target }
   if #Travel.active.steps == 0 then return setMark() end
   Util.Print(L.ROUTE_HEADER)
   for i, s in ipairs(steps) do
@@ -181,6 +182,19 @@ function Travel.Start(steps, map, x, y, title)
 end
 
 function Travel.Stop() Travel.active = nil end
+
+-- Beim Ansprechen eines Lehrers (TRAINER_SHOW): Ist es der Ziel-Lehrer oder ein Lehrer derselben Art, ist man
+-- angekommen. Dann verschwinden Markierung bzw. TomTom-Pfeil und die Führung endet. Gibt true zurück, wenn ja.
+-- npc: NPC-Nummer des angesprochenen Lehrers (oder nil), kind: "class", "pet" oder nil (Berufslehrer, Wildtierausbildung).
+function Travel.Arrived(npc, kind)
+  local r = Travel.active
+  local t = r and r.target
+  if not t then return false end
+  if not ((npc and npc == t.npc) or (kind and kind == t.kind)) then return false end
+  ns.Waypoint.Clear()
+  Travel.Stop()
+  return true
+end
 
 -- Prüft nach einem Zonenwechsel, ob ein Schritt geschafft ist, und setzt die Markierung weiter.
 -- Geschafft heißt: man ist auf der Ankunftskarte oder auf deren Landmasse, die nicht die der Abfahrt ist.

@@ -293,11 +293,54 @@ function Game.FindMacro(m)
   return nil
 end
 
--- Gibt es das Makro schon mit allen seinen Zaubern? true/false, nil ohne Auskunft.
+-- Welche Makros Mentor selbst angelegt hat: Schlüssel des Guide-Makros → Name, unter dem es angelegt wurde.
+-- Je Charakter gespeichert; nur diese Makros darf Mentor ändern (eigene Makros gleichen Namens nie).
+local function ownedMacros()
+  if not MentorForeverCharDB then return nil end
+  if type(MentorForeverCharDB.guideMacros) ~= "table" then MentorForeverCharDB.guideMacros = {} end
+  return MentorForeverCharDB.guideMacros
+end
+
+-- Gehört das Makro an Stelle idx zu Mentor? Ja, wenn Mentor es unter diesem Namen für diesen Schlüssel angelegt hat,
+-- oder wenn sein Text genau dem entspricht, was Mentor anlegen würde (Makros aus Version 1.0.0, die Mentor sich
+-- noch nicht gemerkt hat, und kontoweite Makros von einem anderen Charakter). Solche Makros merkt sich Mentor dann.
+local function ownsMacro(m, idx)
+  if not (idx and GetMacroInfo) then return false end
+  local name, _, body = GetMacroInfo(idx)
+  local owned = ownedMacros()
+  if owned and m.key and name and owned[m.key] == name then return true end
+  local want = m.body and Game.MacroBody(m)
+  if want and type(body) == "string" and body == want then
+    if owned and m.key and name then owned[m.key] = name end
+    return true
+  end
+  return false
+end
+
+-- Wie ownsMacro, zählt aber auch das Mentor-Makro, das m laut Guide ersetzt (gleicher Name möglich, z. B. „Angriff“).
+local function replacedMacro(m, guide)
+  if not (m.replaces and guide) then return nil end
+  for _, old in ipairs(guide.macros or {}) do if old.key == m.replaces then return old end end
+  return nil
+end
+local function ownsForGuide(m, idx, guide)
+  if ownsMacro(m, idx) then return true end
+  local old = replacedMacro(m, guide)
+  return old ~= nil and ownsMacro(old, idx)
+end
+
+-- Gibt es ein eigenes Makro des Spielers mit dem Namen dieses Guide-Makros? Dann fasst Mentor es nicht an.
+function Game.MacroTaken(m, guide)
+  local idx = Game.FindMacro(m)
+  return idx ~= nil and not ownsForGuide(m, idx, guide)
+end
+
+-- Gibt es das Makro schon (von Mentor angelegt) mit allen seinen Zaubern? true/false, nil ohne Auskunft.
+-- Ein eigenes Makro des Spielers mit gleichem Namen zählt nicht.
 function Game.MacroExists(m)
   if not GetMacroIndexByName then return nil end
   local idx = Game.FindMacro(m)
-  if not idx then return false end
+  if not idx or not ownsMacro(m, idx) then return false end
   local _, _, body = GetMacroInfo(idx)
   body = body or ""
   for id in m.body:gmatch("{spell:(%d+)}") do
@@ -333,7 +376,7 @@ function Game.MacroOnBar(m)
 end
 
 -- Legt das Makro an oder aktualisiert es. Ein Makro, das ein anderes ersetzt, übernimmt dessen Platz.
--- Gibt (index) oder (nil, grund) zurück: combat, loading, toolong, full, api.
+-- Gibt (index) oder (nil, grund) zurück: combat, loading, toolong, full, api, taken (eigenes Makro gleichen Namens).
 function Game.EnsureMacro(m, guide)
   if Game.InCombat() then return nil, "combat" end
   if not (CreateMacro and EditMacro and GetMacroIndexByName) then return nil, "api" end
@@ -341,14 +384,22 @@ function Game.EnsureMacro(m, guide)
   if not body then return nil, why end
   local name = Game.MacroName(m)
   local idx = Game.FindMacro(m)
-  if not idx and m.replaces and guide then
-    for _, old in ipairs(guide.macros or {}) do
-      if old.key == m.replaces then idx = Game.FindMacro(old) end
+  -- Eigenes Makro des Spielers mit diesem Namen: nicht überschreiben, nichts anlegen (sonst zwei gleichnamige).
+  if idx and not ownsForGuide(m, idx, guide) then return nil, "taken" end
+  local owned = ownedMacros()
+  local old = replacedMacro(m, guide)
+  if old then
+    -- Das ersetzte Mentor-Makro übernimmt den Platz; ein eigenes Makro gleichen Namens bleibt stehen.
+    local oldIdx = idx or Game.FindMacro(old)
+    if oldIdx and ownsMacro(old, oldIdx) then
+      idx = oldIdx
+      if owned then owned[old.key] = nil end
     end
   end
   if idx then
     local ok, res = pcall(EditMacro, idx, name, macroIcon(m), body)
     if not ok then return nil, "api" end
+    if owned and m.key then owned[m.key] = name end
     return res or idx
   end
   local _, numChar = GetNumMacros()
@@ -360,6 +411,7 @@ function Game.EnsureMacro(m, guide)
   end
   local ok, res = pcall(CreateMacro, name, macroIcon(m), body, perChar)
   if not ok or not res then return nil, "full" end
+  if owned and m.key then owned[m.key] = name end
   return res
 end
 
@@ -381,11 +433,40 @@ function Game.PetLevel()
   return nil
 end
 
--- Kennt der Jäger diese Begleiter-Fähigkeit? true oder nil, nie false: Ob ein Rang erlernt ist, verrät das Spiel
--- nicht sicher. Mentor merkt sich deshalb, was das Fenster des Tierlehrers als erlernt zeigt (Game.RememberPetAbility),
--- und schaut zusätzlich ins Zauberbuch des Jägers und des Begleiters.
+-- Kennung des gerufenen Begleiters für das, was er gelernt hat: Name und Tierfamilie, oder nil ohne Begleiter.
+-- Name und Familie bleiben beim Wegschicken und Rufen gleich; ob Forever eine dauerhafte Kennung (GUID) je Tier
+-- liefert, ist noch zu prüfen. Zwei gleichnamige Tiere derselben Familie teilen sich daher die Liste.
+function Game.PetKey()
+  if not (UnitExists and UnitExists("pet")) then return nil end
+  local name = UnitName and UnitName("pet")
+  if type(name) ~= "string" or name == "" or name == UNKNOWNOBJECT then return nil end
+  local family = UnitCreatureFamily and UnitCreatureFamily("pet")
+  return name .. "|" .. tostring(family or "")
+end
+
+-- Liste der Fähigkeiten, die der gerufene Begleiter gelernt hat (Zauber-ID → true), oder nil ohne Begleiter.
+-- Bis Version 1.0.0 merkte sich Mentor das je Charakter (petLearned); diese Liste geht einmalig an den ersten
+-- Begleiter, den Mentor danach sieht, denn sie stammt fast immer von ihm.
+local function petLearned(create)
+  local char = MentorForeverCharDB
+  local key = Game.PetKey()
+  if not (char and key) then return nil end
+  if type(char.petsLearned) ~= "table" then char.petsLearned = {} end
+  if type(char.petLearned) == "table" then
+    if not char.petsLearned[key] then char.petsLearned[key] = char.petLearned end
+    char.petLearned = nil
+  end
+  if create and type(char.petsLearned[key]) ~= "table" then char.petsLearned[key] = {} end
+  return char.petsLearned[key]
+end
+Game.PetLearnedList = petLearned
+
+-- Kann der gerufene Begleiter diese Fähigkeit? true oder nil, nie false: Ob ein Rang erlernt ist, verrät das Spiel
+-- nicht sicher. Mentor merkt sich deshalb je Begleiter, was die Wildtierausbildung als erlernt zeigt
+-- (Game.RememberPetAbility), und schaut zusätzlich ins Zauberbuch des Jägers und des Begleiters.
+-- Ohne gerufenen Begleiter: nil (Mentor weiß nicht, welches Tier gemeint ist).
 function Game.PetAbilityKnown(id)
-  local seen = MentorForeverCharDB and MentorForeverCharDB.petLearned
+  local seen = petLearned(false)
   if type(seen) == "table" and seen[id] then return true end
   if Game.SpellKnown(id) == true then return true end
   local pet = Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Pet
@@ -394,9 +475,15 @@ function Game.PetAbilityKnown(id)
 end
 
 function Game.RememberPetAbility(id)
-  if not (MentorForeverCharDB and type(id) == "number") then return end
-  if type(MentorForeverCharDB.petLearned) ~= "table" then MentorForeverCharDB.petLearned = {} end
-  MentorForeverCharDB.petLearned[id] = true
+  if type(id) ~= "number" then return end
+  local list = petLearned(true)
+  if list then list[id] = true end
+end
+
+-- Nötige Begleiterstufe einer Begleiter-Fähigkeit aus dem Datenmodul (petLevel), oder nil, wenn unbekannt.
+function Game.PetAbilityLevel(id)
+  local info = ns.Data and ns.Data.PetAbility and ns.Data.PetAbility(id)
+  return info and type(info.petLevel) == "number" and info.petLevel or nil
 end
 
 -- Hat der Jäger diese Begleiter-Fähigkeit schon beim Tierausbilder gekauft (oder beim Zähmen gelernt)?
@@ -419,6 +506,8 @@ end
 function Game.State()
   return {
     level = Game.Level(),
+    petLevel = Game.PetLevel(),
+    petNeed = Game.PetAbilityLevel,
     spellKnown = Game.SpellKnown,
     petKnown = Game.PetAbilityKnown,
     petBought = Game.PetAbilityBought,

@@ -234,16 +234,19 @@ function Settings_.Refresh()
     r:SetPoint("RIGHT", panel.guideList, "RIGHT", 0, 0)
     local builtin = ns.Guides.IsBuiltin(g)
     local label = Util.Text(g.title) .. "  |cff999999(" .. (builtin and L.SETTINGS_BUILTIN or L.SETTINGS_IMPORTED) .. ")|r"
-    if g == active then label = "|cff7fd17f► |r" .. label .. "  |cff7fd17f" .. L.SETTINGS_ACTIVE .. "|r" end
+    -- Markierung des aktiven Guides als kleine Grafik: Zeichen wie „►“ hat die Spielschrift nicht (leeres Kästchen).
+    if g == active then label = "|T" .. ns.Media("iconSmall", "status-erledigt") .. ":14:14|t " .. label .. "  |cff7fd17f" .. L.SETTINGS_ACTIVE .. "|r" end
     r.text:SetText(label)
     r.use:SetText(L.SETTINGS_USE)
-    r.use:SetEnabled(g ~= active)
+    -- Eine importierte Kopie, die älter ist als der eingebaute Guide gleicher Kennung, gilt nicht (Guides.Get).
+    local shadowed = not builtin and ns.Guides.Get(g.id) ~= g
+    r.use:SetEnabled(g ~= active and not shadowed)
     r.use:SetScript("OnClick", function() ns.Guides.SetActive(g.id); ns.SelectGuide(); Settings_.Refresh() end)
     r.export:SetText(L.SETTINGS_EXPORT)
     r.export:SetScript("OnClick", function() W.ShowCopy(Util.Text(g.title), ns.Format.Export(g)) end)
     r.delete:SetText(L.SETTINGS_DELETE)
     r.delete:SetShown(not builtin)
-    r.delete:SetScript("OnClick", function() ns.Guides.Remove(g.id); ns.SelectGuide(); Settings_.Refresh() end)
+    r.delete:SetScript("OnClick", function() Settings_.ConfirmDelete(g) end)
     r:Show()
   end
   panel.guideList:SetHeight(math.max(1, #list * 28))
@@ -254,6 +257,22 @@ function Settings_.Refresh()
   panel.howto:SetText(L.SETTINGS_CREATE_HOWTO)
   panel.select:SetText(L.SETTINGS_PROMPT_SELECT)
   panel.prompt:SetText(ns.Prompt.Text())
+end
+
+-- Importierten Guide erst nach Rückfrage löschen (Fenster des Spiels, wie beim Zerstören eines Gegenstands).
+-- Ohne StaticPopup (anderer Client) wird nicht gelöscht.
+local POPUP = "MENTORFOREVER_DELETE_GUIDE"
+function Settings_.ConfirmDelete(g)
+  if not (StaticPopupDialogs and StaticPopup_Show) then return end
+  StaticPopupDialogs[POPUP] = StaticPopupDialogs[POPUP] or {
+    button1 = DELETE or YES, button2 = CANCEL or NO,
+    OnAccept = function(_, data)
+      if data and data.id then ns.Guides.Remove(data.id); ns.SelectGuide(); Settings_.Refresh() end
+    end,
+    timeout = 0, whileDead = true, hideOnEscape = true, showAlert = true, preferredIndex = 3,
+  }
+  StaticPopupDialogs[POPUP].text = L.SETTINGS_DELETE_CONFIRM
+  StaticPopup_Show(POPUP, Util.Text(g.title), nil, { id = g.id })
 end
 
 function Settings_.Init()

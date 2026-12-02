@@ -107,7 +107,17 @@ def load_addon():
             err = loader(p.read_text(encoding="utf-8"), f, "MentorForever", ns)
             check(err is None, "Laden %s: %s" % (f, err))
     hunter = (ROOT / "addon" / "MentorForever_Hunter" / "Guide.lua").read_text(encoding="utf-8")
-    lua.globals().MOCK.loadModule = lambda name: loader(hunter, "Guide.lua", name, lua.eval("{}")) or True
+    data_dir = ROOT / "addon" / "MentorForever_Data"
+
+    def load_module(name):
+        # Datenmodul (Begleiterstufen u. a.) wie im Spiel laden, sonst das Jäger-Modul.
+        if name == "MentorForever_Data":
+            toc = (data_dir / "MentorForever_Data.toc").read_text(encoding="utf-8")
+            for f in [l.strip() for l in toc.splitlines() if l.strip() and not l.startswith("#")]:
+                loader((data_dir / f).read_text(encoding="utf-8"), f, name, lua.eval("{}"))
+            return True
+        return loader(hunter, "Guide.lua", name, lua.eval("{}")) or True
+    lua.globals().MOCK.loadModule = load_module
     return lua
 
 
@@ -186,10 +196,16 @@ def test_window(lua):
         assert(marks() == want, "Rahmen: " .. marks())
         local m6 = NS.TrainerAdvisor.Mark(ClassTrainerFrame.rows[6])
         assert(m6:GetAlpha() < 1, "gesperrte Zeile nicht abgeschwächt")
-        local label = NS.TrainerAdvisor.Label(ClassTrainerFrame.rows[6]):GetText()
+        -- Status-Wort nicht mehr als Text in der Zeile (lag über „Benötigt: …“), sondern im Tooltip;
+        -- in der Zeile ein kleines Statussymbol an der Ecke des Zaubersymbols.
+        local label = NS.TrainerAdvisor.StatusWord(NS.TrainerAdvisor.Service(6))
         assert(label:find("Stufe 16", 1, true), "Status-Wort der gesperrten Zeile: " .. tostring(label))
-        local l3 = NS.TrainerAdvisor.Label(ClassTrainerFrame.rows[3]):GetText()
+        local l3 = NS.TrainerAdvisor.StatusWord(NS.TrainerAdvisor.Service(3))
         assert(l3:find("Überspringen", 1, true) and not l3:find("Stufe", 1, true), "Status-Wort Überspringen: " .. tostring(l3))
+        local b1 = NS.TrainerAdvisor.Badge(ClassTrainerFrame.rows[1])
+        assert(b1:IsShown() and tostring(b1._texture):find("status-lernen", 1, true), "Statussymbol fehlt: " .. tostring(b1._texture))
+        local b3 = NS.TrainerAdvisor.Badge(ClassTrainerFrame.rows[3])
+        assert(b3:IsShown() and tostring(b3._texture):find("status-ueberspringen", 1, true), "Statussymbol Überspringen")
       end)
       step("Rahmen doppelt so groß wie das Symbol", function()
         local m = NS.TrainerAdvisor.Mark(ClassTrainerFrame.rows[1])
@@ -280,6 +296,26 @@ def test_window(lua):
         assert(not chat:find("Ausbildungspunkte", 1, true), "Tierausbilder rechnet mit Ausbildungspunkten: " .. chat)
         MOCK.services, MOCK.trainerType, MOCK.level, MOCK.money = classServices, 0, 13, 250
         MOCK.bought, MOCK.printed = {}, {}
+      end)
+      step("Tierausbilder: Begleiter zu jung", function()
+        -- Spieltest 2026-12-02: Jäger 12, Tier 11. Große Ausdauer 2 braucht Begleiterstufe 12: gesperrt, nicht gekauft.
+        local classServices = MOCK.services
+        MOCK.services = { { id = 4188, type = "available", cost = 120 } }
+        MOCK.trainerType, MOCK.level, MOCK.money, MOCK.petLevel = 0, 12, 1000, 11
+        MOCK.bought, MOCK.printed = {}, {}
+        ClassTrainerFrame_Update()
+        local svc = NS.TrainerAdvisor.Service(1)
+        local ok, err = pcall(function()
+          assert(svc and svc.status == "locked" and svc.petNeed == 12 and svc.petHave == 11, "nicht gesperrt: " .. tostring(svc and svc.status))
+          assert(NS.TrainerAdvisor.TooltipLine(svc) == NS.L.PET_WAIT_LEVEL:format(12, 11), "Tooltip: " .. tostring(NS.TrainerAdvisor.TooltipLine(svc)))
+          NS.TrainerAdvisor.LearnRecommended()
+          assert(#MOCK.bought == 0, "trotz zu jungem Tier gekauft")
+          MOCK.petLevel = 12
+          assert(NS.TrainerAdvisor.Service(1).status == "learn", "mit Tierstufe 12 nicht zum Lernen")
+        end)
+        MOCK.services, MOCK.trainerType, MOCK.level, MOCK.money, MOCK.petLevel = classServices, 0, 13, 250, nil
+        MOCK.bought, MOCK.printed = {}, {}
+        assert(ok, err)
       end)
       step("Berufslehrer bleibt unberührt", function()
         MOCK.trainerType = 2
