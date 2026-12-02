@@ -1,4 +1,4 @@
--- Mentor Forever: Knopf an der Minikarte. Linksklick Fenster, Rechtsklick Einstellungen, Ziehen verschiebt ihn.
+-- Mentor Forever: minimap button. Left click opens the window, right click the settings, dragging moves it.
 local _, ns = ...
 local L = ns.L
 

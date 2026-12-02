@@ -1,25 +1,25 @@
--- Mentor Forever: Talentfenster nach dem Guide markieren.
--- Forevers Talentfenster ist PlayerSpellsFrame.TalentsFrame (Blizzard_PlayerSpells, Spieltyp „camelot“) mit
--- Knöpfen aus Blizzard_SharedTalentUI. Mentor zeichnet nur eigene Texturen auf die Knöpfe und hängt eine Zeile an
--- den Tooltip; es ruft keine Funktion auf, die Talente verteilt, und schreibt keine Felder in Blizzards Tabellen.
+-- Mentor Forever: mark the talent window according to the guide.
+-- Forever's talent window is PlayerSpellsFrame.TalentsFrame (Blizzard_PlayerSpells, game type "camelot") with
+-- buttons from Blizzard_SharedTalentUI. Mentor only draws its own textures on the buttons and adds a line to
+-- the tooltip; it calls no function that spends talents and writes no fields into Blizzard's tables.
 local _, ns = ...
 local L, Util, Game = ns.L, ns.Util, ns.Game
 
 local TA = {}
 ns.TalentAdvisor = TA
 
--- Farben und Rahmen wie im Lehrerfenster (TrainerAdvisor.STATUS).
+-- Colours and borders as in the trainer window (TrainerAdvisor.STATUS).
 local function statusInfo(key)
   return ns.TrainerAdvisor and ns.TrainerAdvisor.STATUS[key]
 end
 
--- Plan für alle Talente des Guides.
--- g: Guide, level: Stufe der Figur, rankOf(talent) -> aktueller Rang oder nil (keine Auskunft).
--- Gibt { [talent.key] = { status, level, rank, target, final } } zurück:
---   learn    der nächste Talentpunkt laut Guide (genau einer, sobald er fällig ist)
---   catchup  weitere fällige Punkte nach diesem
---   learned  alle Ränge erreicht, die der Guide vorsieht
---   locked   erst auf einer späteren Stufe dran (level = Stufe des nächsten Punkts)
+-- Plan for all talents of the guide.
+-- g: guide, level: character level, rankOf(talent) -> current rank or nil (unknown).
+-- Returns { [talent.key] = { status, level, rank, target, final } }:
+--   learn    the next talent point per the guide (exactly one, as soon as it is due)
+--   catchup  further due points after that one
+--   learned  all ranks the guide plans are reached
+--   locked   only at a later level (level = level of the next point)
 function TA.Plan(g, level, rankOf)
   local out = {}
   if not (g and g.talentOrder and g.talents) then return out end
@@ -72,10 +72,10 @@ local function call(obj, method, ...)
   return nil
 end
 
--- Zuordnung Knoten -> Guide-Talent und der Plan, neu berechnet bei jeder Aktualisierung.
+-- Maps node -> guide talent, plus the plan; recomputed on every refresh.
 local state = { byNode = {}, plan = {} }
 
--- Rang eines Knotens im Fenster, mit noch nicht übernommenen Punkten (currentRank).
+-- Rank of a node in the window, including points not yet committed (currentRank).
 local function nodeRank(nodeID)
   local frame = talentsFrame()
   local button = frame and call(frame, "GetTalentButtonByNodeID", nodeID)
@@ -103,7 +103,7 @@ function TA.Compute()
   return state
 end
 
--- Status eines Knotens: Eintrag aus dem Plan und das Guide-Talent, oder nil.
+-- Status of a node: plan entry and guide talent, or nil.
 function TA.ForNode(nodeID)
   local t = nodeID and state.byNode[nodeID]
   if not t then return nil end
@@ -114,7 +114,7 @@ local function rgb(hex)
   return tonumber(hex:sub(3, 4), 16) / 255, tonumber(hex:sub(5, 6), 16) / 255, tonumber(hex:sub(7, 8), 16) / 255
 end
 
--- Kurzes Wort über dem Knopf.
+-- Short word above the button.
 function TA.Word(e)
   if not e then return nil end
   if e.status == "learn" then return L.TALENT_WORD_NEXT end
@@ -123,7 +123,7 @@ function TA.Word(e)
   return nil
 end
 
--- Markierungen je Knopf in einer eigenen Tabelle (keine Felder an Blizzards Knöpfen).
+-- Markers per button in a table of our own (no fields on Blizzard's buttons).
 local marks = setmetatable({}, { __mode = "k" })
 function TA.Mark(button) return marks[button] end
 
@@ -148,7 +148,7 @@ local function decorate(button)
     marks[button] = mark
   end
   local st = statusInfo(e.status)
-  -- Rahmen nur für jetzt, nachholen und fertig; spätere Punkte bekommen nur die Stufe als Wort.
+  -- Border only for now, catch up and done; later points only get the level as a word.
   local framed = st and (e.status == "learn" or e.status == "catchup" or e.status == "learned")
   local path = framed and ns.Media("frame", st.frame)
   local icon = type(button.Icon) == "table" and button.Icon or nil
@@ -186,7 +186,7 @@ local function decorate(button)
 end
 TA.Decorate = decorate
 
--- Zeilen im Tooltip eines Talents: Status, ein Satz dazu und der Hinweis aus dem Guide.
+-- Lines in a talent's tooltip: status, one sentence about it and the note from the guide.
 function TA.TooltipLines(e, t)
   local lines = {}
   if not t then
@@ -223,7 +223,7 @@ local function addTooltip(button, tooltip)
 end
 TA.AddTooltip = addTooltip
 
--- Alle Knöpfe neu berechnen und markieren.
+-- Recompute and mark all buttons.
 local hookedButtons = setmetatable({}, { __mode = "k" })
 function TA.Refresh()
   local frame = talentsFrame()
@@ -234,7 +234,7 @@ function TA.Refresh()
   for button in iter do
     if not hookedButtons[button] and type(button.UpdateVisualState) == "function" then
       hookedButtons[button] = true
-      -- Nach jeder Zustandsänderung des Knopfs (z. B. Punkt gesetzt, noch nicht übernommen) neu zeichnen
+      -- Redraw after every state change of the button (e.g. point spent but not yet committed)
       hooksecurefunc(button, "UpdateVisualState", function(b) TA.RefreshSoon() end)
     end
     decorate(button)
@@ -248,7 +248,7 @@ function TA.RefreshSoon()
   C_Timer.After(0, function() pending = false; TA.Refresh() end)
 end
 
--- Haken, sobald Blizzard_PlayerSpells geladen ist ------------------------------------
+-- Hook once Blizzard_PlayerSpells has loaded --------------------------------------
 
 local hooked
 function TA.Hook()
@@ -258,7 +258,7 @@ function TA.Hook()
   frame:HookScript("OnShow", TA.RefreshSoon)
   if EventRegistry and EventRegistry.RegisterCallback then
     EventRegistry:RegisterCallback("TalentDisplay.TooltipCreated", function(_, button, tooltip)
-      -- Nur Knöpfe aus dem Talentfenster selbst (das Ereignis kommt auch von anderen Talentanzeigen)
+      -- Only buttons from the talent window itself (the event also comes from other talent displays)
       local f = talentsFrame()
       local nodeID = type(button) == "table" and call(button, "GetNodeID")
       if f and f:IsShown() and nodeID and call(f, "GetTalentButtonByNodeID", nodeID) == button then
@@ -279,6 +279,7 @@ events:SetScript("OnEvent", function(self, event, arg1)
     TA.RefreshSoon()
   end
 end)
-for _, e in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "TRAIT_CONFIG_UPDATED", "TRAIT_NODE_CHANGED", "PLAYER_LEVEL_UP" }) do
+for _, e in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "TRAIT_CONFIG_UPDATED", "TRAIT_NODE_CHANGED",
+  "PLAYER_LEVEL_UP" }) do
   pcall(events.RegisterEvent, events, e)
 end

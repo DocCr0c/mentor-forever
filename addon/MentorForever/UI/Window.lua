@@ -1,8 +1,8 @@
--- Mentor Forever: das Guide-Fenster. Verschiebbar, in der Größe änderbar, Position und Größe werden gespeichert.
--- Reiter: Jetzt (offene Aufgaben), Stufen (Stufenbuch 1–60), Makros, Tipps und für Jäger Zähmen mit zwei Ansichten:
--- „Fähigkeiten lernen“ (welches Tier welchen Begleiter-Rang lehrt) und „Besondere Tiere“ (seltene Tiere u. a.),
--- jeweils mit Ort, 3D-Vorschau und Ziel-Knopf. Abschaltbar über MentorForeverDB.tamingTab.
--- Oben rechts: Feedback, Lehrer finden, Optionen.
+-- Mentor Forever: the guide window. Movable and resizable; position and size are saved.
+-- Tabs: Now (open tasks), Levels (level book 1–60), Macros, Tips and, for hunters, Taming with two views:
+-- "Learn abilities" (which beast teaches which pet ability rank) and "Special beasts" (rare beasts etc.),
+-- each with location, 3D preview and waypoint button. Can be turned off via MentorForeverDB.tamingTab.
+-- Top right: Feedback, Find trainer, Options.
 local _, ns = ...
 local L = ns.L
 local Util, Game, Tasks, W = ns.Util, ns.Game, ns.Tasks, ns.Widgets
@@ -12,8 +12,8 @@ ns.Window = Window
 
 local DEFAULT = { w = 440, h = 540 }
 local TABS = { "now", "levels", "macros", "tips", "tame" }
-local TAB_TEXT = { now = "WINDOW_TAB_NOW", levels = "WINDOW_TAB_LEVELS", macros = "WINDOW_TAB_MACROS", tips = "WINDOW_TAB_TIPS",
-  tame = "WINDOW_TAB_TAMING" }
+local TAB_TEXT = { now = "WINDOW_TAB_NOW", levels = "WINDOW_TAB_LEVELS", macros = "WINDOW_TAB_MACROS",
+  tips = "WINDOW_TAB_TIPS", tame = "WINDOW_TAB_TAMING" }
 local TAB_WIDTH, TAB_GAP = 92, 4
 local ICON = 28
 local PAD = 8
@@ -21,7 +21,7 @@ local PAD = 8
 local frame, content, scroll, rows, headers
 local tasksCache = {}
 
--- Daten ---------------------------------------------------------------------
+-- Data -----------------------------------------------------------------------
 
 local function guide() return ns.activeGuide end
 
@@ -51,9 +51,9 @@ end
 
 local DO_TEXT = { learn = "STATUS_LEARN", skip = "STATUS_SKIP", optional = "STATUS_OPTIONAL", info = "STATUS_INFO" }
 
--- Rahmen eines Eintrags im Stufenbuch nach den Farbvorgaben: Gold gelernt, Grün jetzt lernen, Orange nachholen,
--- Silber optional, Rot überspringen, Grau noch nicht verfügbar. Fällig ist, was auch „Jetzt“ zeigt
--- (Tasks.IsDue: bis zur eigenen Stufe); nachzuholen ist Fälliges unter der eigenen Stufe.
+-- Border of an entry in the level book per the colour scheme: gold learned, green learn now, orange catch up,
+-- silver optional, red skip, grey not available yet. Due is whatever "Now" shows as well
+-- (Tasks.IsDue: up to the player's level); catch-up is anything due below the player's level.
 local function levelFrame(level, current, known, todo)
   if todo == "info" then return nil end
   if todo == "skip" then return "ueberspringen" end
@@ -65,8 +65,8 @@ local function levelFrame(level, current, known, todo)
 end
 Window.LevelFrame = levelFrame
 
--- Herkunft einer Begleiter-Fähigkeit: Tierlehrer oder Zähmen (mit den ersten Tieren aus den Zähm-Daten),
--- Begleiterstufe, Ausbildungspunkte, Familien. Leer, wenn das Datenmodul fehlt oder den Rang nicht kennt.
+-- Source of a pet ability: pet trainer or taming (with the first beasts from the taming data),
+-- pet level, training points, families. Empty if the data module is missing or does not know the rank.
 local function petSource(id)
   local Data = ns.Data
   local info = Data and Data.PetAbility(id)
@@ -78,7 +78,8 @@ local function petSource(id)
     local names = {}
     for i, e in ipairs(Data.PetAbilityTamers(id)) do
       if i > 3 then break end
-      local lv = (e.minLevel == e.maxLevel or not e.maxLevel) and tostring(e.minLevel) or (e.minLevel .. "–" .. e.maxLevel)
+      local lv = (e.minLevel == e.maxLevel or not e.maxLevel) and tostring(e.minLevel)
+        or (e.minLevel .. "–" .. e.maxLevel)
       local name = Data.NpcName(e.npc) or (e.name and e.name.enUS) or ("#" .. e.npc)
       names[#names + 1] = L.PET_TAMER:format(name, Data.MapName(e.map), lv)
     end
@@ -99,7 +100,8 @@ Window.PetSource = petSource
 
 local function macroError(why, m)
   if why == "taken" and m then return L.TOOL_ERR_TAKEN:format(Game.MacroName(m)) end
-  local key = ({ combat = "MACRO_ERR_COMBAT", loading = "MACRO_ERR_LOADING", toolong = "MACRO_ERR_TOOLONG", full = "MACRO_ERR_FULL" })[why]
+  local key = ({ combat = "MACRO_ERR_COMBAT", loading = "MACRO_ERR_LOADING", toolong = "MACRO_ERR_TOOLONG",
+    full = "MACRO_ERR_FULL" })[why]
   return L[key or "MACRO_ERR_API"]
 end
 
@@ -118,7 +120,7 @@ local function macroDrag(m, g)
   end
 end
 
--- Hinweis, wenn ein eigenes Makro des Spielers schon den Namen eines Guide-Makros trägt (Mentor fasst es nicht an).
+-- Note when one of the player's own macros already has the name of a guide macro (Mentor does not touch it).
 local function takenHint(m, g)
   if not Game.MacroTaken(m, g) then return nil end
   return "|cffff9020" .. L.TOOL_ERR_TAKEN:format(Game.MacroName(m)) .. "|r"
@@ -130,17 +132,17 @@ local function addLine(text, line)
   return text .. "\n" .. line
 end
 
--- „Ab Begleiterstufe 12. Dein Begleiter ist Stufe 11.“ für Begleiter-Fähigkeiten, die auf die Tierstufe warten.
+-- "From pet level 12. Your pet is level 11." for pet abilities waiting on the pet's level.
 local function petWaitLine(need, have)
   return "|cffaaaaaa" .. L.PET_WAIT_LEVEL:format(need, have) .. "|r"
 end
 
--- Einträge für einen Reiter. Jeder Eintrag: { header = text } oder
+-- Entries for a tab. Each entry: { header = text } or
 -- { icon, frame, title, detail, action = { text, func }, drag = func, tooltip = { … } }
 local build = {}
 
--- frameSlug: „naechster-schritt“ für die erste offene Aufgabe, „empfohlen“ für weitere auf der eigenen Stufe,
--- „nachholen“ für Aufgaben früherer Stufen.
+-- frameSlug: "naechster-schritt" for the first open task, "empfohlen" for others at the player's level,
+-- "nachholen" for tasks from earlier levels.
 local function taskEntry(t, g, frameSlug)
   local e = { frame = frameSlug }
   if t.kind == "talent" then
@@ -165,23 +167,23 @@ local function taskEntry(t, g, frameSlug)
     local waiting, need = Tasks.PetWaiting(t, state)
     local lines = {}
     if t.status == "nopet" then
-      -- Kein Begleiter gerufen: Mentor kennt seine Stufe nicht und schickt nicht zum Tierausbilder.
+      -- No pet summoned: Mentor does not know its level and does not send the player to the pet trainer.
       e.title = L.TASK_PET
       lines[1] = spellsLabel(missing)
       lines[2] = "|cffaaaaaa" .. L.PET_CALL_HINT .. "|r"
     elseif #missing > 0 then
-      -- Schritt 1: beim Tierausbilder kaufen
+      -- Step 1: buy at the pet trainer
       e.title = L.TASK_PET
       lines[1] = spellsLabel(missing)
       for _, it in ipairs(t.items) do if it.note then lines[#lines + 1] = Util.Text(it.note) end end
       e.action = { L.BTN_FIND_PET_TRAINER, function() ns.Trainers.FindAndMark("pet") end }
     elseif #teach > 0 then
-      -- Schritt 2: gekauft, dem Begleiter in der Wildtierausbildung beibringen
+      -- Step 2: bought, teach it to the pet in Beast Training
       e.title = L.TASK_PET_TEACH
       lines[1] = spellsLabel(teach)
       lines[2] = L.PET_TEACH_HINT
     else
-      -- Alles Übrige wartet auf eine höhere Stufe des Begleiters: grau, ohne Knopf.
+      -- Everything else waits for a higher pet level: grey, no button.
       e.title = L.TASK_PET
       e.frame = "gesperrt"
     end
@@ -197,7 +199,7 @@ local function taskEntry(t, g, frameSlug)
     local taken = takenHint(m, g)
     if taken then e.detail = addLine(e.detail, taken) end
     if Game.MacroExists(m) then
-      -- Angelegt, aber noch auf keiner Aktionsleiste: Aufgabe bleibt, Knopf hängt das Makro an den Mauszeiger.
+      -- Created but not on any action bar yet: the task stays, the button puts the macro on the cursor.
       e.title = L.TASK_MACRO_PLACE:format(Game.MacroName(m))
       e.action = { L.MACRO_PICKUP, e.drag }
       e.tooltip = { Game.MacroName(m), L.MACRO_PICKUP_HINT }
@@ -233,13 +235,14 @@ function build.now(g, out)
     else catch[#catch + 1] = t end
   end
   if #now == 0 and #catch == 0 then
-    out[#out + 1] = { icon = ns.Media("icon", "status-erledigt"), frame = "gelernt", title = L.WINDOW_ALL_DONE:format(level) }
+    out[#out + 1] = { icon = ns.Media("icon", "status-erledigt"), frame = "gelernt",
+      title = L.WINDOW_ALL_DONE:format(level) }
   end
   if #now > 0 then
     out[#out + 1] = { header = L.WINDOW_NEXT }
     for i, t in ipairs(now) do out[#out + 1] = taskEntry(t, g, i == 1 and "naechster-schritt" or "empfohlen") end
   end
-  -- Hinweise ohne Abhaken auf der eigenen Stufe (z. B. Klassenquest)
+  -- Notes without a checkbox at the player's level (e.g. class quest)
   local info = Tasks.Level(g, level)
   for _, it in ipairs(info.trainer) do
     if it["do"] == "info" then
@@ -250,7 +253,7 @@ function build.now(g, out)
     out[#out + 1] = { header = L.WINDOW_CATCHUP }
     for _, t in ipairs(catch) do out[#out + 1] = taskEntry(t, g, "nachholen") end
   end
-  -- Begleiter-Fähigkeiten, für die das Tier noch zu jung ist: grau, damit niemand umsonst zum Tierausbilder läuft.
+  -- Pet abilities the pet is still too young for: grey, so nobody walks to the pet trainer for nothing.
   if #waiting > 0 then
     out[#out + 1] = { header = L.WINDOW_PET_WAITING }
     for _, t in ipairs(waiting) do out[#out + 1] = taskEntry(t, g, "gesperrt") end
@@ -273,7 +276,8 @@ function build.levels(g, out)
       if lv.talent then
         local name, icon = talentInfo(lv.talent)
         local r = state.talentRank(lv.talent)
-        out[#out + 1] = { icon = icon or ns.Media("icon", "talentpunkt"), frame = levelFrame(level, state.level, r and r >= lv.rank, "learn"),
+        out[#out + 1] = { icon = icon or ns.Media("icon", "talentpunkt"),
+          frame = levelFrame(level, state.level, r and r >= lv.rank, "learn"),
           title = L.LEVEL_TALENT:format(name, lv.rank, lv.talent.max), detail = Util.Text(lv.talent.note) }
       end
       for _, it in ipairs(lv.trainer) do
@@ -296,7 +300,7 @@ function build.levels(g, out)
           end
         end
         local frameSlug = levelFrame(level, state.level, known, it["do"])
-        -- Fällig nach der eigenen Stufe, aber der Begleiter ist noch zu jung: grau mit Hinweis.
+        -- Due by the player's level, but the pet is still too young: grey with a note.
         local petWait = not known and need and state.petLevel and need > state.petLevel
           and (frameSlug == "empfohlen" or frameSlug == "nachholen")
         if petWait then frameSlug = "gesperrt" end
@@ -310,8 +314,10 @@ function build.levels(g, out)
           title = first and spellsLabel(it.spells) or L.STATUS_INFO, detail = detail, spell = first }
       end
       for _, m in ipairs(lv.macros) do
-        out[#out + 1] = { icon = firstSpellIcon(m.body) or ns.Media("icon", "makro"), title = L.TASK_MACRO:format(Game.MacroName(m)),
-          detail = addLine(Util.Text(m.note), takenHint(m, g)), drag = macroDrag(m, g), tooltip = { Game.MacroName(m), L.MACRO_DRAG_HINT } }
+        out[#out + 1] = { icon = firstSpellIcon(m.body) or ns.Media("icon", "makro"),
+          title = L.TASK_MACRO:format(Game.MacroName(m)),
+          detail = addLine(Util.Text(m.note), takenHint(m, g)), drag = macroDrag(m, g),
+          tooltip = { Game.MacroName(m), L.MACRO_DRAG_HINT } }
       end
       for _, tp in ipairs(lv.tips) do
         out[#out + 1] = { icon = ns.Media("icon", "tipp"), detail = Util.Text(tp.text) }
@@ -328,25 +334,29 @@ function build.macros(g, out)
     local exists = Game.MacroExists(m)
     local detail = L.MACRO_FROM_LEVEL:format(m.level)
     if m.replaces then
-      for _, o in ipairs(g.macros) do if o.key == m.replaces then detail = detail .. " · " .. L.MACRO_REPLACES:format(Game.MacroName(o)) end end
+      for _, o in ipairs(g.macros) do
+        if o.key == m.replaces then detail = detail .. " · " .. L.MACRO_REPLACES:format(Game.MacroName(o)) end
+      end
     end
     if m.note then detail = detail .. "\n" .. Util.Text(m.note) end
     detail = addLine(detail, takenHint(m, g))
-    -- Angelegt und auf der Leiste: erledigt (Knopf aktualisiert). Angelegt, nicht auf der Leiste: Knopf „Auf Leiste ziehen“.
+    -- Created and on the bar: done (button refreshed). Created but not on the bar: "Drag to bar" button.
     local placed = exists and Game.MacroOnBar(m) ~= false
     local action
     if exists and not placed then action = { L.MACRO_PICKUP, macroDrag(m, g) }
     else action = { exists and L.MACRO_UPDATE or L.MACRO_CREATE, macroAction(m, g) } end
     if exists and not placed then detail = detail .. "\n|cffff9020" .. L.MACRO_NOT_ON_BAR .. "|r" end
-    out[#out + 1] = { icon = (type(m.icon) == "number" and m.icon) or firstSpellIcon(m.body) or ns.Media("icon", "makro"),
+    out[#out + 1] = {
+      icon = (type(m.icon) == "number" and m.icon) or firstSpellIcon(m.body) or ns.Media("icon", "makro"),
       frame = placed and "gelernt" or (exists and "nachholen" or "empfohlen"),
       title = Game.MacroName(m), detail = detail, action = action,
-      drag = macroDrag(m, g), tooltip = { Game.MacroName(m), (exists and not placed) and L.MACRO_PICKUP_HINT or L.MACRO_DRAG_HINT } }
+      drag = macroDrag(m, g),
+      tooltip = { Game.MacroName(m), (exists and not placed) and L.MACRO_PICKUP_HINT or L.MACRO_DRAG_HINT } }
   end
   build.tools(out)
 end
 
--- Mentor-Werkzeuge: Funktionen des Addons als Makro für die Aktionsleiste (siehe Core/ToolMacros.lua).
+-- Mentor tools: addon functions as macros for the action bar (see Core/ToolMacros.lua).
 function build.tools(out)
   local TM = ns.ToolMacros
   if not TM then return end
@@ -373,14 +383,15 @@ function build.tips(g, out)
   if g.tips and #g.tips > 0 then
     out[#out + 1] = { header = L.WINDOW_TAB_LEVELS }
     for _, tp in ipairs(g.tips) do
-      out[#out + 1] = { icon = ns.Media("icon", "tipp"), title = L.LEVEL_HEADER:format(tp.level), detail = Util.Text(tp.text) }
+      out[#out + 1] = { icon = ns.Media("icon", "tipp"), title = L.LEVEL_HEADER:format(tp.level),
+        detail = Util.Text(tp.text) }
     end
   end
 end
 
--- Zähmen: besondere Tiere aus MentorForever_Data.TamingSpecial (Logik in UI/MapPins.lua)
+-- Taming: special beasts from MentorForever_Data.TamingSpecial (logic in UI/MapPins.lua)
 
--- Reiter „Zähmen“ nur für Jäger und nur, solange er nicht abgeschaltet ist (Standard an).
+-- "Taming" tab only for hunters and only while it is not turned off (on by default).
 function Window.TamingEnabled()
   if Game.Class() ~= "HUNTER" or not ns.MapPins then return false end
   return not (MentorForeverDB and MentorForeverDB.tamingTab == false)
@@ -435,9 +446,15 @@ local function specialEntries(out)
   for _, e in ipairs(list) do
     if e.minLevel <= level then now[#now + 1] = e else later[#later + 1] = e end
   end
-  -- Jetzt zähmbar: die eigene Stufe zuerst; später: die nächsten zuerst
-  table.sort(now, function(a, b) if a.minLevel ~= b.minLevel then return a.minLevel > b.minLevel end return a.npc < b.npc end)
-  table.sort(later, function(a, b) if a.minLevel ~= b.minLevel then return a.minLevel < b.minLevel end return a.npc < b.npc end)
+  -- Tameable now: the player's level first; later: the nearest levels first
+  table.sort(now, function(a, b)
+    if a.minLevel ~= b.minLevel then return a.minLevel > b.minLevel end
+    return a.npc < b.npc
+  end)
+  table.sort(later, function(a, b)
+    if a.minLevel ~= b.minLevel then return a.minLevel < b.minLevel end
+    return a.npc < b.npc
+  end)
   if #now > 0 then
     out[#out + 1] = { header = L.TAMING_NOW }
     for _, e in ipairs(now) do out[#out + 1] = tameEntry(e) end
@@ -449,7 +466,7 @@ local function specialEntries(out)
   if #list == 0 then out[#out + 1] = { detail = L.TAMING_EMPTY } end
 end
 
--- Ein Rang einer Begleiter-Fähigkeit mit dem besten Tier, das ihn beim Zähmen lehrt.
+-- One rank of a pet ability with the best beast that teaches it when tamed.
 local function rankEntry(p, level)
   local MapPins = ns.MapPins
   local known = Game.PetAbilityKnown(p.spell) == true
@@ -463,7 +480,9 @@ local function rankEntry(p, level)
   if tamer then
     local place = placeText(tamer)
     lines[#lines + 1] = L.PET_BEST_TAMER:format(MapPins.CreatureName(tamer), place)
-    if MapPins.TooHigh(tamer) then lines[#lines + 1] = "|cffff4040" .. L.MAP_PIN_TOO_HIGH:format(tamer.minLevel) .. "|r" end
+    if MapPins.TooHigh(tamer) then
+      lines[#lines + 1] = "|cffff4040" .. L.MAP_PIN_TOO_HIGH:format(tamer.minLevel) .. "|r"
+    end
     if not tamer.verified then lines[#lines + 1] = "|cffaaaaaa" .. L.TRAINER_UNVERIFIED .. "|r" end
     e.preview, e.place = tamer, place
     e.action = { L.BTN_WAYPOINT, function()
@@ -475,7 +494,7 @@ local function rankEntry(p, level)
   return e
 end
 
--- Je Fähigkeit der beste Rang bis zur eigenen Stufe und der nächste Rang. Nur Ränge, die es durch Zähmen gibt.
+-- Per ability the best rank up to the player's level and the next rank. Only ranks available through taming.
 local function learnEntries(out)
   local ok, why = ns.MapPins.Load()
   local d = ok and ns.Data.Load()
@@ -501,8 +520,14 @@ local function learnEntries(out)
     if best then now[#now + 1] = best end
     if nxt then nextRanks[#nextRanks + 1] = nxt end
   end
-  local function byLevelDesc(a, b) if a.level ~= b.level then return (a.level or 0) > (b.level or 0) end return a.name < b.name end
-  local function byLevelAsc(a, b) if a.level ~= b.level then return (a.level or 0) < (b.level or 0) end return a.name < b.name end
+  local function byLevelDesc(a, b)
+    if a.level ~= b.level then return (a.level or 0) > (b.level or 0) end
+    return a.name < b.name
+  end
+  local function byLevelAsc(a, b)
+    if a.level ~= b.level then return (a.level or 0) < (b.level or 0) end
+    return a.name < b.name
+  end
   table.sort(now, byLevelDesc)
   table.sort(nextRanks, byLevelAsc)
   if #now > 0 then
@@ -515,7 +540,7 @@ local function learnEntries(out)
   end
 end
 
--- Ansicht im Reiter „Zähmen“: "learn" (Standard) oder "special", gespeichert in MentorForeverDB.tameView.
+-- View in the "Taming" tab: "learn" (default) or "special", saved in MentorForeverDB.tameView.
 function Window.TameView()
   local v = MentorForeverDB and MentorForeverDB.tameView
   return v == "special" and "special" or "learn"
@@ -536,7 +561,7 @@ function build.tame(_, out)
   if view == "learn" then learnEntries(out) else specialEntries(out) end
 end
 
--- Zeilen ------------------------------------------------------------------
+-- Rows -----------------------------------------------------------------------
 
 local function newRow()
   local r = CreateFrame("Button", nil, content)
@@ -551,7 +576,7 @@ local function newRow()
   r.frame = r:CreateTexture(nil, "OVERLAY")
   r.frame:SetSize(ICON * 2, ICON * 2)
   r.frame:SetPoint("CENTER", r.icon)
-  -- Bewegter Rahmen (Flipbook aus Media/Flipbooks), falls der Client Animationen vom Typ FlipBook kennt
+  -- Animated border (flipbook from Media/Flipbooks), if the client knows animations of type FlipBook
   r.anim = r.frame:CreateAnimationGroup()
   r.anim:SetLooping("REPEAT")
   local ok, flip = pcall(r.anim.CreateAnimation, r.anim, "FlipBook")
@@ -576,7 +601,8 @@ local function newRow()
     elseif self.tip then
       GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
       for i, line in ipairs(self.tip) do
-        if i == 1 then GameTooltip:SetText(line, 1, 1, 1, 1, true) else GameTooltip:AddLine(line, nil, nil, nil, true) end
+        if i == 1 then GameTooltip:SetText(line, 1, 1, 1, 1, true)
+        else GameTooltip:AddLine(line, nil, nil, nil, true) end
       end
       GameTooltip:Show()
     end
@@ -601,7 +627,7 @@ local function newHeader()
   return h
 end
 
--- Rahmen setzen: bewegt, wenn es für den Rahmen ein Flipbook gibt, sonst stehend.
+-- Set the border: animated if there is a flipbook for it, otherwise static.
 local function setFrame(r, slug)
   r.anim:Stop()
   r.frame:SetTexCoord(0, 1, 0, 1)
@@ -644,8 +670,8 @@ local function render(entries)
       r:ClearAllPoints()
       r:SetPoint("TOPLEFT", 0, -y)
       local hasAction = e.action ~= nil
-      -- Knopftext zuerst setzen: Der Knopf passt seine Breite dem Text an, der Text daneben richtet sich danach.
-      -- e.actionWidth ist die Mindestbreite des Knopfes (Standard 96).
+      -- Set the button text first: the button fits its width to the text, and the text next to it follows that.
+      -- e.actionWidth is the button's minimum width (default 96).
       if hasAction then
         r.action.minWidth = e.actionWidth or 96
         r.action.maxWidth = math.max(170, r.action.minWidth)
@@ -689,7 +715,7 @@ local function render(entries)
   return scrollTo
 end
 
--- Aufbau -------------------------------------------------------------------
+-- Layout ---------------------------------------------------------------------
 
 local function savePosition()
   local db = MentorForeverDB
@@ -718,7 +744,7 @@ local function setTab(name)
   Window.Refresh(true)
 end
 
--- Reiter nebeneinander; mit fünf Reitern werden sie schmaler, damit sie ins Fenster passen.
+-- Tabs side by side; with five tabs they get narrower so they fit in the window.
 local function layoutTabs()
   local shown = {}
   for _, t in ipairs(TABS) do
@@ -730,7 +756,7 @@ local function layoutTabs()
   for _, t in ipairs(shown) do
     local b = frame.tabs[t]
     b:ClearAllPoints()
-    -- Feste Breite für W.Button: Der Text wird bei Bedarf kleiner oder gekürzt, der Knopf nicht breiter.
+    -- Fixed width for W.Button: the text gets smaller or truncated if needed, the button does not get wider.
     b.minWidth, b.maxWidth = w, w
     W.FitButton(b)
     if prev then b:SetPoint("LEFT", prev, "RIGHT", TAB_GAP, 0) else b:SetPoint("TOPLEFT", 12, -54) end
@@ -768,7 +794,7 @@ local function create()
   frame.gear:SetNormalTexture("Interface\\Buttons\\UI-OptionsButton")
   frame.gear:SetScript("OnClick", function() if ns.Settings then ns.Settings.Open() end end)
   W.Tooltip(frame.gear, function() return { L.WINDOW_SETTINGS } end)
-  -- Lehrer finden: Linksklick Klassenlehrer, Rechtsklick Tierlehrer (Jäger)
+  -- Find trainer: left click class trainer, right click pet trainer (hunters)
   frame.trainer = CreateFrame("Button", nil, frame)
   frame.trainer:SetSize(20, 20)
   frame.trainer:SetPoint("RIGHT", frame.gear, "LEFT", -6, 0)
@@ -776,13 +802,15 @@ local function create()
   frame.trainer.icon = frame.trainer:CreateTexture(nil, "ARTWORK")
   frame.trainer.icon:SetAllPoints()
   frame.trainer:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
-  frame.trainer:SetScript("OnClick", function(_, btn) ns.Trainers.FindAndMark(btn == "RightButton" and "pet" or "class") end)
+  frame.trainer:SetScript("OnClick", function(_, btn)
+    ns.Trainers.FindAndMark(btn == "RightButton" and "pet" or "class")
+  end)
   W.Tooltip(frame.trainer, function()
     local lines = { L.BTN_FIND_TRAINER, L.TRAINER_FIND_LEFT }
     if Game.Class() == "HUNTER" then lines[#lines + 1] = L.TRAINER_FIND_RIGHT end
     return lines
   end)
-  -- Feedback: Fenster mit Links zum Kopieren und Infoblock (UI/Feedback.lua)
+  -- Feedback: window with links to copy and info block (UI/Feedback.lua)
   frame.feedback = CreateFrame("Button", nil, frame)
   frame.feedback:SetSize(20, 20)
   frame.feedback:SetPoint("RIGHT", frame.trainer, "LEFT", -6, 0)
@@ -825,23 +853,24 @@ local function create()
   Window.tab = (MentorForeverDB and MentorForeverDB.tab) or "now"
 end
 
--- Einträge eines Reiters für den aktiven Guide (auch für Tests).
+-- Entries of a tab for the active guide (also for tests).
 function Window.Entries(tab)
   local g = guide()
   local entries = {}
   if tab == "tame" then
-    build.tame(g, entries) -- braucht keinen Guide
+    build.tame(g, entries) -- needs no guide
   elseif not g then
     local msg = L.WINDOW_NO_GUIDE
     if ns.moduleProblem then msg = L.WINDOW_MODULE_OFF:format(ns.moduleProblem) .. "\n\n" .. msg end
-    entries[1] = { icon = ns.Media("icon", "mentor"), detail = msg, action = { L.WINDOW_SETTINGS, function() ns.Settings.Open() end } }
+    entries[1] = { icon = ns.Media("icon", "mentor"), detail = msg,
+      action = { L.WINDOW_SETTINGS, function() ns.Settings.Open() end } }
   else
     build[tab or "now"](g, entries)
   end
   return entries
 end
 
--- Neu zeichnen. Ohne „now“ höchstens fünfmal je Sekunde.
+-- Redraw. Without "now" at most five times per second.
 local pending
 function Window.Refresh(now)
   if not frame or not frame:IsShown() then return end
@@ -862,7 +891,8 @@ function Window.Refresh(now)
     if t == Window.tab then frame.tabs[t]:LockHighlight() else frame.tabs[t]:UnlockHighlight() end
   end
   local g = guide()
-  frame.sub:SetText(L.WINDOW_HEADER:format(Game.Level(), Game.ClassName() or "") .. (g and ("  ·  " .. Util.Text(g.title)) or ""))
+  frame.sub:SetText(L.WINDOW_HEADER:format(Game.Level(), Game.ClassName() or "")
+    .. (g and ("  ·  " .. Util.Text(g.title)) or ""))
   local scrollTo = render(Window.Entries(Window.tab))
   if Window.tab == "levels" and Window.jumpToLevel and scrollTo then
     Window.jumpToLevel = false
@@ -890,7 +920,7 @@ end
 
 function Window.IsShown() return frame and frame:IsShown() or false end
 
--- Anzahl offener Aufgaben, z. B. für den Knopf an der Minikarte
+-- Number of open tasks, e.g. for the minimap button
 function Window.OpenCount()
   local g = guide()
   if not g then return 0 end

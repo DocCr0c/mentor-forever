@@ -1,27 +1,27 @@
 #!/usr/bin/env python3
-"""Erzeugt die eingebauten Klassen-Guides aus ihren Quellen in tools/guides/classes/<klasse>.py.
+"""Generates the built-in class guides from their sources in tools/guides/classes/<class>.py.
 
-Je Klasse entsteht addon/MentorForever_<Klasse>/ mit Guide.lua, TOC und Lizenz. Grundlage sind die
-Spieldaten aus tools/guides/gamedata.json (fetch_gamedata.py): Talentbäume, Lehrerzauber mit Rang-ID
-und Stufe und die offiziellen Namen aus dem Client in allen Sprachen.
+Each class gets addon/MentorForever_<Class>/ with Guide.lua, TOC and license. Based on the game data in
+tools/guides/gamedata.json (fetch_gamedata.py): talent trees, trainer spells with rank ID and level, and
+the official client names in all languages.
 
-Was der Generator selbst erledigt und prüft:
-- Talente: Lage, Ränge, spell-ID und Namen aus den Spieldaten; die Reihenfolge wird wie im Spiel geprüft
-  (Stufe 10 bis 60, 5 Punkte je Reihe im selben Baum, Voraussetzung voll ausgebaut, nie über dem Höchstrang).
-- Lehrer: jede Stufe mit allen Rängen, die der Klassenlehrer anbietet. Standard ist "learn", die Quelle legt
-  Ausnahmen fest (skip, optional, note). Ränge von Talentzaubern nur, wenn das Talent im Guide gewählt ist.
-  Ränge, die es nicht beim Klassenlehrer gibt (Portal-Lehrer, Buch, Quest), werden Hinweise.
-- Texte: {Name} wird je Sprache durch den offiziellen Namen ersetzt (Zauber, Talent, Volksfähigkeit, Volk);
-  in Makros wird {spell:Name} zu {spell:ID}.
-- Makros: nur ab der Stufe, auf der alle Zauber gelernt sind; Name höchstens 16, Text höchstens 255 Zeichen
-  in jeder Sprache.
-Außerdem schreibt er addon/MentorForever_Data/Talents.lua (alle Klassen, Reihenfolge wie talentsforever,
-für den Talent-Link-Import).
+What the generator does and checks itself:
+- Talents: position, ranks, spell ID and names from the game data; the order is checked as in the game
+  (levels 10 to 60, 5 points per row in the same tree, prerequisite fully ranked, never above the max rank).
+- Trainer: every level with all ranks the class trainer offers. Default is "learn"; the source sets
+  exceptions (skip, optional, note). Ranks of talent spells only if the guide picks the talent.
+  Ranks not sold by the class trainer (portal trainer, book, quest) become notes.
+- Texts: {Name} is replaced per language by the official name (spell, talent, racial ability, race);
+  in macros {spell:Name} becomes {spell:ID}.
+- Macros: only from the level at which all their spells are learned; name at most 16, text at most 255
+  bytes in every language.
+It also writes addon/MentorForever_Data/Talents.lua (all classes, order as on talentsforever, for the
+talent link import).
 
-Aufruf (Mac und Windows gleich, Python 3.9+):
-    python3 tools/guides/build_guides.py            # alle Klassen mit Quelle
-    python3 tools/guides/build_guides.py warrior    # nur eine
-Danach: python3 tests/run.py
+Usage (same on Mac and Windows, Python 3.9+):
+    python3 tools/guides/build_guides.py            # all classes with a source
+    python3 tools/guides/build_guides.py warrior    # just one
+Then: python3 tests/run.py
 """
 import importlib.util
 import json
@@ -37,10 +37,10 @@ ADDON = os.path.join(ROOT, "addon")
 CODES = ["de", "en", "fr", "es", "pt", "ru"]
 RACES = ["HUMAN", "DWARF", "NIGHTELF", "GNOME", "ORC", "UNDEAD", "TAUREN", "TROLL", "SKYBORNE"]
 DECISIONS = ("learn", "optional", "skip")
-SOURCES = ("quest", "tome", "portal")  # Regel-Entscheidungen für Ränge, die nicht der Klassenlehrer verkauft
+SOURCES = ("quest", "tome", "portal")  # rule decisions for ranks the class trainer does not sell
 MODULE = {"WARRIOR": "Warrior", "PALADIN": "Paladin", "HUNTER": "Hunter", "ROGUE": "Rogue", "PRIEST": "Priest",
           "SHAMAN": "Shaman", "MAGE": "Mage", "WARLOCK": "Warlock", "DRUID": "Druid"}
-VERSION = "1.0.1"
+VERSION = "1.0.2"
 
 
 class GuideError(Exception):
@@ -51,12 +51,12 @@ ICON_TEXTURE = "Interface\\AddOns\\MentorForever\\Media\\Icons\\mentor.tga"
 
 
 def T(**kw):
-    """Text in mehreren Sprachen. Pflicht: de und en; ein Standard-Guide hat alle sechs."""
+    """Text in several languages. de and en are required; a standard guide has all six."""
     return kw
 
 
 def RACE_TITLE(token):
-    """Titel einer Volk-Notiz: „Volk: <offizieller Name>“ in allen Sprachen."""
+    """Title of a race note: "Race: <official name>" in all languages."""
     return T(de="Volk: {%s}" % token, en="Race: {%s}" % token, fr="Race : {%s}" % token,
              es="Raza: {%s}" % token, pt="Raça: {%s}" % token, ru="Раса: {%s}" % token)
 
@@ -90,11 +90,12 @@ def to_lua(v, ind=1):
         flat = all(isinstance(x, str) for x in v.values()) and set(v) <= set(CODES)
         if flat:
             return "{ " + ", ".join("%s = %s" % (k, to_lua(v[k])) for k in CODES if k in v) + " }"
-        return "{\n" + ",\n".join(pad + key(k) + " = " + to_lua(x, ind + 1) for k, x in v.items()) + "\n" + "  " * (ind - 1) + "}"
+        return ("{\n" + ",\n".join(pad + key(k) + " = " + to_lua(x, ind + 1) for k, x in v.items())
+                + "\n" + "  " * (ind - 1) + "}")
     raise TypeError(type(v))
 
 
-# Daten -------------------------------------------------------------------
+# Data --------------------------------------------------------------------
 
 class ClassData:
     def __init__(self, game, token):
@@ -127,16 +128,18 @@ class ClassData:
 
     def place(self, en):
         if en not in self.places:
-            raise GuideError("Unbekannter Ort {place:%s} (englischer Name aus Map/AreaTable, siehe gamedata.json places)" % en)
+            raise GuideError("Unknown place {place:%s} (English name from Map/AreaTable, see gamedata.json places)"
+                             % en)
         return self.places[en]["name"]
 
     def item(self, iid):
         if iid not in self.items:
-            raise GuideError("Gegenstand {item:%s} fehlt in items.json: python3 tools/guides/fetch_gamedata.py --items" % iid)
+            raise GuideError("Item {item:%s} missing from items.json: python3 tools/guides/fetch_gamedata.py --items"
+                             % iid)
         return self.items[iid]
 
     def names(self, en):
-        """Offizielle Namen je Sprache für einen englischen Namen (Zauber, Talent, Volk, Volksfähigkeit)."""
+        """Official names per language for an English name (spell, talent, race, racial ability)."""
         if en in self.spell_by_en:
             return self.spell_by_en[en][0]["name"]
         if en in self.talent_by_en:
@@ -147,7 +150,7 @@ class ClassData:
             for a in r["abilities"]:
                 if a["en"] == en:
                     return a["name"]
-        raise GuideError("Unbekannter Name {%s}" % en)
+        raise GuideError("Unknown name {%s}" % en)
 
     def first_id(self, en):
         if en in self.spell_by_en:
@@ -158,24 +161,24 @@ class ClassData:
             for a in r["abilities"]:
                 if a["en"] == en and a.get("id"):
                     return a["id"]
-        raise GuideError("Keine Zauber-ID für {spell:%s}" % en)
+        raise GuideError("No spell ID for {spell:%s}" % en)
 
 
 def fill(text, cd, where):
-    """Ersetzt {Name} je Sprache durch den offiziellen Namen."""
+    """Replaces {Name} per language with the official name."""
     if text is None:
         return None
     if not isinstance(text, dict) or "de" not in text or "en" not in text:
-        raise GuideError("%s: Text braucht mindestens de und en" % where)
+        raise GuideError("%s: text needs at least de and en" % where)
     out = {}
     for code in CODES:
         if code not in text:
             continue
-        def rep(m):
+        def rep(m, code=code):
             names = cd.names(m.group(1))
             return names.get(code) or names.get("en")
 
-        def rep_typed(m):
+        def rep_typed(m, code=code):
             names = cd.place(m.group(2)) if m.group(1) == "place" else cd.item(m.group(2))
             return names.get(code) or names.get("en")
         t = re.sub(r"\{(place|item):([^{}]+)\}", rep_typed, text[code])
@@ -188,13 +191,13 @@ def check_races(races, cd, where):
         return None
     for r in races:
         if r not in RACES:
-            raise GuideError("%s: unbekanntes Volk %s" % (where, r))
+            raise GuideError("%s: unknown race %s" % (where, r))
         if r not in cd.c["races"]:
-            raise GuideError("%s: %s kann in Forever kein %s sein" % (where, r, cd.token))
+            raise GuideError("%s: %s cannot be a %s in Forever" % (where, r, cd.token))
     return list(races)
 
 
-# Bauen -------------------------------------------------------------------
+# Build -------------------------------------------------------------------
 
 def build(src, game):
     g = src.GUIDE
@@ -205,14 +208,14 @@ def build(src, game):
     if g.get("wowhead"):
         out["wowhead"] = g["wowhead"]
 
-    # Talente
-    keys = g["talents"]  # key -> (englischer Name, note)
+    # Talents
+    keys = g["talents"]  # key -> (English name, note)
     talents = []
     by_key = {}
     for key, (en, note) in keys.items():
         t = cd.talent_by_en.get(en)
         if not t:
-            raise GuideError("Talent %s gibt es nicht im Baum der Klasse" % en)
+            raise GuideError("Talent %s is not in the class's tree" % en)
         item = {"key": key, "tree": t["tree"], "row": t["row"], "col": t["col"], "max": t["max"],
                 "name": dict(t["name"])}
         if t.get("spell"):
@@ -226,56 +229,57 @@ def build(src, game):
         k, _, n = tok.partition(":")
         order += [k] * int(n or 1)
     if len(order) != 51:
-        raise GuideError("talentOrder hat %d statt 51 Punkte" % len(order))
-    spent, per_tree, rank = {}, {}, {}
+        raise GuideError("talentOrder has %d points instead of 51" % len(order))
+    per_tree, rank = {}, {}
     talent_level = {}
     for i, k in enumerate(order):
         level = 10 + i
         if k not in by_key:
-            raise GuideError("Stufe %d: unbekannter Talent-key %s" % (level, k))
+            raise GuideError("Level %d: unknown talent key %s" % (level, k))
         item, t = by_key[k]
         need = (t["row"] - 1) * 5
         if per_tree.get(t["tree"], 0) < need:
-            raise GuideError("Stufe %d: %s (Reihe %d) braucht %d Punkte im Baum, erst %d"
+            raise GuideError("Level %d: %s (row %d) needs %d points in the tree, has %d"
                              % (level, t["en"], t["row"], need, per_tree.get(t["tree"], 0)))
         if t.get("req"):
             req = cd.talent_by_en[t["req"]]
             have = sum(1 for kk in order[:i] if by_key[kk][1]["en"] == t["req"])
             if have < req["max"]:
-                raise GuideError("Stufe %d: %s braucht %s %d/%d, hat %d" % (level, t["en"], t["req"], req["max"], req["max"], have))
+                raise GuideError("Level %d: %s needs %s %d/%d, has %d"
+                                 % (level, t["en"], t["req"], req["max"], req["max"], have))
         rank[k] = rank.get(k, 0) + 1
         if rank[k] > t["max"]:
-            raise GuideError("Stufe %d: %s über Höchstrang" % (level, t["en"]))
+            raise GuideError("Level %d: %s above max rank" % (level, t["en"]))
         per_tree[t["tree"]] = per_tree.get(t["tree"], 0) + 1
         talent_level.setdefault(t["en"], level)
     unused = [k for k in by_key if k not in rank]
     if unused:
-        raise GuideError("Talente ohne Punkt: %s" % ", ".join(unused))
+        raise GuideError("Talents without a point: %s" % ", ".join(unused))
     out["talents"] = talents
     out["talentOrder"] = order
 
-    # Lehrer
+    # Trainer
     tr = g.get("trainer", {})
-    rules = tr.get("spells", {})  # englischer Name oder (Name, Rang) -> (do, note) | do
+    rules = tr.get("spells", {})  # English name or (name, rank) -> (do, note) | do
     for name in rules:
         en = name[0] if isinstance(name, tuple) else name
         if en not in cd.spell_by_en:
-            raise GuideError("Lehrer-Regel für unbekannten Zauber %s" % en)
+            raise GuideError("Trainer rule for unknown spell %s" % en)
     levels = {}
     for s in cd.spells:
         if s.get("book") is False:
             continue
         if s["en"] in cd.talent_spells:
             if s["en"] not in talent_level or s.get("nt") == 3:
-                continue  # Talentzauber: Rang 1 kommt mit dem Talent, weitere nur mit Talent
+                continue  # talent spell: rank 1 comes with the talent, higher ranks only with the talent
         rule = rules.get((s["en"], s["rank"]), rules.get(s["en"], "learn"))
         if isinstance(rule, str):
             rule = (rule, None)
         do, note = rule
         level = s["level"]
         if do in SOURCES or s.get("nt") in (1, 2, 4) or s.get("ns") == "quest":
-            # nicht beim Klassenlehrer: als Hinweis, mit dem Zaubernamen. Die Regel "quest"/"tome"/"portal"
-            # setzt die Quelle, wenn die Spieldaten sie nicht kennen (Beleg in die note).
+            # not sold by the class trainer: becomes a note with the spell name. The rule "quest"/"tome"/"portal"
+            # sets the source when the game data does not know it (evidence goes into the note).
             where = do.upper() if do in SOURCES else {1: "PORTAL", 2: "TOME", 4: "UNKNOWN"}.get(s.get("nt"), "QUEST")
             if do == "skip" and note is None:
                 continue
@@ -287,10 +291,10 @@ def build(src, game):
             item = {"do": "info", "note": text}
         else:
             if do not in DECISIONS:
-                raise GuideError("%s: unbekannte Entscheidung %s" % (s["en"], do))
+                raise GuideError("%s: unknown decision %s" % (s["en"], do))
             item = {"do": do, "spells": [s["id"]]}
             if do != "learn" and not note:
-                raise GuideError("%s Rang %d: %s braucht eine Begründung (note)" % (s["en"], s["rank"], do))
+                raise GuideError("%s rank %d: %s needs a reason (note)" % (s["en"], s["rank"], do))
             if note:
                 item["note"] = fill(note, cd, s["en"])
         if s.get("races"):
@@ -307,21 +311,21 @@ def build(src, game):
     for level in sorted(levels):
         items = levels[level]
         if len(items) > 30:
-            raise GuideError("Stufe %d: %d Lehrer-Einträge (höchstens 30)" % (level, len(items)))
+            raise GuideError("Level %d: %d trainer entries (at most 30)" % (level, len(items)))
         out["trainer"].append({"level": level, "items": items})
 
-    # wann ist ein Zauber da? Lehrer (learn) oder Talent
+    # when is a spell available? trainer (learn) or talent
     known_at = {}
     for s in cd.spells:
         known_at.setdefault(s["en"], s["level"])
     for en, lv in talent_level.items():
         known_at[en] = lv
 
-    # Makros
+    # Macros
     macros = []
     keys_seen = set()
     for m in g.get("macros", []):
-        where = "Makro " + m["key"]
+        where = "macro " + m["key"]
         body = m["body"]
         needs = 1
         def rep(mm):
@@ -332,26 +336,28 @@ def build(src, game):
             return "{spell:%d}" % cd.first_id(en)
         body_ids = re.sub(r"\{spell:([^{}]+)\}", lambda mm: mm.group(0) if mm.group(1).isdigit() else rep(mm), body)
         if m["level"] < needs:
-            raise GuideError("%s ab Stufe %d, braucht aber Stufe %d" % (where, m["level"], needs))
+            raise GuideError("%s from level %d, but needs level %d" % (where, m["level"], needs))
         name = fill(m["name"], cd, where)
         for code, n in name.items():
             if len(n.encode("utf-8")) > 16:
-                raise GuideError("%s: Name „%s“ (%s) länger als 16 Zeichen" % (where, n, code))
+                raise GuideError("%s: name \"%s\" (%s) longer than 16 bytes" % (where, n, code))
         for code in CODES:
-            final = re.sub(r"\{spell:(\d+)\}", lambda mm: spell_name_by_id(cd, int(mm.group(1)), code), body_ids)
+            final = re.sub(r"\{spell:(\d+)\}", lambda mm, code=code: spell_name_by_id(cd, int(mm.group(1)), code),
+                           body_ids)
             if len(final.encode("utf-8")) > 255:
-                raise GuideError("%s: Text in %s länger als 255 Bytes (%d)" % (where, code, len(final.encode("utf-8"))))
+                raise GuideError("%s: text in %s longer than 255 bytes (%d)"
+                                 % (where, code, len(final.encode("utf-8"))))
         item = {"key": m["key"], "level": m["level"], "name": name, "body": body_ids}
         if m.get("icon"):
             item["icon"] = m["icon"]
         else:
-            # Standard: Symbol des ersten Zaubers im Makro (FileDataID aus dem Client)
+            # default: icon of the first spell in the macro (FileDataID from the client)
             first = re.search(r"\{spell:(\d+)\}", body_ids)
             if first and cd.icons.get(int(first.group(1))):
                 item["icon"] = cd.icons[int(first.group(1))]
         if m.get("replaces"):
             if m["replaces"] not in keys_seen:
-                raise GuideError("%s ersetzt unbekanntes %s" % (where, m["replaces"]))
+                raise GuideError("%s replaces unknown %s" % (where, m["replaces"]))
             item["replaces"] = m["replaces"]
         item["note"] = fill(m["note"], cd, where)
         if m.get("races"):
@@ -362,17 +368,17 @@ def build(src, game):
 
     tips = []
     for entry in g.get("tips", []):
-        item = {"level": entry[0], "text": fill(entry[1], cd, "Tipp %d" % entry[0])}
+        item = {"level": entry[0], "text": fill(entry[1], cd, "tip %d" % entry[0])}
         if len(entry) > 2 and entry[2]:
-            item["races"] = check_races(entry[2], cd, "Tipp %d" % entry[0])
+            item["races"] = check_races(entry[2], cd, "tip %d" % entry[0])
         tips.append(item)
     tips.sort(key=lambda t: t["level"])
     out["tips"] = tips
     notes = []
     for entry in g.get("notes", []):
-        item = {"title": fill(entry[0], cd, "Notiz"), "text": fill(entry[1], cd, "Notiz")}
+        item = {"title": fill(entry[0], cd, "note"), "text": fill(entry[1], cd, "note")}
         if len(entry) > 2 and entry[2]:
-            item["races"] = check_races(entry[2], cd, "Notiz")
+            item["races"] = check_races(entry[2], cd, "note")
         notes.append(item)
     out["notes"] = notes
     return out, cd
@@ -432,8 +438,8 @@ def write_module(g, cd, src):
     path = os.path.join(ADDON, folder)
     os.makedirs(path, exist_ok=True)
     header = ("-- Mentor Forever: %s\n"
-              "-- Erzeugt von tools/guides/build_guides.py aus tools/guides/classes/%s.py, nicht von Hand ändern.\n"
-              "-- Talente und Lehrerzauber: talentsforever.com (CC BY 4.0); Namen aus dem Client von WoW Forever.\n"
+              "-- Generated by tools/guides/build_guides.py from tools/guides/classes/%s.py; do not edit by hand.\n"
+              "-- Talents and trainer spells: talentsforever.com (CC BY 4.0); names from the WoW Forever client.\n"
               % (g["title"]["de"], os.path.basename(src.__file__)[:-3]))
     write_lua(os.path.join(path, "Guide.lua"), header, g)
     names = cd.c["name"]
@@ -459,11 +465,12 @@ def write_module(g, cd, src):
 
 
 def write_talent_table(game):
-    """MentorForever_Data/Talents.lua: alle Talente je Klasse in der Reihenfolge von talentsforever."""
-    lines = ["-- Mentor Forever – Talentbäume aller Klassen für den Talent-Link-Import.",
-             "-- Erzeugt von tools/guides/build_guides.py, nicht von Hand ändern.",
-             "-- Quelle: talentsforever.com data.json (CC BY 4.0), Reihenfolge wie dort (= Ziffern im Link).",
-             "-- spell = Zauber-ID der Talent-Definition im Client (WoW Forever %s); nil, wenn nur per Server-Hotfix." % game["build"],
+    """MentorForever_Data/Talents.lua: all talents per class in talentsforever's order."""
+    lines = ["-- Mentor Forever – talent trees of all classes for the talent link import.",
+             "-- Generated by tools/guides/build_guides.py; do not edit by hand.",
+             "-- Source: talentsforever.com data.json (CC BY 4.0), same order as there (= digits in the link).",
+             "-- spell = spell ID of the talent definition in the client (WoW Forever %s); nil if server hotfix only."
+             % game["build"],
              "",
              "MentorForever_Data = MentorForever_Data or {}",
              "MentorForever_Data.Talents = {"]
@@ -476,7 +483,8 @@ def write_talent_table(game):
                 if t["tree"] != ti:
                     continue
                 spell = (", spell = %d" % t["spell"]) if t.get("spell") else ""
-                lines.append("      { name = %s, row = %d, col = %d, max = %d%s }," % (lua_str(t["en"]), t["row"], t["col"], t["max"], spell))
+                lines.append("      { name = %s, row = %d, col = %d, max = %d%s },"
+                             % (lua_str(t["en"]), t["row"], t["col"], t["max"], spell))
             lines.append("    },")
         lines.append("  },")
     lines.append("}")
@@ -498,7 +506,8 @@ def main():
     with open(os.path.join(HERE, "gamedata.json"), encoding="utf-8") as f:
         game = json.load(f)
     want = sys.argv[1:]
-    names = sorted(n[:-3] for n in os.listdir(os.path.join(HERE, "classes")) if n.endswith(".py") and not n.startswith("_"))
+    names = sorted(n[:-3] for n in os.listdir(os.path.join(HERE, "classes"))
+                   if n.endswith(".py") and not n.startswith("_"))
     if want:
         names = [n for n in names if n in want]
     failed = 0
@@ -507,15 +516,15 @@ def main():
         try:
             g, cd = build(src, game)
         except GuideError as e:
-            print("FEHLER %s: %s" % (n, e))
+            print("ERROR %s: %s" % (n, e))
             failed += 1
             continue
         folder = write_module(g, cd, src)
-        n_items = sum(len(l["items"]) for l in g["trainer"])
-        print("%s: %d Lehrerstufen, %d Einträge, %d Makros, %d Tipps, %d Notizen -> addon/%s"
+        n_items = sum(len(lv["items"]) for lv in g["trainer"])
+        print("%s: %d trainer levels, %d entries, %d macros, %d tips, %d notes -> addon/%s"
               % (n, len(g["trainer"]), n_items, len(g["macros"]), len(g["tips"]), len(g["notes"]), folder))
     write_talent_table(game)
-    print("addon/MentorForever_Data/Talents.lua geschrieben")
+    print("addon/MentorForever_Data/Talents.lua written")
     return 1 if failed else 0
 
 

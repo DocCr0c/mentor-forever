@@ -1,9 +1,9 @@
--- Mentor Forever: Zähm-Orte für Jäger auf der Weltkarte.
--- Pfoten-Markierungen aus MentorForever_Data.Taming und .TamingSpecial (besondere Tiere),
--- Tooltip mit Tier, Stufe, Fähigkeitsrang und Besonderheit,
--- Linksklick setzt das Ziel (TomTom, sonst eingebaute Kartenmarkierung über ns.Waypoint).
--- Technik: eigener Datenanbieter für WorldMapFrame (MapCanvasDataProviderMixin) und die Pin-Vorlage
--- MentorForeverTamingPinTemplate aus MapPins.xml. Das Datenmodul wird erst beim Öffnen der Karte geladen.
+-- Mentor Forever: taming spots for hunters on the world map.
+-- Paw markers from MentorForever_Data.Taming and .TamingSpecial (special beasts),
+-- tooltip with beast, level, ability rank and special trait,
+-- left click sets the waypoint (TomTom, otherwise the built-in map marker via ns.Waypoint).
+-- Uses its own data provider for WorldMapFrame (MapCanvasDataProviderMixin) and the pin template
+-- MentorForeverTamingPinTemplate from MapPins.xml. The data module loads only when the map opens.
 local _, ns = ...
 local L = ns.L
 local Util, Game = ns.Util, ns.Game
@@ -13,14 +13,14 @@ ns.MapPins = MapPins
 
 MapPins.TEMPLATE = "MentorForeverTamingPinTemplate"
 local PIN_SIZE = 30
--- Warmer Ton, hebt sich von der beigen Karte ab; zu hohe Tiere bleiben grau.
+-- Warm tone that stands out from the beige map; beasts that are too high stay grey.
 local PIN_COLOR = { 1, 0.72, 0.2 }
 
 local index        -- [UiMapID] = { { entry, x, y }, … }
-local provider     -- Datenanbieter, sobald die Weltkarte da ist
+local provider     -- data provider, once the world map exists
 local waitingForCombat
 
--- Einstellung (MentorForeverDB.mapTaming, Standard an) -----------------------
+-- Setting (MentorForeverDB.mapTaming, on by default) ----------------------------
 function MapPins.Enabled()
   if Game.Class() ~= "HUNTER" then return false end
   return not (MentorForeverDB and MentorForeverDB.mapTaming == false)
@@ -31,7 +31,7 @@ function MapPins.SetEnabled(on)
   MapPins.Refresh()
 end
 
--- Daten ----------------------------------------------------------------------
+-- Data -----------------------------------------------------------------------
 local function playerFaction()
   return UnitFactionGroup and UnitFactionGroup("player") or nil
 end
@@ -40,7 +40,7 @@ local function factionFits(e, faction)
   return e.faction == nil or e.faction == "Neutral" or faction == nil or e.faction == faction
 end
 
--- Alle gültigen Orte eines Eintrags als Liste { { map, x, y }, … }.
+-- All valid spots of an entry as a list { { map, x, y }, … }.
 function MapPins.Spots(e)
   local out = {}
   local spots = e.spots
@@ -52,9 +52,9 @@ function MapPins.Spots(e)
   return out
 end
 
--- Besondere Tiere (MentorForever_Data.TamingSpecial). Steht dasselbe Tier schon in Taming, reichen
--- dort npc, tags und note; alle übrigen Felder kommen aus dem Taming-Eintrag. Gibt fertige Einträge
--- (special = true) zurück; Einträge ohne Familie, Stufe oder gültigen Ort fallen weg.
+-- Special beasts (MentorForever_Data.TamingSpecial). If the same beast is already in Taming, npc, tags
+-- and note are enough there; all other fields come from the Taming entry. Returns finished entries
+-- (special = true); entries without family, level or a valid spot are dropped.
 function MapPins.Specials(data)
   local base, list = {}, {}
   for _, e in ipairs(data.Taming or {}) do
@@ -74,8 +74,8 @@ function MapPins.Specials(data)
   return list
 end
 
--- Baut den Index je Karte. Einträge ohne gültigen Ort werden übersprungen.
--- Ein besonderes Tier ersetzt den gleichen Taming-Eintrag (Tooltip mit Besonderheit) oder kommt dazu.
+-- Builds the index per map. Entries without a valid spot are skipped.
+-- A special beast replaces the matching Taming entry (tooltip with special trait) or is added.
 function MapPins.BuildIndex(data, specials)
   local idx, count = {}, 0
   local faction = playerFaction()
@@ -102,7 +102,7 @@ function MapPins.BuildIndex(data, specials)
   return idx, count
 end
 
--- Lädt das Datenmodul und baut den Index. Gibt den Index zurück oder nil und einen Grund.
+-- Loads the data module and builds the index. Returns the index, or nil and a reason.
 local specialList
 local function ensureIndex()
   if index then return index end
@@ -114,15 +114,15 @@ local function ensureIndex()
   return index
 end
 
--- Lädt Datenmodul, Index und Familiennamen. Gibt true zurück oder nil und einen Grund ("combat", "missing", "disabled").
+-- Loads data module, index and family names. Returns true, or nil and a reason ("combat", "missing", "disabled").
 function MapPins.Load()
   local idx, why = ensureIndex()
   if not idx then return nil, why end
   return true
 end
 
--- Besondere Tiere für die eigene Fraktion (Reiter „Zähmen“ im Fenster).
--- Gibt die Liste zurück oder nil und einen Grund ("combat", "missing", "disabled").
+-- Special beasts for the player's faction ("Taming" tab in the window).
+-- Returns the list, or nil and a reason ("combat", "missing", "disabled").
 function MapPins.SpecialList()
   local idx, why = ensureIndex()
   if not idx then return nil, why end
@@ -133,8 +133,8 @@ function MapPins.SpecialList()
   return out
 end
 
--- Der Ort eines Eintrags, der der Spielfigur am nächsten liegt (gleicher Kontinent), sonst der erste.
--- Gibt map, x, y und die Entfernung (Quadrat, nur zum Vergleichen; nil auf anderem Kontinent) zurück oder nil.
+-- The spot of an entry closest to the character (same continent), otherwise the first one.
+-- Returns map, x, y and the distance (squared, only for comparing; nil on another continent), or nil.
 function MapPins.BestSpot(e)
   local spots = MapPins.Spots(e)
   local best, bestDist = spots[1], nil
@@ -152,16 +152,16 @@ function MapPins.BestSpot(e)
   return best.map, best.x, best.y, bestDist
 end
 
--- Das beste Tier, das einen Begleiter-Rang (Zauber-ID) beim Zähmen lehrt: zuerst Tiere, die man auf der
--- eigenen Stufe schon zähmen kann, davon das nächste auf dem eigenen Kontinent, sonst das niedrigststufige.
--- Grundlage: ns.Data.PetAbilityTamers (eigene Fraktion, niedrigste Stufe zuerst). Gibt den Eintrag oder nil zurück.
+-- The best beast that teaches a pet ability rank (spell ID) when tamed: first beasts the player can already
+-- tame at their level, of those the nearest on the player's continent, otherwise the lowest-level one.
+-- Based on ns.Data.PetAbilityTamers (player's faction, lowest level first). Returns the entry or nil.
 function MapPins.BestTamer(spell)
   local tamers = ns.Data.PetAbilityTamers and ns.Data.PetAbilityTamers(spell) or {}
   local best, bestKey
   for i, e in ipairs(tamers) do
     if #MapPins.Spots(e) > 0 then
       local _, _, _, dist = MapPins.BestSpot(e)
-      -- Rangfolge: zähmbar vor zu hoch, gleicher Kontinent vor anderem, dann Entfernung, dann Stufe
+      -- Order: tameable before too high, same continent before another, then distance, then level
       local key = { MapPins.TooHigh(e) and 1 or 0, dist and 0 or 1, dist or 0, i }
       local better = not bestKey
       if bestKey then
@@ -175,7 +175,7 @@ function MapPins.BestTamer(spell)
   return best
 end
 
--- Texte für den Tooltip --------------------------------------------------------
+-- Tooltip texts -----------------------------------------------------------------
 local function locale()
   return (ns.GetLanguage and ns.GetLanguage()) or (GetLocale and GetLocale()) or "enUS"
 end
@@ -208,14 +208,15 @@ function MapPins.AbilitiesText(e)
   return L.MAP_PIN_ABILITIES:format(table.concat(parts, ", "))
 end
 
--- Zu hoch für die eigene Stufe? (Jäger zähmen nur Tiere bis zur eigenen Stufe)
+-- Too high for the player's level? (hunters can only tame beasts up to their own level)
 function MapPins.TooHigh(e)
   return (e.minLevel or 0) > Game.Level()
 end
 
--- Besonderheit als Marken, z. B. „Selten · Besonderes Aussehen“. Leer, wenn keine.
+-- Special traits as tags, e.g. "Rare · Special look". Empty if there are none.
 local TAG_ORDER = { "look", "ability", "exotic", "new" }
-local TAG_TEXT = { look = "TAMING_TAG_LOOK", ability = "TAMING_TAG_ABILITY", exotic = "TAMING_TAG_EXOTIC", new = "TAMING_TAG_NEW" }
+local TAG_TEXT = { look = "TAMING_TAG_LOOK", ability = "TAMING_TAG_ABILITY", exotic = "TAMING_TAG_EXOTIC",
+  new = "TAMING_TAG_NEW" }
 MapPins.TAGS = { rare = true, elite = true, look = true, ability = true, exotic = true, new = true }
 
 function MapPins.TagsText(e)
@@ -231,15 +232,15 @@ function MapPins.TagsText(e)
   return table.concat(parts, " · ")
 end
 
--- Satz zur Besonderheit in der aktiven Sprache; {spell:ID} wird zum Fähigkeitsnamen mit Rang aus dem Spiel.
+-- Sentence about the special trait in the active language; {spell:ID} becomes the ability name with rank from the game.
 function MapPins.NoteText(e)
   if not e.note then return nil end
   local text = Util.Text(e.note):gsub("{spell:(%d+)}", function(id) return Game.SpellLabel(tonumber(id)) end)
   return text
 end
 
--- Den Namen in der Spielsprache kennt der Client erst, wenn er das Wesen einmal geladen hat. Fehlt er, fragt
--- Mentor kurz danach noch einmal nach und baut den Tooltip neu auf (höchstens dreimal).
+-- The client only knows the name in the game language once it has loaded the creature. If it is missing, Mentor
+-- asks again shortly after and rebuilds the tooltip (at most three times).
 local function retryName(owner, e, tries)
   if tries > 3 or not C_Timer then return end
   C_Timer.After(0.4, function()
@@ -255,7 +256,7 @@ function MapPins.ShowTooltip(owner, e)
   if localName then
     tip:SetText(localName, 1, 0.82, 0)
   else
-    -- Ersatzname aus den Daten (Englisch), grau, bis das Spiel den eigenen Namen liefert
+    -- Fallback name from the data (English), grey, until the game delivers its own name
     tip:SetText(MapPins.CreatureName(e), 0.75, 0.75, 0.75)
     retryName(owner, e, 1)
   end
@@ -280,7 +281,7 @@ function MapPins.ShowTooltip(owner, e)
   tip:Show()
 end
 
--- Linksklick: Ziel setzen und kurz im Chat bestätigen.
+-- Left click: set the waypoint and confirm briefly in chat.
 function MapPins.SetWaypoint(map, x, y, e)
   local name = MapPins.CreatureName(e)
   local result, why = ns.Waypoint.Set(map, x, y, name)
@@ -291,14 +292,14 @@ function MapPins.SetWaypoint(map, x, y, e)
 end
 
 -- Pin --------------------------------------------------------------------------
--- Die Mixin-Tabelle muss schon beim Laden existieren (die XML-Vorlage nennt sie beim Namen).
--- Die Grundfunktionen von MapCanvasPinMixin kommen dazu, sobald Blizzards Karte geladen ist.
+-- The mixin table must exist at load time (the XML template names it).
+-- The base functions of MapCanvasPinMixin are added once Blizzard's map has loaded.
 MentorForeverTamingPinMixin = {}
 local Pin = MentorForeverTamingPinMixin
 
 function Pin:OnLoad()
   self:SetSize(PIN_SIZE, PIN_SIZE)
-  -- Dunkler Schatten unter der Markierung, damit sie auf heller Karte gut zu sehen ist.
+  -- Dark shadow under the marker so it is easy to see on a light map.
   self.Shadow = self:CreateTexture(nil, "BACKGROUND")
   self.Shadow:SetSize(PIN_SIZE + 6, PIN_SIZE + 6)
   self.Shadow:SetPoint("BOTTOM", self, "CENTER", 1, -3)
@@ -307,7 +308,7 @@ function Pin:OnLoad()
   self.Texture = self:CreateTexture(nil, "ARTWORK")
   self.Texture:SetSize(PIN_SIZE, PIN_SIZE)
   self.Texture:ClearAllPoints()
-  -- Spitze der Markierung zeigt auf den Ort: Bild über dem Mittelpunkt, Klickfläche mitverschoben.
+  -- The marker's tip points at the spot: image above the centre, click area shifted with it.
   self.Texture:SetPoint("BOTTOM", self, "CENTER", 0, 0)
   self:SetHitRectInsets(0, 0, -PIN_SIZE / 2, PIN_SIZE / 2)
   self.Highlight = self:CreateTexture(nil, "HIGHLIGHT")
@@ -326,7 +327,8 @@ function Pin:OnAcquired(spot, mapID)
   self.Shadow:SetTexture(path)
   local tooHigh = MapPins.TooHigh(spot.entry)
   self.Texture:SetDesaturated(tooHigh)
-  if tooHigh then self.Texture:SetVertexColor(1, 1, 1) else self.Texture:SetVertexColor(PIN_COLOR[1], PIN_COLOR[2], PIN_COLOR[3]) end
+  if tooHigh then self.Texture:SetVertexColor(1, 1, 1)
+  else self.Texture:SetVertexColor(PIN_COLOR[1], PIN_COLOR[2], PIN_COLOR[3]) end
   self.Texture:SetAlpha(tooHigh and 0.7 or 1)
   self:SetPosition(spot.x, spot.y)
 end
@@ -345,7 +347,7 @@ function Pin:OnMouseClickAction(button)
   end
 end
 
--- Datenanbieter -------------------------------------------------------------------
+-- Data provider -----------------------------------------------------------------
 local Provider = {}
 
 function Provider:RemoveAllData()
@@ -368,9 +370,10 @@ function Provider:RefreshAllData()
   end
 end
 
--- Hängt den Anbieter an die Weltkarte, sobald es sie gibt (Blizzard_WorldMap kann später laden).
+-- Attaches the provider to the world map as soon as it exists (Blizzard_WorldMap can load later).
 function MapPins.Attach()
-  if provider or not (WorldMapFrame and WorldMapFrame.AddDataProvider and MapCanvasDataProviderMixin and MapCanvasPinMixin) then
+  if provider
+    or not (WorldMapFrame and WorldMapFrame.AddDataProvider and MapCanvasDataProviderMixin and MapCanvasPinMixin) then
     return provider ~= nil
   end
   for k, v in pairs(MapCanvasPinMixin) do
@@ -383,12 +386,12 @@ function MapPins.Attach()
   return true
 end
 
--- Neu zeichnen, wenn die Karte offen ist (Stufenaufstieg, Einstellung, Kampfende).
+-- Redraw if the map is open (level up, setting, end of combat).
 function MapPins.Refresh()
   if provider and WorldMapFrame and WorldMapFrame:IsShown() then provider:RefreshAllData() end
 end
 
--- Schalter im Filtermenü der Weltkarte (Lupe oben rechts). Gleiche Einstellung wie in den Optionen.
+-- Toggle in the world map's filter menu (magnifier top right). Same setting as in the options.
 local menuAdded
 function MapPins.AddMapFilter()
   if menuAdded or not (Menu and Menu.ModifyMenu) then return menuAdded == true end
@@ -405,7 +408,7 @@ function MapPins.AddMapFilter()
   return true
 end
 
--- Für /mentor debug und Tests
+-- For /mentor debug and tests
 function MapPins.Count()
   if not index then return 0 end
   local n = 0
@@ -413,12 +416,12 @@ function MapPins.Count()
   return n
 end
 
--- Ereignisse ---------------------------------------------------------------------
+-- Events -------------------------------------------------------------------------
 local events = CreateFrame("Frame")
 events:SetScript("OnEvent", function(self, event, arg1)
   if event == "PLAYER_LOGIN" or (event == "ADDON_LOADED" and arg1 == "Blizzard_WorldMap") then
     if Game.Class() == "HUNTER" then MapPins.Attach(); MapPins.AddMapFilter() end
-    -- Steht die Karte (oder ist der Spieler kein Jäger), braucht es ADDON_LOADED nicht mehr.
+    -- Once the map exists (or the player is not a hunter), ADDON_LOADED is no longer needed.
     if provider or Game.Class() ~= "HUNTER" then self:UnregisterEvent("ADDON_LOADED") end
   elseif event == "PLAYER_REGEN_ENABLED" then
     if waitingForCombat then waitingForCombat = false; MapPins.Refresh() end

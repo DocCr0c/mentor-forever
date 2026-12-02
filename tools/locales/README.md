@@ -21,7 +21,7 @@ The `.lua` files per language are generated; do not edit them by hand.
 
 - **Do not translate literally.** Every language uses the terms its own client uses. Example: "Raid" is "Schlachtzug" in the German client, the trainer is "Instructor" in the Spanish one, the spellbook "Hechizos".
 - **Source of the game terms** is Blizzard's GlobalStrings from WoW Forever (build in `texts.py`), fetched via wago.tools. `gs="KEY"` copies the text verbatim, `uses=[...]` lists the terms a sentence of our own relies on.
-- **Anything you cannot verify** gets `check=[...]` and shows up as "zu prüfen" (to be checked) in the language file. Please read it off in the game and fill it in.
+- **Anything you cannot verify** gets `check=[...]` and shows up as the comment "to check" in the language file. Please read it off in the game and fill it in.
 - **No game names.** The core reads spells, talents, items, classes and zones from the game by their ID at runtime.
 - **No translations from other addons**, not even in part (license).
 - Placeholders `%s` and `%d` in the same order as in German, and never a single `|`.
@@ -69,7 +69,7 @@ Die `.lua`-Dateien je Sprache werden erzeugt und nicht von Hand geändert.
 
 - **Nicht wörtlich übersetzen.** Jede Sprache nutzt die Begriffe, die ihr Client selbst verwendet. Beispiel: „Raid“ heißt im deutschen Client „Schlachtzug“, der Lehrer im spanischen „Instructor“, das Zauberbuch im spanischen „Hechizos“.
 - **Quelle der Spielbegriffe** sind Blizzards GlobalStrings aus WoW Forever (Build in `texts.py`), abgerufen über wago.tools. `gs="KEY"` übernimmt den Text 1:1, `uses=[...]` nennt die Begriffe, die ein eigener Satz verwendet.
-- **Nicht belegbar** heißt `check=[...]` und steht als „zu prüfen“ in der Sprachdatei. Bitte im Spiel ablesen und eintragen.
+- **Nicht belegbar** heißt `check=[...]` und steht als Kommentar „to check“ (zu prüfen) in der Sprachdatei. Bitte im Spiel ablesen und eintragen.
 - **Keine Spielnamen.** Zauber, Talente, Gegenstände, Klassen und Zonen holt der Kern zur Laufzeit über ihre ID aus dem Spiel.
 - **Keine Übersetzungen aus anderen Addons**, auch nicht teilweise (Lizenz).
 - Platzhalter `%s` und `%d` in derselben Reihenfolge wie im Deutschen, kein einzelnes `|`.

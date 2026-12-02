@@ -1,5 +1,5 @@
-# Paketbeschreibung für den BigWigs-Packager (lokal, nicht über GitHub Actions).
-# Ohne Packager: python3 tools/package.py
+# Package description for the BigWigs packager (run locally, not via GitHub Actions).
+# Without the packager: python3 tools/package.py
 package-as: MentorForever
 
 move-folders:

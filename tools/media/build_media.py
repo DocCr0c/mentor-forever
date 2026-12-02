@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Baut die Spieltexturen von Mentor aus den freigegebenen PNG-Vorlagen.
+"""Builds Mentor's game textures from the approved PNG templates.
 
-Quelle:  tools/media/src/symbole/*.png  (128 x 128, aus dem Symbolsatz)
-         tools/media/src/rahmen/*.png   (256 x 256, Symbol im Bereich 64..192)
-Ziel:    addon/MentorForever/Media/...  (TGA, 32 Bit mit Alphakanal, Zweierpotenzen)
+Source:  tools/media/src/symbole/*.png  (128 x 128, from the icon set)
+         tools/media/src/rahmen/*.png   (256 x 256, icon in the area 64..192)
+Target:  addon/MentorForever/Media/...  (TGA, 32 bit with alpha channel, powers of two)
          addon/MentorForever/Media/Ready.lua
 
-Aufruf (Mac und Windows gleich, Python 3 mit Pillow):
+Usage (same on Mac and Windows, Python 3 with Pillow):
     pip install pillow
     python3 tools/media/build_media.py
 """
@@ -22,22 +22,22 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "tools" / "media" / "src"
 OUT = ROOT / "addon" / "MentorForever" / "Media"
 
-# Symbol-Slug im Symbolsatz -> Slug im Addon. Nur das Addon-Symbol heißt anders,
-# weil die TOC schon auf Media/Icons/mentor.tga zeigt.
+# icon slug in the icon set -> slug in the addon. Only the addon icon is renamed,
+# because the TOC already points to Media/Icons/mentor.tga.
 ICON_RENAME = {"addon-symbol": "mentor"}
 
 ICON_SIZE = 64
 SMALL_SIZE = 32
-FRAME_SIZE = 128  # Rahmen-Leinwand = 2 x Symbol, Symbol liegt im Bereich 32..96
+FRAME_SIZE = 128  # frame canvas = 2 x icon, icon sits in the area 32..96
 FLIP_CELL = 128
 
-# Animierte Rahmen. Werte aus der CSS-Animation der Symbol-Übersicht übernommen.
-#   pulse:   Deckkraft .55 -> 1, Helligkeit .9 -> 1.25, goldener Schein bis .7
-#   shimmer: Deckkraft .8 -> 1, Helligkeit 1 -> 1.15
-# Laufzeit ist so gewählt, dass die Schleife nahtlos ist.
+# Animated frames. Values taken from the CSS animation of the icon overview.
+#   pulse:   opacity .55 -> 1, brightness .9 -> 1.25, golden glow up to .7
+#   shimmer: opacity .8 -> 1, brightness 1 -> 1.15
+# Durations are chosen so that the loop is seamless.
 FLIPBOOKS = {
-    # nächster Schritt: 2 Pulse + 1 Funkenumlauf in 2,8 s (Übersicht: Puls 1,6 s, Umlauf 2,8 s;
-    # der Puls wurde auf 1,4 s gesetzt, damit beides in einer Schleife aufgeht)
+    # next step: 2 pulses + 1 spark lap in 2.8 s (overview: pulse 1.6 s, lap 2.8 s;
+    # the pulse was set to 1.4 s so that both fit into one loop)
     "naechster-schritt": dict(kind="pulse", pulses=2, sparks=True, cols=8, rows=8, seconds=2.8),
     "empfohlen": dict(kind="shimmer", pulses=1, sparks=False, cols=8, rows=4, seconds=3.2),
     "nachholen": dict(kind="pulse", pulses=1, sparks=False, cols=8, rows=4, seconds=2.6),
@@ -46,19 +46,19 @@ FLIPBOOKS = {
 GLOW_GOLD = (255, 216, 74)
 
 
-# ---------------------------------------------------------------- Hilfen
+# ---------------------------------------------------------------- Helpers
 
 def save_tga(img: Image.Image, path: Path) -> None:
-    """32-Bit-TGA, unkomprimiert, Ursprung unten links (Standard, vom Spiel sicher gelesen)."""
+    """32-bit TGA, uncompressed, origin bottom left (the default, which the game reads reliably)."""
     img = img.convert("RGBA")
     w, h = img.size
-    assert w & (w - 1) == 0 and h & (h - 1) == 0, f"{path.name}: {w}x{h} ist keine Zweierpotenz"
+    assert w & (w - 1) == 0 and h & (h - 1) == 0, f"{path.name}: {w}x{h} is not a power of two"
     path.parent.mkdir(parents=True, exist_ok=True)
     img.save(path, format="TGA", compression=None, orientation=-1)
 
 
 def resize(img: Image.Image, size: int) -> Image.Image:
-    # Pillow rechnet bei RGBA mit vormultipliziertem Alpha, dadurch keine dunklen Säume.
+    # Pillow uses premultiplied alpha for RGBA, so there are no dark fringes.
     return img.resize((size, size), Image.LANCZOS)
 
 
@@ -74,7 +74,7 @@ def with_opacity(img: Image.Image, factor: float) -> Image.Image:
 
 
 def drop_glow(img: Image.Image, color, alpha: float, radius: float) -> Image.Image:
-    """Wie CSS drop-shadow(0 0 r color): weicher Schein aus der Form, darunter gelegt."""
+    """Like CSS drop-shadow(0 0 r color): soft glow from the shape, placed underneath."""
     if alpha <= 0:
         return img
     a = img.getchannel("A").filter(ImageFilter.GaussianBlur(radius / 2))
@@ -87,13 +87,13 @@ def drop_glow(img: Image.Image, color, alpha: float, radius: float) -> Image.Ima
 
 
 def spark(size: int) -> Image.Image:
-    """Funke wie in der Übersicht: radial-gradient(#fff 18%, #ffe27a 34%, rgba(255,200,60,.5) 52%, transparent 72%)."""
+    """Spark as in the overview: radial-gradient(#fff 18%, #ffe27a 34%, rgba(255,200,60,.5) 52%, transparent 72%)."""
     ss = 4
     n = size * ss
     img = Image.new("RGBA", (n, n))
     px = img.load()
     c = (n - 1) / 2
-    rmax = math.hypot(c, c)  # CSS-Standard: farthest-corner
+    rmax = math.hypot(c, c)  # CSS default: farthest-corner
     stops = [
         (0.00, (255, 255, 255, 255)),
         (0.18, (255, 255, 255, 255)),
@@ -105,7 +105,7 @@ def spark(size: int) -> Image.Image:
     for y in range(n):
         for x in range(n):
             t = math.hypot(x - c, y - c) / rmax
-            for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
+            for (t0, c0), (t1, c1) in zip(stops, stops[1:], strict=False):
                 if t <= t1:
                     k = 0 if t1 == t0 else (t - t0) / (t1 - t0)
                     px[x, y] = tuple(round(c0[i] + (c1[i] - c0[i]) * k) for i in range(4))
@@ -115,11 +115,11 @@ def spark(size: int) -> Image.Image:
 
 
 def rect_path_point(t: float, lo: float, hi: float, r: float):
-    """Punkt auf einem Rechteck mit runden Ecken (lo..hi), im Uhrzeigersinn ab oben links."""
+    """Point on a rectangle with rounded corners (lo..hi), clockwise from the top left."""
     side = hi - lo - 2 * r
     arc = math.pi * r / 2
     segs = []
-    # oben, Ecke oben rechts, rechts, Ecke unten rechts, unten, Ecke unten links, links, Ecke oben links
+    # top, top-right corner, right, bottom-right corner, bottom, bottom-left corner, left, top-left corner
     segs.append(("line", (lo + r, lo), (hi - r, lo)))
     segs.append(("arc", (hi - r, lo + r), -90))
     segs.append(("line", (hi, lo + r), (hi, hi - r)))
@@ -144,7 +144,7 @@ def rect_path_point(t: float, lo: float, hi: float, r: float):
     raise AssertionError
 
 
-# ---------------------------------------------------------------- Bau
+# ---------------------------------------------------------------- Build
 
 def build_icons(ready: dict) -> None:
     for src in sorted((SRC / "symbole").glob("*.png")):
@@ -168,7 +168,7 @@ def build_frames(ready: dict) -> None:
 
 
 def flipbook_frame(base: Image.Image, spec: dict, p: float, spark_img: Image.Image) -> Image.Image:
-    w = (1 - math.cos(2 * math.pi * p * spec["pulses"])) / 2  # 0..1..0, weich wie ease-in-out
+    w = (1 - math.cos(2 * math.pi * p * spec["pulses"])) / 2  # 0..1..0, smooth like ease-in-out
     if spec["kind"] == "pulse":
         img = brightness(base, 0.9 + 0.35 * w)
         img = with_opacity(img, 0.55 + 0.45 * w)
@@ -178,7 +178,7 @@ def flipbook_frame(base: Image.Image, spec: dict, p: float, spark_img: Image.Ima
         img = with_opacity(img, 0.8 + 0.2 * w)
     if spec["sparks"]:
         s = FLIP_CELL
-        # Pfad: inset(-6% round 3px) um das Symbol (Symbol 0.25..0.75 der Leinwand)
+        # path: inset(-6% round 3px) around the icon (icon at 0.25..0.75 of the canvas)
         lo, hi = s * (0.25 - 0.03), s * (0.75 + 0.03)
         for delay, scale, op in ((0.0, 1.0, 1.0), (0.5, 0.75, 0.75)):
             x, y = rect_path_point(p + delay, lo, hi, s * 0.025)
@@ -195,7 +195,7 @@ def flipbook_frame(base: Image.Image, spec: dict, p: float, spark_img: Image.Ima
 
 def build_flipbooks(ready: dict) -> list[dict]:
     meta = []
-    # Funke 0.2 x Symbolgröße, plus Rand für den Schein
+    # spark 0.2 x icon size, plus a margin for the glow
     spark_img = spark(round(FLIP_CELL * 0.1 * 1.6))
     for slug, spec in FLIPBOOKS.items():
         base = resize(Image.open(SRC / "rahmen" / f"rahmen-{slug}.png").convert("RGBA"), FLIP_CELL)
@@ -213,7 +213,7 @@ def build_flipbooks(ready: dict) -> list[dict]:
 
 
 def build_glow(ready: dict) -> None:
-    """Weißer Schein und Funke einzeln, zum Einfärben und Animieren im Code (SetVertexColor, BlendMode ADD)."""
+    """White glow and spark as separate textures, tinted and animated in code (SetVertexColor, BlendMode ADD)."""
     s = FRAME_SIZE
     mask = Image.new("L", (s, s), 0)
     d = ImageDraw.Draw(mask)
@@ -244,17 +244,17 @@ def write_ready(ready: dict, flip_meta: list[dict]) -> None:
         for m in flip_meta
     )
     lua = (
-        "-- Erzeugt von tools/media/build_media.py, nicht von Hand ändern.\n"
-        "-- Listet die fertigen eigenen Grafiken. Fehlt ein Slug, nimmt der Kern ein Spielsymbol als Ersatz.\n"
+        "-- Generated by tools/media/build_media.py, do not edit by hand.\n"
+        "-- Lists our own finished graphics. If a slug is missing, the core uses a game icon as fallback.\n"
         "local _, ns = ...\n\n"
         "ns.MediaReady = {\n"
         + block("icon")
-        + "  -- Kleine Fassung 32 x 32 unter Media/Icons/Small/<slug>.tga, für Anzeigen bis etwa 24 px\n"
+        + "  -- Small version 32 x 32 under Media/Icons/Small/<slug>.tga, for displays up to about 24 px\n"
         + block("iconSmall")
         + block("frame")
         + block("glow")
-        + "  -- Flipbooks unter Media/Flipbooks/<slug>.tga: Animation vom Typ FlipBook,\n"
-        + "  -- Zellen 128 x 128 (Leinwand wie Media/Frames), Schleife nahtlos\n"
+        + "  -- Flipbooks under Media/Flipbooks/<slug>.tga: animation of type FlipBook,\n"
+        + "  -- cells 128 x 128 (canvas like Media/Frames), seamless loop\n"
         + "  flipbook = {\n" + flip + "  },\n"
         + "}\n"
     )
@@ -269,8 +269,8 @@ def main() -> int:
     flip_meta = build_flipbooks(ready)
     build_glow(ready)
     write_ready(ready, flip_meta)
-    print(f"{len(ready['icon'])} Symbole, {len(ready['frame'])} Rahmen, "
-          f"{len(flip_meta)} Flipbooks, {len(ready['glow'])} Leucht-Texturen -> {OUT}")
+    print(f"{len(ready['icon'])} icons, {len(ready['frame'])} frames, "
+          f"{len(flip_meta)} flipbooks, {len(ready['glow'])} glow textures -> {OUT}")
     return 0
 
 

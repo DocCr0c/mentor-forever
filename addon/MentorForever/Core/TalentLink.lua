@@ -1,17 +1,17 @@
--- Mentor Forever: Talentverteilung aus einem Link von talentsforever.com übernehmen.
--- Der Link ersetzt nur den Talentteil des Guides; Lehrer, Makros, Tipps und Notizen bleiben.
+-- Mentor Forever: take over a talent build from a talentsforever.com link.
+-- The link only replaces the guide's talent part; trainer, macros, tips and notes stay.
 --
--- Linkformat (talentsforever.com, Stand Code-Version 12, Dezember 2026):
---   https://talentsforever.com/<klasse>/<stufe>/<b1>-<b2>-<b3>[-<l1>-<l2>-<l3>][-<reihenfolge>]-12[?…]
---   b1..b3: eine Ziffer je Talent des Baums (Rang), Talente in der Reihenfolge der Seite
---           (data.json), Nullen am Ende weggelassen.
---   l1..l3: Legacy-Vorteile (für Mentor ohne Belang, werden übersprungen).
---   reihenfolge: ein Zeichen aus SYMS je Talent (Index über alle drei Bäume), danach optional
---           eine Ziffer 1–4 = so viele Punkte am Stück; ohne Ziffer alle restlichen Ränge.
---   Endziffer: Version des Codes. Ältere Versionen (2–11 oder keine) beziehen sich auf frühere
---           Talentbäume; Mentor liest nur die aktuelle und bittet sonst, den Link neu zu kopieren.
--- Die Talenttabelle je Klasse kommt aus dem Datenmodul (MentorForever_Data.Talents, aus
--- talentsforever.com/data.json, CC BY 4.0), in genau dieser Reihenfolge.
+-- Link format (talentsforever.com, as of code version 12, December 2026):
+--   https://talentsforever.com/<class>/<level>/<b1>-<b2>-<b3>[-<l1>-<l2>-<l3>][-<order>]-12[?...]
+--   b1..b3: one digit per talent of the tree (rank), talents in the site's order
+--           (data.json), trailing zeros left out.
+--   l1..l3: legacy perks (irrelevant to Mentor, skipped).
+--   order:  one character from SYMS per talent (index across all three trees), optionally followed by
+--           a digit 1-4 = that many points in a row; without a digit, all remaining ranks.
+--   last digit: code version. Older versions (2-11 or none) refer to earlier talent trees;
+--           Mentor only reads the current one and otherwise asks to copy the link again.
+-- The talent table per class comes from the data module (MentorForever_Data.Talents, from
+-- talentsforever.com/data.json, CC BY 4.0), in exactly this order.
 local _, ns = ...
 local Util, Data = ns.Util, ns.Data
 
@@ -25,7 +25,7 @@ TalentLink.MAX_POINTS = 51
 local CLASS_OF = { warrior = "WARRIOR", paladin = "PALADIN", hunter = "HUNTER", rogue = "ROGUE", priest = "PRIEST",
   shaman = "SHAMAN", mage = "MAGE", warlock = "WARLOCK", druid = "DRUID" }
 
--- Teilt an "-" und behält leere Teile (wie split in JavaScript).
+-- Splits at "-" and keeps empty parts (like split in JavaScript).
 local function split(s)
   local out, pos = {}, 1
   while true do
@@ -36,19 +36,19 @@ local function split(s)
   end
 end
 
--- Steht im Text ein talentsforever-Link?
+-- Does the text contain a talentsforever link?
 function TalentLink.IsLink(text)
   return type(text) == "string" and text:find("talentsforever%.com/") ~= nil
 end
 
--- Zerlegt den Link ohne Talentdaten. Gibt { class, level, version, trees = {s1,s2,s3}, order = s } zurück
--- oder nil und einen Grund: "bad", "class", "oldVersion".
+-- Splits the link without talent data. Returns { class, level, version, trees = {s1,s2,s3}, order = s }
+-- or nil and a reason: "bad", "class", "oldVersion".
 function TalentLink.Split(text)
   if not TalentLink.IsLink(text) then return nil, "bad" end
   local path = text:match("talentsforever%.com/([^%s\"'<>]*)")
   if not path then return nil, "bad" end
   path = path:gsub("%?.*$", ""):gsub("^index%.html", ""):gsub("^#", ""):gsub("#.*$", "")
-  -- Sprachvorsatz der Seite (z. B. /de/hunter/…)
+  -- The site's language prefix (e.g. /de/hunter/...)
   local lang, rest = path:match("^(%a%a)/(.*)$")
   if lang and not CLASS_OF[lang:lower()] then path = rest end
   local cls, level, code = path:match("^(%a+)/(%d+)/([%w%-]*)/?$")
@@ -66,12 +66,13 @@ function TalentLink.Split(text)
   for i = 4, #segs do extra[#extra + 1] = segs[i] end
   local order = ""
   if #extra >= 4 then order = extra[4] elseif #extra == 1 then order = extra[1] end
-  return { class = class, level = tonumber(level), version = version, trees = { segs[1] or "", segs[2] or "", segs[3] or "" }, order = order }
+  return { class = class, level = tonumber(level), version = version,
+    trees = { segs[1] or "", segs[2] or "", segs[3] or "" }, order = order }
 end
 
--- Liest Ränge und Reihenfolge mit der Talenttabelle der Klasse.
--- tbl: { { {name, row, col, max, spell}, … }, … } (drei Bäume). Gibt { class, ranks, order, guessed, points } zurück
--- oder nil und Grund ("tooMany", "empty").
+-- Reads ranks and order using the class's talent table.
+-- tbl: { { {name, row, col, max, spell}, ... }, ... } (three trees). Returns { class, ranks, order, guessed, points }
+-- or nil and a reason ("tooMany", "empty").
 function TalentLink.Decode(parts, tbl)
   local ranks, flat, total = {}, {}, 0
   for ti = 1, 3 do
@@ -87,7 +88,7 @@ function TalentLink.Decode(parts, tbl)
   end
   if total == 0 then return nil, "empty" end
   if total > TalentLink.MAX_POINTS then return nil, "tooMany" end
-  -- Reihenfolge aus dem Code
+  -- Order from the code
   local order, taken = {}, {}
   local s, k = parts.order or "", 1
   while k <= #s do
@@ -104,7 +105,7 @@ function TalentLink.Decode(parts, tbl)
     end
     k = k + 1
   end
-  -- Fehlt die Reihenfolge (ganz oder teilweise): Rest Baum für Baum von oben nach unten
+  -- Order missing (fully or partly): the rest tree by tree, top to bottom
   local guessed = #order < total
   if guessed then
     local treeOrder = { 1, 2, 3 }
@@ -128,7 +129,8 @@ function TalentLink.Decode(parts, tbl)
   end
   local points = {}
   for ti = 1, 3 do points[ti] = 0; for _, r in ipairs(ranks[ti]) do points[ti] = points[ti] + r end end
-  return { class = parts.class, level = parts.level, ranks = ranks, order = order, guessed = guessed and #s == 0, partial = guessed and #s > 0, points = points }
+  return { class = parts.class, level = parts.level, ranks = ranks, order = order,
+    guessed = guessed and #s == 0, partial = guessed and #s > 0, points = points }
 end
 
 local function copyText(t)
@@ -138,8 +140,8 @@ local function copyText(t)
   return o
 end
 
--- Baut aus dem gelesenen Link und einem Grund-Guide (gleiche Klasse, darf nil sein) einen neuen Guide.
--- Talente, die schon im Grund-Guide stehen (gleiches Feld), behalten Namen in allen Sprachen, Hinweis und spell.
+-- Builds a new guide from the decoded link and a base guide (same class, may be nil).
+-- Talents already in the base guide (same cell) keep their names in all languages, note and spell.
 function TalentLink.ToGuide(link, tbl, base)
   local byCell = {}
   for _, t in ipairs(base and base.talents or {}) do
@@ -177,8 +179,8 @@ function TalentLink.ToGuide(link, tbl, base)
   return g
 end
 
--- Alles in einem Schritt für das Import-Fenster. Gibt (guide, info) oder (nil, grund) zurück.
--- info: { points = {a,b,c}, guessed, partial, base = Grund-Guide oder nil, link = gelesener Link }
+-- Everything in one step for the import window. Returns (guide, info) or (nil, reason).
+-- info: { points = {a,b,c}, guessed, partial, base = base guide or nil, link = decoded link }
 function TalentLink.Import(text, base)
   local parts, why = TalentLink.Split(text)
   if not parts then return nil, why end

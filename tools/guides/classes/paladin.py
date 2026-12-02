@@ -1,9 +1,9 @@
-# Paladin: Vergeltung 1–60 (Standard-Guide von Mentor Forever).
-# Quelle für tools/guides/build_guides.py. Texte in de, en, fr, es, pt, ru; {Name} = offizieller Spielname
-# (Zauber, Talent, Volk, Volksfähigkeit, englisch geschrieben), {spell:Name} im Makro = Zauber-ID.
-# Werte in den Talentnotizen: talentsforever.com (CC BY 4.0), Tooltip-Stand WoW Forever 1.60.1 mit den
-# Server-Hotfixes vom 3. und 25. Nov 2026. Unbelegtes trägt „(zu prüfen)“.
-from build_guides import T, RACE_TITLE
+# Paladin: Retribution 1–60 (standard guide of Mentor Forever).
+# Source for tools/guides/build_guides.py. Texts in de, en, fr, es, pt, ru; {Name} = official game name
+# (spell, talent, race, racial ability, written in English), {spell:Name} in a macro = spell ID.
+# Values in the talent notes: talentsforever.com (CC BY 4.0), tooltips as of WoW Forever 1.60.1 with the
+# server hotfixes of 3 and 25 Nov 2026. Anything unverified carries "(zu prüfen)" / "(to verify)".
+from build_guides import RACE_TITLE, T
 
 GUIDE = {
     "id": "paladin-ret-standard",
@@ -12,7 +12,7 @@ GUIDE = {
     "title": T(de="Paladin: Vergeltung 1–60", en="Paladin: Retribution 1–60", fr="Paladin : Vindicte 1–60",
                es="Paladín: Reprensión 1–60", pt="Paladino: Retribuição 1–60", ru="Паладин: Воздаяние 1–60"),
 
-    # key: (englischer Talentname, Begründung)
+    # key: (English talent name, reason)
     "talents": {
         "def": ("Deflection", T(
             de="+1 % Parieren pro Rang (5/5: +5 %). Weniger erlittener Schaden, solange du allein levelst.",
@@ -141,7 +141,7 @@ GUIDE = {
             pt="+1% de chance de acerto por grau (3/3: +3%). Ajuda a chegar aos 8% de acerto necessários contra chefes de raide.",
             ru="+1% к меткости за ранг (3/3: +3%). Помогает набрать 8% меткости, нужные против рейдовых боссов.")),
     },
-    # Stufe 10 bis 60, key:Anzahl
+    # levels 10 to 60, key:count
     "order": "def:5 conv:3 ij:2 poj:2 soc sj:3 thws:3 sa veng:3 rep ben cotl:5 uw ds:5 rev:2 is:5 di:5 prec:3",
 
     "trainer": {

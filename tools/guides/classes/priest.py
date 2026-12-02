@@ -1,13 +1,14 @@
-# Priester: Schatten 1–60 (Standard-Guide von Mentor Forever).
-# Quelle für tools/guides/build_guides.py. Texte in de, en, fr, es, pt, ru; {Name} = offizieller Spielname
-# (Zauber, Talent, Volk, Volksfähigkeit, englisch geschrieben), {spell:Name} im Makro = Zauber-ID.
-# Werte in den Talentnotizen: talentsforever.com (CC BY 4.0), Tooltip-Stand WoW Forever mit Hotfixes vom 17.–18. 11. 2026.
-# Jede Aussage ist mit Quellen belegt; Unbelegtes trägt „(zu prüfen)“.
-from build_guides import T, RACE_TITLE
+# Priest: Shadow 1–60 (standard guide of Mentor Forever).
+# Source for tools/guides/build_guides.py. Texts in de, en, fr, es, pt, ru; {Name} = official game name
+# (spell, talent, race, racial ability, written in English), {spell:Name} in a macro = spell ID.
+# Values in the talent notes: talentsforever.com (CC BY 4.0), tooltips as of WoW Forever with the hotfixes
+# of 17–18 Nov 2026.
+# Every statement is backed by sources; anything unverified carries "(zu prüfen)" / "(to verify)".
+from build_guides import RACE_TITLE, T
 
 
 def RQ(level, place, check=False):
-    """Hinweis zu einem Volkszauber, dessen erster Rang aus einer Quest kommt (Belege [20], [22], [27])."""
+    """Note on a racial spell whose first rank comes from a quest (evidence [20], [22], [27])."""
     c = {"de": " (zu prüfen)", "en": " (to verify)", "fr": " (à vérifier)", "es": " (por comprobar)",
          "pt": " (a verificar)", "ru": " (требует проверки)"} if check else {k: "" for k in ("de", "en", "fr", "es", "pt", "ru")}
     p = "{place:%s}" % place
@@ -61,7 +62,7 @@ GUIDE = {
     "title": T(de="Priester: Schatten 1–60", en="Priest: Shadow 1–60", fr="Prêtre : Ombre 1–60",
                es="Sacerdote: Sombra 1–60", pt="Sacerdote: Sombra 1–60", ru="Жрец: Тьма 1–60"),
 
-    # key: (englischer Talentname, Begründung)
+    # key: (English talent name, reason)
     "talents": {
         "st": ("Spirit Tap", T(
             de="+20 % Chance pro Rang (5/5: 100 %): Nach dem Tod eines nicht grauen Gegners 15 Sek. lang +100 % Willenskraft, dabei laufen 50 % der Manaregeneration beim Zaubern weiter. Dein wichtigstes Mittel gegen Trinkpausen.",
@@ -197,7 +198,7 @@ GUIDE = {
             pt="−3 / −7 / −10% de custo de mana para {Smite}, {Holy Fire} e todos os instantâneos (3/3: −10%): {Shadow Word: Pain}, {Shadow Word: Death} e {Power Word: Shield} mais baratos.",
             ru="−3 / −7 / −10% к стоимости «{Smite}», «{Holy Fire}» и всех мгновенных заклинаний (3/3: −10%): дешевле «{Shadow Word: Pain}», «{Shadow Word: Death}» и «{Power Word: Shield}».")),
     },
-    # Stufe 10 bis 60, key:Anzahl
+    # levels 10 to 60, key:count
     "order": "st:5 iswp:2 sf:3 mf imf:2 sr:2 ve sw:3 di:2 dc:2 di sil dark:5 sform ws:2 td:5 ms:3 inf med:3 ma:3 di:2 sf",
 
     "trainer": {
@@ -262,7 +263,7 @@ GUIDE = {
                 es="Aumenta la resistencia a las Sombras (30/45/60) durante 10 min. Solo contra enemigos con mucho daño de Sombras.",
                 pt="Aumenta a resistência a Sombra (30/45/60) por 10 min. Só contra inimigos com muito dano de Sombra.",
                 ru="Повышает сопротивление тьме (30/45/60) на 10 мин. Только против сильного урона от тьмы.")),
-            # Volkszauber: erster Rang aus einer Quest ([20], [22]; Stufen und Ränge: Spieldaten)
+            # racial spells: first rank from a quest ([20], [22]; levels and ranks: game data)
             ("Divine Grace", 1): ("quest", RQ(10, "Stormwind City")),
             ("Feedback", 1): ("quest", RQ(20, "Stormwind City")),
             ("Desperate Prayer", 1): ("quest", RQ(10, "Ironforge")),
@@ -440,7 +441,7 @@ GUIDE = {
                es="En el 60 la mayoría de sacerdotes sana en banda. Aprende la distribución Sagrado de las notas de Endgame como segunda especialización y guarda Sombra para farmear.",
                pt="No 60 a maioria dos sacerdotes cura em raides. Use a distribuição Sagrado das notas de Endgame como segunda especialização e mantenha Sombra para farmar.",
                ru="На 60-м большинство жрецов лечит в рейдах. Возьмите распределение Света из заметок Endgame второй специализацией, а Тьму оставьте для фарма.")),
-        # Volk
+        # races
         (10, T(de="{Starshards} hat 30 Sek. Abklingzeit: zu Kampfbeginn kanalisieren, solange der Gegner auf dich zuläuft.",
                en="{Starshards} has a 30 sec cooldown: channel it at the start of a fight while the enemy runs towards you.",
                fr="{Starshards} a 30 s de recharge : canalisez-le en début de combat pendant que l’ennemi court vers vous.",

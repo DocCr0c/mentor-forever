@@ -1,16 +1,16 @@
--- Mentor Forever: Ziel setzen. Mit TomTom einen Pfeil, sonst die eingebaute Kartenmarkierung.
--- MentorForeverDB.useTomTom = false schaltet TomTom ab (Option SETTINGS_TOMTOM).
+-- Mentor Forever: set a waypoint. With TomTom an arrow, otherwise the built-in map pin.
+-- MentorForeverDB.useTomTom = false turns TomTom off (option SETTINGS_TOMTOM).
 local _, ns = ...
 
 local Waypoint = {}
 ns.Waypoint = Waypoint
 
 local lastTomTom
--- Ort der zuletzt von Mentor gesetzten Kartenmarkierung, damit Clear keine Markierung des Spielers entfernt.
+-- Location of the map pin Mentor set last, so Clear never removes a pin the player set.
 local lastMap
 
--- Setzt ein Ziel auf Karte map an x, y (0 bis 1). Gibt "tomtom" oder "map" zurück,
--- sonst nil und einen Grund: "place" (ungültiger Ort), "map" (Karte erlaubt keine Markierung), "api".
+-- Sets a waypoint on map at x, y (0 to 1). Returns "tomtom" or "map",
+-- otherwise nil and a reason: "place" (invalid location), "map" (map does not allow a pin), "api".
 function Waypoint.Set(map, x, y, title)
   if not ns.Data.ValidPlace(map, x, y) then return nil, "place" end
   local useTomTom = not (MentorForeverDB and MentorForeverDB.useTomTom == false)
@@ -20,16 +20,20 @@ function Waypoint.Set(map, x, y, title)
       { title = title, persistent = false, minimap = true, world = true, from = "Mentor Forever" })
     if ok then lastTomTom = uid; return "tomtom" end
   end
-  if not (C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates) then return nil, "api" end
+  if not (C_Map and C_Map.SetUserWaypoint and UiMapPoint and UiMapPoint.CreateFromCoordinates) then
+    return nil, "api"
+  end
   if C_Map.CanSetUserWaypointOnMap and not C_Map.CanSetUserWaypointOnMap(map) then return nil, "map" end
   local ok = pcall(C_Map.SetUserWaypoint, UiMapPoint.CreateFromCoordinates(map, x, y))
   if not ok then return nil, "api" end
   lastMap = { map = map, x = x, y = y }
-  if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true) end
+  if C_SuperTrack and C_SuperTrack.SetSuperTrackedUserWaypoint then
+    pcall(C_SuperTrack.SetSuperTrackedUserWaypoint, true)
+  end
   return "map"
 end
 
--- Ist die Kartenmarkierung des Spiels noch die, die Mentor gesetzt hat? Ohne Abfrage im Spiel: ja.
+-- Is the game's map pin still the one Mentor set? Without a query in the game: yes.
 local function ownMapPoint()
   if not lastMap then return false end
   if not (C_Map and C_Map.GetUserWaypoint) then return true end
@@ -41,8 +45,8 @@ local function ownMapPoint()
     and math.abs(px - lastMap.x) < 0.001 and math.abs(py - lastMap.y) < 0.001
 end
 
--- Entfernt die zuletzt von Mentor gesetzte Markierung (TomTom-Pfeil oder Kartenmarkierung). Eine Markierung, die
--- der Spieler inzwischen selbst gesetzt hat, bleibt stehen.
+-- Removes the marker Mentor set last (TomTom arrow or map pin). A pin the player has set
+-- in the meantime stays.
 function Waypoint.Clear()
   if lastTomTom and TomTom and TomTom.RemoveWaypoint then pcall(TomTom.RemoveWaypoint, TomTom, lastTomTom) end
   lastTomTom = nil

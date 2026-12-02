@@ -1,14 +1,14 @@
--- Mentor Forever: Lehrer-Ratgeber.
--- Ist das Lehrerfenster offen (Klassen- oder Tierlehrer), markiert Mentor jede Fähigkeit nach dem aktiven Guide:
--- Grün erlernen, Orange nachholen, Silber optional, Rot überspringen, Gold erlernt, Grau noch nicht verfügbar.
--- Blizzards Fenster wird nur ergänzt (hooksecurefunc), nie ersetzt. Im Kampf tut der Ratgeber nichts.
+-- Mentor Forever: trainer advisor.
+-- While the trainer window is open (class or pet trainer), Mentor marks every ability per the active guide:
+-- green learn, orange catch up, silver optional, red skip, gold learned, grey not available yet.
+-- Blizzard's window is only added to (hooksecurefunc), never replaced. In combat the advisor does nothing.
 local _, ns = ...
 local L, Util, Game = ns.L, ns.Util, ns.Game
 
 local Advisor = {}
 ns.TrainerAdvisor = Advisor
 
--- Status → Rahmen (Media/Frames), Symbol (Media/Icons) und Text
+-- Status → border (Media/Frames), icon (Media/Icons) and text
 Advisor.STATUS = {
   learn = { frame = "empfohlen", icon = "status-lernen", text = "STATUS_LEARN", color = "ff40c040" },
   catchup = { frame = "nachholen", icon = "status-nachholen", text = "STATUS_CATCHUP", color = "ffff9020" },
@@ -17,13 +17,13 @@ Advisor.STATUS = {
   learned = { frame = "gelernt", icon = "status-erledigt", text = "STATUS_LEARNED", color = "ffffd100" },
   locked = { frame = "gesperrt", icon = nil, text = "STATUS_UNAVAILABLE", color = "ff9d9d9d" },
 }
--- Reihenfolge für Zusammenfassung und Kauf
+-- Order for summary and purchase
 Advisor.SUMMARY = { "learn", "catchup", "optional", "skip" }
 
--- Ohne Spiel prüfbare Logik ------------------------------------------------------
+-- Logic testable without the game --------------------------------------------
 
--- Verzeichnis eines Guides: Zauber-ID → { item, level, id }. Kommt ein Zauber mehrfach vor, gilt die erste Stufe.
--- field: "trainer" (Klassenlehrer, Standard) oder "petAbilities" (Tierlehrer).
+-- Index of a guide: spell ID → { item, level, id }. If a spell appears more than once, the first level wins.
+-- field: "trainer" (class trainer, default) or "petAbilities" (pet trainer).
 function Advisor.BuildIndex(g, field)
   local byId, levels = {}, {}
   for _, lv in ipairs(g and g[field or "trainer"] or {}) do
@@ -40,7 +40,7 @@ function Advisor.BuildIndex(g, field)
   return { byId = byId, levels = levels }
 end
 
--- Letzte Lehrer-Stufe des Guides, die man mit dieser Stufe schon erreicht hat (nil, wenn keine).
+-- Last trainer level of the guide already reached at this level (nil if none).
 function Advisor.DueLevel(index, level)
   local due
   for _, lv in ipairs(index.levels) do
@@ -49,11 +49,11 @@ function Advisor.DueLevel(index, level)
   return due
 end
 
--- Status einer Fähigkeit beim Lehrer.
--- entry: Treffer aus BuildIndex oder nil (Guide sagt nichts). serviceType: "available", "unavailable", "used".
--- Gibt einen Schlüssel aus Advisor.STATUS zurück oder nil (keine Markierung).
--- petBlocked: Begleiter-Fähigkeit, für die das gerufene Tier noch zu jung ist; dann gesperrt, auch wenn das Spiel
--- sie anbietet (so kauft „Empfohlenes erlernen“ nichts, das man noch nicht beibringen kann).
+-- Status of an ability at the trainer.
+-- entry: match from BuildIndex or nil (guide says nothing). serviceType: "available", "unavailable", "used".
+-- Returns a key from Advisor.STATUS or nil (no marker).
+-- petBlocked: pet ability the summoned pet is still too young for; then locked even if the game
+-- offers it (so "Learn recommended" buys nothing that cannot be taught yet).
 function Advisor.Classify(entry, serviceType, dueLevel, petBlocked)
   if not entry then return nil end
   local what = entry.item["do"]
@@ -69,8 +69,8 @@ function Advisor.Classify(entry, serviceType, dueLevel, petBlocked)
   return nil
 end
 
--- Was „Empfohlenes erlernen“ kauft: alle verfügbaren learn/catchup, älteste Guide-Stufe zuerst, solange das Budget reicht.
--- services: Liste { index, status, level, cost }. Gibt (Auswahl, fehlender Betrag) zurück.
+-- What "Learn recommended" buys: all available learn/catchup, oldest guide level first, while the budget lasts.
+-- services: list { index, status, level, cost }. Returns (selection, missing amount).
 function Advisor.PickPurchases(services, budget)
   local wanted = {}
   for _, s in ipairs(services) do
@@ -94,9 +94,9 @@ function Advisor.PickPurchases(services, budget)
   return picked, missing, spent
 end
 
--- Zugriff auf das Spiel -----------------------------------------------------------
+-- Game access ------------------------------------------------------------------
 
--- Midnight-Sperre: Im Kampf können Werte „geheim“ sein. Solche Werte behandelt Mentor wie „keine Auskunft“.
+-- Midnight restriction: in combat values can be "secret". Mentor treats such values as "unknown".
 local function plain(v)
   if v ~= nil and issecretvalue and issecretvalue(v) then return nil end
   return v
@@ -120,13 +120,13 @@ local function trainerType()
   return "class"
 end
 
--- Indizes des aktiven Guides, neu gebaut, wenn der Guide wechselt.
--- Zwei Arten von Fenstern zeigen Begleiter-Fähigkeiten:
---  * Wildtierausbildung (Enum.TrainerType.Pet): der Jäger bringt dem Begleiter eine Fähigkeit bei, Kosten in
---    Ausbildungspunkten des Begleiters. „Erlernt“ heißt hier: der Begleiter kann es.
---  * Tierausbilder-NPC (in Forever ein normaler Lehrer, Kosten in Geld): der Jäger kauft die Fähigkeit, um sie
---    danach beibringen zu können. „Erlernt“ heißt hier: der Jäger hat sie gekauft.
--- Beim normalen Lehrer sucht Mentor deshalb erst in der Lehrerliste des Guides (trainer), dann in petAbilities.
+-- Indexes of the active guide, rebuilt when the guide changes.
+-- Two kinds of windows show pet abilities:
+--  * Beast Training (Enum.TrainerType.Pet): the hunter teaches the pet an ability, cost in the pet's
+--    training points. "Learned" here means: the pet knows it.
+--  * Pet trainer NPC (a normal trainer in Forever, cost in money): the hunter buys the ability so it can
+--    be taught afterwards. "Learned" here means: the hunter has bought it.
+-- That is why at a normal trainer Mentor first looks in the guide's trainer list (trainer), then in petAbilities.
 local caches = {}
 local function indexFor(field)
   local g = ns.activeGuide
@@ -141,7 +141,7 @@ local function indexFor(field)
   return c.index, c
 end
 
--- Ersatzweg ohne Zauber-ID: Name und Rang wie im Lehrerfenster („Arkaner Schuss“, „Rang 2“).
+-- Fallback without spell ID: name and rank as in the trainer window ("Arcane Shot", "Rank 2").
 local function nameKey(name, rank)
   return Game.NormName(name) .. "|" .. tostring(rank or ""):gsub("%D", "")
 end
@@ -149,7 +149,7 @@ Advisor.NameKey = nameKey
 
 local function byName(index, c)
   local now = GetTime and GetTime() or 0
-  -- Fehlen noch Namen (Spiel lädt sie nach), höchstens einmal je Sekunde neu aufbauen.
+  -- If names are still missing (the game loads them later), rebuild at most once per second.
   if c.byName and (c.byNameComplete or now - (c.byNameTime or 0) < 1) then return c.byName end
   c.byNameTime = now
   local map, complete = {}, true
@@ -161,7 +161,7 @@ local function byName(index, c)
   return map
 end
 
--- Sucht einen Eintrag im Index eines Feldes: erst über die Zauber-ID, dann über Name und Rang.
+-- Finds an entry in a field's index: first by spell ID, then by name and rank.
 local function lookup(field, id, name, rank)
   local index, c = indexFor(field)
   if not index then return nil end
@@ -171,7 +171,7 @@ local function lookup(field, id, name, rank)
 end
 Advisor.Lookup = lookup
 
--- „Große Ausdauer (Rang 1)“ → „Große Ausdauer“, „1“. Ohne Rang nur der Name.
+-- "Great Stamina (Rank 1)" → "Great Stamina", "1". Without a rank only the name.
 function Advisor.SplitRank(text)
   if type(text) ~= "string" then return nil end
   local name, rank = text:match("^(.-)%s*%((.-)%)%s*$")
@@ -179,7 +179,7 @@ function Advisor.SplitRank(text)
   return text, nil
 end
 
--- Zauber-ID einer Fähigkeit beim Lehrer, aus dem Tooltip-Datensatz des Spiels.
+-- Spell ID of an ability at the trainer, from the game's tooltip data.
 local function serviceSpellID(index)
   if not (C_TooltipInfo and C_TooltipInfo.GetTrainerService) then return nil end
   local ok, data = pcall(C_TooltipInfo.GetTrainerService, index)
@@ -192,9 +192,9 @@ local function serviceSpellID(index)
   return id
 end
 
--- Erfüllte Voraussetzungen einer Begleiter-Fähigkeit („Benötigt: Große Ausdauer (Rang 1)“ in Weiß): dann ist dieser
--- Rang schon erlernt, auch wenn das Spiel ihn in der Liste ausblendet. remember: Game.RememberPetBought beim
--- Tierausbilder, Game.RememberPetAbility in der Wildtierausbildung.
+-- Met requirements of a pet ability ("Requires: Great Stamina (Rank 1)" in white): then this rank
+-- is already learned, even if the game hides it in the list. remember: Game.RememberPetBought at the
+-- pet trainer, Game.RememberPetAbility in Beast Training.
 local function rememberPetRequirements(index, remember)
   if not (GetTrainerServiceNumAbilityReq and GetTrainerServiceAbilityReq) then return end
   local ok, n = pcall(GetTrainerServiceNumAbilityReq, index)
@@ -210,8 +210,8 @@ local function rememberPetRequirements(index, remember)
   end
 end
 
--- Alles, was der Ratgeber zu einer Fähigkeit beim Lehrer weiß, oder nil.
--- pet: true, wenn der Eintrag aus petAbilities stammt; shop: true beim Tierausbilder-NPC (Kosten in Geld).
+-- Everything the advisor knows about an ability at the trainer, or nil.
+-- pet: true if the entry comes from petAbilities; shop: true at the pet trainer NPC (cost in money).
 function Advisor.Service(index)
   if not ns.activeGuide or not GetTrainerServiceInfo then return nil end
   local ok, name, serviceType, _, _, subText = pcall(GetTrainerServiceInfo, index)
@@ -232,15 +232,15 @@ function Advisor.Service(index)
     end
   end
   if not entry then return nil end
-  -- Fällig richtet sich nach der eigenen Stufe (die Stufen im Guide sind Spielerstufen). Begleiter-Fähigkeiten
-  -- brauchen zusätzlich die Begleiterstufe aus dem Datenmodul; ist das gerufene Tier zu jung, bleiben sie gesperrt.
+  -- Due depends on the player's level (guide levels are player levels). Pet abilities also
+  -- need the pet level from the data module; if the summoned pet is too young, they stay locked.
   local petNeed, petHave
   if pet then
     petNeed, petHave = Game.PetAbilityLevel(entry.id), Game.PetLevel()
     if not (petNeed and petHave and petNeed > petHave) then petNeed, petHave = nil, nil end
   end
   local status = Advisor.Classify(entry, serviceType, Advisor.DueLevel(gi, Game.Level()), petNeed ~= nil)
-  -- Was das Spiel als erlernt zeigt, merkt sich Mentor für die Aufgabenliste (das Spiel verrät es sonst nicht sicher).
+  -- Mentor remembers what the game shows as learned for the task list (the game does not reliably say otherwise).
   if serviceType == "used" and kind == "pet" then Game.RememberPetAbility(entry.id) end
   if serviceType == "used" and shop then Game.RememberPetBought(entry.id) end
   if shop then rememberPetRequirements(index, Game.RememberPetBought)
@@ -254,7 +254,7 @@ function Advisor.Service(index)
     level = entry.level, item = entry.item, cost = cost, pet = pet, shop = shop, petNeed = petNeed, petHave = petHave }
 end
 
--- Alle Fähigkeiten in der aktuellen Liste des Lehrers (wie gefiltert), nur solche, zu denen der Guide etwas sagt.
+-- All abilities in the trainer's current list (as filtered), only those the guide says something about.
 function Advisor.Services()
   local out = {}
   if not GetNumTrainerServices then return out end
@@ -266,22 +266,22 @@ function Advisor.Services()
   return out
 end
 
--- Ist das gerade ein Tierausbilder-NPC (Begleiter-Fähigkeiten gegen Geld)? Für die gemerkten Lehrerorte.
+-- Is this a pet trainer NPC (pet abilities for money)? For the remembered trainer locations.
 function Advisor.IsPetShop()
   for _, svc in ipairs(Advisor.Services()) do if svc.shop then return true end end
   return false
 end
 
--- Wildtierausbildung (Fenster des Begleiters, kein NPC)?
+-- Beast Training (the pet's window, no NPC)?
 function Advisor.IsBeastTraining() return trainerType() == "pet" end
 
--- Für /mentor debug: Lehrertyp und wie viele Einträge Mentor erkannt hat.
+-- For /mentor debug: trainer type and how many entries Mentor recognised.
 function Advisor.DebugLine()
   if not (ClassTrainerFrame and ClassTrainerFrame:IsShown()) then return "-" end
   local n, pet = 0, 0
   for _, svc in ipairs(Advisor.Services()) do n = n + 1; if svc.pet then pet = pet + 1 end end
   local total = GetNumTrainerServices and tonumber(plain(GetNumTrainerServices())) or 0
-  return ("%s, %d/%d erkannt, davon %d Begleiter"):format(trainerType(), n, total, pet)
+  return ("%s, %d/%d recognised, %d of them pet abilities"):format(trainerType(), n, total, pet)
 end
 
 local function active()
@@ -290,14 +290,14 @@ local function active()
   return trainerType() ~= "profession"
 end
 
--- Markierung an einer Zeile des Lehrerfensters ----------------------------------------
+-- Marker on a row of the trainer window ---------------------------------------------
 
 local function colored(status)
   local st = Advisor.STATUS[status]
   return "|c" .. st.color .. L[st.text] .. "|r"
 end
 
--- Was der Guide für eine Fähigkeit vorsieht, unabhängig davon, ob sie gerade gesperrt ist (für gesperrte Zeilen).
+-- What the guide plans for an ability, whether or not it is locked right now (for locked rows).
 local function plannedStatus(svc)
   local what = svc.item and svc.item["do"]
   if what == "learn" then return "learn" end
@@ -311,7 +311,7 @@ local function rgb(hex)
   return tonumber(hex:sub(3, 4), 16) / 255, tonumber(hex:sub(5, 6), 16) / 255, tonumber(hex:sub(7, 8), 16) / 255
 end
 
--- Kurzer Status hinter der Zeile: „Erlernen · Stufe 12“, bei gesperrten Zeilen der geplante Status.
+-- Short status after the row: "Learn · Level 12", for locked rows the planned status.
 function Advisor.StatusWord(svc)
   if not svc or not svc.status then return nil end
   local key = svc.status
@@ -325,10 +325,10 @@ function Advisor.StatusWord(svc)
   return "|c" .. st.color .. word .. "|r", key
 end
 
--- Markierung je Zeile: Rahmen, farbiger Schein (gut sichtbar auf Forevers dunklem Fenster) und ein kleines
--- Statussymbol an der oberen linken Ecke des Zaubersymbols. Das Status-Wort mit Stufe steht im Tooltip; als Text in
--- der Zeile lag es über „Benötigt: …“ (Spieltest). In einer eigenen Tabelle statt als Feld an Blizzards Knöpfen,
--- damit nichts davon fremde Werte berührt.
+-- Marker per row: border, coloured glow (easy to see on Forever's dark window) and a small
+-- status icon at the top left corner of the spell icon. The status word with level is in the tooltip; as text in
+-- the row it covered "Requires: …" (playtest). Kept in a table of our own instead of fields on Blizzard's buttons
+-- so none of it touches foreign values.
 local marks = setmetatable({}, { __mode = "k" })
 function Advisor.Mark(button) return marks[button] and marks[button].frame end
 function Advisor.Badge(button) return marks[button] and marks[button].badge end
@@ -359,7 +359,7 @@ local function decorate(button)
     marks[button] = mark
   end
   local icon = type(button.icon) == "table" and button.icon or nil
-  local size = (icon and icon:GetWidth() or 36) * 2 -- Rahmen-Leinwand ist doppelt so groß wie das Symbol
+  local size = (icon and icon:GetWidth() or 36) * 2 -- border canvas is twice the size of the icon
   for _, tex in ipairs({ mark.frame, mark.glow }) do
     tex:SetSize(size, size)
     tex:ClearAllPoints()
@@ -387,7 +387,7 @@ local function decorate(button)
 end
 Advisor.Decorate = decorate
 
--- Zeile im Tooltip der Fähigkeit: was der Guide will, in einem Satz, dazu der Hinweis aus dem Guide.
+-- Line in the ability's tooltip: what the guide wants, in one sentence, plus the note from the guide.
 function Advisor.TooltipLine(svc)
   local s = svc.status
   if s == "learn" then return L.TRAINER_TIP_LEARN:format(svc.level) end
@@ -423,7 +423,7 @@ local function addTooltip(tooltip, index)
 end
 Advisor.AddTooltip = addTooltip
 
--- Zusammenfassung oben und Knopf „Empfohlenes erlernen“ unten ---------------------------
+-- Summary at the top and "Learn recommended" button at the bottom -----------------------
 
 local ui
 
@@ -444,7 +444,7 @@ local function formatCost(amount)
   return tostring(amount)
 end
 
--- Fehlbetrag für die Meldung: Geld als Münzen, Ausbildungspunkte als Zahl.
+-- Missing amount for the message: money as coins, training points as a number.
 local function missingText(amount)
   if trainerType() == "pet" then return tostring(amount) end
   return formatCost(amount)
@@ -496,7 +496,7 @@ local function buttonTooltip(owner)
   GameTooltip:Show()
 end
 
--- Kauft die Auswahl in einem Klick. Von hinten nach vorn, damit sich die Nummern der übrigen Einträge nicht verschieben.
+-- Buys the selection in one click. Back to front so the indexes of the remaining entries do not shift.
 function Advisor.LearnRecommended()
   if not active() then return end
   local picked, missing = Advisor.PickPurchases(Advisor.Services(), budget())
@@ -523,7 +523,7 @@ local function createUI()
   if ui or not frame then return ui end
   ui = {}
 
-  -- Zusammenfassung: kleine Statussymbole mit Anzahl, links neben dem Filter. Worte stehen im Tooltip.
+  -- Summary: small status icons with counts, left of the filter. Words are in the tooltip.
   local sum = CreateFrame("Frame", nil, frame)
   sum:SetSize(150, 18)
   sum:SetPoint("TOPLEFT", frame, "TOPLEFT", 64, -37)
@@ -541,7 +541,7 @@ local function createUI()
   end
   ui.summary = sum
 
-  -- Knopf links neben „Ausbilden“, im Stil der Mentor-Symbole
+  -- Button left of "Train", in the style of the Mentor icons
   local btn = CreateFrame("Button", nil, frame)
   btn:SetSize(22, 22)
   btn:SetPoint("RIGHT", frame.TrainButton or ClassTrainerTrainButton, "LEFT", -6, 0)
@@ -553,13 +553,15 @@ local function createUI()
   btn:SetScript("OnLeave", function() GameTooltip:Hide() end)
   btn:SetScript("OnClick", function(self)
     Advisor.LearnRecommended()
-    if GameTooltip:IsOwned(self) then C_Timer.After(0.3, function() if self:IsMouseOver() then buttonTooltip(self) end end) end
+    if GameTooltip:IsOwned(self) then
+      C_Timer.After(0.3, function() if self:IsMouseOver() then buttonTooltip(self) end end)
+    end
   end)
   ui.button = btn
   return ui
 end
 
--- Zusammenfassung und Knopf an den Stand der Liste anpassen.
+-- Match summary and button to the state of the list.
 function Advisor.UpdateFrame()
   if not ClassTrainerFrame then return end
   createUI()
@@ -580,7 +582,7 @@ function Advisor.UpdateFrame()
       p.icon:Hide(); p.num:Hide()
     end
   end
-  -- Bei Berufslehrern steht dort Blizzards Fortschrittsbalken; der Ratgeber ist dann ohnehin aus.
+  -- At profession trainers Blizzard's progress bar is there; the advisor is off then anyway.
   local statusBar = ClassTrainerStatusBar and ClassTrainerStatusBar:IsShown()
   ui.summary:SetShown(shown and not statusBar)
   ui.button:SetShown(#services > 0)
@@ -589,7 +591,7 @@ function Advisor.UpdateFrame()
   ui.button.symbol:SetDesaturated(#picked == 0)
 end
 
--- Alle sichtbaren Zeilen neu markieren (nach Guide-Wechsel oder Einstellung).
+-- Re-mark all visible rows (after a guide change or setting).
 function Advisor.Refresh()
   local frame = ClassTrainerFrame
   if not frame or not frame:IsShown() then return end
@@ -600,7 +602,7 @@ function Advisor.Refresh()
   Advisor.UpdateFrame()
 end
 
--- Haken in Blizzards Lehrerfenster, sobald es geladen ist ------------------------------
+-- Hook into Blizzard's trainer window once it has loaded -----------------------------
 
 local hooked
 local function hook()

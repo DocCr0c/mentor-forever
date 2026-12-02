@@ -1,11 +1,11 @@
--- Mentor Forever: Jäger-Guide (Tierherrschaft, Stufe 1 bis 60).
--- Diese Datei ist die Quelle des Guides. Änderungen direkt hier; danach `python3 tests/run.py`.
--- Zauber-IDs: talentsforever.com (CC BY 4.0). Begleiter-Fähigkeiten: Ränge und Stufen aus MentorForever_Data/PetAbilities.lua
--- (talentsforever.com und Petopia Forever, siehe tools/data/build_pet_abilities.py).
+-- Mentor Forever: hunter guide (Beast Mastery, level 1 to 60).
+-- This file is the guide's source. Edit it directly here; then run `python3 tests/run.py`.
+-- Spell IDs: talentsforever.com (CC BY 4.0). Pet abilities: ranks and levels from MentorForever_Data/PetAbilities.lua
+-- (talentsforever.com and Petopia Forever, see tools/data/build_pet_abilities.py).
 MentorForever.RegisterGuide({
   format = "mentor-guide",
   version = 1,
-  id = "hunter-bm-doccr0c",
+  id = "hunter-bm-standard",
   class = "HUNTER",
   title = { de = "Jäger: Tierherrschaft 1–60", en = "Hunter: Beast Mastery 1–60", fr = "Chasseur : Maîtrise des bêtes 1–60", es = "Cazador: Dominio de bestias 1–60", pt = "Caçador: Domínio das Feras 1–60", ru = "Охотник: Повелитель зверей 1–60" },
   author = "DocCr0c",
@@ -1298,14 +1298,14 @@ MentorForever.RegisterGuide({
       name = { de = "Tier", en = "Pet", fr = "Familier", es = "Mascota", pt = "Ajudante", ru = "Питомец" },
       body = "/petattack [nomod]\n/petfollow [mod:shift]",
       note = { de = "Tier angreifen / zurückrufen. Ein Knopf für das Tier: normal drücken schickt es auf das Ziel, mit gedrückter Umschalttaste kommt es zurück.", en = "Pet attack / follow. One button for your pet: a normal press sends it at the target, with Shift held it comes back.", fr = "Attaque / rappel du familier. Un seul bouton : un appui normal l’envoie sur la cible, avec Maj enfoncée il revient.", es = "Atacar / volver mascota. Un botón para la mascota: pulsar normal la envía al objetivo, con Mayús pulsada vuelve.", pt = "Atacar / chamar ajudante. Um botão para o ajudante: apertar normal manda ele ao alvo, com Shift pressionado ele volta.", ru = "Атака / отзыв питомца. Одна кнопка: обычное нажатие отправляет его на цель, с зажатым Shift он возвращается." },
-      icon = 132161 -- Symbol von „Tier rufen“ (FileDataID aus tools/guides/gamedata.json)
+      icon = 132161 -- icon of "Call Pet" (FileDataID from tools/guides/gamedata.json)
     },
     {
       key = "M05",
       level = 20,
       name = { de = "Schuss", en = "Shot", fr = "Tir", es = "Disparo", pt = "Disparo", ru = "Выстрел" },
       body = "#showtooltip\n/cast [mod:shift] {spell:2643}; {spell:19434}",
-      -- Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+      -- Internal: macro not yet tested in the game (as of 2026-12-01).
       note = { de = "Schuss (Gezielter Schuss / Mehrfachschuss). Normal Gezielter Schuss gegen ein Ziel, mit Umschalttaste Mehrfachschuss gegen Gruppen. Passt, weil beide dieselbe Abklingzeit teilen.", en = "Shot (Aimed Shot / Multi-Shot). Normally Aimed Shot on one target, with Shift Multi-Shot against groups. Works because both share the same cooldown.", fr = "Tir (Visée / Flèches multiples). Normalement Visée sur une cible, avec Maj Flèches multiples contre les groupes. Fonctionne car les deux partagent le même temps de recharge.", es = "Disparo (Tiro de puntería / Multidisparo). Normalmente Tiro de puntería contra un objetivo, con Mayús Multidisparo contra grupos. Funciona porque ambos comparten tiempo de reutilización.", pt = "Disparo (Tiro Certo / Tiro Múltiplo). Normalmente Tiro Certo em um alvo, com Shift Tiro Múltiplo contra grupos. Funciona porque ambos dividem a mesma recarga.", ru = "Выстрел («Прицельный выстрел» / «Залп»). Обычно «Прицельный выстрел» по одной цели, с Shift «Залп» по группе. Подходит, потому что у них общее восстановление." }
     },
     {
@@ -1313,7 +1313,7 @@ MentorForever.RegisterGuide({
       level = 20,
       name = { de = "Fallen", en = "Traps", fr = "Pièges", es = "Trampas", pt = "Armadilhas", ru = "Ловушки" },
       body = "#showtooltip\n/cast [mod:shift] {spell:13795}; {spell:1499}",
-      -- Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+      -- Internal: macro not yet tested in the game (as of 2026-12-01).
       note = { de = "Fallen. Normal Eiskältefalle zum Festsetzen, mit Umschalttaste Feuerbrandfalle für Schaden. Fallen gehen auch im Kampf.", en = "Traps. Normally Freezing Trap to hold an enemy, with Shift Immolation Trap for damage. Traps work in combat too.", fr = "Pièges. Normalement Piège givrant pour immobiliser, avec Maj Piège d'Immolation pour les dégâts. Les pièges fonctionnent aussi en combat.", es = "Trampas. Normalmente Trampa congelante para inmovilizar, con Mayús Trampa de inmolación para hacer daño. Las trampas también funcionan en combate.", pt = "Armadilhas. Normalmente Armadilha Congelante para prender, com Shift Armadilha Imolante para dano. Armadilhas funcionam em combate também.", ru = "Ловушки. Обычно «Замораживающая ловушка», чтобы обездвижить, с Shift «Обжигающая ловушка» для урона. Ловушки работают и в бою." }
     },
     {
@@ -1321,7 +1321,7 @@ MentorForever.RegisterGuide({
       level = 20,
       name = { de = "Aspekte", en = "Aspects", fr = "Aspects", es = "Aspectos", pt = "Aspectos", ru = "Дух" },
       body = "#showtooltip\n/cast [combat] !{spell:13165}; !{spell:5118}",
-      -- Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+      -- Internal: macro not yet tested in the game (as of 2026-12-01).
       note = { de = "Aspekte (Reisen / Kampf). Außerhalb des Kampfes Gepard zum schnellen Laufen, im Kampf Falke für Schaden. Wer mit aktivem Gepard getroffen wird, ist kurz benommen: beim Kampfbeginn einmal drücken.", en = "Aspects (travel / combat). Out of combat Aspect of the Cheetah to run fast, in combat Aspect of the Hawk for damage. If you are hit with the cheetah active you are dazed: press once when the fight starts.", fr = "Aspects (voyage / combat). Hors combat Aspect du guépard pour courir vite, en combat Aspect du faucon pour les dégâts. Touché avec le guépard actif, vous êtes hébété : appuyez une fois au début du combat.", es = "Aspectos (viaje / combate). Fuera de combate Aspecto del guepardo para correr rápido, en combate Aspecto del halcón para hacer daño. Si te golpean con el guepardo activo quedas aturdido: pulsa una vez al empezar el combate.", pt = "Aspectos (viagem / combate). Fora de combate Aspecto do Guepardo para correr rápido, em combate Aspecto do Falcão para dano. Quem é atingido com o guepardo ativo fica tonto: aperte uma vez no início da luta.", ru = "Дух (путь / бой). Вне боя «Дух гепарда» для быстрого бега, в бою «Дух ястреба» для урона. Под ударом с гепардом вы теряете ориентацию: нажмите один раз в начале боя." }
     },
     {
@@ -1329,7 +1329,7 @@ MentorForever.RegisterGuide({
       level = 28,
       name = { de = "Fallen", en = "Traps", fr = "Pièges", es = "Trampas", pt = "Armadilhas", ru = "Ловушки" },
       body = "#showtooltip\n/cast [mod:ctrl] {spell:13809}; [mod:shift] {spell:13795}; {spell:1499}",
-      -- Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+      -- Internal: macro not yet tested in the game (as of 2026-12-01).
       note = { de = "Fallen-Makro erweitern. Ersetzt M06: das bestehende Fallen-Makro einfach durch diesen Text ersetzen. Zusätzlich mit Strg-Taste die Frostfalle zum Verlangsamen von Gruppen. Optional ab Stufe 34: Sprengfalle statt Feuerbrandfalle auf die Umschalttaste.", en = "Extend the trap macro. Replaces M06: just replace the existing trap macro with this text. Adds Frost Trap with Ctrl to slow groups. Optional from level 34: Explosive Trap instead of Immolation Trap on Shift.", fr = "Étendre la macro des pièges. Remplace M06 : remplacez simplement la macro existante par ce texte. Ajoute Piège de givre avec Ctrl pour ralentir les groupes. Facultatif dès le niveau 34 : Piège explosif au lieu de Piège d'Immolation sur Maj.", es = "Ampliar la macro de trampas. Sustituye a M06: reemplaza la macro de trampas existente por este texto. Añade Trampa de Escarcha con Ctrl para ralentizar grupos. Opcional desde nivel 34: Trampa explosiva en lugar de Trampa de inmolación con Mayús.", pt = "Ampliar a macro de armadilhas. Substitui M06: troque a macro de armadilhas existente por este texto. Acrescenta Armadilha Gélida com Ctrl para desacelerar grupos. Opcional a partir do nível 34: Armadilha Explosiva em vez de Armadilha Imolante no Shift.", ru = "Расширить макрос ловушек. Заменяет M06: просто замените текст старого макроса этим. С Ctrl добавляется «Ледяная ловушка» для замедления групп. По желанию с 34-го: «Взрывная ловушка» вместо «Обжигающая ловушка» на Shift." },
       replaces = "M06"
     },
@@ -1338,7 +1338,7 @@ MentorForever.RegisterGuide({
       level = 30,
       name = { de = "Totstellen", en = "Feign", fr = "Mort feinte", es = "Fingir muerte", pt = "Fingir morte", ru = "Смерть" },
       body = "#showtooltip {spell:5384}\n/petfollow [mod:ctrl]\n/cast {spell:5384}",
-      -- Intern: Makro noch nicht im Spiel geprüft (Stand 2026-12-01).
+      -- Internal: macro not yet tested in the game (as of 2026-12-01).
       note = { de = "Totstellen. Wirft die Gegner ab; mit Strg-Taste wird das Tier zugleich zurückgerufen, damit es die Gegner nicht zurückholt.", en = "Feign Death. Drops your enemies; with Ctrl your pet is called back at the same time so it doesn’t pull them back.", fr = "Feindre la mort. Vous débarrasse des ennemis ; avec Ctrl, le familier est rappelé en même temps pour qu’il ne les ramène pas.", es = "Fingir muerte. Te quita a los enemigos; con Ctrl la mascota vuelve a la vez para que no los atraiga de nuevo.", pt = "Fingir de Morto. Livra você dos inimigos; com Ctrl o ajudante é chamado de volta ao mesmo tempo para não puxá-los de novo.", ru = "«Притвориться мертвым». Сбрасывает врагов; с Ctrl питомец одновременно отзывается, чтобы не притянуть их обратно." }
     }
   },

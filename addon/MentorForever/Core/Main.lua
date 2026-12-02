@@ -1,4 +1,4 @@
--- Mentor Forever: Start, Ereignisse aus dem Spiel und Befehle (/mentor, /mf).
+-- Mentor Forever: startup, game events and commands (/mentor, /mf).
 local ADDON, ns = ...
 local L = ns.L
 local Util, Game = ns.Util, ns.Game
@@ -7,7 +7,7 @@ local DEFAULTS_DB = { language = "auto", guides = {}, talentMap = {}, minimap = 
   openOnLevelUp = false, tab = "now", trainersSeen = {} }
 local DEFAULTS_CHAR = {}
 
--- Aktiven Guide für den Charakter festlegen (eingebaut oder importiert)
+-- Set the character's active guide (built-in or imported)
 function ns.SelectGuide()
   ns.activeGuide = ns.Guides.ForRace(ns.Guides.Active(Game.Class()), Game.Race())
   if ns.Window then ns.Window.ClearCache(); ns.Window.Refresh(true) end
@@ -27,7 +27,7 @@ local function loadClassModule()
   end
 end
 
--- Zusammenfassung beim Stufenaufstieg im Chat
+-- Level-up summary in chat
 local function levelSummary(level)
   local g = ns.activeGuide
   if not g then return end
@@ -46,10 +46,11 @@ local function levelSummary(level)
   Util.Print(L.LEVELUP_SUMMARY, level, #parts > 0 and table.concat(parts, "; ") or L.LEVELUP_NOTHING)
 end
 
--- Lehrer merken, sobald man einen anspricht (für „Lehrer finden“; Berufslehrer werden markiert und dort übergangen)
+-- Remember trainers as soon as one is spoken to (for "find trainer"; profession trainers are marked and
+-- skipped there)
 local function rememberTrainer()
   local Advisor = ns.TrainerAdvisor
-  -- Die Wildtierausbildung ist das Fenster des Begleiters, kein Lehrer mit Ort.
+  -- Beast Training is the pet's window, not a trainer with a location.
   if Advisor and Advisor.IsBeastTraining() then return end
   local guid = UnitGUID and UnitGUID("npc")
   if not guid then return end
@@ -57,25 +58,27 @@ local function rememberTrainer()
   if not npc then return end
   local trade = (IsTradeskillTrainer and IsTradeskillTrainer()) and true or nil
   local kind = (Advisor and Advisor.IsPetShop()) and "pet" or "class"
-  -- Angekommen: Markierung von „Lehrer finden“ entfernen.
+  -- Arrived: remove the "find trainer" marker.
   if ns.Travel and ns.Travel.active then ns.Travel.Arrived(npc, (not trade) and kind or nil) end
   local map = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
   local pos = map and C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(map, "player")
   local x, y
   if pos and pos.GetXY then x, y = pos:GetXY() end
   MentorForeverDB.trainersSeen[npc] = { name = UnitName("npc"), map = map, x = x, y = y,
-    faction = UnitFactionGroup and UnitFactionGroup("player"), class = Game.Class(), seen = date and date("%Y-%m-%d") or nil,
+    faction = UnitFactionGroup and UnitFactionGroup("player"), class = Game.Class(),
+    seen = date and date("%Y-%m-%d") or nil,
     trade = trade, kind = kind }
 end
 
--- Ausgabe des Talentbaums aus dem Spiel, um Guides zuzuordnen
+-- Dump the talent tree from the game, to match guides against it
 local function talentScan()
   local list = Game.ReadTalents()
   if not list then Util.Print(L.TALENTS_SCAN_NONE); return end
   Game.MarkOddTalentNodes(list)
   local lines = { "nodeID;treeID;spellID;rank;max;posX;posY;name;odd" }
   for _, t in ipairs(list) do
-    lines[#lines + 1] = table.concat({ t.nodeID, t.treeID or "", t.spellID or "", t.rank or 0, t.max or 0, t.posX or "", t.posY or "", t.name or "", t.odd and "odd" or "" }, ";")
+    lines[#lines + 1] = table.concat({ t.nodeID, t.treeID or "", t.spellID or "", t.rank or 0, t.max or 0,
+      t.posX or "", t.posY or "", t.name or "", t.odd and "odd" or "" }, ";")
   end
   local g = ns.activeGuide
   if g then
@@ -90,20 +93,27 @@ local function talentScan()
 end
 
 local function debugInfo()
+  local talents = Game.ReadTalents()
   local lines = {
     "Mentor Forever " .. tostring(ns.VERSION),
     "Client: " .. tostring(GetBuildInfo and table.concat({ GetBuildInfo() }, " / ") or "?"),
-    "Locale: " .. tostring(GetLocale and GetLocale()) .. ", Mentor: " .. tostring(ns.GetLanguage and ns.GetLanguage() or Util.LanguageCode()),
+    "Locale: " .. tostring(GetLocale and GetLocale())
+      .. ", Mentor: " .. tostring(ns.GetLanguage and ns.GetLanguage() or Util.LanguageCode()),
     "Class: " .. tostring(Game.Class()) .. ", Level: " .. tostring(Game.Level()),
     "Guide: " .. tostring(ns.activeGuide and ns.activeGuide.id or "-"),
-    "Builtin: " .. tostring(#ns.Guides.builtin) .. ", Imported: " .. tostring((function() local n = 0 for _ in pairs(MentorForeverDB.guides or {}) do n = n + 1 end return n end)()),
+    "Builtin: " .. tostring(#ns.Guides.builtin) .. ", Imported: " .. tostring((function() local n = 0
+      for _ in pairs(MentorForeverDB.guides or {}) do n = n + 1 end return n end)()),
     "Module problem: " .. tostring(ns.moduleProblem or "-"),
-    "C_Traits: " .. tostring(C_Traits ~= nil) .. ", talents read: " .. tostring(Game.ReadTalents() and #Game.ReadTalents() or 0),
-    "Spell API: C_SpellBook.IsSpellKnown " .. tostring(C_SpellBook and C_SpellBook.IsSpellKnown ~= nil) .. ", IsSpellInSpellBook " .. tostring(C_SpellBook and C_SpellBook.IsSpellInSpellBook ~= nil) .. ", DoesSpellExist " .. tostring(C_Spell and C_Spell.DoesSpellExist ~= nil),
+    "C_Traits: " .. tostring(C_Traits ~= nil) .. ", talents read: " .. tostring(talents and #talents or 0),
+    "Spell API: C_SpellBook.IsSpellKnown " .. tostring(C_SpellBook and C_SpellBook.IsSpellKnown ~= nil)
+      .. ", IsSpellInSpellBook " .. tostring(C_SpellBook and C_SpellBook.IsSpellInSpellBook ~= nil)
+      .. ", DoesSpellExist " .. tostring(C_Spell and C_Spell.DoesSpellExist ~= nil),
     "Media ready: " .. tostring(ns.MediaReady ~= nil),
     "Trainer: " .. tostring(ns.TrainerAdvisor and ns.TrainerAdvisor.DebugLine() or "-"),
-    "Pet bought: " .. tostring((function() local n = 0 for _ in pairs(MentorForeverCharDB.petBought or {}) do n = n + 1 end return n end)())
-      .. ", pet known: " .. tostring((function() local n = 0 for _ in pairs(Game.PetLearnedList(false) or {}) do n = n + 1 end return n end)())
+    "Pet bought: " .. tostring((function() local n = 0
+        for _ in pairs(MentorForeverCharDB.petBought or {}) do n = n + 1 end return n end)())
+      .. ", pet known: " .. tostring((function() local n = 0
+        for _ in pairs(Game.PetLearnedList(false) or {}) do n = n + 1 end return n end)())
       .. ", pet level: " .. tostring(Game.PetLevel() or "-"),
   }
   if ns.GetMissingTexts then
@@ -120,7 +130,7 @@ local function debugInfo()
   ns.Widgets.ShowCopy(L.DEBUG_TITLE, table.concat(lines, "\n"))
 end
 
--- Befehle
+-- Commands
 SLASH_MENTORFOREVER1 = "/mentor"
 SLASH_MENTORFOREVER2 = "/mf"
 SlashCmdList.MENTORFOREVER = function(msg)
@@ -129,21 +139,22 @@ SlashCmdList.MENTORFOREVER = function(msg)
   elseif cmd == "import" or cmd == "importieren" then ns.Import.Open()
   elseif cmd == "optionen" or cmd == "options" or cmd == "config" or cmd == "einstellungen" then ns.Settings.Open()
   elseif cmd == "talente" or cmd == "talents" or cmd == "scan" then talentScan()
-  elseif cmd == "feedback" or cmd == "rückmeldung" or cmd == "rueckmeldung" then ns.FeedbackUI.Open()
+  -- rule T1: German command aliases, typed by players, not shown
+  elseif cmd == "feedback" or cmd == "rückmeldung" or cmd == "rueckmeldung" then ns.FeedbackUI.Open() -- rule T1
   elseif cmd == "debug" then debugInfo()
   elseif cmd == "reset" then ns.Window.ResetPosition(); Util.Print(L.RESET_DONE)
   elseif cmd == "stufen" or cmd == "levels" then ns.Window.Show("levels")
   elseif cmd == "makros" or cmd == "macros" then ns.Window.Show("macros")
   elseif cmd == "lehrer" or cmd == "trainer" then ns.Trainers.FindAndMark("class")
   elseif cmd == "tierlehrer" or cmd == "pettrainer" or cmd == "pet" then ns.Trainers.FindAndMark("pet")
-  elseif cmd == "zaehmen" or cmd == "zähmen" or cmd == "tame" or cmd == "taming" then
+  elseif cmd == "zaehmen" or cmd == "zähmen" or cmd == "tame" or cmd == "taming" then -- rule T1
     if Game.Class() ~= "HUNTER" then Util.Print(L.TAMING_ONLY_HUNTER)
     elseif not ns.Window.TamingEnabled() then Util.Print(L.TAMING_TAB_OFF)
     else ns.Window.Show("tame") end
   else Util.Print(L.SLASH_HELP) end
 end
 
--- Ereignisse
+-- Events
 local events = CreateFrame("Frame")
 local function on(event) pcall(events.RegisterEvent, events, event) end
 
@@ -161,14 +172,13 @@ end
 
 events:SetScript("OnEvent", function(self, event, arg1)
   if event == "ADDON_LOADED" then
-    -- Nur das eigene Laden zählt; danach braucht Mentor das Ereignis nicht mehr.
+    -- Only our own load counts; after that Mentor no longer needs the event.
     if arg1 ~= ADDON then return end
     self:UnregisterEvent("ADDON_LOADED")
     MentorForeverDB = Util.Defaults(type(MentorForeverDB) == "table" and MentorForeverDB or {}, DEFAULTS_DB)
-    -- Bis 0.1.0 öffnete das Fenster beim Stufenaufstieg standardmäßig. Jetzt aus (Spieltest 2026-12-01);
-    -- die alte Einstellung wird verworfen, eingeschaltet wird über openOnLevelUp.
-    MentorForeverDB.openOnLevel = nil
-    MentorForeverCharDB = Util.Defaults(type(MentorForeverCharDB) == "table" and MentorForeverCharDB or {}, DEFAULTS_CHAR)
+    MentorForeverCharDB = Util.Defaults(type(MentorForeverCharDB) == "table" and MentorForeverCharDB or {},
+      DEFAULTS_CHAR)
+    ns.Migrate.Run(MentorForeverDB, MentorForeverCharDB)
     if ns.SetLanguage then pcall(ns.SetLanguage, MentorForeverDB.language or "auto") end
     if ns.OnLanguageChanged then
       ns.OnLanguageChanged(function()
@@ -197,10 +207,10 @@ events:SetScript("OnEvent", function(self, event, arg1)
     Game.InvalidateActionBars()
     refreshSoon()
   elseif event == "ZONE_CHANGED_NEW_AREA" or event == "ZONE_CHANGED" or event == "ZONE_CHANGED_INDOORS" then
-    -- Wegbeschreibung zum Lehrer: nach Schiff, Zeppelin oder Portal die Markierung weitersetzen
+    -- Directions to the trainer: move the marker on after a ship, zeppelin or portal
     if ns.Travel and ns.Travel.active then pcall(ns.Travel.Update) end
   elseif event == "UNIT_LEVEL" or event == "UNIT_PET" then
-    -- Begleiter gerufen, weggeschickt oder aufgestiegen: Begleiter-Aufgaben hängen an seiner Stufe.
+    -- Pet summoned, dismissed or levelled up: pet tasks depend on its level.
     if arg1 == "pet" or arg1 == "player" then refreshSoon() end
   elseif event == "SPELL_DATA_LOAD_RESULT" then
     if Game.SpellDataArrived(arg1) then refreshSoon() end

@@ -1,6 +1,6 @@
--- Mentor: Guide-Format Version 1, Import-Text lesen und prüfen.
--- Ein Import-Text ist die Kopfzeile !MENTOR1! und danach JSON. Er wird nur als Daten gelesen.
--- Prüfung in zwei Stufen: Format (hier, ohne Spiel) und Spiel (CheckGame, mit Funktionen aus Game.lua).
+-- Mentor: guide format version 1, reading and checking import texts.
+-- An import text is the header line !MENTOR1! followed by JSON. It is only ever read as data.
+-- Two check stages: format (here, without the game) and game (CheckGame, with functions from Game.lua).
 local _, ns = ...
 local Format = {}
 ns.Format = Format
@@ -10,9 +10,10 @@ Format.VERSION = 1
 Format.CLASSES = { WARRIOR = true, PALADIN = true, HUNTER = true, ROGUE = true, PRIEST = true,
   SHAMAN = true, MAGE = true, WARLOCK = true, DRUID = true }
 Format.DO = { learn = true, skip = true, optional = true, info = true }
--- Völker für das Feld "races" (UnitRace liefert für Untote "Scourge", Mentor nennt sie UNDEAD).
--- SKYBORNE: Forever-Volk (ChrRaces 95 und 96, ClientFileString "Skyborne", beide Fraktionen).
-Format.RACES = { HUMAN = true, DWARF = true, NIGHTELF = true, GNOME = true, ORC = true, UNDEAD = true, TAUREN = true, TROLL = true, SKYBORNE = true }
+-- Races for the "races" field (UnitRace returns "Scourge" for Undead, Mentor calls them UNDEAD).
+-- SKYBORNE: Forever race (ChrRaces 95 and 96, ClientFileString "Skyborne", both factions).
+Format.RACES = { HUMAN = true, DWARF = true, NIGHTELF = true, GNOME = true, ORC = true, UNDEAD = true, TAUREN = true,
+  TROLL = true, SKYBORNE = true }
 
 local LIMITS = { talents = 120, order = 51, trainerLevels = 60, items = 30, spells = 8, macros = 18,
   tips = 120, notes = 40, text = 2000, body = 1000, title = 120 }
@@ -29,7 +30,7 @@ local KNOWN = {
   note = { title = 1, text = 1, races = 1 },
 }
 
--- Sammelt Meldungen. sev = "error" (Guide wird nicht übernommen) oder "warn" (Hinweis).
+-- Collects messages. sev = "error" (guide is rejected) or "warn" (hint).
 local function newReport(lines)
   local rep = { errors = {}, warnings = {}, lines = lines or {} }
   function rep:add(sev, tbl, code, ...)
@@ -50,7 +51,7 @@ local function checkUnknown(rep, tbl, known, where)
   end
 end
 
--- Textfeld: Tabelle mit Sprachcodes (de, en, fr, es, pt, ru), mindestens einer, jeder ein Text.
+-- Text field: table keyed by language code (de, en, fr, es, pt, ru), at least one, each a string.
 local function checkText(rep, parent, t, where, required, maxLen)
   if t == nil then
     if required then rep:add("error", parent, "missing", where) end
@@ -68,7 +69,7 @@ local function checkText(rep, parent, t, where, required, maxLen)
   if not any and required then rep:add("error", t, "emptyText", where) end
 end
 
--- Feld "races": Liste von Völkern, für die der Eintrag gilt. Fehlt es, gilt er für alle.
+-- "races" field: list of races the entry applies to. Without it, the entry applies to all.
 local function checkRaces(rep, t, where)
   local r = t.races
   if r == nil then return end
@@ -83,12 +84,14 @@ local function checkArray(rep, parent, t, where, maxN, required)
     if required then rep:add("error", parent, "missing", where) end
     return false
   end
-  if type(t) ~= "table" or (next(t) ~= nil and #t == 0) then rep:add("error", parent, "type", where, "list"); return false end
+  if type(t) ~= "table" or (next(t) ~= nil and #t == 0) then
+    rep:add("error", parent, "type", where, "list"); return false
+  end
   if #t > maxN then rep:add("error", t, "tooMany", where, maxN); return false end
   return true
 end
 
--- Liste je Stufe: {level, items = { {do, spells, note, races} }} (trainer und petAbilities).
+-- Per-level list: {level, items = { {do, spells, note, races} }} (trainer and petAbilities).
 local function checkLevels(rep, g, name)
   if checkArray(rep, g, g[name], name, LIMITS.trainerLevels, false) then
     local seen = {}
@@ -110,7 +113,8 @@ local function checkLevels(rep, g, name)
               local hasSpells = false
               if checkArray(rep, it, it.spells, w2 .. ".spells", LIMITS.spells, false) then
                 for _, id in ipairs(it.spells) do
-                  if not isInt(id, 1, 99999999) then rep:add("error", it, "spellId", w2, tostring(id)) else hasSpells = true end
+                  if not isInt(id, 1, 99999999) then rep:add("error", it, "spellId", w2, tostring(id))
+                  else hasSpells = true end
                 end
               end
               checkText(rep, it, it.note, w2 .. ".note", false)
@@ -125,7 +129,7 @@ local function checkLevels(rep, g, name)
   end
 end
 
--- Prüft eine Guide-Tabelle (aus JSON oder aus einem Klassenmodul). Gibt den Bericht zurück.
+-- Checks a guide table (from JSON or from a class module). Returns the report.
 function Format.Validate(g, lines)
   local rep = newReport(lines)
   if type(g) ~= "table" then rep:add("error", nil, "notObject"); return rep end
@@ -135,11 +139,17 @@ function Format.Validate(g, lines)
   if type(g.id) ~= "string" or not g.id:match("^[a-z0-9][a-z0-9%-]+$") or #g.id > 48 then rep:add("error", g, "id") end
   if not Format.CLASSES[g.class] then rep:add("error", g, "class", tostring(g.class)) end
   checkText(rep, g, g.title, "title", true, LIMITS.title)
-  if g.author ~= nil and (type(g.author) ~= "string" or #g.author > 60) then rep:add("error", g, "type", "author", "string") end
-  if g.updated ~= nil and (type(g.updated) ~= "string" or not g.updated:match("^%d%d%d%d%-%d%d%-%d%d$")) then rep:add("warn", g, "date", "updated") end
-  if g.wowhead ~= nil and (type(g.wowhead) ~= "string" or not g.wowhead:match("^https://www%.wowhead%.com/")) then rep:add("warn", g, "wowhead") end
+  if g.author ~= nil and (type(g.author) ~= "string" or #g.author > 60) then
+    rep:add("error", g, "type", "author", "string")
+  end
+  if g.updated ~= nil and (type(g.updated) ~= "string" or not g.updated:match("^%d%d%d%d%-%d%d%-%d%d$")) then
+    rep:add("warn", g, "date", "updated")
+  end
+  if g.wowhead ~= nil and (type(g.wowhead) ~= "string" or not g.wowhead:match("^https://www%.wowhead%.com/")) then
+    rep:add("warn", g, "wowhead")
+  end
 
-  -- Talente
+  -- Talents
   local byKey = {}
   if checkArray(rep, g, g.talents, "talents", LIMITS.talents, false) then
     local cells = {}
@@ -148,7 +158,8 @@ function Format.Validate(g, lines)
       if type(t) ~= "table" then rep:add("error", g.talents, "type", where, "object")
       else
         checkUnknown(rep, t, KNOWN.talent, where)
-        if type(t.key) ~= "string" or not t.key:match("^[a-z0-9_]+$") or #t.key > 16 then rep:add("error", t, "key", where)
+        if type(t.key) ~= "string" or not t.key:match("^[a-z0-9_]+$") or #t.key > 16 then
+          rep:add("error", t, "key", where)
         elseif byKey[t.key] then rep:add("error", t, "duplicateKey", where, t.key)
         else byKey[t.key] = t end
         if not isInt(t.tree, 1, 3) then rep:add("error", t, "range", where .. ".tree", 1, 3) end
@@ -159,14 +170,16 @@ function Format.Validate(g, lines)
           local cell = t.tree .. ":" .. t.row .. ":" .. t.col
           if cells[cell] then rep:add("error", t, "sameCell", where, cells[cell]) else cells[cell] = t.key or "?" end
         end
-        if t.spell ~= nil and not isInt(t.spell, 1, 99999999) then rep:add("error", t, "spellId", where, tostring(t.spell)) end
+        if t.spell ~= nil and not isInt(t.spell, 1, 99999999) then
+          rep:add("error", t, "spellId", where, tostring(t.spell))
+        end
         checkText(rep, t, t.name, where .. ".name", true, 80)
         checkText(rep, t, t.note, where .. ".note", false)
       end
     end
   end
 
-  -- Reihenfolge der Talentpunkte: Eintrag i ist der Punkt auf Stufe 9 + i
+  -- Order of talent points: entry i is the point spent at level 9 + i
   if checkArray(rep, g, g.talentOrder, "talentOrder", LIMITS.order, false) then
     local count = {}
     for i, k in ipairs(g.talentOrder) do
@@ -175,16 +188,18 @@ function Format.Validate(g, lines)
       elseif not byKey[k] then rep:add("error", g.talentOrder, "unknownTalent", where, k)
       else
         count[k] = (count[k] or 0) + 1
-        if isInt(byKey[k].max, 1, 5) and count[k] > byKey[k].max then rep:add("error", g.talentOrder, "overMax", where, k, byKey[k].max) end
+        if isInt(byKey[k].max, 1, 5) and count[k] > byKey[k].max then
+          rep:add("error", g.talentOrder, "overMax", where, k, byKey[k].max)
+        end
       end
     end
   end
 
-  -- Lehrer je Stufe; Begleiter-Fähigkeiten (petAbilities, nur Jäger) im selben Aufbau, Stufe = Stufe des Begleiters
+  -- Trainer per level; pet abilities (petAbilities, hunters only) share the layout, level = pet level
   checkLevels(rep, g, "trainer")
   checkLevels(rep, g, "petAbilities")
 
-  -- Makros
+  -- Macros
   if checkArray(rep, g, g.macros, "macros", LIMITS.macros, false) then
     local keys = {}
     for i, m in ipairs(g.macros) do
@@ -192,11 +207,15 @@ function Format.Validate(g, lines)
       if type(m) ~= "table" then rep:add("error", g.macros, "type", where, "object")
       else
         checkUnknown(rep, m, KNOWN.macro, where)
-        if type(m.key) ~= "string" or not m.key:match("^[A-Za-z0-9_]+$") or #m.key > 12 then rep:add("error", m, "key", where)
+        if type(m.key) ~= "string" or not m.key:match("^[A-Za-z0-9_]+$") or #m.key > 12 then
+          rep:add("error", m, "key", where)
         elseif keys[m.key] then rep:add("error", m, "duplicateKey", where, m.key)
         else keys[m.key] = m end
         if not isInt(m.level, 1, 60) then rep:add("error", m, "range", where .. ".level", 1, 60) end
-        if m.icon ~= nil and not (isInt(m.icon, 1, 99999999) or (type(m.icon) == "string" and m.icon:match("^[%w_]+$"))) then rep:add("warn", m, "icon", where) end
+        if m.icon ~= nil
+          and not (isInt(m.icon, 1, 99999999) or (type(m.icon) == "string" and m.icon:match("^[%w_]+$"))) then
+          rep:add("warn", m, "icon", where)
+        end
         checkText(rep, m, m.name, where .. ".name", true, 40)
         checkText(rep, m, m.note, where .. ".note", false)
         checkRaces(rep, m, where)
@@ -211,12 +230,14 @@ function Format.Validate(g, lines)
     end
     for i, m in ipairs(g.macros) do
       if type(m) == "table" and m.replaces ~= nil then
-        if type(m.replaces) ~= "string" or not keys[m.replaces] or m.replaces == m.key then rep:add("error", m, "replaces", "macros[" .. i .. "]", tostring(m.replaces)) end
+        if type(m.replaces) ~= "string" or not keys[m.replaces] or m.replaces == m.key then
+          rep:add("error", m, "replaces", "macros[" .. i .. "]", tostring(m.replaces))
+        end
       end
     end
   end
 
-  -- Tipps und Notizen
+  -- Tips and notes
   if checkArray(rep, g, g.tips, "tips", LIMITS.tips, false) then
     for i, t in ipairs(g.tips) do
       local where = "tips[" .. i .. "]"
@@ -244,19 +265,19 @@ function Format.Validate(g, lines)
   return rep
 end
 
--- Import-Text lesen: Kopfzeile suchen, JSON lesen, Format prüfen.
--- Gibt (guide, bericht) zurück; guide ist nil, wenn der Bericht Fehler enthält.
+-- Reads an import text: find the header, read the JSON, check the format.
+-- Returns (guide, report); guide is nil if the report contains errors.
 function Format.Parse(text)
   local rep = newReport()
   if type(text) ~= "string" or not text:find("%S") then rep:add("error", nil, "empty"); return nil, rep end
-  -- Zeilenumbrüche vereinheitlichen; manche Chatfenster liefern \r\n
+  -- Normalise line breaks; some chat windows deliver \r\n
   text = text:gsub("\r\n?", "\n")
   local s, e = text:find(Format.HEADER, 1, true)
   if not s then rep:add("error", nil, "header"); return nil, rep end
   local before = text:sub(1, s - 1)
   local _, headerLines = before:gsub("\n", "")
   local body = text:sub(e + 1)
-  -- Häufig umschließt eine KI den Text mit ```-Zäunen; die werden ignoriert
+  -- AIs often wrap the text in ``` fences; ignore them
   body = body:gsub("\n```%s*$", "\n"):gsub("^%s*```[%w]*\n", "\n")
   local data, lines, line, extra = ns.Json.Decode(body, headerLines + 1)
   if data == nil then
@@ -269,13 +290,13 @@ function Format.Parse(text)
   return data, vrep
 end
 
--- Guide als Import-Text, z. B. zum Weitergeben.
+-- Guide as an import text, e.g. for sharing.
 function Format.Export(g)
   return Format.HEADER .. "\n" .. ns.Json.Encode(g, "  ")
 end
 
--- Spiel-Prüfung: gibt es die Zauber, passt die Klasse, finden sich die Talente?
--- api: { SpellExists(id) -> true/false/nil, PlayerClass() -> "HUNTER", TalentByName(name) -> node oder nil }
+-- Game check: do the spells exist, does the class match, can the talents be found?
+-- api: { SpellExists(id) -> true/false/nil, PlayerClass() -> "HUNTER", TalentByName(name) -> node or nil }
 function Format.CheckGame(g, api, rep)
   rep = rep or newReport()
   local cls = api.PlayerClass and api.PlayerClass()
@@ -285,14 +306,18 @@ function Format.CheckGame(g, api, rep)
       for _, lv in ipairs(g[name] or {}) do
         for _, it in ipairs(lv.items or {}) do
           for _, id in ipairs(it.spells or {}) do
-            if api.SpellExists(id) == false then rep:add("error", it, "noSuchSpell", name .. "@" .. tostring(lv.level), id) end
+            if api.SpellExists(id) == false then
+              rep:add("error", it, "noSuchSpell", name .. "@" .. tostring(lv.level), id)
+            end
           end
         end
       end
     end
     for _, m in ipairs(g.macros or {}) do
       for id in (m.body or ""):gmatch("{spell:(%d+)}") do
-        if api.SpellExists(tonumber(id)) == false then rep:add("error", m, "noSuchSpell", "macro " .. tostring(m.key), tonumber(id)) end
+        if api.SpellExists(tonumber(id)) == false then
+          rep:add("error", m, "noSuchSpell", "macro " .. tostring(m.key), tonumber(id))
+        end
       end
     end
   end

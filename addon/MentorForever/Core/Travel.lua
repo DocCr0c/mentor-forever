@@ -1,6 +1,6 @@
--- Mentor Forever: Wege zu einem Ziel mit Schiff, Zeppelin, Portal und Tiefenbahn (für „Lehrer finden“).
--- Daten: MentorForever_Data.Travel (Verbindungen mit Quellen). Kosten sind Schätzungen in Yards Fußweg;
--- sie dienen nur dem Vergleich zweier Wege, nicht als Zeitangabe.
+-- Mentor Forever: routes to a target by ship, zeppelin, portal and Deeprun Tram (for "find trainer").
+-- Data: MentorForever_Data.Travel (connections with sources). Costs are estimates in yards of walking;
+-- they only compare two routes and are not a time.
 local _, ns = ...
 local L = ns.L
 local Util, Data = ns.Util, ns.Data
@@ -8,16 +8,17 @@ local Util, Data = ns.Util, ns.Data
 local Travel = {}
 ns.Travel = Travel
 
--- Fester Aufschlag je Verbindung (Warten, Ein- und Aussteigen) plus Fahrstrecke mal RIDE.
+-- Fixed surcharge per connection (waiting, boarding, leaving) plus ride distance times RIDE.
 Travel.WAIT = { boat = 400, zeppelin = 400, skycutter = 400, tram = 300, portal = 50 }
 Travel.RIDE = 0.6
--- Angenommene Fahrstrecke, wenn Abfahrt und Ankunft auf verschiedenen Kontinenten liegen (eigene Schätzung:
--- eine Überfahrt übers Meer dauert deutlich länger als die Fahrt nach Rut'theran).
+-- Assumed ride distance when departure and arrival are on different continents (own estimate:
+-- a sea crossing takes much longer than the trip to Rut'theran).
 Travel.FAR = 5000
--- Lehrer in Zonen, deren Mindeststufe mehr als LEVEL_GAP über der eigenen liegt, zählen LEVEL_PENALTY Yards weiter.
+-- Trainers in zones whose minimum level is more than LEVEL_GAP above the player's count LEVEL_PENALTY yards
+-- farther.
 Travel.LEVEL_GAP = 5
 Travel.LEVEL_PENALTY = 6000
--- Ab dieser Nähe (Yards) zur Abfahrt gilt ein Schritt als erreicht, sobald man auf der Zielkarte ist.
+-- Within this distance (yards) of the departure, a step counts as reached once on the destination map.
 Travel.NEAR = 40
 
 local function travelData()
@@ -25,7 +26,7 @@ local function travelData()
   return d and d.Travel
 end
 
--- Landmasse eines Punkts: "c<Kontinent>" oder ein Name aus Travel.Landmass (Inseln wie Teldrassil).
+-- Landmass of a point: "c<continent>" or a name from Travel.Landmass (islands such as Teldrassil).
 function Travel.Landmass(map, x, y, t)
   t = t or travelData()
   local r = t and t.Landmass and t.Landmass[map]
@@ -35,14 +36,14 @@ function Travel.Landmass(map, x, y, t)
   return c and ("c" .. tostring(c)) or nil
 end
 
--- Mindeststufe der Zone einer Karte oder nil (Hauptstädte, unbekannte Zonen).
+-- Minimum level of a map's zone, or nil (capital cities, unknown zones).
 function Travel.ZoneMinLevel(map)
   local t = travelData()
   local r = t and t.ZoneLevels and t.ZoneLevels[map]
   return type(r) == "table" and r[1] or nil
 end
 
--- Aufschlag für ein Ziel weit über der eigenen Stufe.
+-- Surcharge for a target far above the player's level.
 function Travel.LevelPenalty(map, level)
   local min = Travel.ZoneMinLevel(map)
   if min and level and min > level + Travel.LEVEL_GAP then return Travel.LEVEL_PENALTY end
@@ -67,7 +68,7 @@ local function fits(link, faction)
   return link.faction == nil or faction == nil or link.faction == faction
 end
 
--- Knoten der Verbindungen einer Fraktion (Abfahrt und Ankunft je Verbindung).
+-- Connection nodes for one faction (departure and arrival per connection).
 local graphs = {}
 function Travel.Graph(faction)
   local key = faction or "all"
@@ -97,11 +98,11 @@ function Travel.Graph(faction)
   return g
 end
 
--- Nur für Tests: Zwischenspeicher leeren (Kartenlage geändert).
+-- Tests only: clear the cache (map layout changed).
 function Travel.Reset() graphs = {} end
 
--- Bester Weg von (fmap, fx, fy) nach (tmap, tx, ty). Gibt Kosten und Schritte zurück oder nil.
--- Schritte: { kind, map, x, y, to, check } je Verbindung; der Fußweg zum Ziel ist kein eigener Schritt.
+-- Best route from (fmap, fx, fy) to (tmap, tx, ty). Returns cost and steps, or nil.
+-- Steps: { kind, map, x, y, to, check } per connection; walking to the target is not a step of its own.
 function Travel.Route(fmap, fx, fy, tmap, tx, ty, faction)
   local g = Travel.Graph(faction)
   local t = travelData()
@@ -144,7 +145,7 @@ function Travel.Route(fmap, fx, fy, tmap, tx, ty, faction)
   return dist[T], steps
 end
 
--- Text eines Schritts in der Sprache des Spiels, z. B. „Dunkelküste 33.3, 39.8: Schiff nach Teldrassil“.
+-- Text of a step in the game's language, e.g. "Darkshore 33.3, 39.8: take the boat to Teldrassil".
 function Travel.StepText(s)
   local place = ("%s %.1f, %.1f"):format(Data.MapName(s.map), s.x * 100, s.y * 100)
   local key = "ROUTE_" .. string.upper(s.kind)
@@ -153,10 +154,10 @@ function Travel.StepText(s)
   return text:format(place, Data.MapName(s.to))
 end
 
--- Aktive Wegbeschreibung: Ziel plus Schritte; die Markierung zeigt immer auf den nächsten Schritt.
+-- Active directions: target plus steps; the marker always points at the next step.
 Travel.active = nil
 
--- Setzt die Markierung auf den nächsten Schritt oder das Ziel. Gibt das Ergebnis von Waypoint.Set zurück.
+-- Sets the marker on the next step or the target. Returns the result of Waypoint.Set.
 local function setMark()
   local r = Travel.active
   if not r then return nil end
@@ -165,9 +166,9 @@ local function setMark()
   return ns.Waypoint.Set(r.map, r.x, r.y, r.title)
 end
 
--- Startet die Führung zum Ziel (map, x, y, title). Mit Schritten: druckt sie und markiert den ersten.
--- Gibt das Ergebnis von Waypoint.Set zurück ("tomtom", "map" oder nil).
--- target (optional): { npc = NPC-Nummer, kind = "class"/"pet" } für Travel.Arrived.
+-- Starts guiding to the target (map, x, y, title). With steps: prints them and marks the first.
+-- Returns the result of Waypoint.Set ("tomtom", "map" or nil).
+-- target (optional): { npc = NPC ID, kind = "class"/"pet" } for Travel.Arrived.
 function Travel.Start(steps, map, x, y, title, target)
   Travel.active = { steps = steps or {}, i = 1, map = map, x = x, y = y, title = title, target = target }
   if #Travel.active.steps == 0 then return setMark() end
@@ -183,9 +184,9 @@ end
 
 function Travel.Stop() Travel.active = nil end
 
--- Beim Ansprechen eines Lehrers (TRAINER_SHOW): Ist es der Ziel-Lehrer oder ein Lehrer derselben Art, ist man
--- angekommen. Dann verschwinden Markierung bzw. TomTom-Pfeil und die Führung endet. Gibt true zurück, wenn ja.
--- npc: NPC-Nummer des angesprochenen Lehrers (oder nil), kind: "class", "pet" oder nil (Berufslehrer, Wildtierausbildung).
+-- When a trainer is spoken to (TRAINER_SHOW): if it is the target trainer or a trainer of the same kind, the player
+-- has arrived. Then the marker or TomTom arrow disappears and guiding ends. Returns true if so.
+-- npc: NPC ID of the trainer spoken to (or nil), kind: "class", "pet" or nil (profession trainer, Beast Training).
 function Travel.Arrived(npc, kind)
   local r = Travel.active
   local t = r and r.target
@@ -196,8 +197,8 @@ function Travel.Arrived(npc, kind)
   return true
 end
 
--- Prüft nach einem Zonenwechsel, ob ein Schritt geschafft ist, und setzt die Markierung weiter.
--- Geschafft heißt: man ist auf der Ankunftskarte oder auf deren Landmasse, die nicht die der Abfahrt ist.
+-- After a zone change, checks whether a step is done and moves the marker on.
+-- Done means: the player is on the arrival map, or on its landmass when that differs from the departure's.
 function Travel.Update()
   local r = Travel.active
   if not r or not r.steps[r.i] then return end

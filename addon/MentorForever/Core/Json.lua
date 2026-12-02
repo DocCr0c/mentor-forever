@@ -1,6 +1,6 @@
--- Mentor: kleiner JSON-Leser und -Schreiber für Import-Texte.
--- Liest nur Daten und führt nie Code aus. Merkt sich zu jeder Tabelle die Zeile, in der sie beginnt,
--- damit Prüffehler eine Zeilennummer nennen können.
+-- Mentor: small JSON reader and writer for import texts.
+-- Only reads data and never runs code. Remembers for each table the line it starts on,
+-- so that check errors can name a line number.
 local _, ns = ...
 local Json = {}
 ns.Json = Json
@@ -11,9 +11,10 @@ local MAX_LENGTH = 400000
 local byte, sub, find, char, concat = string.byte, string.sub, string.find, string.char, table.concat
 local tonumber, type, pairs, ipairs, floor = tonumber, type, pairs, ipairs, math.floor
 
-local ESCAPES = { [34] = '"', [92] = "\\", [47] = "/", [98] = "\b", [102] = "\f", [110] = "\n", [114] = "\r", [116] = "\t" }
+local ESCAPES = { [34] = '"', [92] = "\\", [47] = "/", [98] = "\b", [102] = "\f", [110] = "\n", [114] = "\r",
+  [116] = "\t" }
 
--- Ein Leser über einen Text. lines[tabelle] = Zeile, in der die Tabelle beginnt.
+-- A reader over one text. lines[table] = line on which the table starts.
 local function newReader(text)
   return { s = text, i = 1, line = 1, lines = {}, depth = 0 }
 end
@@ -37,7 +38,8 @@ local function utf8char(cp)
   if cp < 0x80 then return char(cp)
   elseif cp < 0x800 then return char(0xC0 + floor(cp / 0x40), 0x80 + cp % 0x40)
   elseif cp < 0x10000 then return char(0xE0 + floor(cp / 0x1000), 0x80 + floor(cp / 0x40) % 0x40, 0x80 + cp % 0x40)
-  else return char(0xF0 + floor(cp / 0x40000), 0x80 + floor(cp / 0x1000) % 0x40, 0x80 + floor(cp / 0x40) % 0x40, 0x80 + cp % 0x40) end
+  else return char(0xF0 + floor(cp / 0x40000), 0x80 + floor(cp / 0x1000) % 0x40, 0x80 + floor(cp / 0x40) % 0x40,
+    0x80 + cp % 0x40) end
 end
 
 local readValue
@@ -60,7 +62,9 @@ local function readString(r)
       local nextI = j + 6
       if cp >= 0xD800 and cp <= 0xDBFF and sub(s, nextI, nextI + 1) == "\\u" then
         local lo = tonumber(sub(s, nextI + 2, nextI + 5), 16)
-        if lo and lo >= 0xDC00 and lo <= 0xDFFF then cp = 0x10000 + (cp - 0xD800) * 0x400 + (lo - 0xDC00); nextI = nextI + 6 end
+        if lo and lo >= 0xDC00 and lo <= 0xDFFF then
+          cp = 0x10000 + (cp - 0xD800) * 0x400 + (lo - 0xDC00); nextI = nextI + 6
+        end
       end
       n = n + 1; parts[n] = utf8char(cp)
       i = nextI
@@ -152,8 +156,8 @@ readValue = function(r)
   fail(r, "value")
 end
 
--- Liest einen JSON-Text. Gibt (wert, zeilen) zurück oder (nil, fehlercode, zeile, extra).
--- startLine verschiebt die Zeilenzählung, wenn vor dem JSON noch eine Kopfzeile stand.
+-- Reads a JSON text. Returns (value, lines) or (nil, errorCode, line, extra).
+-- startLine shifts the line count when a header line came before the JSON.
 function Json.Decode(text, startLine)
   if type(text) ~= "string" then return nil, "empty", 1 end
   if #text > MAX_LENGTH then return nil, "toolong", 1 end
@@ -170,7 +174,7 @@ function Json.Decode(text, startLine)
   return nil, "internal", r.line, tostring(res)
 end
 
--- Schreiber: Schlüssel sortiert, damit derselbe Guide immer denselben Text ergibt.
+-- Writer: keys sorted so the same guide always produces the same text.
 local function isArray(t)
   local n = #t
   if n == 0 then return next(t) == nil end
@@ -229,7 +233,7 @@ local function encode(v, indent, depth, out)
   end
 end
 
--- indent: nil für kompakt, z. B. "  " für lesbar.
+-- indent: nil for compact, e.g. "  " for readable.
 function Json.Encode(v, indent)
   local out = {}
   encode(v, indent, 0, out)

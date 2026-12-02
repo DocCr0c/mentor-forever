@@ -1,20 +1,21 @@
--- Mentor: kleine Helfer, die überall gebraucht werden.
+-- Mentor: small helpers used everywhere.
 local _, ns = ...
 local Util = {}
 ns.Util = Util
 
--- Kurzcodes für Texte in Guides: { de = "...", en = "...", fr = "...", es = "...", pt = "...", ru = "..." }
+-- Short codes for texts in guides: { de = "...", en = "...", fr = "...", es = "...", pt = "...", ru = "..." }
 Util.TEXT_CODES = { de = true, en = true, fr = true, es = true, pt = true, ru = true }
-local CODE_OF = { deDE = "de", enUS = "en", enGB = "en", frFR = "fr", esES = "es", esMX = "es", ptBR = "pt", ruRU = "ru" }
+local CODE_OF = { deDE = "de", enUS = "en", enGB = "en", frFR = "fr", esES = "es", esMX = "es", ptBR = "pt",
+  ruRU = "ru" }
 
--- Die Sprache, in der Texte gezeigt werden: eingestellte Sprache, sonst die des Clients.
+-- The language texts are shown in: the chosen language, otherwise the client's.
 function Util.LanguageCode()
   local lang = (ns.GetLanguage and ns.GetLanguage()) or (GetLocale and GetLocale()) or "deDE"
   return CODE_OF[lang] or "en"
 end
 
--- Text aus einem Guide-Textfeld in der aktiven Sprache.
--- Rückfall wie bei der Oberfläche: aktive Sprache → Englisch (außer im deutschen Client) → Deutsch → irgendeine.
+-- Text from a guide text field in the active language.
+-- Same fallback as the UI: active language -> English (except in the German client) -> German -> any.
 function Util.Text(t, code)
   if t == nil then return "" end
   if type(t) == "string" then return t end
@@ -28,14 +29,14 @@ function Util.Text(t, code)
   return ""
 end
 
--- Meldung im Chatfenster, mit Namen vorne.
+-- Message in the chat window, with the name in front.
 function Util.Print(msg, ...)
   if select("#", ...) > 0 then msg = msg:format(...) end
   local f = DEFAULT_CHAT_FRAME
   if f then f:AddMessage("|cff7fd17fMentor Forever:|r " .. tostring(msg)) end
 end
 
--- Aufruf, der bei fehlender Funktion oder Fehler nil liefert, statt das Addon anzuhalten.
+-- Call that returns nil on a missing function or an error instead of stopping the addon.
 function Util.Try(fn, ...)
   if type(fn) ~= "function" then return nil end
   local res = { pcall(fn, ...) }
@@ -48,7 +49,7 @@ function Util.Clamp(v, lo, hi)
   return v
 end
 
--- Flache Kopie, für Einstellungen mit Standardwerten.
+-- Fills in missing settings from the defaults (nested tables included).
 function Util.Defaults(t, defaults)
   for k, v in pairs(defaults) do
     if t[k] == nil then

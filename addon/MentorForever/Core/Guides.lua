@@ -1,11 +1,11 @@
--- Mentor: Guides verwalten. Eingebaute Guides kommen aus Klassenmodulen (LoadOnDemand),
--- importierte liegen in MentorForeverDB.guides (für alle Charaktere des Kontos).
+-- Mentor: guide management. Built-in guides come from class modules (LoadOnDemand),
+-- imported ones live in MentorForeverDB.guides (shared by all characters of the account).
 local _, ns = ...
 local Guides = { builtin = {} }
 ns.Guides = Guides
 
--- Klassenmodule: Ordnername je Klasse. Fehlt ein Modul (LoadAddOn meldet MISSING), gibt es für die
--- Klasse nur importierte Guides.
+-- Class modules: folder name per class. If a module is missing (LoadAddOn reports MISSING), the class
+-- only has imported guides.
 Guides.MODULES = {
   WARRIOR = "MentorForever_Warrior",
   PALADIN = "MentorForever_Paladin",
@@ -18,7 +18,7 @@ Guides.MODULES = {
   DRUID = "MentorForever_Druid",
 }
 
--- Aufruf aus einem Klassenmodul. Der Guide wird geprüft; ein fehlerhafter Guide wird nicht angenommen.
+-- Called from a class module. The guide is checked; a faulty guide is rejected.
 function ns.RegisterGuide(g)
   local rep = ns.Format.Validate(g)
   if #rep.errors > 0 then
@@ -38,8 +38,8 @@ end
 
 local function db() return MentorForeverDB end
 
--- Lädt das Klassenmodul der eigenen Klasse, wenn es installiert und eingeschaltet ist.
--- Rückgabe: true (geladen), false (nicht vorhanden oder ausgeschaltet), plus Grund.
+-- Loads the class module for the player's class if it is installed and enabled.
+-- Returns true (loaded) or false (missing or disabled), plus a reason.
 function Guides.LoadClassModule(class)
   local name = Guides.MODULES[class]
   if not name then return false, "none" end
@@ -51,7 +51,7 @@ function Guides.LoadClassModule(class)
   return false, reason or "failed"
 end
 
--- Alle Guides für eine Klasse: eingebaute zuerst, dann importierte.
+-- All guides for a class: built-in first, then imported.
 function Guides.ForClass(class)
   local out = {}
   for _, g in ipairs(Guides.builtin) do if g.class == class then out[#out + 1] = g end end
@@ -66,7 +66,8 @@ function Guides.ForClass(class)
 end
 
 function Guides.IsBuiltin(g)
-  return Guides.builtinIds and Guides.builtinIds[g.id] and not (db() and db().guides and db().guides[g.id] == g) or false
+  return Guides.builtinIds and Guides.builtinIds[g.id]
+    and not (db() and db().guides and db().guides[g.id] == g) or false
 end
 
 function Guides.Builtin(id)
@@ -74,9 +75,9 @@ function Guides.Builtin(id)
   return nil
 end
 
--- Ist der importierte Guide neuer als der eingebaute mit derselben Kennung? Verglichen wird das Feld updated
--- (JJJJ-MM-TT); ohne Datum zählt ein Guide als alt. Bei gleichem Datum gewinnt der eingebaute, damit eine alte
--- Import-Kopie nach einem Addon-Update nicht die neuen eingebauten Texte verdeckt.
+-- Is the imported guide newer than the built-in one with the same ID? Compares the updated field
+-- (YYYY-MM-DD); a guide without a date counts as old. On the same date the built-in one wins, so an old
+-- imported copy does not hide the new built-in texts after an addon update.
 function Guides.ImportNewer(imported, builtin)
   if not builtin then return true end
   local a = type(imported.updated) == "string" and imported.updated or ""
@@ -92,7 +93,7 @@ function Guides.Get(id)
   return builtin or imported
 end
 
--- Aktiver Guide des Charakters: gewählter, sonst der erste passende.
+-- The character's active guide: the chosen one, otherwise the first that fits.
 function Guides.Active(class)
   local char = MentorForeverCharDB
   local g = char and Guides.Get(char.guide)
@@ -113,13 +114,15 @@ local function filtered(list, race)
   return out
 end
 
--- Sicht auf einen Guide für ein Volk: Einträge mit "races" ohne dieses Volk fallen weg.
--- Ohne Volk oder ohne solche Einträge kommt der Guide selbst zurück. Die Kopie ist flach,
--- der gespeicherte Guide bleibt unverändert (Ausgabe als Text zeigt alle Völker).
+-- View of a guide for one race: entries with "races" that lack this race are dropped.
+-- Without a race or without such entries, the guide itself is returned. The copy is shallow;
+-- the saved guide stays unchanged (export as text shows all races).
 function Guides.ForRace(g, race)
   if not g or not race then return g end
   local any = false
-  local function scan(list) for _, e in ipairs(list or {}) do if type(e) == "table" and e.races then any = true end end end
+  local function scan(list)
+    for _, e in ipairs(list or {}) do if type(e) == "table" and e.races then any = true end end
+  end
   scan(g.macros); scan(g.tips); scan(g.notes)
   for _, lv in ipairs(g.trainer or {}) do scan(lv.items) end
   for _, lv in ipairs(g.petAbilities or {}) do scan(lv.items) end
@@ -144,9 +147,9 @@ function Guides.SetActive(id)
   if MentorForeverCharDB then MentorForeverCharDB.guide = id end
 end
 
--- Importierten Guide speichern. Gleiche id ersetzt den alten Stand.
--- Ein importierter Guide mit der id eines eingebauten überdeckt diesen für das ganze Konto, aber nur, solange er
--- neuer ist (Guides.ImportNewer).
+-- Saves an imported guide. The same id replaces the old version.
+-- An imported guide with the id of a built-in one overrides it for the whole account, but only while it is
+-- newer (Guides.ImportNewer).
 function Guides.Store(g)
   local d = db()
   if not d then return false end

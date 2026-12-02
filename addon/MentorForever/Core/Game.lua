@@ -1,16 +1,16 @@
--- Mentor: alles, was aus dem Spiel gelesen oder im Spiel getan wird.
--- Jede Spielfunktion wird vorsichtig aufgerufen: fehlt sie in Forever, liefert Mentor „unbekannt“ statt eines Fehlers.
+-- Mentor: everything that is read from the game or done in the game.
+-- Every game function is called defensively: if Forever lacks it, Mentor returns "unknown" instead of an error.
 local _, ns = ...
 local Game = {}
 ns.Game = Game
 local Try = ns.Util.Try
 
--- Spieler -------------------------------------------------------------------
+-- Player -------------------------------------------------------------------
 
 function Game.Level() return UnitLevel("player") or 1 end
 function Game.Class() local _, token = UnitClass("player"); return token end
 function Game.ClassName() local name = UnitClass("player"); return name end
--- Volk als Kennung des Guide-Formats (HUMAN, NIGHTELF, UNDEAD …); nil, wenn das Spiel nichts liefert.
+-- Race as a guide format ID (HUMAN, NIGHTELF, UNDEAD ...); nil if the game returns nothing.
 function Game.Race()
   if not UnitRace then return nil end
   local _, token = UnitRace("player")
@@ -21,11 +21,11 @@ function Game.Race()
 end
 function Game.InCombat() return InCombatLockdown and InCombatLockdown() or false end
 
--- Zauber -----------------------------------------------------------------
+-- Spells -----------------------------------------------------------------
 
--- Kennt der Spieler (oder mit bank = Enum.SpellBookSpellBank.Pet der Begleiter) den Zauber?
--- C_SpellBook.IsSpellKnown fragt, ob der Zauber gelernt ist, IsSpellInSpellBook, ob er im Zauberbuch steht
--- (ohne Überschreibungen durch Talente). Beides zusammen deckt ab, was früher IsPlayerSpell und IsSpellKnown taten.
+-- Does the player (or, with bank = Enum.SpellBookSpellBank.Pet, the pet) know the spell?
+-- C_SpellBook.IsSpellKnown asks whether the spell is learned, IsSpellInSpellBook whether it is in the spellbook
+-- (without talent overrides). Together they cover what IsPlayerSpell and IsSpellKnown used to do.
 local function spellBookKnows(id, bank)
   if not (C_SpellBook and C_SpellBook.IsSpellKnown) then return nil end
   local ok, r = pcall(C_SpellBook.IsSpellKnown, id, bank)
@@ -34,12 +34,12 @@ local function spellBookKnows(id, bank)
     local ok2, r2 = pcall(C_SpellBook.IsSpellInSpellBook, id, bank, false)
     if ok2 and r2 then return true end
   end
-  -- Nicht „ok and false or nil“: das ergibt in Lua immer nil, nie false.
+  -- Not "ok and false or nil": in Lua that always gives nil, never false.
   if ok then return false end
   return nil
 end
 
--- true/false, oder nil, wenn das Spiel keine Auskunft gibt.
+-- true/false, or nil if the game gives no answer.
 function Game.SpellKnown(id)
   local bank = Enum and Enum.SpellBookSpellBank and Enum.SpellBookSpellBank.Player
   return spellBookKnows(id, bank)
@@ -53,7 +53,7 @@ function Game.SpellExists(id)
   return nil
 end
 
--- Zauberdaten, die Mentor beim Spiel angefordert hat: "waiting" bis SPELL_DATA_LOAD_RESULT kommt, dann "done".
+-- Spell data Mentor requested from the game: "waiting" until SPELL_DATA_LOAD_RESULT arrives, then "done".
 local requested = {}
 local function request(id)
   if requested[id] then return end
@@ -61,15 +61,15 @@ local function request(id)
   if C_Spell and C_Spell.RequestLoadSpellData then pcall(C_Spell.RequestLoadSpellData, id) end
 end
 
--- Für SPELL_DATA_LOAD_RESULT: true, wenn Mentor auf genau diesen Zauber gewartet hat. Daten, die andere Addons
--- oder Tooltips anfordern, lösen so kein Neuzeichnen aus.
+-- For SPELL_DATA_LOAD_RESULT: true if Mentor was waiting for exactly this spell, so data requested by other addons
+-- or tooltips does not trigger a redraw.
 function Game.SpellDataArrived(id)
   if requested[id] ~= "waiting" then return false end
   requested[id] = "done"
   return true
 end
 
--- Name des Zaubers in der Sprache des Clients, ohne Rang. nil, solange das Spiel ihn noch nicht geladen hat.
+-- Spell name in the client language, without rank. nil while the game has not loaded it yet.
 function Game.SpellName(id)
   local name
   if C_Spell and C_Spell.GetSpellName then name = Try(C_Spell.GetSpellName, id) end
@@ -77,7 +77,7 @@ function Game.SpellName(id)
   return name
 end
 
--- Rang-Text, z. B. „Rang 3“, wie ihn das Spiel zeigt (kann leer sein).
+-- Rank text as the game shows it, e.g. "Rank 3" (may be empty).
 function Game.SpellRank(id)
   local sub
   if C_Spell and C_Spell.GetSpellSubtext then sub = Try(C_Spell.GetSpellSubtext, id) end
@@ -89,7 +89,7 @@ function Game.SpellIcon(id)
   return nil
 end
 
--- „Name (Rang 3)“ oder Ersatztext, solange der Name lädt.
+-- "Name (Rank 3)", or a placeholder text while the name is loading.
 function Game.SpellLabel(id)
   local name = Game.SpellName(id)
   if not name then return ns.L.SPELL_LOADING:format(id) end
@@ -98,9 +98,9 @@ function Game.SpellLabel(id)
   return name
 end
 
--- Talente ------------------------------------------------------------------
--- Mentor liest die Talentbäume über C_Traits und ordnet die Talente des Guides über ihren Namen zu
--- (Spielname in Client-Sprache gegen die Namen im Guide). Gefundene Zuordnungen merkt es sich je Klasse.
+-- Talents ------------------------------------------------------------------
+-- Mentor reads the talent trees via C_Traits and matches the guide's talents by name
+-- (game name in the client language against the names in the guide). Matches found are remembered per class.
 
 local function norm(s)
   s = tostring(s or ""):lower()
@@ -120,7 +120,7 @@ local function activeConfig()
   return nil
 end
 
--- Liest alle Talentknoten: { nodeID, name, spellID, rank, max, posX, posY }. nil, wenn das Spiel nichts liefert.
+-- Reads all talent nodes: { nodeID, name, spellID, rank, max, posX, posY }. nil if the game returns nothing.
 function Game.ReadTalents()
   local cfg = activeConfig()
   if not cfg or not C_Traits.GetConfigInfo then return nil end
@@ -135,7 +135,8 @@ function Game.ReadTalents()
         local e = Try(C_Traits.GetEntryInfo, cfg, n.entryIDs[1])
         local d = e and e.definitionID and Try(C_Traits.GetDefinitionInfo, e.definitionID)
         local spellID = d and (d.spellID or d.overriddenSpellID)
-        local name = (d and d.overrideName and d.overrideName ~= "" and d.overrideName) or (spellID and Game.SpellName(spellID))
+        local name = (d and d.overrideName and d.overrideName ~= "" and d.overrideName)
+          or (spellID and Game.SpellName(spellID))
         out[#out + 1] = { nodeID = nodeID, treeID = treeID, name = name, spellID = spellID,
           rank = n.activeRank or n.currentRank or 0, max = n.maxRanks or 0, posX = n.posX, posY = n.posY }
       end
@@ -148,9 +149,9 @@ end
 local cache = { time = 0 }
 function Game.InvalidateTalents() cache.time = 0; cache.list = nil end
 
--- Die Spieldaten von Forever enthalten einzelne Knoten mit unmöglicher Position (z. B. posX 102800 statt 10280,
--- verwaiste Doppel mit derselben Zauber-ID). Solche Knoten bekommen odd = true: Position mehr als dreimal so groß
--- wie der Median ihres Baums.
+-- Forever's game data contains a few nodes with impossible positions (e.g. posX 102800 instead of 10280,
+-- orphaned duplicates with the same spell ID). Such nodes get odd = true: position more than three times
+-- the median of their tree.
 local function median(list)
   if #list == 0 then return nil end
   table.sort(list)
@@ -184,7 +185,7 @@ local function talentList()
   cache.byName = {}
   cache.bySpell = {}
   Game.MarkOddTalentNodes(cache.list or {})
-  -- Bei doppelter Zauber-ID oder doppeltem Namen gewinnt der Knoten mit gültiger Position.
+  -- With a duplicate spell ID or name, the node with a valid position wins.
   local function put(tbl, k, t)
     local old = tbl[k]
     if not old or (old.odd and not t.odd) then tbl[k] = t end
@@ -197,14 +198,16 @@ local function talentList()
   return cache.list
 end
 
--- Knoten zu einem Guide-Talent: gemerkte Zuordnung, sonst über die Zauber-ID (Feld spell), sonst über den Namen in einer der Sprachen des Guides.
+-- Node for a guide talent: remembered match, else by spell ID (field spell), else by name in one of the
+-- guide's languages.
 function Game.TalentNode(talent, class)
   if not talentList() then return nil end
   local map = MentorForeverDB and MentorForeverDB.talentMap
-  local key = (class or Game.Class()) .. ":" .. tostring(talent.key) .. ":" .. tostring(talent.tree) .. ":" .. tostring(talent.row) .. ":" .. tostring(talent.col)
+  local key = (class or Game.Class()) .. ":" .. tostring(talent.key) .. ":" .. tostring(talent.tree)
+    .. ":" .. tostring(talent.row) .. ":" .. tostring(talent.col)
   local nodeID = map and map[key]
   if nodeID and cache.byNode[nodeID] then return cache.byNode[nodeID] end
-  -- Zauber-ID der Talent-Definition: sprachunabhängig, daher zuerst
+  -- Spell ID of the talent definition: language-independent, so try it first
   if talent.spell and cache.bySpell[talent.spell] then
     local hit = cache.bySpell[talent.spell]
     if map then map[key] = hit.nodeID end
@@ -222,22 +225,22 @@ function Game.TalentNode(talent, class)
   return nil
 end
 
--- Rang eines Guide-Talents; nil, wenn das Spiel oder die Zuordnung keine Auskunft gibt.
+-- Rank of a guide talent; nil if the game or the match gives no answer.
 function Game.TalentRank(talent)
   local n = Game.TalentNode(talent)
   return n and n.rank or nil
 end
 
--- Makros -----------------------------------------------------------------
+-- Macros -----------------------------------------------------------------
 
 Game.MACRO_NAME_MAX = 16
 Game.MACRO_BODY_MAX = 255
-local DEFAULT_ICON = 134400 -- Fragezeichen; mit #showtooltip zeigt das Spiel das Zaubersymbol
+local DEFAULT_ICON = 134400 -- question mark; with #showtooltip the game shows the spell icon
 
 function Game.MacroName(m)
   local name = ns.Util.Text(m.name)
   if #name > Game.MACRO_NAME_MAX then
-    -- UTF-8-sicher kürzen
+    -- Shorten without splitting a UTF-8 character
     local cut = name:sub(1, Game.MACRO_NAME_MAX)
     while #cut > 0 and cut:byte(#cut) >= 0x80 and cut:byte(#cut) < 0xC0 do cut = cut:sub(1, -2) end
     if #cut > 0 and cut:byte(#cut) >= 0xC0 then cut = cut:sub(1, -2) end
@@ -246,7 +249,7 @@ function Game.MacroName(m)
   return name
 end
 
--- Makro-Text mit Zaubernamen in Client-Sprache. Gibt (text) oder (nil, grund) zurück.
+-- Macro text with spell names in the client language. Returns (text) or (nil, reason).
 function Game.MacroBody(m)
   local missing
   local body = m.body:gsub("{spell:(%d+)}", function(id)
@@ -259,8 +262,8 @@ function Game.MacroBody(m)
   return body
 end
 
--- Symbol für CreateMacro/EditMacro: immer eine Datei-ID. Ein voller Pfad („Interface\\Icons\\…“) ergibt im Spiel
--- einen leeren Rahmen; Symbolnamen werden deshalb über GetFileIDFromPath in eine ID umgerechnet.
+-- Icon for CreateMacro/EditMacro: always a file ID. A full path ("Interface\\Icons\\...") gives an empty frame
+-- in the game, so icon names are converted to an ID via GetFileIDFromPath.
 function Game.MacroIcon(m)
   if type(m.icon) == "number" then return m.icon end
   if type(m.icon) == "string" and m.icon:match("^[%w_]+$") and GetFileIDFromPath then
@@ -271,7 +274,7 @@ function Game.MacroIcon(m)
 end
 local macroIcon = Game.MacroIcon
 
--- Alle Namen, unter denen das Makro bestehen kann (jede Sprache des Guides, gekürzt).
+-- All names the macro may exist under (each language of the guide, shortened).
 local function candidateNames(m)
   local out, seen = {}, {}
   local saved = ns.Util.Text
@@ -293,17 +296,17 @@ function Game.FindMacro(m)
   return nil
 end
 
--- Welche Makros Mentor selbst angelegt hat: Schlüssel des Guide-Makros → Name, unter dem es angelegt wurde.
--- Je Charakter gespeichert; nur diese Makros darf Mentor ändern (eigene Makros gleichen Namens nie).
+-- Which macros Mentor created itself: guide macro key -> name it was created under.
+-- Saved per character; Mentor may only change these macros (never the player's own macros of the same name).
 local function ownedMacros()
   if not MentorForeverCharDB then return nil end
   if type(MentorForeverCharDB.guideMacros) ~= "table" then MentorForeverCharDB.guideMacros = {} end
   return MentorForeverCharDB.guideMacros
 end
 
--- Gehört das Makro an Stelle idx zu Mentor? Ja, wenn Mentor es unter diesem Namen für diesen Schlüssel angelegt hat,
--- oder wenn sein Text genau dem entspricht, was Mentor anlegen würde (Makros aus Version 1.0.0, die Mentor sich
--- noch nicht gemerkt hat, und kontoweite Makros von einem anderen Charakter). Solche Makros merkt sich Mentor dann.
+-- Does the macro at slot idx belong to Mentor? Yes if Mentor created it under this name for this key,
+-- or if its text is exactly what Mentor would create (macros from version 1.0.0 that Mentor has not
+-- remembered yet, and account-wide macros from another character). Mentor then remembers such macros.
 local function ownsMacro(m, idx)
   if not (idx and GetMacroInfo) then return false end
   local name, _, body = GetMacroInfo(idx)
@@ -317,7 +320,8 @@ local function ownsMacro(m, idx)
   return false
 end
 
--- Wie ownsMacro, zählt aber auch das Mentor-Makro, das m laut Guide ersetzt (gleicher Name möglich, z. B. „Angriff“).
+-- Like ownsMacro, but also counts the Mentor macro that m replaces per the guide (may share the name, e.g.
+-- "Attack").
 local function replacedMacro(m, guide)
   if not (m.replaces and guide) then return nil end
   for _, old in ipairs(guide.macros or {}) do if old.key == m.replaces then return old end end
@@ -329,14 +333,14 @@ local function ownsForGuide(m, idx, guide)
   return old ~= nil and ownsMacro(old, idx)
 end
 
--- Gibt es ein eigenes Makro des Spielers mit dem Namen dieses Guide-Makros? Dann fasst Mentor es nicht an.
+-- Does the player have an own macro with the name of this guide macro? Then Mentor leaves it alone.
 function Game.MacroTaken(m, guide)
   local idx = Game.FindMacro(m)
   return idx ~= nil and not ownsForGuide(m, idx, guide)
 end
 
--- Gibt es das Makro schon (von Mentor angelegt) mit allen seinen Zaubern? true/false, nil ohne Auskunft.
--- Ein eigenes Makro des Spielers mit gleichem Namen zählt nicht.
+-- Does the macro already exist (created by Mentor) with all its spells? true/false, nil without an answer.
+-- A player's own macro with the same name does not count.
 function Game.MacroExists(m)
   if not GetMacroIndexByName then return nil end
   local idx = Game.FindMacro(m)
@@ -350,8 +354,8 @@ function Game.MacroExists(m)
   return true
 end
 
--- Liegt das Makro auf einer Aktionsleiste? true/false, nil ohne Auskunft (Spiel bietet die Abfrage nicht).
--- Aktionsplätze 1 bis 180 umfassen alle Leisten. Ergebnis wird bis zur nächsten Änderung gemerkt.
+-- Is the macro on an action bar? true/false, nil without an answer (the game does not offer the query).
+-- Action slots 1 to 180 cover all bars. The result is cached until the next change.
 Game.ACTION_SLOTS = 180
 local onBarCache
 function Game.InvalidateActionBars() onBarCache = nil end
@@ -375,8 +379,8 @@ function Game.MacroOnBar(m)
   return name ~= nil and onBarCache.name[name] == true
 end
 
--- Legt das Makro an oder aktualisiert es. Ein Makro, das ein anderes ersetzt, übernimmt dessen Platz.
--- Gibt (index) oder (nil, grund) zurück: combat, loading, toolong, full, api, taken (eigenes Makro gleichen Namens).
+-- Creates or updates the macro. A macro that replaces another one takes over its slot.
+-- Returns (index) or (nil, reason): combat, loading, toolong, full, api, taken (own macro of the same name).
 function Game.EnsureMacro(m, guide)
   if Game.InCombat() then return nil, "combat" end
   if not (CreateMacro and EditMacro and GetMacroIndexByName) then return nil, "api" end
@@ -384,12 +388,12 @@ function Game.EnsureMacro(m, guide)
   if not body then return nil, why end
   local name = Game.MacroName(m)
   local idx = Game.FindMacro(m)
-  -- Eigenes Makro des Spielers mit diesem Namen: nicht überschreiben, nichts anlegen (sonst zwei gleichnamige).
+  -- The player's own macro with this name: do not overwrite and do not create one (else two share the name).
   if idx and not ownsForGuide(m, idx, guide) then return nil, "taken" end
   local owned = ownedMacros()
   local old = replacedMacro(m, guide)
   if old then
-    -- Das ersetzte Mentor-Makro übernimmt den Platz; ein eigenes Makro gleichen Namens bleibt stehen.
+    -- The replaced Mentor macro hands over its slot; a player's own macro of the same name stays.
     local oldIdx = idx or Game.FindMacro(old)
     if oldIdx and ownsMacro(old, oldIdx) then
       idx = oldIdx
@@ -415,7 +419,7 @@ function Game.EnsureMacro(m, guide)
   return res
 end
 
--- Makro an den Mauszeiger hängen, damit man es in die Leiste ziehen kann.
+-- Attach the macro to the cursor so it can be dragged onto a bar.
 function Game.PickupMacro(m, guide)
   local idx, why = Game.EnsureMacro(m, guide)
   if not idx then return nil, why end
@@ -423,9 +427,9 @@ function Game.PickupMacro(m, guide)
   return idx
 end
 
--- Begleiter ---------------------------------------------------------------
+-- Pet ---------------------------------------------------------------
 
--- Stufe des aktiven Begleiters oder nil (kein Begleiter da).
+-- Level of the active pet, or nil (no pet out).
 function Game.PetLevel()
   if not (UnitExists and UnitExists("pet")) then return nil end
   local lv = UnitLevel and UnitLevel("pet")
@@ -433,9 +437,9 @@ function Game.PetLevel()
   return nil
 end
 
--- Kennung des gerufenen Begleiters für das, was er gelernt hat: Name und Tierfamilie, oder nil ohne Begleiter.
--- Name und Familie bleiben beim Wegschicken und Rufen gleich; ob Forever eine dauerhafte Kennung (GUID) je Tier
--- liefert, ist noch zu prüfen. Zwei gleichnamige Tiere derselben Familie teilen sich daher die Liste.
+-- Key of the summoned pet for what it has learned: name and pet family, or nil without a pet.
+-- Name and family stay the same across dismiss and summon; whether Forever provides a lasting ID (GUID)
+-- per pet is still to check. Two pets of the same name and family therefore share the list.
 function Game.PetKey()
   if not (UnitExists and UnitExists("pet")) then return nil end
   local name = UnitName and UnitName("pet")
@@ -444,9 +448,9 @@ function Game.PetKey()
   return name .. "|" .. tostring(family or "")
 end
 
--- Liste der Fähigkeiten, die der gerufene Begleiter gelernt hat (Zauber-ID → true), oder nil ohne Begleiter.
--- Bis Version 1.0.0 merkte sich Mentor das je Charakter (petLearned); diese Liste geht einmalig an den ersten
--- Begleiter, den Mentor danach sieht, denn sie stammt fast immer von ihm.
+-- List of abilities the summoned pet has learned (spell ID -> true), or nil without a pet.
+-- Up to version 1.0.0 Mentor kept this per character (petLearned); that list goes once to the first
+-- pet Mentor sees afterwards, since it almost always came from that pet.
 local function petLearned(create)
   local char = MentorForeverCharDB
   local key = Game.PetKey()
@@ -461,10 +465,10 @@ local function petLearned(create)
 end
 Game.PetLearnedList = petLearned
 
--- Kann der gerufene Begleiter diese Fähigkeit? true oder nil, nie false: Ob ein Rang erlernt ist, verrät das Spiel
--- nicht sicher. Mentor merkt sich deshalb je Begleiter, was die Wildtierausbildung als erlernt zeigt
--- (Game.RememberPetAbility), und schaut zusätzlich ins Zauberbuch des Jägers und des Begleiters.
--- Ohne gerufenen Begleiter: nil (Mentor weiß nicht, welches Tier gemeint ist).
+-- Does the summoned pet know this ability? true or nil, never false: the game does not reliably tell
+-- whether a rank is learned. So Mentor remembers per pet what the Beast Training window shows as learned
+-- (Game.RememberPetAbility), and also checks the hunter's and the pet's spellbook.
+-- Without a summoned pet: nil (Mentor does not know which beast is meant).
 function Game.PetAbilityKnown(id)
   local seen = petLearned(false)
   if type(seen) == "table" and seen[id] then return true end
@@ -480,15 +484,15 @@ function Game.RememberPetAbility(id)
   if list then list[id] = true end
 end
 
--- Nötige Begleiterstufe einer Begleiter-Fähigkeit aus dem Datenmodul (petLevel), oder nil, wenn unbekannt.
+-- Pet level required for a pet ability, from the data module (petLevel), or nil if unknown.
 function Game.PetAbilityLevel(id)
   local info = ns.Data and ns.Data.PetAbility and ns.Data.PetAbility(id)
   return info and type(info.petLevel) == "number" and info.petLevel or nil
 end
 
--- Hat der Jäger diese Begleiter-Fähigkeit schon beim Tierausbilder gekauft (oder beim Zähmen gelernt)?
--- true oder nil. Quelle: was Mentor beim Tierausbilder gesehen hat (erlernt oder als erfüllte Voraussetzung eines
--- höheren Rangs). Kann der Begleiter sie schon, ist sie erst recht gekauft.
+-- Has the hunter already bought this pet ability from the pet trainer (or learned it by taming)?
+-- true or nil. Source: what Mentor saw at the pet trainer (learned, or as a met prerequisite of a
+-- higher rank). If the pet already knows it, it is certainly bought.
 function Game.PetAbilityBought(id)
   local seen = MentorForeverCharDB and MentorForeverCharDB.petBought
   if type(seen) == "table" and seen[id] then return true end
@@ -502,7 +506,7 @@ function Game.RememberPetBought(id)
   MentorForeverCharDB.petBought[id] = true
 end
 
--- Gesamtzustand für die Aufgaben (siehe Tasks.Status)
+-- Overall state for the tasks (see Tasks.Status)
 function Game.State()
   return {
     level = Game.Level(),

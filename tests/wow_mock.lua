@@ -1,6 +1,6 @@
--- Grobe Nachbildung der WoW-Oberfläche für Rauchtests außerhalb des Spiels.
--- Jedes Fensterobjekt nimmt jeden Methodenaufruf an. Nur was die Logik braucht, liefert echte Werte.
--- Es prüft nicht, ob etwas richtig aussieht, sondern dass beim Öffnen, Wechseln und Importieren kein Lua-Fehler entsteht.
+-- Rough imitation of the WoW UI for smoke tests outside the game.
+-- Every frame object accepts every method call. Only what the logic needs returns real values.
+-- It does not check that things look right, only that opening, switching and importing raise no Lua error.
 
 MOCK = { level = 12, class = "HUNTER", known = { [75] = true, [2973] = true, [13163] = true, [1978] = true },
   macros = {}, events = {}, frames = {}, locale = "deDE", printed = {} }
@@ -17,7 +17,7 @@ local function newObject(kind)
   methods.IsShown = function(self) return self._shown end
   methods.IsVisible = function(self) return self._shown end
   methods.SetText = function(self, t) self._text = t; local fs = rawget(self, "_fs"); if fs then fs._text = t end end
-  -- Knopftext: eigene FontString, Breite grob 6 je Zeichen (kleine Schrift 5)
+  -- Button text: its own FontString, width roughly 6 per character (small font 5)
   methods.GetFontString = function(self) return rawget(self, "_fs") end
   methods.SetNormalFontObject = function(self, f) self._font = f; local fs = rawget(self, "_fs"); if fs then fs._font = f end end
   methods.GetUnboundedStringWidth = function(self)
@@ -52,7 +52,7 @@ local function newObject(kind)
     if methods[k] then return methods[k] end
     return function() return nil end
   end })
-  -- Bausteine aus Vorlagen
+  -- Building blocks from templates
   o.text = nil
   return o
 end
@@ -64,7 +64,7 @@ function CreateFrame(kind, name, parent, template)
   if template and template:find("CheckButton") then f.text = newObject("FontString") end
   if template and template:find("UICheckButtonTemplate") then f.Text = newObject("FontString") end
   if kind == "PlayerModel" then
-    -- 3D-Modell: merkt sich die Kreatur; „geladen“ nur, wenn MOCK.modelLoaded gesetzt ist
+    -- 3D model: remembers the creature; "loaded" only if MOCK.modelLoaded is set
     f.SetCreature = function(self, id) MOCK.creature = id end
     f.GetModelFileID = function() return MOCK.modelLoaded and 123456 or nil end
     f.GetFacing = function() return 0 end
@@ -119,7 +119,8 @@ C_Spell = {
   DoesSpellExist = function(id) return id < 2000000 end,
   RequestLoadSpellData = function() end,
 }
--- Zauberbuch wie in WoW Forever (12.x): nur C_SpellBook, die alten globalen IsSpellKnown/IsPlayerSpell gibt es hier bewusst nicht.
+-- Spellbook as in WoW Forever (12.x): only C_SpellBook; the old globals IsSpellKnown/IsPlayerSpell are left out
+-- on purpose.
 Enum = Enum or {}
 Enum.SpellBookSpellBank = { Player = 0, Pet = 1 }
 local function bankOf(bank) return bank == Enum.SpellBookSpellBank.Pet and (MOCK.petKnown or {}) or MOCK.known end
@@ -128,8 +129,8 @@ C_SpellBook = {
   IsSpellInSpellBook = function(id, bank, includeOverrides) return bankOf(bank)[id] or false end,
 }
 C_CurrencyInfo = { GetCoinTextureString = function(m) return tostring(m) .. "c" end }
--- Karten: Weltposition = Kartenpunkt * 1000 Yards, Kontinent aus MOCK.continent (Standard 1).
--- MOCK.worldOffset[map] = { ox, oy, Größe } legt eine Karte für Wegtests an eine eigene Stelle.
+-- Maps: world position = map point * 1000 yards, continent from MOCK.continent (default 1).
+-- MOCK.worldOffset[map] = { ox, oy, size } puts a map at its own place for route tests.
 MOCK.continent = { [1411] = 2, [1412] = 2, [1413] = 2, [1438] = 2, [1454] = 2, [1456] = 2, [1457] = 2 }
 MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1429, 0.5, 0.4
 function CreateVector2D(x, y) return { x = x, y = y, GetXY = function(self) return self.x, self.y end } end
@@ -148,11 +149,11 @@ C_Map = {
   ClearUserWaypoint = function() MOCK.waypoint = nil end,
   GetUserWaypoint = function() return MOCK.waypoint end,
 }
--- Rückfragen des Spiels (StaticPopup): merkt sich die letzte, angenommen wird im Test von Hand.
+-- Game confirmations (StaticPopup): remembers the last one; the test accepts it by hand.
 StaticPopupDialogs = {}
 function StaticPopup_Show(which, a1, a2, data) MOCK.popup = { which = which, text_arg1 = a1, data = data }; return {} end
 C_SuperTrack = { SetSuperTrackedUserWaypoint = function(v) MOCK.superTrack = v end }
--- Talentbaum: zwei Knoten mit Namen wie im deutschen Client
+-- Talent tree: two nodes with names as in the German client
 C_ClassTalents = { GetActiveConfigID = function() return 1 end }
 C_Traits = {
   GetConfigInfo = function() return { treeIDs = { 10 } } end,
@@ -161,14 +162,14 @@ C_Traits = {
   GetEntryInfo = function(_, e) return { definitionID = e } end,
   GetDefinitionInfo = function(d) return { spellID = d, overrideName = d == 1010 and "Tödliche Aspekte" or "Belastbarkeit-Ausbildung" } end,
 }
--- Makros
+-- Macros
 function GetMacroIndexByName(name) for i, m in ipairs(MOCK.macros) do if m.name == name then return i end end return 0 end
 function GetMacroInfo(i) local m = MOCK.macros[i]; if m then return m.name, m.icon, m.body end end
 function GetNumMacros() return 0, #MOCK.macros end
 function CreateMacro(name, icon, body, perChar) table.insert(MOCK.macros, { name = name, icon = icon, body = body }); return #MOCK.macros end
 function EditMacro(i, name, icon, body) MOCK.macros[i] = { name = name, icon = icon, body = body }; return i end
 function PickupMacro(i) MOCK.picked = i end
--- Aktionsleisten: MOCK.actions[slot] = Makro-Index
+-- Action bars: MOCK.actions[slot] = macro index
 MOCK.actions = {}
 function GetActionInfo(slot) local i = MOCK.actions[slot]; if i then return "macro", i end end
 function GetActionText(slot) local i = MOCK.actions[slot]; local m = i and MOCK.macros[i]; return m and m.name end
@@ -181,7 +182,7 @@ function MOCK.fire(event, ...)
   end
 end
 
--- Weltkarte (Blizzard_MapCanvas / Blizzard_WorldMap), nur so weit, wie Datenanbieter und Pins sie brauchen
+-- World map (Blizzard_MapCanvas / Blizzard_WorldMap), only as far as data providers and pins need it
 MapCanvasDataProviderMixin = {
   OnAdded = function(self, map) self.owningMap = map end,
   GetMap = function(self) return self.owningMap end,
@@ -218,7 +219,7 @@ GameTooltip.SetText = function(self, t) MOCK.tooltip = { t } end
 GameTooltip.AddLine = function(self, t) table.insert(MOCK.tooltip, t) end
 GameTooltip.SetOwner = function(self, o) self._owner = o end
 GameTooltip.IsOwned = function(self, o) return self._owner == o end
--- Namen von Wesen in Spielsprache: MOCK.npcNames[npc]; fehlt einer, kennt der Client ihn noch nicht.
+-- Creature names in the game language: MOCK.npcNames[npc]; if one is missing, the client does not know it yet.
 MOCK.npcNames = {}
 C_TooltipInfo = C_TooltipInfo or {}
 C_TooltipInfo.GetHyperlink = function(link)
@@ -228,6 +229,6 @@ C_TooltipInfo.GetHyperlink = function(link)
   return { lines = {} }
 end
 
--- Menüs (Blizzard_Menu): Menu.ModifyMenu merkt sich die Erweiterung je Menü-Tag
+-- Menus (Blizzard_Menu): Menu.ModifyMenu remembers the extension per menu tag
 MOCK.menus = {}
 Menu = { ModifyMenu = function(tag, f) MOCK.menus[tag] = f end }

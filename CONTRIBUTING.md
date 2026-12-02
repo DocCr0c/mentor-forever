@@ -14,7 +14,7 @@ Thanks for wanting to help! Mentor Forever is a guide addon for **World of Warcr
 
 1. Fork the repository and work on a branch of your own.
 2. Read the [coding guidelines](docs/coding-guidelines.md#english) and follow the layout in [`docs/mentor/schnittstellen.md`](docs/mentor/schnittstellen.md): core in `addon/MentorForever`, texts in `Locales/`, graphics in `Media/`, class guides as separate modules.
-3. Check outside the game: `pip install lupa`, then `python3 tests/run.py`. All checks must pass.
+3. Check outside the game: `pip install -r tests/requirements.txt`, then `python3 tests/run.py`. It runs every test, including the coding-guideline checks and Ruff. All checks must pass.
 4. Test in the game if you can, and write in the PR what you tested.
 5. Describe in the PR **what** changes and **why**.
 
@@ -50,7 +50,7 @@ Danke, dass du helfen willst! Mentor Forever ist ein Guide-Addon für **World of
 
 1. Forke das Repository und arbeite auf einem eigenen Branch.
 2. Lies die [Code-Regeln](docs/coding-guidelines.md#deutsch) und halte dich an den Aufbau in [`docs/mentor/schnittstellen.md`](docs/mentor/schnittstellen.md): Kern in `addon/MentorForever`, Texte in `Locales/`, Grafiken in `Media/`, Klassen-Guides als eigene Module.
-3. Prüfe außerhalb des Spiels: `pip install lupa`, dann `python3 tests/run.py`. Alle Prüfungen müssen bestehen.
+3. Prüfe außerhalb des Spiels: `pip install -r tests/requirements.txt`, dann `python3 tests/run.py`. Das startet alle Tests, auch die Prüfung der Code-Regeln und Ruff. Alle Prüfungen müssen bestehen.
 4. Teste im Spiel, wenn möglich, und schreib in den PR, was du getestet hast.
 5. Beschreibe im PR, **was** sich ändert und **warum**.
 

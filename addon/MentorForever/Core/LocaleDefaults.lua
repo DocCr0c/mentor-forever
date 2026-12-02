@@ -1,10 +1,10 @@
--- Mentor Forever: deutsche Standardtexte aller Schlüssel, die der Kern benutzt.
--- Letzte Stufe der Textsuche (siehe docs/mentor/schnittstellen.md). Die richtigen Texte stehen in Locales/*.lua;
--- diese Datei sorgt nur dafür, dass nie ein nackter Schlüssel erscheint.
+-- Mentor Forever: German default texts for every key the core uses.
+-- Last stage of the text lookup (see docs/mentor/schnittstellen.md). The real texts live in Locales/*.lua;
+-- this file only makes sure a bare key never shows up.
 local _, ns = ...
 
 ns.LDefaults = {
-  -- Fenster
+  -- Window
   WINDOW_TITLE = "Mentor Forever",
   WINDOW_TAB_NOW = "Jetzt",
   WINDOW_TAB_LEVELS = "Stufen",
@@ -21,7 +21,7 @@ ns.LDefaults = {
   WINDOW_UNKNOWN_HINT = "Das Spiel gibt dazu keine Auskunft. Prüfe es selbst.",
   WINDOW_SETTINGS = "Einstellungen",
 
-  -- Aufgaben
+  -- Tasks
   TASK_TALENT = "Talentpunkt: %s %d/%d",
   TASK_TRAINER = "Beim Lehrer lernen",
   TASK_PET = "Beim Tierausbilder erlernen",
@@ -58,7 +58,7 @@ ns.LDefaults = {
   MACRO_PICKUP_HINT = "Klicken: Das Makro hängt am Mauszeiger. Leg es auf einen freien Platz deiner Aktionsleiste.",
   MACRO_NOT_ON_BAR = "Angelegt, aber noch auf keiner Aktionsleiste.",
 
-  -- Zustände
+  -- States
   STATUS_LEARN = "Lernen",
   STATUS_SKIP = "Überspringen",
   STATUS_OPTIONAL = "Optional",
@@ -66,12 +66,12 @@ ns.LDefaults = {
   STATUS_DONE = "Erledigt",
   STATUS_OPEN = "Offen",
 
-  -- Stufenbuch
+  -- Level book
   LEVEL_HEADER = "Stufe %d",
   LEVEL_CURRENT = "deine Stufe",
   LEVEL_TALENT = "Talent: %s %d/%d",
 
-  -- Makros
+  -- Macros
   MACRO_CREATE = "Anlegen",
   MACRO_UPDATE = "Aktualisieren",
   MACRO_DRAG_HINT = "Klicken oder ziehen: Makro anlegen und in die Aktionsleiste ziehen.",
@@ -164,7 +164,7 @@ ns.LDefaults = {
   IMPORT_ERR_otherClass = "Der Guide ist für %s, nicht für deine Klasse. Er erscheint nur bei passenden Charakteren.",
   IMPORT_ERR_talentNotFound = "Talent „%s“ wurde im Talentbaum nicht gefunden. Es wird nicht automatisch abgehakt.",
 
-  -- Einstellungen
+  -- Settings
   SETTINGS_LANGUAGE = "Sprache",
   SETTINGS_LANGUAGE_AUTO = "Spielsprache",
   SETTINGS_GUIDES = "Guides für deine Klasse",
@@ -183,25 +183,25 @@ ns.LDefaults = {
   SETTINGS_PROMPT_SELECT = "Alles markieren",
   SETTINGS_PROMPT_COPY_HINT = "Markiert. Jetzt Strg+C drücken.",
 
-  -- Kopierfenster
+  -- Copy window
   COPY_TITLE = "Text kopieren",
   COPY_HINT = "Der Text ist markiert. Strg+C kopiert ihn.",
   CLOSE = "Schließen",
 
-  -- Minikarte
+  -- Minimap
   MINIMAP_LEFT = "Linksklick: Fenster öffnen oder schließen",
   MINIMAP_RIGHT = "Rechtsklick: Einstellungen",
   MINIMAP_DRAG = "Ziehen: Knopf verschieben",
   MINIMAP_OPEN_COUNT = "%d offene Aufgaben",
 
-  -- Stufenaufstieg
+  -- Level up
   LEVELUP_SUMMARY = "Stufe %d: %s",
   LEVELUP_TALENT = "Talentpunkt in %s",
   LEVELUP_TRAINER = "beim Lehrer %s",
   LEVELUP_MACRO = "Makro %s",
   LEVELUP_NOTHING = "nichts Neues",
 
-  -- Befehle und Fehlersuche
+  -- Commands and debugging
   SLASH_HELP = "Befehle: /mentor (Fenster), /mentor import, /mentor optionen, /mentor talente, /mentor lehrer, /mentor tierlehrer, /mentor debug, /mentor reset. Kurzform: /mf",
   TALENTS_SCAN_TITLE = "Talentbaum aus dem Spiel",
   TALENTS_SCAN_NONE = "Das Spiel liefert gerade keine Talentdaten. Öffne einmal das Talentfenster und versuch es erneut.",
@@ -210,7 +210,7 @@ ns.LDefaults = {
   GUIDE_REJECTED = "Der eingebaute Guide %s ist fehlerhaft und wurde nicht geladen. Details: /mentor debug",
 }
 
--- Ohne Sprachdateien (z. B. in Tests) gibt es trotzdem Texte.
+-- Texts still exist without language files (e.g. in tests).
 if not ns.L then
   ns.L = setmetatable({}, { __index = function(_, k) return ns.LDefaults[k] or k end })
 end

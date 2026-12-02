@@ -1,20 +1,21 @@
--- Mentor Forever: Rückmeldungen. Das Spiel kann keine Links öffnen, deshalb zeigt Mentor die Adressen zum Kopieren
--- und einen Infoblock mit den technischen Angaben, die man zum Nachvollziehen eines Fehlers braucht.
--- Der Infoblock nennt keine Charakternamen, Realms oder Gilden.
+-- Mentor Forever: feedback. The game cannot open links, so Mentor shows the addresses for copying,
+-- plus an info block with the technical details needed to reproduce a bug.
+-- The info block never names characters, realms or guilds.
 local _, ns = ...
 local Game = ns.Game
 
 local Feedback = {}
 ns.Feedback = Feedback
 
--- Formular ohne Anmeldung (Google Forms). FORM_URL ist die Adresse „…/viewform“, FORM_INFO_ENTRY die Kennung
--- des Felds „Infoblock“ (aus dem vorausgefüllten Link, z. B. "entry.123456789"). Leer: Mentor zeigt nur GitHub.
-Feedback.FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfcNUWUXN-MdAI8t14Nvf9e949K8x4NzOGU659ZVoz_pIS9Cg/viewform"
+-- Form without sign-in (Google Forms). FORM_URL is the ".../viewform" address, FORM_INFO_ENTRY the ID
+-- of the "Infoblock" field (from the prefilled link, e.g. "entry.123456789"). Empty: Mentor shows only GitHub.
+Feedback.FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSfcNUWUXN-MdAI8t14Nvf9e949K8x4NzOGU659ZVoz_pIS9Cg/viewform"
 Feedback.FORM_INFO_ENTRY = "entry.22048560"
--- Für alle mit GitHub-Konto
+-- For everyone with a GitHub account
 Feedback.ISSUES_URL = "https://github.com/DocCr0c/mentor-forever/issues/new/choose"
 
--- Prozentkodierung für den Teil hinter „=“ in einer Adresse (RFC 3986, ungeschützte Zeichen bleiben).
+-- Percent-encoding for the part after "=" in an address (RFC 3986, unreserved characters are kept).
 function Feedback.Encode(s)
   return (tostring(s or ""):gsub("[^%w%-%._~]", function(c) return ("%%%02X"):format(c:byte()) end))
 end
@@ -31,7 +32,7 @@ local function guideLine()
   return table.concat(parts, ", ")
 end
 
--- Infoblock auf Englisch, damit ihn jeder lesen kann, der den Fehler bearbeitet.
+-- Info block in English, so anyone handling the bug can read it.
 function Feedback.Info()
   local version, build, _, toc
   if GetBuildInfo then version, build, _, toc = GetBuildInfo() end
@@ -50,7 +51,7 @@ end
 
 function Feedback.HasForm() return type(Feedback.FORM_URL) == "string" and Feedback.FORM_URL ~= "" end
 
--- Link zum Formular; mit Feldkennung gleich mit eingetragenem Infoblock. nil, solange kein Formular eingerichtet ist.
+-- Link to the form; with a field ID the info block is filled in already. nil while no form is set up.
 function Feedback.FormLink(info)
   if not Feedback.HasForm() then return nil end
   local entry = Feedback.FORM_INFO_ENTRY
