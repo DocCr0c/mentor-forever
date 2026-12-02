@@ -90,7 +90,18 @@ def fetch_items(build):
     for fn in sorted(os.listdir(cdir)):
         if fn.endswith(".py"):
             with open(os.path.join(cdir, fn), encoding="utf-8") as f:
-                ids |= {int(x) for x in re.findall(r"\{item:(\d+)\}", f.read())}
+                text = f.read()
+            ids |= {int(x) for x in re.findall(r"\{item:(\d+)\}", text)}
+            # playstyle gear (1.7.0): "item": 12640, "alt": [13340, ...]
+            ids |= {int(x) for x in re.findall(r'"item":\s*(\d+)', text)}
+            for alt in re.findall(r'"alt":\s*\[([\d,\s]*)\]', text):
+                ids |= {int(x) for x in re.findall(r"\d+", alt)}
+    # the hunter guide is maintained by hand in Lua: gear entries "item = 12640, alt = { ... }"
+    with open(os.path.join(ROOT, "addon", "MentorForever_Hunter", "Guide.lua"), encoding="utf-8") as f:
+        text = f.read()
+    ids |= {int(x) for x in re.findall(r"\bitem = (\d+)", text)}
+    for alt in re.findall(r"\balt = \{([\d,\s]*)\}", text):
+        ids |= {int(x) for x in re.findall(r"\d+", alt)}
     items = {}
     for code, loc in LANG.items():
         for r in table("ItemSparse", build, loc):

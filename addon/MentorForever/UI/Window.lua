@@ -1,6 +1,6 @@
 -- Mentor Forever: the guide window. Movable and resizable; position and size are saved.
--- Tabs: Now (open tasks), Levels (level book 1–60), Macros, Tips, plus the tabs modules register through the
--- module interface (Core/Modules.lua), e.g. "Taming" from the hunter module.
+-- Tabs: Now (open tasks), Levels (level book 1–60), Playstyle (UI/Playstyle.lua), Macros, Tips, plus the tabs
+-- modules register through the module interface (Core/Modules.lua), e.g. "Taming" from the hunter module.
 -- Top right: Feedback, Find trainer, Options.
 local _, ns = ...
 local L = ns.L
@@ -10,9 +10,9 @@ local Window = {}
 ns.Window = Window
 
 local DEFAULT = { w = 440, h = 540 }
-local TABS = { "now", "levels", "macros", "tips" }
-local TAB_TEXT = { now = "WINDOW_TAB_NOW", levels = "WINDOW_TAB_LEVELS", macros = "WINDOW_TAB_MACROS",
-  tips = "WINDOW_TAB_TIPS" }
+local TABS = { "now", "levels", "playstyle", "macros", "tips" }
+local TAB_TEXT = { now = "WINDOW_TAB_NOW", levels = "WINDOW_TAB_LEVELS", playstyle = "WINDOW_TAB_PLAYSTYLE",
+  macros = "WINDOW_TAB_MACROS", tips = "WINDOW_TAB_TIPS" }
 local TAB_WIDTH, TAB_GAP = 92, 4
 local ICON = 28
 local PAD = 8
@@ -158,7 +158,7 @@ local function itemLabel(k)
 end
 
 -- Entries for a tab. Each entry: { header = text } or
--- { icon, frame, title, detail, action = { text, func }, drag = func, tooltip = { … } }
+-- { icon, frame, title, detail, action = { text, func }, drag = func, tooltip = { … }, item = itemID }
 local build = {}
 
 -- frameSlug: "naechster-schritt" for the first open task, "empfohlen" for others at the player's level,
@@ -458,6 +458,11 @@ function build.tools(out)
   end
 end
 
+-- Playstyle: explanation, rotation, stat priority and gear list (built in UI/Playstyle.lua).
+function build.playstyle(g, out)
+  if ns.PlaystyleTab then ns.PlaystyleTab.Build(g, out) end
+end
+
 function build.tips(g, out)
   for _, n in ipairs(g.notes or {}) do
     out[#out + 1] = { icon = ns.Media("icon", "tipp"), title = Util.Text(n.title), detail = Util.Text(n.text) }
@@ -524,10 +529,21 @@ local function newRow()
   r.action = W.Button(r, "", 96, 170)
   r.action:SetHeight(20)
   r:SetScript("OnDragStart", function(self) if self.dragFunc then self.dragFunc() end end)
-  r:SetScript("OnClick", function(self) if self.dragFunc then self.dragFunc() end end)
+  r:SetScript("OnClick", function(self)
+    -- Item rows: shift-click links the item in chat, ctrl-click shows it in the dressing room (game standard).
+    if self.item and Game.ItemLink and HandleModifiedItemClick then
+      local link = Game.ItemLink(self.item)
+      if link and HandleModifiedItemClick(link) then return end
+    end
+    if self.dragFunc then self.dragFunc() end
+  end)
   r:SetScript("OnEnter", function(self)
     if self.preview and ns.ModelPreview then
       ns.ModelPreview.Show(frame, self.preview, self.place, self.previewName, self.previewIcon)
+    elseif self.item then
+      GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+      if GameTooltip.SetItemByID then GameTooltip:SetItemByID(self.item) end
+      GameTooltip:Show()
     elseif self.spell then
       GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
       if GameTooltip.SetSpellByID then GameTooltip:SetSpellByID(self.spell) end
@@ -637,6 +653,7 @@ local function render(entries)
       end
       r.dragFunc = e.drag
       r.spell = e.spell
+      r.item = e.item
       r.tip = e.tooltip
       r.preview, r.place, r.previewName, r.previewIcon = e.preview, e.place, e.previewName, e.previewIcon
       r:Show()

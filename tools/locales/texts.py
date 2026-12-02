@@ -2484,3 +2484,222 @@ T("FEEDBACK_INFO_IN_LINK",
   pt="O link do formulário já o inclui. Para o GitHub, selecione e copie-o aqui.",
   ru="Ссылка на форму уже содержит его. Для GitHub выделите и скопируйте его здесь.",
   uses=["MENU_EDIT_COPY"])
+
+# ---------------------------------------------------------------------------
+section("Core: playstyle, rotation, stats, gear (1.7.0, UI/Playstyle.lua)")
+
+T("WINDOW_TAB_PLAYSTYLE",
+  de="Spielweise", en="Playstyle", fr="Style de jeu", es="Estilo", pt="Estilo", ru="Стиль игры",
+  note="Tab title; short, the window has up to six tabs.")
+
+T("PLAYSTYLE_NONE",
+  de="Dieser Guide hat noch keine Spielweise", en="This guide has no playstyle yet",
+  fr="Ce guide n’a pas encore de style de jeu", es="Esta guía aún no tiene estilo de juego",
+  pt="Este guia ainda não tem estilo de jogo", ru="В этом руководстве пока нет стиля игры")
+
+T("PLAYSTYLE_NONE_HINT",
+  de="Rotation, Werte und Ausrüstung kommen aus dem Guide. Eingebaute Guides haben sie; bei importierten Guides fragt der Ersteller sie mit dem KI-Prompt dazu an.",
+  en="Rotation, stats and gear come from the guide. Built-in guides have them; for imported guides the author can add them with the AI prompt.",
+  fr="La rotation, les caractéristiques et l’équipement viennent du guide. Les guides intégrés les ont ; pour un guide importé, son auteur peut les ajouter avec le prompt IA.",
+  es="La rotación, los atributos y el equipo vienen de la guía. Las guías integradas los tienen; en las importadas, su autor puede añadirlos con el prompt de IA.",
+  pt="Rotação, atributos e equipamento vêm do guia. Os guias embutidos já os têm; nos importados, o autor pode adicioná-los com o prompt de IA.",
+  ru="Ротация, характеристики и снаряжение берутся из руководства. Во встроенных они есть; в импортированных автор может добавить их через запрос к ИИ.")
+
+T("PLAYSTYLE_ABOUT",
+  de="So spielst du", en="How you play", fr="Comment jouer", es="Cómo se juega", pt="Como jogar",
+  ru="Как играть")
+
+T("PLAYSTYLE_ROTATION",
+  de="Rotation und Prioritäten", en="Rotation and priorities", fr="Rotation et priorités",
+  es="Rotación y prioridades", pt="Rotação e prioridades", ru="Ротация и приоритеты")
+
+T("PLAYSTYLE_NOW",
+  de="jetzt", en="now", fr="maintenant", es="ahora", pt="agora", ru="сейчас",
+  note="Marks the rotation and stat entry for the player's level.")
+
+T("PLAYSTYLE_STATS",
+  de="Werte-Reihenfolge", en="Stat priority", fr="Priorité des caractéristiques", es="Prioridad de atributos",
+  pt="Prioridade de atributos", ru="Приоритет характеристик",
+  uses=["STAT_CATEGORY_ATTRIBUTES"])
+
+T("PLAYSTYLE_FROM_LEVEL",
+  de="Ab Stufe %d", en="From level %d", fr="À partir du niveau %d", es="Desde el nivel %d", pt="A partir do nível %d",
+  ru="С %d-го уровня")
+
+T("PLAYSTYLE_GEAR",
+  de="Ausrüstung: %s (%d/%d angelegt)", en="Gear: %s (%d/%d worn)", fr="Équipement : %s (%d/%d porté)",
+  es="Equipo: %s (%d/%d puesto)", pt="Equipamento: %s (%d/%d equipado)", ru="Снаряжение: %s (надето %d/%d)",
+  note="%s = group title, %d = items worn, %d = items in the group.")
+
+T("PLAYSTYLE_GEAR_LATER",
+  de="Gilt ab Stufe %d", en="Applies from level %d", fr="S’applique à partir du niveau %d",
+  es="Se aplica desde el nivel %d", pt="Vale a partir do nível %d", ru="Действует с %d-го уровня")
+
+T("PLAYSTYLE_GEAR_NOW",
+  de="Das ist deine Ausrüstung für jetzt", en="This is your gear for now", fr="Voici votre équipement actuel",
+  es="Este es tu equipo para ahora", pt="Este é o seu equipamento para agora", ru="Это ваше снаряжение на сейчас")
+
+T("PLAYSTYLE_GEAR_HINT",
+  de="Gold: angelegt · Silber: Alternative angelegt · Grün: in der Tasche oder Bank, anlegen · Orange: fehlt noch. Umschalt-Klick verlinkt im Chat, Strg-Klick zeigt das Teil in der Anprobe.",
+  en="Gold: worn · Silver: alternative worn · Green: in your bags or bank, put it on · Orange: still missing. Shift-click links it in chat, Ctrl-click shows it in the dressing room.",
+  fr="Or : porté · Argent : alternative portée · Vert : dans vos sacs ou à la banque, à équiper · Orange : manquant. Maj-clic pour le lier dans la discussion, Ctrl-clic pour l’essayer dans la cabine d’essayage.",
+  es="Oro: puesto · Plata: alternativa puesta · Verde: en tus bolsas o en el banco, póntelo · Naranja: aún falta. Mayús-clic lo enlaza en el chat, Ctrl-clic lo muestra en el probador.",
+  pt="Dourado: equipado · Prateado: alternativa equipada · Verde: nas bolsas ou no banco, equipe · Laranja: ainda falta. Shift-clique cria o link no bate-papo, Ctrl-clique mostra no provador.",
+  ru="Золото: надето · Серебро: надета замена · Зеленый: в сумках или банке, наденьте · Оранжевый: еще нет. Shift-щелчок — ссылка в чат, Ctrl-щелчок — примерочная.",
+  uses=["DRESSUP_FRAME"], check=["fr", "es", "pt", "ru"],
+  note="Colours of the gear rows. Dressing room: name of the game's DressUpFrame.")
+
+T("PLAYSTYLE_SOURCES_HEADER",
+  de="Quellen", en="Sources", fr="Sources", es="Fuentes", pt="Fontes", ru="Источники")
+
+T("PLAYSTYLE_SOURCES",
+  de="Rotation, Werte und Ausrüstung stammen aus diesen Guide-Seiten und wurden an WoW Forever angepasst. Teile mit dem Vermerk „eigene Ableitung“ sind aus Spieldaten abgeleitet, weil es dafür keine guten Quellen gab.",
+  en="Rotation, stats and gear come from these guide sites and were adapted to WoW Forever. Items marked “own derivation” were derived from game data because there were no good sources for them.",
+  fr="La rotation, les caractéristiques et l’équipement viennent de ces sites de guides et ont été adaptés à WoW Forever. Les objets marqués « déduction propre » ont été déduits des données du jeu, faute de bonnes sources.",
+  es="La rotación, los atributos y el equipo provienen de estas webs de guías y se adaptaron a WoW Forever. Los objetos marcados como «deducción propia» se dedujeron de los datos del juego porque no había buenas fuentes.",
+  pt="Rotação, atributos e equipamento vêm destes sites de guias e foram adaptados ao WoW Forever. Itens marcados como “dedução própria” foram deduzidos dos dados do jogo por falta de boas fontes.",
+  ru="Ротация, характеристики и снаряжение взяты с этих сайтов с руководствами и адаптированы под WoW Forever. Предметы с пометкой «собственный вывод» выведены из игровых данных, потому что хороших источников не было.")
+
+T("GEAR_STATE_EQUIPPED", gs="EQUIPPED")
+
+T("GEAR_STATE_ALT",
+  de="Alternative angelegt", en="Alternative worn", fr="Alternative portée", es="Alternativa puesta",
+  pt="Alternativa equipada", ru="Надета замена")
+
+T("GEAR_STATE_BAGS",
+  de="In Tasche oder Bank: anlegen", en="In your bags or bank: put it on", fr="Dans vos sacs ou à la banque : à équiper",
+  es="En tus bolsas o en el banco: póntelo", pt="Nas bolsas ou no banco: equipe", ru="В сумках или банке: наденьте")
+
+T("GEAR_STATE_MISSING",
+  de="Fehlt noch", en="Still missing", fr="Manquant", es="Aún falta", pt="Ainda falta", ru="Еще нет")
+
+T("GEAR_ALTERNATIVES",
+  de="Alternativen: %s", en="Alternatives: %s", fr="Alternatives : %s", es="Alternativas: %s", pt="Alternativas: %s",
+  ru="Замены: %s")
+
+T("GEAR_DERIVED",
+  de="Eigene Ableitung aus Spieldaten (keine gute Quelle gefunden)",
+  en="Own derivation from game data (no good source found)",
+  fr="Déduction propre à partir des données du jeu (aucune bonne source trouvée)",
+  es="Deducción propia a partir de los datos del juego (no se encontró una buena fuente)",
+  pt="Dedução própria a partir dos dados do jogo (nenhuma boa fonte encontrada)",
+  ru="Собственный вывод из игровых данных (хорошего источника не нашлось)")
+
+T("GEAR_TOOLTIP_SLOT",
+  de="Mentor empfiehlt hier:", en="Mentor recommends here:", fr="Mentor recommande ici :", es="Mentor recomienda aquí:",
+  pt="O Mentor recomenda aqui:", ru="Mentor рекомендует сюда:")
+
+T("GEAR_TOOLTIP_BIS",
+  de="empfohlen für %s (%s)", en="recommended for %s (%s)", fr="recommandé pour %s (%s)", es="recomendado para %s (%s)",
+  pt="recomendado para %s (%s)", ru="рекомендуется: %s (%s)",
+  note="%s = slot, %s = gear group, e.g. “recommended for Head (Pre-raid)”.")
+
+T("GEAR_TOOLTIP_ALT",
+  de="Alternative für %s (%s)", en="alternative for %s (%s)", fr="alternative pour %s (%s)",
+  es="alternativa para %s (%s)", pt="alternativa para %s (%s)", ru="замена: %s (%s)")
+
+T("GEAR_BADGE_HINT",
+  de="Die Häkchen an den Plätzen zeigen, was der Guide empfiehlt. Klick öffnet die Spielweise.",
+  en="The marks on the slots show what the guide recommends. Click to open the playstyle.",
+  fr="Les marques sur les emplacements montrent ce que recommande le guide. Cliquez pour ouvrir le style de jeu.",
+  es="Las marcas en las ranuras muestran lo que recomienda la guía. Haz clic para abrir el estilo de juego.",
+  pt="As marcas nos espaços mostram o que o guia recomenda. Clique para abrir o estilo de jogo.",
+  ru="Значки на ячейках показывают, что советует руководство. Щелкните, чтобы открыть стиль игры.")
+
+T("GEAR_CHAT_NEW",
+  de="%s liegt in deiner Tasche und ist für %s empfohlen. Leg es an!",
+  en="%s is in your bags and recommended for %s. Put it on!",
+  fr="%s est dans vos sacs et recommandé pour %s. Équipez-le !",
+  es="%s está en tus bolsas y se recomienda para %s. ¡Póntelo!",
+  pt="%s está nas suas bolsas e é recomendado para %s. Equipe!",
+  ru="%s лежит в сумке и рекомендуется для ячейки «%s». Наденьте!",
+  note="%s = item link, %s = slot.")
+
+T("SETTINGS_GEAR_HINTS",
+  de="Empfohlene Ausrüstung im Charakterfenster, in Tooltips und im Chat zeigen",
+  en="Show recommended gear in the character frame, tooltips and chat",
+  fr="Afficher l’équipement recommandé dans la fenêtre du personnage, les infobulles et la discussion",
+  es="Mostrar el equipo recomendado en la ventana de personaje, los tooltips y el chat",
+  pt="Mostrar o equipamento recomendado na janela do personagem, nas dicas e no bate-papo",
+  ru="Показывать рекомендуемое снаряжение в окне персонажа, подсказках и чате",
+  uses=["CHARACTER_INFO"])
+
+T("GEAR_HOW_DROP", gs="BATTLE_PET_SOURCE_1")
+T("GEAR_HOW_QUEST", gs="TRANSMOG_SOURCE_2")
+T("GEAR_HOW_CRAFT", gs="TRANSMOG_SOURCE_6")
+T("GEAR_HOW_VENDOR", gs="TRANSMOG_SOURCE_3")
+T("GEAR_HOW_REPUTATION", gs="REPUTATION")
+T("GEAR_HOW_WORLD", gs="TRANSMOG_SOURCE_4")
+T("GEAR_HOW_PVP", gs="PVP")
+
+T("SLOT_HEAD", gs="INVTYPE_HEAD")
+T("SLOT_NECK", gs="INVTYPE_NECK")
+T("SLOT_SHOULDER", gs="INVTYPE_SHOULDER")
+T("SLOT_BACK", gs="INVTYPE_CLOAK")
+T("SLOT_CHEST", gs="INVTYPE_CHEST")
+T("SLOT_WRIST", gs="INVTYPE_WRIST")
+T("SLOT_HANDS", gs="INVTYPE_HAND")
+T("SLOT_WAIST", gs="INVTYPE_WAIST")
+T("SLOT_LEGS", gs="INVTYPE_LEGS")
+T("SLOT_FEET", gs="INVTYPE_FEET")
+T("SLOT_FINGER", gs="INVTYPE_FINGER")
+T("SLOT_TRINKET", gs="INVTYPE_TRINKET")
+T("SLOT_MAINHAND", gs="INVTYPE_WEAPONMAINHAND")
+T("SLOT_OFFHAND", gs="INVTYPE_WEAPONOFFHAND")
+T("SLOT_TWOHAND", gs="INVTYPE_2HWEAPON")
+T("SLOT_SHIELD", gs="SHIELDSLOT")
+T("SLOT_HOLDABLE", gs="INVTYPE_HOLDABLE")
+T("SLOT_RANGED", gs="INVTYPE_RANGED")
+T("SLOT_RELIC", gs="INVTYPE_RELIC")
+
+T("STAT_STR", gs="SPELL_STAT1_NAME")
+T("STAT_AGI", gs="SPELL_STAT2_NAME")
+T("STAT_STA", gs="SPELL_STAT3_NAME")
+T("STAT_INT", gs="SPELL_STAT4_NAME")
+T("STAT_SPI", gs="SPELL_STAT5_NAME")
+T("STAT_AP", gs="STAT_ATTACK_POWER")
+T("STAT_RAP", gs="ITEM_MOD_RANGED_ATTACK_POWER_SHORT")
+T("STAT_SP", gs="ITEM_MOD_SPELL_POWER_SHORT")
+T("STAT_SPELLDMG", gs="STAT_SPELLDAMAGE")
+T("STAT_HEAL", gs="STAT_SPELLHEALING")
+T("STAT_HIT", gs="STAT_HIT_CHANCE")
+T("STAT_SPELLHIT", gs="STAT_SPELL_HIT_CHANCE")
+T("STAT_CRIT", gs="STAT_CRITICAL_STRIKE")
+T("STAT_SPELLCRIT", gs="ITEM_MOD_CRIT_SPELL_RATING_SHORT")
+T("STAT_HASTE", gs="STAT_HASTE")
+T("STAT_MP5", gs="ITEM_MOD_MANA_REGENERATION_SHORT")
+T("STAT_DEF", gs="ITEM_MOD_DEFENSE_SKILL_RATING_SHORT")
+T("STAT_DODGE", gs="STAT_DODGE")
+T("STAT_PARRY", gs="STAT_PARRY")
+T("STAT_BLOCK", gs="STAT_BLOCK")
+T("STAT_ARMOR", gs="STAT_ARMOR")
+T("STAT_WEAPONDPS", gs="DAMAGE_PER_SECOND")
+T("STAT_WEAPONSKILL", gs="STAT_CATEGORY_WEAPON_SKILLS")
+T("STAT_FIRERES", gs="RESISTANCE2_NAME")
+T("STAT_NATURERES", gs="RESISTANCE3_NAME")
+T("STAT_FROSTRES", gs="RESISTANCE4_NAME")
+T("STAT_SHADOWRES", gs="RESISTANCE5_NAME")
+T("STAT_ARCANERES", gs="RESISTANCE6_NAME")
+
+T("GUIDE_HOWTO_HEADER",
+  de="So funktioniert der Guide", en="How the guide works", fr="Fonctionnement du guide", es="Cómo funciona la guía",
+  pt="Como o guia funciona", ru="Как устроено руководство")
+
+T("GUIDE_HOWTO_TITLE",
+  de="Alles nach Stufen, Mentor hakt selbst ab", en="Everything by level, Mentor ticks things off itself",
+  fr="Tout par niveau, Mentor coche tout seul", es="Todo por niveles, Mentor marca solo lo hecho",
+  pt="Tudo por nível, o Mentor marca sozinho", ru="Все по уровням, Mentor сам отмечает сделанное")
+
+T("GUIDE_HOWTO",
+  de="„Jetzt“ zeigt, was auf deiner Stufe zu tun ist: Talentpunkt, Lehrer, Makros, Tipps. „Stufen“ ist das ganze Buch von 1 bis 60; was du verpasst hast, steht orange als Nachholen. „Spielweise“ erklärt, wie der Guide spielt: Rotation je Stufenabschnitt, Werte-Reihenfolge und empfohlene Ausrüstung, mit Häkchen im Charakterfenster. Mentor liest Talente, Zauber, Makros und Ausrüstung aus dem Spiel und hakt Erledigtes selbst ab. Rahmen: Gold erledigt, Grün jetzt, Orange nachholen, Silber optional, Rot überspringen, Grau später.",
+  en="“Now” shows what to do at your level: talent point, trainer, macros, tips. “Levels” is the whole book from 1 to 60; anything you missed is orange as catch-up. “Playstyle” explains how the guide plays: rotation per level range, stat priority and recommended gear, with marks in the character frame. Mentor reads talents, spells, macros and gear from the game and ticks off what is done. Borders: gold done, green now, orange catch up, silver optional, red skip, grey later.",
+  fr="« Maintenant » montre quoi faire à votre niveau : point de talent, maître, macros, conseils. « Niveaux » est le livre complet de 1 à 60 ; ce que vous avez manqué apparaît en orange à rattraper. « Style de jeu » explique comment joue le guide : rotation par tranche de niveaux, priorité des caractéristiques et équipement recommandé, avec des marques dans la fenêtre du personnage. Mentor lit talents, sorts, macros et équipement dans le jeu et coche ce qui est fait. Cadres : or fait, vert maintenant, orange à rattraper, argent facultatif, rouge à ignorer, gris plus tard.",
+  es="«Ahora» muestra qué hacer en tu nivel: punto de talento, instructor, macros, consejos. «Niveles» es el libro completo del 1 al 60; lo que te saltaste aparece en naranja para recuperarlo. «Estilo» explica cómo juega la guía: rotación por tramo de niveles, prioridad de atributos y equipo recomendado, con marcas en la ventana de personaje. Mentor lee talentos, hechizos, macros y equipo del juego y marca solo lo hecho. Marcos: oro hecho, verde ahora, naranja recuperar, plata opcional, rojo omitir, gris más tarde.",
+  pt="“Agora” mostra o que fazer no seu nível: ponto de talento, instrutor, macros, dicas. “Níveis” é o livro completo do 1 ao 60; o que você perdeu aparece em laranja para recuperar. “Estilo” explica como o guia joga: rotação por faixa de níveis, prioridade de atributos e equipamento recomendado, com marcas na janela do personagem. O Mentor lê talentos, feitiços, macros e equipamento do jogo e marca sozinho o que foi feito. Molduras: dourado feito, verde agora, laranja recuperar, prateado opcional, vermelho pular, cinza depois.",
+  ru="«Сейчас» показывает, что делать на вашем уровне: очко талантов, учитель, макросы, советы. «Уровни» — вся книга с 1 по 60; пропущенное помечено оранжевым. «Стиль игры» объясняет, как играет руководство: ротация по диапазонам уровней, приоритет характеристик и рекомендуемое снаряжение со значками в окне персонажа. Mentor читает таланты, заклинания, макросы и снаряжение из игры и сам отмечает сделанное. Рамки: золото — готово, зеленый — сейчас, оранжевый — наверстать, серебро — по желанию, красный — пропустить, серый — позже.",
+  note="Tab names must match WINDOW_TAB_NOW, WINDOW_TAB_LEVELS and WINDOW_TAB_PLAYSTYLE in each language.")
+
+T("IMPORT_ERR_badValue",
+  de="%s: unbekannter Wert „%s“.", en="%s: unknown value “%s”.", fr="%s : valeur inconnue « %s ».",
+  es="%s: valor desconocido «%s».", pt="%s: valor desconhecido “%s”.", ru="%s: неизвестное значение «%s».",
+  note="%s = place in the guide such as playstyle.stats[1].order, %s = the value.")

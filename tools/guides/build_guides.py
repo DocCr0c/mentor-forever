@@ -385,7 +385,100 @@ def build(src, game):
             item["races"] = check_races(entry[2], cd, "note")
         notes.append(item)
     out["notes"] = notes
+    if g.get("playstyle"):
+        out["playstyle"] = build_playstyle(g["playstyle"], cd)
     return out, cd
+
+
+# Playstyle tab (1.7.0): the keys must match Core/Format.lua (PLAYSTYLE_STATS, GEAR_SLOTS, GEAR_HOW).
+STAT_KEYS = ("STR", "AGI", "STA", "INT", "SPI", "AP", "RAP", "SP", "SPELLDMG", "HEAL", "HIT", "SPELLHIT", "CRIT",
+             "SPELLCRIT", "HASTE", "MP5", "DEF", "DODGE", "PARRY", "BLOCK", "ARMOR", "WEAPONDPS", "WEAPONSKILL",
+             "FIRERES", "NATURERES", "FROSTRES", "SHADOWRES", "ARCANERES")
+GEAR_SLOTS = ("HEAD", "NECK", "SHOULDER", "BACK", "CHEST", "WRIST", "HANDS", "WAIST", "LEGS", "FEET", "FINGER",
+              "TRINKET", "MAINHAND", "OFFHAND", "TWOHAND", "SHIELD", "HOLDABLE", "RANGED", "RELIC")
+GEAR_HOW = ("drop", "quest", "craft", "vendor", "reputation", "world", "pvp")
+SOURCE_NAME = re.compile(r"^[A-Za-z0-9 .'&()-]{2,40}$")
+
+
+def spell_ids_in(text, cd):
+    """IDs of the spells a text names as {Name}, in order, for the icons of a rotation entry."""
+    ids = []
+    for en in re.findall(r"\{([^{}:]+)\}", text.get("en", "")):
+        try:
+            sid = cd.first_id(en)
+        except GuideError:
+            continue  # races and talents without a spell
+        if sid not in ids:
+            ids.append(sid)
+    return ids[:8]
+
+
+def build_playstyle(ps, cd):
+    """Checks and converts the playstyle part of a source (see tools/guides/README.md)."""
+    unknown = set(ps) - {"about", "phases", "stats", "gear", "sources"}
+    if unknown:
+        raise GuideError("playstyle: unknown fields %s" % ", ".join(sorted(unknown)))
+    out = {"about": fill(ps["about"], cd, "playstyle.about")}
+    phases, last = [], 0
+    for entry in ps.get("phases", []):
+        level, title, text = entry
+        if not (1 <= level <= 60) or level < last:
+            raise GuideError("playstyle.phases: level %s out of order (1-60, ascending)" % level)
+        last = level
+        where = "phase %d" % level
+        item = {"level": level, "title": fill(title, cd, where), "text": fill(text, cd, where)}
+        ids = spell_ids_in(text, cd)
+        if ids:
+            item["spells"] = ids
+        phases.append(item)
+    out["phases"] = phases
+    stats = []
+    for entry in ps.get("stats", []):
+        level, order = entry[0], entry[1]
+        note = entry[2] if len(entry) > 2 else None
+        title = entry[3] if len(entry) > 3 else None
+        bad = [k for k in order if k not in STAT_KEYS]
+        if bad or not order or len(set(order)) != len(order):
+            raise GuideError("playstyle.stats %d: unknown or repeated stat keys %s" % (level, bad or order))
+        item = {"level": level, "order": list(order)}
+        if note:
+            item["note"] = fill(note, cd, "stats %d" % level)
+        if title:
+            item["title"] = fill(title, cd, "stats %d" % level)
+        stats.append(item)
+    out["stats"] = stats
+    gear = []
+    for gi, grp in enumerate(ps.get("gear", [])):
+        where = "playstyle.gear[%d]" % (gi + 1)
+        items = []
+        for it in grp["items"]:
+            w = "%s %s" % (where, it.get("item"))
+            if it["slot"] not in GEAR_SLOTS:
+                raise GuideError("%s: unknown slot %s" % (w, it["slot"]))
+            if it.get("how") and it["how"] not in GEAR_HOW:
+                raise GuideError("%s: unknown source kind %s" % (w, it["how"]))
+            for iid in [it["item"]] + list(it.get("alt", [])):
+                cd.item(str(iid))  # must exist in the Forever client (items.json)
+            item = {"slot": it["slot"], "item": it["item"]}
+            if it.get("alt"):
+                item["alt"] = list(it["alt"])
+            if it.get("place"):
+                item["place"] = dict(cd.place(it["place"]))
+            if it.get("how"):
+                item["how"] = it["how"]
+            if it.get("note"):
+                item["note"] = fill(it["note"], cd, w)
+            if it.get("derived"):
+                item["derived"] = True
+            items.append(item)
+        gear.append({"level": grp["level"], "title": fill(grp["title"], cd, where), "items": items})
+    out["gear"] = gear
+    sources = list(ps.get("sources", []))
+    for name in sources:
+        if not SOURCE_NAME.match(name):
+            raise GuideError("playstyle.sources: \"%s\" is not a plain source name (no links)" % name)
+    out["sources"] = sources
+    return out
 
 
 def spell_name_by_id(cd, sid, code):

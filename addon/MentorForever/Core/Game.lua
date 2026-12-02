@@ -544,6 +544,33 @@ function Game.ItemIcon(id)
   return C_Item and C_Item.GetItemIconByID and Try(C_Item.GetItemIconByID, id) or nil
 end
 
+-- Where the player has an item: "equipped", "bags", "bank" (needs the bank seen once this session), false,
+-- or nil without an answer. For the gear list of the playstyle tab: worn beats carried beats stored.
+function Game.ItemOwned(id)
+  if type(id) ~= "number" or not (C_Item and C_Item.GetItemCount) then return nil end
+  if C_Item.IsEquippedItem and Try(C_Item.IsEquippedItem, id) then return "equipped" end
+  local bags = Try(C_Item.GetItemCount, id)
+  if type(bags) ~= "number" then return nil end
+  if bags > 0 then return "bags" end
+  local all = Try(C_Item.GetItemCount, id, true)
+  if type(all) == "number" and all > bags then return "bank" end
+  return false
+end
+
+-- Item link for chat and the dressing room (nil until the game has loaded the item).
+function Game.ItemLink(id)
+  if not (C_Item and C_Item.GetItemInfo) then return nil end
+  local _, link = Try(C_Item.GetItemInfo, id)
+  return link
+end
+
+-- Item ID in an inventory slot of the character (1 head ... 18 ranged), nil if empty.
+function Game.EquippedItem(slot)
+  local id = GetInventoryItemID and Try(GetInventoryItemID, "player", slot)
+  if type(id) ~= "number" or (issecretvalue and issecretvalue(id)) then return nil end
+  return id
+end
+
 function Game.State()
   return {
     level = Game.Level(),

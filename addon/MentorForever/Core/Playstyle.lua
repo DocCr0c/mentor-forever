@@ -1,0 +1,117 @@
+-- Mentor Forever: logic of the playstyle part of a guide (1.7.0): which rotation, stat priority and gear group
+-- apply at a level, and what the player already has of the recommended gear.
+-- Pure functions: the game is passed in (owned(id) -> "equipped"/"bags"/"bank"/false/nil), see UI/Playstyle.lua.
+local _, ns = ...
+local Playstyle = {}
+ns.Playstyle = Playstyle
+
+-- Indexes of the entries in list that apply at level: all entries with the highest level <= level (several
+-- entries share level 60 when a guide has two roles there). Empty below the first entry.
+function Playstyle.Current(list, level)
+  local best
+  for _, e in ipairs(list or {}) do
+    if type(e.level) == "number" and e.level <= level and (not best or e.level > best) then best = e.level end
+  end
+  local out = {}
+  if not best then return out end
+  for i, e in ipairs(list) do
+    if e.level == best then out[#out + 1] = i end
+  end
+  return out
+end
+
+-- Set of the indexes from Current, for quick look-ups while drawing.
+function Playstyle.CurrentSet(list, level)
+  local set = {}
+  for _, i in ipairs(Playstyle.Current(list, level)) do set[i] = true end
+  return set
+end
+
+-- State of one gear entry:
+--   "equipped"  the recommended item is worn
+--   "alt"       an alternative is worn (good enough)
+--   "bags"      the recommended item or an alternative is in the bags or the bank, but not worn
+--   "missing"   none of them
+--   "unknown"   the game gave no answer
+-- Second value: the item ID the state is about.
+function Playstyle.ItemState(it, owned)
+  local main = owned(it.item)
+  if main == "equipped" then return "equipped", it.item end
+  local carried = (main == "bags" or main == "bank") and it.item or nil
+  local unknown = main == nil
+  for _, id in ipairs(it.alt or {}) do
+    local s = owned(id)
+    if s == "equipped" then return "alt", id end
+    if (s == "bags" or s == "bank") and not carried then carried = id end
+    if s == nil then unknown = true end
+  end
+  if carried then return "bags", carried end
+  if unknown then return "unknown", it.item end
+  return "missing", it.item
+end
+
+-- How many entries of a gear group are covered (recommended item or alternative worn), and how many there are.
+function Playstyle.GroupSummary(grp, owned)
+  local have, total = 0, 0
+  for _, it in ipairs(grp.items or {}) do
+    total = total + 1
+    local s = Playstyle.ItemState(it, owned)
+    if s == "equipped" or s == "alt" then have = have + 1 end
+  end
+  return have, total
+end
+
+-- Gear entries of the current group(s) that belong to an inventory slot (1 head ... 18 ranged).
+function Playstyle.SlotEntries(ps, level, slot)
+  local out = {}
+  if type(ps) ~= "table" then return out end
+  for _, i in ipairs(Playstyle.Current(ps.gear, level)) do
+    local grp = ps.gear[i]
+    for _, it in ipairs(grp.items or {}) do
+      for _, s in ipairs(ns.Format.GEAR_SLOTS[it.slot] or {}) do
+        if s == slot then out[#out + 1] = { item = it, group = grp }; break end
+      end
+    end
+  end
+  return out
+end
+
+local function listed(it, id)
+  if it.item == id then return true end
+  for _, a in ipairs(it.alt or {}) do
+    if a == id then return true end
+  end
+  return false
+end
+
+-- Mark of one slot in the character frame:
+--   "bis"      the worn item is recommended for this slot (or an alternative)
+--   "bags"     a recommended item for this slot is in the bags or bank and not worn: put it on
+--   "missing"  there is a recommendation, the player has none of it
+--   nil        no recommendation for this slot at this level
+-- Second value: the entries for the slot (for the tooltip).
+function Playstyle.SlotMark(ps, level, slot, equippedId, owned)
+  local entries = Playstyle.SlotEntries(ps, level, slot)
+  if #entries == 0 then return nil, entries end
+  for _, e in ipairs(entries) do
+    if equippedId and listed(e.item, equippedId) then return "bis", entries end
+  end
+  for _, e in ipairs(entries) do
+    if Playstyle.ItemState(e.item, owned) == "bags" then return "bags", entries end
+  end
+  -- Two rings or trinkets: the other slot may already wear a recommended one; this slot still misses one.
+  return "missing", entries
+end
+
+-- Where an item appears in the gear list: { { item = entry, group = group, alt = true/false } ... }.
+function Playstyle.FindItem(ps, id)
+  local out = {}
+  if type(ps) ~= "table" or type(id) ~= "number" then return out end
+  for _, grp in ipairs(ps.gear or {}) do
+    for _, it in ipairs(grp.items or {}) do
+      if it.item == id then out[#out + 1] = { item = it, group = grp, alt = false }
+      elseif listed(it, id) then out[#out + 1] = { item = it, group = grp, alt = true } end
+    end
+  end
+  return out
+end
