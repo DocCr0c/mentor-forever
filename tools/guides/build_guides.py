@@ -40,7 +40,7 @@ DECISIONS = ("learn", "optional", "skip")
 SOURCES = ("quest", "tome", "portal")  # rule decisions for ranks the class trainer does not sell
 MODULE = {"WARRIOR": "Warrior", "PALADIN": "Paladin", "HUNTER": "Hunter", "ROGUE": "Rogue", "PRIEST": "Priest",
           "SHAMAN": "Shaman", "MAGE": "Mage", "WARLOCK": "Warlock", "DRUID": "Druid"}
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 
 
 class GuideError(Exception):

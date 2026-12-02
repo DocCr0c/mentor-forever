@@ -266,6 +266,20 @@ function Advisor.Services()
   return out
 end
 
+-- Remembers the price of every spell the trainer shows (money trainers only, not Beast Training with its
+-- training points). Feeds the gold preview (Core/Switch.lua): no data file has trainer prices.
+function Advisor.RecordPrices()
+  if trainerType() == "pet" or not (GetNumTrainerServices and GetTrainerServiceCost) then return 0 end
+  local n, count = tonumber(plain(GetNumTrainerServices())) or 0, 0
+  for i = 1, n do
+    local id = serviceSpellID(i)
+    local ok, c = pcall(GetTrainerServiceCost, i)
+    c = ok and tonumber(plain(c)) or nil
+    if id and c and c > 0 then ns.Switch.RememberPrice(id, c); count = count + 1 end
+  end
+  return count
+end
+
 -- Is this a pet trainer NPC (pet abilities for money)? For the remembered trainer locations.
 function Advisor.IsPetShop()
   for _, svc in ipairs(Advisor.Services()) do if svc.shop then return true end end
@@ -631,11 +645,16 @@ events:SetScript("OnEvent", function(self, event, arg1)
     hook()
   elseif event == "TRAINER_SHOW" then
     hook()
-    C_Timer.After(0, Advisor.Refresh)
+    C_Timer.After(0, function() Advisor.RecordPrices(); Advisor.Refresh() end)
+  elseif event == "CONFIRM_TALENT_WIPE" then
+    -- Cost of a talent reset as the game asks for it (arg1 in copper). Whether Forever sends it: to be checked.
+    local cost = tonumber(plain(arg1))
+    if cost and cost >= 0 and MentorForeverDB then MentorForeverDB.respecCost = cost end
   elseif event == "UNIT_PET_TRAINING_POINTS" or event == "PLAYER_MONEY" then
     if ClassTrainerFrame and ClassTrainerFrame:IsShown() then Advisor.UpdateFrame() end
   end
 end)
-for _, e in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "TRAINER_SHOW", "UNIT_PET_TRAINING_POINTS", "PLAYER_MONEY" }) do
+for _, e in ipairs({ "ADDON_LOADED", "PLAYER_LOGIN", "TRAINER_SHOW", "UNIT_PET_TRAINING_POINTS", "PLAYER_MONEY",
+  "CONFIRM_TALENT_WIPE" }) do
   pcall(events.RegisterEvent, events, e)
 end

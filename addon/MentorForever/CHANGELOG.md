@@ -22,6 +22,26 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.4.0 (2026-12-02)
+
+Before you switch guides, Mentor shows what the switch costs, and it tells you what the next trainer visit will cost.
+
+### New
+
+- "Use" in the guide list first shows a preview: how many talent points you would reset and spend anew, which trainer spells are still missing and roughly what they cost, and which key items you lack.
+- Mentor remembers trainer prices at every trainer visit. Trainer tasks on the "Now" tab show roughly what they cost and how much money you have; when nothing is due, the tab names the next trainer visit and its cost. Prices Mentor has not seen yet are counted as unknown.
+- The talent window marks talents with more points than the guide has there at your level with a red frame and "Differs". The "Now" tab lists what to reset and what the guide wants instead.
+- Guides can name key items (new field `keyItems`: item, level, reason). Mentor checks your bags and gear, lists missing ones as tasks and in the level book, and the import checks that the item exists.
+
+### Deutsch
+
+Bevor du den Guide wechselst, zeigt Mentor, was der Wechsel kostet, und sagt dir, was der nächste Lehrerbesuch kostet.
+
+- „Verwenden“ in der Guide-Liste zeigt erst eine Vorschau: wie viele Talentpunkte du zurücksetzen und neu verteilen würdest, welche Lehrer-Zauber noch fehlen und was sie etwa kosten, und welche Schlüssel-Gegenstände dir fehlen.
+- Mentor merkt sich die Lehrerpreise bei jedem Lehrerbesuch. Lehrer-Aufgaben im Reiter „Jetzt“ zeigen, was sie etwa kosten und wie viel Geld du hast; ist gerade nichts fällig, nennt der Reiter den nächsten Lehrerbesuch und seine Kosten. Preise, die Mentor noch nicht gesehen hat, zählen als unbekannt.
+- Das Talentfenster markiert Talente mit mehr Punkten, als der Guide dort auf deiner Stufe hat, mit rotem Rahmen und „Anders“. Der Reiter „Jetzt“ listet, was zurückzusetzen ist und was der Guide stattdessen will.
+- Guides können Schlüssel-Gegenstände nennen (neues Feld `keyItems`: Gegenstand, Stufe, Grund). Mentor prüft Taschen und Ausrüstung, führt fehlende als Aufgabe und im Stufenbuch, und der Import prüft, ob es den Gegenstand gibt.
+
 ## 1.3.0 (2026-12-02)
 
 Every guide shows which game version and date it is based on, and older editions of a guide stay available.

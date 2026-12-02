@@ -339,6 +339,33 @@ L.SETTINGS_OLD_EDITION = "прежняя редакция"
 L.IMPORT_KEEPS_EDITION = "Новая редакция. Ваша прежняя редакция %d сохранится как прежняя."
 L.IMPORT_OLDER_EDITION = "Это прежняя редакция (%d). Она сохранится как прежняя, текущая редакция %d останется."
 
+-- Core: switch preview, trainer gold, key items (Core/Switch.lua)
+L.TRAINER_GOLD_ABOUT = "Около %s (цены с ваших визитов к наставнику), у вас %s."
+L.TRAINER_GOLD_SOME_UNKNOWN = "Неизвестно цен: %d."
+L.SWITCH_PRICES_UNKNOWN = "Цены пока неизвестны: Mentor запомнит их при следующем визите к наставнику."
+L.TRAINER_NEXT_VISIT = "Следующий визит к наставнику на уровне %d"
+L.TASK_ITEM = "Добыть: %s"
+L.SWITCH_ITEM_ID = "Предмет %d"
+L.SWITCH_ITEM_MISSING = "Нет: %s"
+L.SWITCH_TALENTS_OFF = "Очков талантов не по руководству: %d"
+L.SWITCH_RESET = "Сбросить: %s"
+L.SWITCH_GUIDE_WANTS = "По руководству: %s"
+L.SWITCH_RANK_CHANGE = "%s %d → %d"
+L.SWITCH_MORE = "+ ещё %d"
+L.SWITCH_TALENTS_UNKNOWN = "Mentor не находит в игре талантов руководства: %d."
+L.SWITCH_TALENTS_NO_DATA = "Таланты: игра сейчас не отвечает."
+L.SWITCH_TALENTS = "Таланты: сбросить очков — %d, распределить заново — %d."
+L.SWITCH_RESPEC = "Сброс талантов стоит: %s"
+L.SWITCH_RESPEC_UNKNOWN = "неизвестно (требует проверки)"
+L.SWITCH_TALENTS_SAME = "Таланты: уже соответствуют руководству."
+L.SWITCH_SPELLS = "Наставник: не хватает заклинаний — %d,"
+L.SWITCH_GOLD = "около %s."
+L.SWITCH_SPELLS_NONE = "Наставник: все заклинания изучены."
+L.SWITCH_CONFIRM = "Перейти на «%s»?\n\n%s"
+L.TALENT_WORD_OFF = "Иначе"
+L.TALENT_STATUS_OFF = "Не по руководству"
+L.TALENT_TIP_OFF = "Здесь очков: %d; до уровня %d по руководству здесь %d."
+
 -- Core: import errors (Core/Format.lua, Core/Json.lua)
 L.IMPORT_ERR_empty = "Поле пустое."
 L.IMPORT_ERR_header = "Нет метки !MENTOR1!. Скопируйте текст целиком."
@@ -385,6 +412,7 @@ L.IMPORT_ERR_do = "%s: «do» должно быть learn, skip, optional или
 L.IMPORT_ERR_needsSpells = "%s: для изучения или пропуска нужны ID заклинаний. Иначе укажите \"do\": \"info\" с текстом."  -- terms: LEARN, RENOWN_LEVEL_UP_SKIP_BUTTON, SPELLS
 L.IMPORT_ERR_spellId = "%s: «%s» не является ID заклинания."  -- terms: SPELLS
 L.IMPORT_ERR_noSuchSpell = "%s: заклинания с ID %s нет в игре."  -- terms: SPELLS
+L.IMPORT_ERR_noSuchItem = "%s: предмета с ID %s нет в игре."
 L.IMPORT_ERR_token = "%s: подстановка {%s} недопустима. Разрешена только {spell:ID}."
 L.IMPORT_ERR_replaces = "%s: заменяет несуществующий макрос («%s»)."  -- terms: MACRO, REPLACE
 L.IMPORT_ERR_icon = "%s: недопустимый значок (пропущен)."

@@ -35,6 +35,7 @@ FELDER
   Zaubernamen im Makro NUR als {spell:ID}; Mentor setzt den Namen in der Spielsprache ein. Höchstens 255 Zeichen nach dem Einsetzen.
 - "tips": [{"level": 1-60, "text": {"de": "…"}}]
 - "notes": [{"title": {"de": "…"}, "text": {"de": "…"}}]  (allgemeine Hinweise)
+- "keyItems" (optional): [{"item": Gegenstand-ID, "level": 1-60, "why": {"de": "…"}}] Gegenstände, ohne die der Guide nicht funktioniert (ab Stufe). Nur IDs aus einer WoW-Forever-Quelle, keine geratenen. Mentor prüft Taschen und Ausrüstung.
 - "races" (optional) an trainer- und petAbilities-items, macros, tips und notes: Liste der Völker, für die der Eintrag gilt, z. B. ["TROLL", "ORC"]. Erlaubt: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. Ohne "races" gilt der Eintrag für alle. Nutze es für Volksfähigkeiten (z. B. in Makros) und volksabhängige Tipps; schreib keinen eigenen Guide je Volk.
 
 ZAUBER-IDS
@@ -84,6 +85,7 @@ FIELDS
   Spell names in macros ONLY as {spell:ID}; Mentor inserts the name in the game language. At most 255 characters after inserting.
 - "tips": [{"level": 1-60, "text": {"en": "…"}}]
 - "notes": [{"title": {"en": "…"}, "text": {"en": "…"}}]  (general advice)
+- "keyItems" (optional): [{"item": item ID, "level": 1-60, "why": {"en": "…"}}] items the guide does not work without (from that level). Only IDs from a WoW Forever source, never guessed. Mentor checks bags and gear.
 - "races" (optional) on trainer and petAbilities items, macros, tips and notes: list of races the entry applies to, e.g. ["TROLL", "ORC"]. Allowed: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. Without "races" the entry applies to everyone. Use it for racial abilities (e.g. in macros) and race-specific tips; do not write a separate guide per race.
 
 SPELL IDS
@@ -135,6 +137,7 @@ CHAMPS
   Noms de sorts dans les macros UNIQUEMENT sous la forme {spell:ID} ; Mentor insère le nom dans la langue du jeu. 255 caractères au maximum après insertion.
 - "tips" : [{"level": 1-60, "text": {"fr": "…"}}]
 - "notes" : [{"title": {"fr": "…"}, "text": {"fr": "…"}}]  (conseils généraux)
+- "keyItems" (facultatif) : [{"item": ID d’objet, "level": 1-60, "why": {"fr": "…"}}] objets sans lesquels le guide ne fonctionne pas (à partir de ce niveau). Uniquement des ID issus d’une source WoW Forever, jamais devinés. Mentor vérifie les sacs et l’équipement.
 - "races" (facultatif) sur les items de trainer et petAbilities, les macros, tips et notes : liste des races concernées, p. ex. ["TROLL", "ORC"]. Valeurs permises : HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. Sans "races", l’entrée vaut pour tous. Utilise-le pour les techniques raciales (p. ex. dans les macros) et les conseils propres à une race ; n’écris pas un guide séparé par race.
 
 IDS DE SORT
@@ -184,6 +187,7 @@ CAMPOS
   Nombres de hechizos en las macros SOLO como {spell:ID}; Mentor inserta el nombre en el idioma del juego. Como máximo 255 caracteres tras la inserción.
 - "tips": [{"level": 1-60, "text": {"es": "…"}}]
 - "notes": [{"title": {"es": "…"}, "text": {"es": "…"}}]  (consejos generales)
+- "keyItems" (opcional): [{"item": ID de objeto, "level": 1-60, "why": {"es": "…"}}] objetos sin los que la guía no funciona (desde ese nivel). Solo ID de una fuente de WoW Forever, nunca inventados. Mentor revisa las bolsas y el equipo.
 - "races" (opcional) en los items de trainer y petAbilities, macros, tips y notes: lista de razas a las que se aplica, p. ej. ["TROLL", "ORC"]. Valores permitidos: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. Sin "races", la entrada vale para todos. Úsalo para habilidades raciales (p. ej. en macros) y consejos propios de una raza; no escribas una guía aparte para cada raza.
 
 IDS DE HECHIZO
@@ -233,6 +237,7 @@ CAMPOS
   Nomes de feitiços nas macros SOMENTE como {spell:ID}; o Mentor insere o nome no idioma do jogo. No máximo 255 caracteres depois da inserção.
 - "tips": [{"level": 1-60, "text": {"pt": "…"}}]
 - "notes": [{"title": {"pt": "…"}, "text": {"pt": "…"}}]  (dicas gerais)
+- "keyItems" (opcional): [{"item": ID do item, "level": 1-60, "why": {"pt": "…"}}] itens sem os quais o guia não funciona (a partir desse nível). Só IDs de uma fonte de WoW Forever, nunca inventados. O Mentor verifica as bolsas e o equipamento.
 - "races" (opcional) nos itens de trainer e petAbilities, macros, tips e notes: lista das raças às quais o item se aplica, p. ex. ["TROLL", "ORC"]. Valores permitidos: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. Sem "races", o item vale para todos. Use para habilidades raciais (p. ex. em macros) e dicas de uma raça; não escreva um guia separado para cada raça.
 
 IDS DE FEITIÇO
@@ -282,6 +287,7 @@ local RU = [[Помоги мне составить руководство по 
   Названия заклинаний в макросах ТОЛЬКО как {spell:ID}; Mentor подставит название на языке игры. Не более 255 символов после подстановки.
 - "tips": [{"level": 1-60, "text": {"ru": "…"}}]
 - "notes": [{"title": {"ru": "…"}, "text": {"ru": "…"}}]  (общие советы)
+- "keyItems" (необязательно): [{"item": ID предмета, "level": 1-60, "why": {"ru": "…"}}] предметы, без которых руководство не работает (с этого уровня). Только ID из источника по WoW Forever, никаких догадок. Mentor проверяет сумки и экипировку.
 - "races" (необязательно) у элементов trainer и petAbilities, macros, tips и notes: список рас, к которым относится запись, например ["TROLL", "ORC"]. Допустимо: HUMAN, DWARF, NIGHTELF, GNOME, ORC, UNDEAD, TAUREN, TROLL, SKYBORNE. Без "races" запись действует для всех. Используй это для расовых способностей (например, в макросах) и советов для конкретной расы; не пиши отдельное руководство для каждой расы.
 
 ID ЗАКЛИНАНИЙ
