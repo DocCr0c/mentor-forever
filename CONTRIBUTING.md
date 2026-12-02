@@ -26,6 +26,7 @@ Thanks for wanting to help! Mentor Forever is a guide addon for **World of Warcr
 - **Invent nothing.** Values without a source (e.g. coordinates, spell IDs) are marked "to check".
 - **Respect combat.** Nothing that calls protected functions in combat or changes Blizzard frames (taint). Only add to Blizzard frames, e.g. with `hooksecurefunc`.
 - **Current game API only.** No global variables except the ones the game requires (prefix `MentorForever`), and no deprecated functions. `tests/run.py` checks both.
+- **Only what players and contributors need.** No test plans, screenshot lists, upload or release notes, personal paths or settings files in the repository. `tests/run.py` checks this with `tests/test_public.py`, which can also check a PR description before you send it: `python3 tests/test_public.py --text description.md`.
 
 ### License
 
@@ -60,6 +61,7 @@ Danke, dass du helfen willst! Mentor Forever ist ein Guide-Addon für **World of
 - **Nichts erfinden.** Werte, die nicht belegt sind (z. B. Koordinaten, Zauber-IDs), werden als „zu prüfen“ markiert.
 - **Kampf respektieren.** Nichts, was im Kampf geschützte Funktionen aufruft oder Blizzard-Fenster verändert (Taint). Blizzard-Fenster nur ergänzen, z. B. mit `hooksecurefunc`.
 - **Nur aktuelle Spiel-API.** Keine globalen Variablen außer denen, die das Spiel verlangt (Präfix `MentorForever`), und keine veralteten Funktionen. `tests/run.py` prüft beides.
+- **Nur, was Spieler und Mitwirkende brauchen.** Keine Testpläne, Listen für Screenshots, Upload- oder Veröffentlichungsnotizen, persönlichen Pfade oder Einstellungsdateien im Repository. `tests/run.py` prüft das mit `tests/test_public.py`; das prüft auf Wunsch auch eine PR-Beschreibung vor dem Absenden: `python3 tests/test_public.py --text beschreibung.md`.
 
 ### Lizenz
 

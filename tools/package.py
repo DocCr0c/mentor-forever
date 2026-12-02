@@ -21,7 +21,18 @@ FOLDERS = CORE[:1] + sorted(p.name for p in (ROOT / "addon").glob("MentorForever
 SKIP = {".DS_Store", "Thumbs.db"}
 
 
+def check_public():
+    """Kein Paket, solange interne Unterlagen im Repo liegen (tests/test_public.py)."""
+    sys.path.insert(0, str(ROOT / "tests"))
+    import test_public
+    found = test_public.scan_repo(test_public.private_terms())
+    if found:
+        print("\n".join(found))
+        sys.exit("Abbruch: %d interne Fundstelle(n) im Repo, siehe tests/test_public.py." % len(found))
+
+
 def main():
+    check_public()
     toc = (ROOT / "addon" / "MentorForever" / "MentorForever.toc").read_text(encoding="utf-8")
     m = re.search(r"^## Version:\s*(\S+)", toc, re.M)
     if not m:

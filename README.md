@@ -99,7 +99,7 @@ python3 tests/run.py
 | Path | Content |
 |---|---|
 | `addon/` | The addon folders that get packaged |
-| `tests/` | Format, import, task and smoke tests with a WoW mock |
+| `tests/` | Format, import, task and smoke tests with a WoW mock, plus a check that no internal notes end up in the repository |
 | `tools/` | Packaging, graphics and locale generators |
 | `docs/` | Interfaces, guide checklist, data sources, logo |
 
@@ -210,7 +210,7 @@ python3 tests/run.py
 | Pfad | Inhalt |
 |---|---|
 | `addon/` | Die Addon-Ordner, die gepackt werden |
-| `tests/` | Tests für Format, Import, Aufgaben und Rauchtest mit WoW-Nachbildung |
+| `tests/` | Tests für Format, Import, Aufgaben und Rauchtest mit WoW-Nachbildung, dazu eine Prüfung, dass keine internen Notizen ins Repository geraten |
 | `tools/` | Packen, Grafiken und Sprachdateien erzeugen |
 | `docs/` | Schnittstellen, Guide-Checkliste, Datenquellen, Logo |
 

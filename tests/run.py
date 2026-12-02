@@ -1094,6 +1094,8 @@ def main():
     test_trainer.main_part(check)
     import test_guides  # Klassen-Guides und Talents.lua (tools/guides)
     test_guides.main_part(check)
+    import test_public  # keine internen Unterlagen im öffentlichen Repo
+    test_public.main_part(check)
     print()
     if FAILS:
         print("%d von %d Prüfungen fehlgeschlagen." % (len(FAILS), COUNT))
