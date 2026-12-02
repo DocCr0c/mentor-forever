@@ -416,3 +416,27 @@ L.FEEDBACK_GITHUB = "GitHub (нужен аккаунт GitHub)"
 L.FEEDBACK_INFO = "Блок сведений: версия, класс, уровень, раса, язык и руководство, без имен персонажей"  -- terms: VERSION, CLASS, GUILD_RECRUITMENT_LEVEL, RACE, LANGUAGE
 L.FEEDBACK_INFO_PASTE = "Если сообщаете об ошибке, вставьте его в форму или issue. Так мы сможем воспроизвести ошибку."  -- terms: BUG_BUTTON
 L.FEEDBACK_INFO_IN_LINK = "Ссылка на форму уже содержит его. Для GitHub выделите и скопируйте его здесь."  -- terms: MENU_EDIT_COPY
+
+-- Core: class quests (Core/ClassQuests.lua)
+L.WINDOW_TAB_QUESTS = "Задания"  -- GlobalStrings QUESTS_LABEL
+L.CLASSQUEST_TITLE = "Классовые задания"  -- terms: QUESTS_LABEL, CLASS
+L.CLASSQUEST_INTRO = "Цепочки заданий вашего класса по уровням, шаг за шагом. Mentor берет прогресс из вашего журнала заданий. «Отметить цель» показывает, куда идти дальше."  -- terms: QUEST_LOG, MAP_PIN
+L.CLASSQUEST_NONE = "Для вашего класса и расы классовых заданий пока нет."  -- terms: CLASS, RACE
+L.CLASSQUEST_HEADER = "%d-й уровень · %s"  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_FROM_LEVEL = "С %d-го уровня"  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_ACCEPT = "Взять у NPC: %s"
+L.CLASSQUEST_TALK = "Поговорите: %s"
+L.CLASSQUEST_TURNIN = "Сдать задание: %s"  -- terms: TURN_IN_QUEST
+L.CLASSQUEST_TAME = "Приручите: %s"  -- terms: TAMEABLE
+L.CLASSQUEST_ITEMS = "Добудьте: %s"  -- terms: ITEMS
+L.CLASSQUEST_ITEM_COUNT = "%d × %s"
+L.CLASSQUEST_ITEM_ID = "Предмет %d"  -- terms: ITEMS
+L.CLASSQUEST_KILL = "Победите цели, указанные в журнале заданий."  -- terms: QUEST_LOG
+L.CLASSQUEST_START_ITEM = "Начинается с предмета: %s."  -- terms: ITEMS
+L.CLASSQUEST_FROM_TRAINER = "Это задание дают учителя вашего класса."  -- terms: CLASS
+L.CLASSQUEST_DUNGEON = "Один из этапов проходит в подземелье."  -- terms: LFG_TYPE_DUNGEON
+L.CLASSQUEST_REWARDS = "Награды на выбор: %s"  -- terms: REWARDS
+L.CLASSQUEST_DONE = "Задание выполнено"  -- GlobalStrings QUEST_COMPLETE
+L.CLASSQUEST_FINISHED = "Выполнено"  -- GlobalStrings GOAL_COMPLETED
+L.CLASSQUEST_CHAIN_DONE = "Все этапы пройдены (%d-й уровень)."  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_CLOSED = "Пока недоступно: нужный рейд в WoW Forever еще не открыт (на %s)."  -- terms: RAID

@@ -22,6 +22,26 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.5.0 (2026-12-02)
+
+A new "Quests" tab lists your class quests by level, step by step, with waypoints. Hunters come first.
+
+### New
+
+- "Quests" tab: the quest lines of your class by level. Each step says what to do next (accept, tame, collect, turn in) and where, with a "Set waypoint" button. Mentor reads your progress from your quest log, so finished steps tick off by themselves. Command: `/mentor quests`.
+- Hunter quests for every hunter race: the first class quest at level 1 or 2, the taming quests at level 10 (human, dwarf, night elf, orc and troll, tauren, Skyborne), Ogtinc's quests from level 50, and the epic bow quest line at level 60.
+- Quest, NPC and item names come from your game, in your game's language.
+- The epic bow line is shown as not playable yet: it starts with an item from a raid that WoW Forever has not opened (as of 2026-12-02).
+
+### Deutsch
+
+Ein neuer Reiter „Quests“ zeigt die Klassenquests nach Stufe, Schritt für Schritt und mit Zielen auf der Karte. Den Anfang machen die Jäger.
+
+- Reiter „Quests“: die Questreihen deiner Klasse nach Stufe. Jeder Schritt sagt, was als Nächstes zu tun ist (annehmen, zähmen, besorgen, abgeben) und wo, mit der Schaltfläche „Ziel setzen“. Mentor liest den Fortschritt aus deinem Questlog, erledigte Schritte haken sich selbst ab. Befehl: `/mentor quests`.
+- Jäger-Quests für alle Jäger-Völker: die erste Klassenquest auf Stufe 1 oder 2, die Zähm-Quests auf Stufe 10 (Mensch, Zwerg, Nachtelf, Orc und Troll, Tauren, Himmelsgeborene), Ogtincs Aufträge ab Stufe 50 und die epische Bogen-Questreihe auf Stufe 60.
+- Namen von Quests, NPCs und Gegenständen kommen aus deinem Spiel, in der Sprache deines Spiels.
+- Die epische Bogen-Questreihe steht als noch nicht spielbar da: Sie beginnt mit einem Gegenstand aus einem Schlachtzug, den WoW Forever noch nicht geöffnet hat (Stand 02.12.2026).
+
 ## 1.3.0 (2026-12-02)
 
 Every guide shows which game version and date it is based on, and older editions of a guide stay available.

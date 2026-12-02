@@ -2336,3 +2336,128 @@ T("FEEDBACK_INFO_IN_LINK",
   pt="O link do formulário já o inclui. Para o GitHub, selecione e copie-o aqui.",
   ru="Ссылка на форму уже содержит его. Для GitHub выделите и скопируйте его здесь.",
   uses=["MENU_EDIT_COPY"])
+
+
+# ---------------------------------------------------------------------------
+section("Core: class quests (Core/ClassQuests.lua)")
+
+T("WINDOW_TAB_QUESTS", gs="QUESTS_LABEL",
+  note="Tab name, keep it short (about 80 pixels).")
+
+T("CLASSQUEST_TITLE",
+  de="Klassenquests", en="Class quests", fr="Quêtes de classe", es="Misiones de clase",
+  pt="Missões de classe", ru="Классовые задания",
+  uses=["QUESTS_LABEL", "CLASS"])
+
+T("CLASSQUEST_INTRO",
+  de="Die Questreihen deiner Klasse nach Stufe, Schritt für Schritt. Den Fortschritt liest Mentor aus deinem Questlog. „Ziel setzen“ markiert, wohin du als Nächstes musst.",
+  en="Your class's quest lines by level, step by step. Mentor reads your progress from your quest log. “Set waypoint” marks where you need to go next.",
+  fr="Les suites de quêtes de votre classe par niveau, étape par étape. Mentor lit votre progression dans votre journal des quêtes. « Destination » marque où aller ensuite.",
+  es="Las cadenas de misiones de tu clase por nivel, paso a paso. Mentor lee tu progreso en tu registro de misiones. «Marcar destino» marca adónde ir después.",
+  pt="As sequências de missões da sua classe por nível, passo a passo. O Mentor lê o seu progresso no seu registro de missões. “Marcar destino” marca para onde ir em seguida.",
+  ru="Цепочки заданий вашего класса по уровням, шаг за шагом. Mentor берет прогресс из вашего журнала заданий. «Отметить цель» показывает, куда идти дальше.",
+  uses=["QUEST_LOG", "MAP_PIN"])
+
+T("CLASSQUEST_NONE",
+  de="Für deine Klasse und dein Volk sind noch keine Klassenquests hinterlegt.",
+  en="There are no class quests for your class and race yet.",
+  fr="Aucune quête de classe n’est encore enregistrée pour votre classe et votre race.",
+  es="Todavía no hay misiones de clase para tu clase y raza.",
+  pt="Ainda não há missões de classe para a sua classe e raça.",
+  ru="Для вашего класса и расы классовых заданий пока нет.",
+  uses=["CLASS", "RACE"])
+
+T("CLASSQUEST_HEADER",
+  de="Stufe %d · %s", en="Level %d · %s", fr="Niveau %d · %s", es="Nivel %d · %s", pt="Nível %d · %s",
+  ru="%d-й уровень · %s",
+  uses=["UNIT_LEVEL_TEMPLATE"], note="%d = level, %s = quest name from the game.")
+
+T("CLASSQUEST_FROM_LEVEL",
+  de="Ab Stufe %d", en="From level %d", fr="À partir du niveau %d", es="Desde el nivel %d",
+  pt="A partir do nível %d", ru="С %d-го уровня",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("CLASSQUEST_ACCEPT",
+  de="Annehmen bei %s", en="Accept from %s", fr="À accepter auprès de %s", es="Acéptala de %s",
+  pt="Aceite com %s", ru="Взять у NPC: %s",
+  note="%s = NPC name from the game.")
+
+T("CLASSQUEST_TALK",
+  de="Sprich mit %s", en="Talk to %s", fr="Parlez à %s", es="Habla con %s", pt="Fale com %s",
+  ru="Поговорите: %s",
+  note="%s = NPC name from the game.")
+
+T("CLASSQUEST_TURNIN",
+  de="Abgeben bei %s", en="Turn in to %s", fr="À rendre à %s", es="Entrégala a %s", pt="Entregue para %s",
+  ru="Сдать задание: %s",
+  uses=["TURN_IN_QUEST"], note="%s = NPC name from the game.")
+
+T("CLASSQUEST_TAME",
+  de="Zähme: %s", en="Tame: %s", fr="Domptez : %s", es="Doma: %s", pt="Dome: %s", ru="Приручите: %s",
+  uses=["TAMEABLE"], note="%s = beast name from the game.")
+
+T("CLASSQUEST_ITEMS",
+  de="Besorge: %s", en="Get: %s", fr="Obtenez : %s", es="Consigue: %s", pt="Obtenha: %s", ru="Добудьте: %s",
+  uses=["ITEMS"], note="%s = list of items, e.g. 2 × name.")
+
+T("CLASSQUEST_ITEM_COUNT",
+  de="%d × %s", en="%d × %s", fr="%d × %s", es="%d × %s", pt="%d × %s", ru="%d × %s",
+  note="%d = count, %s = item name from the game.")
+
+T("CLASSQUEST_ITEM_ID",
+  de="Gegenstand %d", en="Item %d", fr="Objet %d", es="Objeto %d", pt="Item %d", ru="Предмет %d",
+  uses=["ITEMS"], note="Shown until the game has loaded the item name; %d = item ID.")
+
+T("CLASSQUEST_KILL",
+  de="Besiege die Ziele, die dein Questlog nennt.",
+  en="Defeat the targets your quest log names.",
+  fr="Vainquez les cibles indiquées dans votre journal des quêtes.",
+  es="Derrota a los objetivos que indica tu registro de misiones.",
+  pt="Derrote os alvos indicados no seu registro de missões.",
+  ru="Победите цели, указанные в журнале заданий.",
+  uses=["QUEST_LOG"])
+
+T("CLASSQUEST_START_ITEM",
+  de="Beginnt mit dem Gegenstand %s.", en="Starts with the item %s.", fr="Commence avec l’objet %s.",
+  es="Empieza con el objeto %s.", pt="Começa com o item %s.", ru="Начинается с предмета: %s.",
+  uses=["ITEMS"], note="%s = item name from the game.")
+
+T("CLASSQUEST_FROM_TRAINER",
+  de="Die Quest gibt es bei den Lehrern deiner Klasse.",
+  en="Your class trainers give this quest.",
+  fr="Les maîtres de votre classe donnent cette quête.",
+  es="Los instructores de tu clase dan esta misión.",
+  pt="Os instrutores da sua classe dão esta missão.",
+  ru="Это задание дают учителя вашего класса.",
+  uses=["CLASS"])
+
+T("CLASSQUEST_DUNGEON",
+  de="Ein Schritt führt in einen Dungeon.", en="One step takes you into a dungeon.",
+  fr="Une étape vous mène dans un donjon.", es="Un paso te lleva a una mazmorra.",
+  esMX="Un paso te lleva a un calabozo.", pt="Uma etapa leva você a uma masmorra.",
+  ru="Один из этапов проходит в подземелье.",
+  uses=["LFG_TYPE_DUNGEON"])
+
+T("CLASSQUEST_REWARDS",
+  de="Belohnungen zur Wahl: %s", en="Rewards to choose from: %s", fr="Récompenses au choix : %s",
+  es="Recompensas a elegir: %s", pt="Recompensas à escolha: %s", ru="Награды на выбор: %s",
+  uses=["REWARDS"], note="%s = item names from the game.")
+
+T("CLASSQUEST_DONE", gs="QUEST_COMPLETE")
+
+T("CLASSQUEST_FINISHED", gs="GOAL_COMPLETED", note="Header above the finished quest lines.")
+
+T("CLASSQUEST_CHAIN_DONE",
+  de="Alle Schritte erledigt (Stufe %d).", en="All steps done (level %d).",
+  fr="Toutes les étapes sont faites (niveau %d).", es="Todos los pasos hechos (nivel %d).",
+  pt="Todas as etapas concluídas (nível %d).", ru="Все этапы пройдены (%d-й уровень).",
+  uses=["UNIT_LEVEL_TEMPLATE"])
+
+T("CLASSQUEST_CLOSED",
+  de="Noch nicht spielbar: Der nötige Schlachtzug ist in WoW Forever noch nicht geöffnet (Stand %s).",
+  en="Not playable yet: the raid it needs is not open in WoW Forever yet (as of %s).",
+  fr="Pas encore jouable : le raid nécessaire n’est pas encore ouvert dans WoW Forever (au %s).",
+  es="Aún no se puede jugar: la banda necesaria todavía no está abierta en WoW Forever (a %s).",
+  pt="Ainda não jogável: o raide necessário ainda não está aberto no WoW Forever (em %s).",
+  ru="Пока недоступно: нужный рейд в WoW Forever еще не открыт (на %s).",
+  uses=["RAID"], note="%s = date of the statement (YYYY-MM-DD).")

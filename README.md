@@ -20,7 +20,8 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 
 **Available now**
 
-- **Guide window** that detects your class and level automatically. Tabs: *Now*, *Levels*, *Macros*, *Tips*. Movable and resizable.
+- **Guide window** that detects your class and level automatically. Tabs: *Now*, *Levels*, *Macros*, *Tips*, *Quests*. Movable and resizable.
+- **Class quests by level.** The *Quests* tab lists the quest lines of your class step by step: what to do next, where, and a button for a waypoint. Progress comes from your quest log. First content: all hunter class quests (taming quests of every hunter race, Ogtinc's quests, the epic bow line). Quest, NPC and item names come from your game.
 - **Catch-up list.** Everything open up to your level, oldest first: talent points, trainer visits, macros.
 - **Done tasks disappear on their own.** Mentor reads the game: talents you spent, spells you learned and macros you created drop off the list.
 - **Macros with one click.** Creates or updates the macro for your character and lets you drag it to your action bar. Spell names come from the game in your language.
@@ -52,7 +53,7 @@ Mentor Forever consists of several folders that belong together:
 | `MentorForever` | Core: window, import, settings, languages, graphics |
 | `MentorForever_<Class>` | Guide for one class (e.g. `MentorForever_Hunter`, `MentorForever_Warrior`), loads only for that class |
 | `MentorForever_Hunter` | Also the hunter features: "Taming" tab and taming spots on the world map |
-| `MentorForever_Data` | Trainer and tame spot data and the talent trees of all classes, loads on demand |
+| `MentorForever_Data` | Trainer and tame spot data, class quests and the talent trees of all classes, loads on demand |
 
 1. Download `MentorForever-<version>.zip` from the [latest release](https://github.com/DocCr0c/mentor-forever/releases/latest) (CurseForge page coming soon).
 2. Unpack it into the `Interface/AddOns` folder of your WoW Forever client, so all `MentorForever…` folders sit directly inside `AddOns`.
@@ -71,6 +72,7 @@ To build the zip yourself from this repository: `python3 tools/package.py` (resu
 | `/mentor options` | Open the settings |
 | `/mentor levels` | Open the window on the *Levels* tab |
 | `/mentor macros` | Open the window on the *Macros* tab |
+| `/mentor quests` | Open the window on the *Quests* tab (class quests) |
 | `/mentor trainer` | Mark the nearest class trainer |
 | `/mentor pettrainer` | Mark the nearest pet trainer (hunters) |
 | `/mentor talents` | Show your talent tree as text (helps map guides to the game) |
@@ -132,7 +134,8 @@ Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 
 **Schon da**
 
-- **Guide-Fenster**, das Klasse und Stufe selbst erkennt. Reiter: *Jetzt*, *Stufen*, *Makros*, *Tipps*. Verschiebbar und in der Größe änderbar. Rahmen in den Guide-Farben (Grün jetzt, Orange nachholen, Grau noch nicht verfügbar, Gold erlernt), der nächste Schritt pulsiert.
+- **Guide-Fenster**, das Klasse und Stufe selbst erkennt. Reiter: *Jetzt*, *Stufen*, *Makros*, *Tipps*, *Quests*. Verschiebbar und in der Größe änderbar. Rahmen in den Guide-Farben (Grün jetzt, Orange nachholen, Grau noch nicht verfügbar, Gold erlernt), der nächste Schritt pulsiert.
+- **Klassenquests nach Stufe.** Der Reiter *Quests* zeigt die Questreihen deiner Klasse Schritt für Schritt: was als Nächstes zu tun ist, wo, und eine Schaltfläche für ein Ziel auf der Karte. Den Fortschritt liest Mentor aus deinem Questlog. Erster Inhalt: alle Jäger-Klassenquests (Zähm-Quests aller Jäger-Völker, Ogtincs Aufträge, die epische Bogen-Questreihe). Namen von Quests, NPCs und Gegenständen kommen aus deinem Spiel.
 - **Nachhol-Liste.** Alles Offene bis zu deiner Stufe, das Älteste zuerst: Talentpunkte, Lehrerbesuche, Makros.
 - **Erledigtes verschwindet von selbst.** Mentor liest aus dem Spiel, welche Talente verteilt, welche Zauber gelernt und welche Makros angelegt sind, und nimmt sie aus der Liste.
 - **Makros mit einem Klick.** Legt das Makro für deinen Charakter an oder aktualisiert es, und du ziehst es auf die Aktionsleiste. Zaubernamen kommen in deiner Sprache aus dem Spiel.
@@ -164,7 +167,7 @@ Mentor Forever besteht aus mehreren Ordnern, die zusammengehören:
 | `MentorForever` | Kern: Fenster, Import, Einstellungen, Sprachen, Grafiken |
 | `MentorForever_<Klasse>` | Guide für eine Klasse (z. B. `MentorForever_Hunter`, `MentorForever_Warrior`), wird nur für diese Klasse geladen |
 | `MentorForever_Hunter` | Zusätzlich die Jäger-Funktionen: Reiter „Zähmen“ und Zähm-Orte auf der Weltkarte |
-| `MentorForever_Data` | Daten zu Lehrern und Zähm-Orten und die Talentbäume aller Klassen, wird bei Bedarf geladen |
+| `MentorForever_Data` | Daten zu Lehrern und Zähm-Orten, Klassenquests und die Talentbäume aller Klassen, wird bei Bedarf geladen |
 
 1. `MentorForever-<Version>.zip` aus der [neuesten Version](https://github.com/DocCr0c/mentor-forever/releases/latest) herunterladen (CurseForge-Seite folgt).
 2. In den Ordner `Interface/AddOns` deines WoW-Forever-Clients entpacken, sodass alle `MentorForever…`-Ordner direkt in `AddOns` liegen.
@@ -183,6 +186,7 @@ Die Zip-Datei selbst bauen: `python3 tools/package.py` (Ergebnis in `dist/`).
 | `/mentor optionen` | Einstellungen öffnen |
 | `/mentor stufen` | Fenster mit dem Reiter *Stufen* öffnen |
 | `/mentor makros` | Fenster mit dem Reiter *Makros* öffnen |
+| `/mentor klassenquests` | Fenster mit dem Reiter *Quests* öffnen (Klassenquests) |
 | `/mentor lehrer` | Nächsten Klassenlehrer markieren |
 | `/mentor tierlehrer` | Nächsten Tierausbilder markieren (Jäger) |
 | `/mentor talente` | Talentbaum als Text ausgeben (hilft, Guides dem Spiel zuzuordnen) |

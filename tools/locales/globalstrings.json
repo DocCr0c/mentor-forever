@@ -254,6 +254,15 @@
    "ptBR": "Facção",
    "ruRU": "Фракция"
   },
+  "GOAL_COMPLETED": {
+   "deDE": "Abgeschlossen",
+   "enUS": "Completed",
+   "esES": "Completado",
+   "esMX": "Completado",
+   "frFR": "Achevé",
+   "ptBR": "Completado",
+   "ruRU": "Выполнено"
+  },
   "GUILD_RECRUITMENT_LEVEL": {
    "deDE": "Stufe",
    "enUS": "Level",
@@ -299,6 +308,15 @@
    "ptBR": "Importar",
    "ruRU": "Импорт"
   },
+  "ITEMS": {
+   "deDE": "Gegenstände",
+   "enUS": "Items",
+   "esES": "Objetos",
+   "esMX": "Objetos",
+   "frFR": "Objets",
+   "ptBR": "Itens",
+   "ruRU": "Предметы"
+  },
   "ITEM_MIN_LEVEL": {
    "deDE": "Benötigt Stufe %d",
    "enUS": "Requires Level %d",
@@ -334,6 +352,15 @@
    "frFR": "Double spécialisation",
    "ptBR": "Especialização Dupla",
    "ruRU": "Двойная специализация"
+  },
+  "LFG_TYPE_DUNGEON": {
+   "deDE": "Dungeon",
+   "enUS": "Dungeon",
+   "esES": "Mazmorra",
+   "esMX": "Calabozo",
+   "frFR": "Donjon",
+   "ptBR": "Masmorra",
+   "ruRU": "Подземелье"
   },
   "MACRO": {
    "deDE": "Makro",
@@ -524,15 +551,6 @@
    "ptBR": "O nível da criatura é alto demais para que possa você domá-la",
    "ruRU": "Вы не можете приручить это животное, оно слишком высокого уровня"
   },
-  "PETTAME_UNITSCANTTAME": {
-   "deDE": "Ihr könnt Kreaturen nicht zähmen.",
-   "enUS": "You cannot tame creatures",
-   "esES": "No puedes domesticar criaturas",
-   "esMX": "No puedes domesticar criaturas",
-   "frFR": "Vous ne pouvez pas dompter de créatures",
-   "ptBR": "Você não pode domar criaturas",
-   "ruRU": "Вы не можете приручать животных"
-  },
   "PET_SPELLS_TEMPLATE": {
    "deDE": "|cffffd200Begleiterfähigkeiten:|r %s",
    "enUS": "|cffffd200Tamed Abilities:|r %s",
@@ -550,6 +568,33 @@
    "frFR": "Prise de niveau",
    "ptBR": "Passar de nível",
    "ruRU": "Вы перешли на новый уровень"
+  },
+  "QUESTS_LABEL": {
+   "deDE": "Quests",
+   "enUS": "Quests",
+   "esES": "Misiones",
+   "esMX": "Misiones",
+   "frFR": "Quêtes",
+   "ptBR": "Missões",
+   "ruRU": "Задания"
+  },
+  "QUEST_COMPLETE": {
+   "deDE": "Quest abgeschlossen",
+   "enUS": "Quest completed",
+   "esES": "Misión completada",
+   "esMX": "Misión completada",
+   "frFR": "Quête terminée",
+   "ptBR": "Missão cumprida",
+   "ruRU": "Задание выполнено"
+  },
+  "QUEST_LOG": {
+   "deDE": "Questlog",
+   "enUS": "Quest Log",
+   "esES": "Registro de misiones",
+   "esMX": "Registro de misiones",
+   "frFR": "Journal des quêtes",
+   "ptBR": "Registro de Missões",
+   "ruRU": "Журнал заданий"
   },
   "RACE": {
    "deDE": "Volk",
@@ -604,6 +649,15 @@
    "frFR": "Réinitialiser",
    "ptBR": "Reiniciar",
    "ruRU": "Сброс"
+  },
+  "REWARDS": {
+   "deDE": "Belohnungen",
+   "enUS": "Rewards",
+   "esES": "Recompensas",
+   "esMX": "Recompensas",
+   "frFR": "Récompenses",
+   "ptBR": "Recompensas",
+   "ruRU": "Награды"
   },
   "SETTINGS": {
    "deDE": "Optionen",
@@ -730,6 +784,15 @@
    "frFR": "Points d'entraînement",
    "ptBR": "Pontos de Treinamento",
    "ruRU": "Очки обучения"
+  },
+  "TURN_IN_QUEST": {
+   "deDE": "Abgeben",
+   "enUS": "Turn in",
+   "esES": "Entregar",
+   "esMX": "Entregar",
+   "frFR": "Rendre la quête",
+   "ptBR": "Entregar",
+   "ruRU": "Сдать задание"
   },
   "TUTORIAL_TITLE14": {
    "deDE": "Lehrer",

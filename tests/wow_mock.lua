@@ -233,6 +233,14 @@ GameTooltip.SetOwner = function(self, o) self._owner = o end
 GameTooltip.IsOwned = function(self, o) return self._owner == o end
 -- Creature names in the game language: MOCK.npcNames[npc]; if one is missing, the client does not know it yet.
 MOCK.npcNames = {}
+-- Quest log (C_QuestLog): nothing done and nothing in the log unless a test replaces the functions.
+C_QuestLog = {
+  IsQuestFlaggedCompleted = function() return false end,
+  IsOnQuest = function() return false end,
+  IsComplete = function() return false end,
+  GetTitleForQuestID = function() return nil end,
+  RequestLoadQuestByID = function() end,
+}
 C_TooltipInfo = C_TooltipInfo or {}
 C_TooltipInfo.GetHyperlink = function(link)
   local npc = tonumber(link:match("Creature%-0%-0%-0%-0%-(%d+)"))

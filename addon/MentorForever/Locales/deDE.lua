@@ -416,3 +416,27 @@ L.FEEDBACK_GITHUB = "GitHub (mit GitHub-Konto)"
 L.FEEDBACK_INFO = "Infoblock: Version, Klasse, Stufe, Volk, Sprache und Guide, keine Charakternamen"  -- terms: VERSION, CLASS, GUILD_RECRUITMENT_LEVEL, RACE, LANGUAGE
 L.FEEDBACK_INFO_PASTE = "Füge ihn bei einem Fehler ins Formular oder Issue ein. So können wir den Fehler nachvollziehen."  -- terms: BUG_BUTTON
 L.FEEDBACK_INFO_IN_LINK = "Im Formular-Link steckt er schon. Für GitHub markiere und kopiere ihn hier."  -- terms: MENU_EDIT_COPY
+
+-- Core: class quests (Core/ClassQuests.lua)
+L.WINDOW_TAB_QUESTS = "Quests"  -- GlobalStrings QUESTS_LABEL
+L.CLASSQUEST_TITLE = "Klassenquests"  -- terms: QUESTS_LABEL, CLASS
+L.CLASSQUEST_INTRO = "Die Questreihen deiner Klasse nach Stufe, Schritt für Schritt. Den Fortschritt liest Mentor aus deinem Questlog. „Ziel setzen“ markiert, wohin du als Nächstes musst."  -- terms: QUEST_LOG, MAP_PIN
+L.CLASSQUEST_NONE = "Für deine Klasse und dein Volk sind noch keine Klassenquests hinterlegt."  -- terms: CLASS, RACE
+L.CLASSQUEST_HEADER = "Stufe %d · %s"  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_FROM_LEVEL = "Ab Stufe %d"  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_ACCEPT = "Annehmen bei %s"
+L.CLASSQUEST_TALK = "Sprich mit %s"
+L.CLASSQUEST_TURNIN = "Abgeben bei %s"  -- terms: TURN_IN_QUEST
+L.CLASSQUEST_TAME = "Zähme: %s"  -- terms: TAMEABLE
+L.CLASSQUEST_ITEMS = "Besorge: %s"  -- terms: ITEMS
+L.CLASSQUEST_ITEM_COUNT = "%d × %s"
+L.CLASSQUEST_ITEM_ID = "Gegenstand %d"  -- terms: ITEMS
+L.CLASSQUEST_KILL = "Besiege die Ziele, die dein Questlog nennt."  -- terms: QUEST_LOG
+L.CLASSQUEST_START_ITEM = "Beginnt mit dem Gegenstand %s."  -- terms: ITEMS
+L.CLASSQUEST_FROM_TRAINER = "Die Quest gibt es bei den Lehrern deiner Klasse."  -- terms: CLASS
+L.CLASSQUEST_DUNGEON = "Ein Schritt führt in einen Dungeon."  -- terms: LFG_TYPE_DUNGEON
+L.CLASSQUEST_REWARDS = "Belohnungen zur Wahl: %s"  -- terms: REWARDS
+L.CLASSQUEST_DONE = "Quest abgeschlossen"  -- GlobalStrings QUEST_COMPLETE
+L.CLASSQUEST_FINISHED = "Abgeschlossen"  -- GlobalStrings GOAL_COMPLETED
+L.CLASSQUEST_CHAIN_DONE = "Alle Schritte erledigt (Stufe %d)."  -- terms: UNIT_LEVEL_TEMPLATE
+L.CLASSQUEST_CLOSED = "Noch nicht spielbar: Der nötige Schlachtzug ist in WoW Forever noch nicht geöffnet (Stand %s)."  -- terms: RAID
