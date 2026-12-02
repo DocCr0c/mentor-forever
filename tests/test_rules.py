@@ -159,7 +159,8 @@ def versions():
     m = re.search(r'^VERSION\s*=\s*"([^"]+)"', (ROOT / "tools/guides/build_guides.py").read_text(encoding="utf-8"),
                   flags=re.M)
     found["tools/guides/build_guides.py"] = m.group(1) if m else None
-    m = re.search(r"^## (\d+\.\d+\.\d+) \(", (CORE / "CHANGELOG.md").read_text(encoding="utf-8"), flags=re.M)
+    m = re.search(r"^## \[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$", (CORE / "CHANGELOG.md").read_text(encoding="utf-8"),
+                  flags=re.M)
     found["addon/MentorForever/CHANGELOG.md"] = m.group(1) if m else None
     return found
 

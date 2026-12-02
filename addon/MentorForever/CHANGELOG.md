@@ -1,28 +1,37 @@
 <!--
-Changelog of Mentor Forever (read by the packager via .pkgmeta, markup-type markdown).
+Changelog of Mentor Forever. Format: Keep a Changelog 1.1.0 (https://keepachangelog.com/en/1.1.0/), versions follow
+Semantic Versioning (rule V3).
 How to maintain it:
-- Newest version on top. Heading: ## <version> (<YYYY-MM-DD>), the same version as in MentorForever.toc.
-- Each version in English first (CurseForge wants English first), then German. Translate the meaning, not word for word.
-- Only use groups that have entries: New / Changed / Fixed / Removed.
+- Newest version on top. Collect changes under "## [Unreleased]". For a release, rename it to
+  "## [<version>] - <YYYY-MM-DD>" with the same version as `## Version` in every TOC (rule V6), and start a new
+  empty "## [Unreleased]".
+- Groups in this order, only those with entries: ### Added, ### Changed, ### Removed, ### Fixed.
+- English first, then "### Deutsch" with the same groups as #### Neu, #### Geändert, #### Entfernt, #### Behoben.
+  Translate the meaning, not word for word.
 - One line per change, from the player's point of view: what is different, not which file.
 - Spell and talent names as they appear in the English and German client.
-- When uploading to CurseForge, copy the block of the new version into the "Changelog" field (Markdown format).
-This comment can stay in the real CHANGELOG.md; CurseForge does not show HTML comments.
+- Release notes for GitHub and CurseForge are cut from this file: `python3 tools/release_notes.py <version>`.
 
-Deutsch: Änderungsliste von Mentor Forever (liest der Packager über .pkgmeta). Neueste Version oben, Überschrift
-## <Version> (<JJJJ-MM-TT>) wie in MentorForever.toc. Je Version erst Englisch, dann Deutsch, nach Sinn übersetzt.
-Nur Gruppen mit Inhalt (New / Changed / Fixed / Removed), eine Zeile pro Änderung aus Sicht der Spielenden.
-Zauber- und Talentnamen wie im englischen bzw. deutschen Client. Beim Hochladen den Block der neuen Version ins
-Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleiben; CurseForge zeigt ihn nicht an.
+Deutsch: Änderungsliste von Mentor Forever im Format „Keep a Changelog“, Versionen nach SemVer. Neueste Version oben,
+Änderungen sammeln sich unter „## [Unreleased]“; beim Release wird daraus „## [<Version>] - <JJJJ-MM-TT>“ wie in den
+TOCs. Gruppen Added/Changed/Removed/Fixed, darunter „### Deutsch“ mit #### Neu/Geändert/Entfernt/Behoben. Die
+Versionshinweise für GitHub und CurseForge schneidet `tools/release_notes.py` aus dieser Datei.
 -->
 
-# Mentor Forever
+# Changelog
 
-## Unreleased
+All notable changes to Mentor Forever are documented in this file. The format is based on
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html). Versions 0.1.0 to 0.3.2 were test builds and not published.
+
+Alle wichtigen Änderungen an Mentor Forever stehen in dieser Datei, im Format „Keep a Changelog“ und mit Versionen
+nach „Semantic Versioning“. Die Versionen 0.1.0 bis 0.3.2 waren Testversionen und wurden nicht veröffentlicht.
+
+## [Unreleased]
 
 Nothing yet. / Noch nichts.
 
-## 1.10.3 (2026-12-02)
+## [1.10.3] - 2026-12-02
 
 Fixes from a play test of 1.10.2 with a level 13 hunter.
 
@@ -36,11 +45,13 @@ Fixes from a play test of 1.10.2 with a level 13 hunter.
 
 Korrekturen aus einem Spieltest von 1.10.2 mit einem Jäger auf Stufe 13.
 
+#### Behoben
+
 - Charakterfenster: Ein Platz, an dem du schon Gleichwertiges oder Besseres als die Empfehlung trägst (nach Gegenstandsstufe), zeigt ein Häkchen und sagt das im Tooltip, zusammen mit der Empfehlung. Vorher verschwanden Symbol und Tooltip-Zeilen einfach.
 - Charakterfenster und Reiter „Spielweise“: Solche Plätze zählen in der Ausrüstungs-Übersicht als erledigt (dort stand 0/2, obwohl der Bogen besser war als das empfohlene Gewehr), und die Zeile sagt „Du trägst schon Gleichwertiges oder Besseres“.
 - Reiter „Spielweise“: Hergestellte Teile, die du nicht hast, sagen, dass du sie auch von einem Handwerker oder im Auktionshaus bekommst. Der Beruf liest sich so nicht mehr wie eine Voraussetzung.
 
-## 1.10.2 (2026-12-02)
+## [1.10.2] - 2026-12-02
 
 Fixes from a play test of 1.10.1 with a level 13 hunter.
 
@@ -57,6 +68,8 @@ Fixes from a play test of 1.10.1 with a level 13 hunter.
 
 Korrekturen aus einem Spieltest von 1.10.1 mit einem Jäger auf Stufe 13.
 
+#### Behoben
+
 - Reiter „Begleiter“: Munition und Köcher zeigen wieder ihren Namen statt „Gegenstand 3030“, solange das Spiel den Gegenstand noch nicht geladen hat.
 - Fenster: Der gewählte Reiter hat dieselbe Schriftgröße und Höhe wie die anderen.
 - Reiter „Makros“: Makros für eine spätere Stufe sind deutlich grau (Symbol, Text und Knopf). Ein Makro, das ein noch nicht angelegtes ersetzt, sagt das („ersetzt Fallen (noch nicht angelegt)“), deshalb steht dort „Anlegen“.
@@ -64,11 +77,11 @@ Korrekturen aus einem Spieltest von 1.10.1 mit einem Jäger auf Stufe 13.
 - Tipps: Ein Makro wird nicht mehr doppelt genannt (dort stand „Nahkampf“ (Nahkampf)).
 - Talentfenster: Die Pfeile zwischen den Talenten laufen nicht mehr durch die Beschriftung „Stufe N“.
 
-## 1.10.1 (2026-12-02)
+## [1.10.1] - 2026-12-02
 
 Fixes from a play test with a level 13 hunter that was updated from 1.0.0.
 
-### New
+### Added
 
 - Now tab: every open task has a tick box. Tick off what you have already done (for example a quest the game cannot check); it moves to "Checked off" at the bottom, is saved per character and can be unticked again.
 
@@ -85,7 +98,12 @@ Fixes from a play test with a level 13 hunter that was updated from 1.0.0.
 
 Korrekturen aus einem Spieltest mit einem Jäger auf Stufe 13, der von 1.0.0 aktualisiert wurde.
 
+#### Neu
+
 - Neu, Reiter „Jetzt“: Jede offene Aufgabe hat ein Häkchenfeld. Hake ab, was du schon erledigt hast (zum Beispiel eine Quest, die das Spiel nicht prüfen kann); sie wandert nach unten zu „Abgehakt“, wird pro Charakter gespeichert und lässt sich wieder zurücknehmen.
+
+#### Behoben
+
 - Makros: Makros, die Mentor in 1.0.0 angelegt hat, werden wieder erkannt, statt als „eigenes Makro mit gleichem Namen“ gemeldet zu werden.
 - Reiter „Makros“: Guide-Texte nennen Makros mit ihrem Namen statt mit internen Kürzeln wie „M06“; ein Makro, das ein vorhandenes ersetzt, bietet „Aktualisieren“ statt „Anlegen“; Makros für eine spätere Stufe sind grau.
 - Reiter „Quests“: Reihen für eine spätere Stufe (oder geschlossene) sind zu einer Zeile mit der Zahl der Quests eingeklappt und lassen sich mit einem Klick zeigen; englische Quest- und NPC-Namen sind in nicht englischen Clients als solche markiert; „Ziel setzen“ schreibt jetzt auch in den Chat, wo das Ziel liegt, wie weit es entfernt ist und den Weg per Schiff oder Zeppelin.
@@ -93,7 +111,7 @@ Korrekturen aus einem Spieltest mit einem Jäger auf Stufe 13, der von 1.0.0 akt
 - Charakterfenster: Es wird kein Gegenstand mehr empfohlen, wenn du schon einen besseren trägst (ein Gewehr für Stufe 5 wurde statt eines Bogens für Stufe 11 vorgeschlagen).
 - Fenster: Alle Reiter haben dieselbe Schriftgröße; eine lange Kopfzeile setzt das Guide-Datum in eine eigene Zeile, statt in die Reiter zu laufen; Zeilen in den Listen haben etwas mehr Abstand, damit eine graue Zeile die Zeile darüber nicht mehr berührt.
 
-## 1.10.0 (2026-12-02)
+## [1.10.0] - 2026-12-02
 
 Final bug-fix release: a review of all code since 1.0.0. No new features; from now on only the guides are updated.
 
@@ -121,6 +139,8 @@ Final bug-fix release: a review of all code since 1.0.0. No new features; from n
 
 Letztes Fehlerkorrektur-Release: eine Durchsicht des ganzen Codes seit 1.0.0. Keine neuen Funktionen; ab jetzt werden nur noch die Guides aktualisiert.
 
+#### Behoben
+
 - Reiter „Begleiter“: Dein eigenes Tier steht nicht mehr unter „Im Stall“, wenn es weggeschickt oder tot ist.
 - Reiter „Begleiter“: Der gemerkte Stall wird nicht mehr geleert, wenn das Spiel fern vom Stallmeister eine Stall-Änderung meldet.
 - Reiter „Begleiter“: Zufriedenheit, Futter, Munition und Gegenstandsnamen aktualisieren sich bei offenem Reiter, und das Familiensymbol des Tiers erscheint auch, wenn der Reiter „Zähmen“ noch nie offen war.
@@ -139,11 +159,11 @@ Letztes Fehlerkorrektur-Release: eine Durchsicht des ganzen Codes seit 1.0.0. Ke
 - Reiter „Stufen“: Ersetzen zwei Makros dasselbe Makro, blendet schon die frühere Ersetzung es aus.
 - Ein geprüfter Talent-Link blendet den Hinweis auf eine fehlende gewählte Guide-Fassung nicht mehr aus; Fehlerberichte nennen „from talent link“ nur noch bei solchen Guides.
 
-## 1.9.0 (2026-12-02)
+## [1.9.0] - 2026-12-02
 
 The last two classes get their standard guide: Shaman (Enhancement) and Druid (Feral), level 1 to 60 with endgame part, playstyle tab and class quests. Every class now has a built-in guide.
 
-### New
+### Added
 
 - Shaman guide (Enhancement), level 1 to 60: talent path, trainer visits, totems from the totem quests, macros, tips, a note for every shaman race and an endgame part. Researched from known guide sites for WoW Forever; anything not confirmed is marked "to verify".
 - Druid guide (Feral), level 1 to 60: talent path, trainer visits, forms and spells from the druid class quests, macros, tips, a note for every druid race and an endgame part for cat and bear, researched the same way.
@@ -154,16 +174,18 @@ The last two classes get their standard guide: Shaman (Enhancement) and Druid (F
 
 Die letzten beiden Klassen bekommen ihren Standard-Guide: Schamane (Verstärkung) und Druide (Wilder Kampf), Stufe 1 bis 60 mit Endgame-Teil, Reiter „Spielweise“ und Klassenquests. Damit hat jede Klasse einen eingebauten Guide.
 
+#### Neu
+
 - Schamanen-Guide (Verstärkung), Stufe 1 bis 60: Talentpfad, Lehrerbesuche, Totems aus den Totem-Quests, Makros, Tipps, eine Notiz für jedes Schamanen-Volk und ein Endgame-Teil. Recherchiert auf bekannten Guide-Seiten für WoW Forever; was nicht bestätigt ist, ist mit „zu prüfen“ markiert.
 - Druiden-Guide (Wilder Kampf), Stufe 1 bis 60: Talentpfad, Lehrerbesuche, Gestalten und Zauber aus den Druiden-Klassenquests, Makros, Tipps, eine Notiz für jedes Druiden-Volk und ein Endgame-Teil für Katze und Bär, genauso recherchiert.
 - Beide Guides füllen den Reiter „Spielweise“: wie die Klasse spielt, Rotation je Stufenabschnitt, Werte-Priorität und empfohlene Ausrüstung.
 - Reiter „Quests“: die Klassenquests der Schamanen (Erd-, Feuer-, Wasser- und Luft-Totem-Quests und mehr) und Druiden (Bärengestalt, Wassergestalt, Heilmittel gegen Gift, Katzengestalt und mehr), mit Schritten, Questgebern und Wegmarken, wo die Quellen einen Ort nennen.
 
-## 1.8.0 (2026-12-02)
+## [1.8.0] - 2026-12-02
 
 Two new standard guides: Mage (Frost) and Warlock (Affliction), level 1 to 60 with endgame part, playstyle tab and class quests.
 
-### New
+### Added
 
 - Mage guide (Frost), level 1 to 60: talent path, trainer visits, teleports and portals from the portal trainers, macros, tips, a note for every mage race and an endgame part. Researched from known guide sites for WoW Forever; anything not confirmed is marked "to verify".
 - Warlock guide (Affliction), level 1 to 60: talent path, trainer visits, demons from their class quests, macros, tips, a note for every warlock race and an endgame part, researched the same way.
@@ -178,17 +200,22 @@ Two new standard guides: Mage (Frost) and Warlock (Affliction), level 1 to 60 wi
 
 Zwei neue Standard-Guides: Magier (Frost) und Hexenmeister (Gebrechen), Stufe 1 bis 60 mit Endgame-Teil, Reiter „Spielweise“ und Klassenquests.
 
+#### Neu
+
 - Magier-Guide (Frost), Stufe 1 bis 60: Talentpfad, Lehrerbesuche, Teleports und Portale vom Portallehrer, Makros, Tipps, eine Notiz für jedes Magier-Volk und ein Endgame-Teil. Recherchiert auf bekannten Guide-Seiten für WoW Forever; was nicht bestätigt ist, ist mit „zu prüfen“ markiert.
 - Hexenmeister-Guide (Gebrechen), Stufe 1 bis 60: Talentpfad, Lehrerbesuche, Dämonen aus ihren Klassenquests, Makros, Tipps, eine Notiz für jedes Hexenmeister-Volk und ein Endgame-Teil, genauso recherchiert.
 - Beide Guides füllen den Reiter „Spielweise“: wie die Klasse spielt, Rotation je Stufenabschnitt, Werte-Priorität und empfohlene Ausrüstung.
 - Reiter „Quests“: die Klassenquests der Magier (Briefe, Zauberstab, Celestial, Morphaz und mehr) und Hexenmeister (Wichtel, Leerwandler, Sukkubus, Inkubus, Teufelsjäger, Teufelsross, Schreckensross und mehr), mit Schritten, Questgebern und Wegmarken, wo die Quellen einen Ort nennen.
-- Behoben: Zaubernamen mit Doppelpunkt (z. B. Schattenwort: Schmerz) standen in einigen Notizen des Priester-Guides als {Shadow Word: Pain}; jetzt steht dort der Name aus dem Spiel.
 
-## 1.7.0 (2026-12-02)
+#### Behoben
+
+- Zaubernamen mit Doppelpunkt (z. B. Schattenwort: Schmerz) standen in einigen Notizen des Priester-Guides als {Shadow Word: Pain}; jetzt steht dort der Name aus dem Spiel.
+
+## [1.7.0] - 2026-12-02
 
 Every standard guide gets a "Playstyle" tab: how the class plays, rotation per level range, stat priority and the recommended gear, compared with what you already have.
 
-### New
+### Added
 
 - "Playstyle" tab: how the guide's class plays, the rotation and priorities for your level range (the current one is marked), the stat priority with caps, and the recommended gear per level range and before the raid, with sources and the game version the guide is based on.
 - Gear check: every recommended piece shows whether you wear it (gold), wear an alternative (silver), carry it in your bags or bank (green) or still miss it (orange), with where it comes from. Shift-click links it in chat, Ctrl-click shows it in the dressing room.
@@ -207,6 +234,8 @@ Every standard guide gets a "Playstyle" tab: how the class plays, rotation per l
 
 Jeder Standard-Guide bekommt einen Reiter „Spielweise“: wie die Klasse spielt, Rotation je Stufenabschnitt, Werte-Priorität und die empfohlene Ausrüstung, abgeglichen mit dem, was du schon hast.
 
+#### Neu
+
 - Reiter „Spielweise“: wie die Klasse des Guides spielt, Rotation und Prioritäten für deinen Stufenabschnitt (der aktuelle ist hervorgehoben), die Werte-Priorität mit Obergrenzen und die empfohlene Ausrüstung je Stufenabschnitt und vor dem Schlachtzug, mit Quellen und dem Spielstand, auf dem der Guide beruht.
 - Ausrüstungs-Abgleich: Jedes empfohlene Teil zeigt, ob du es trägst (Gold), eine Alternative trägst (Silber), es in Tasche oder Bank hast (Grün) oder es noch fehlt (Orange), mit Herkunft. Umschalt-Klick verlinkt es im Chat, Strg-Klick zeigt es in der Anprobe.
 - Charakterfenster: kleine Eckmarken an deinen Ausrüstungsplätzen zeigen, wo schon ein empfohlenes Teil sitzt, wo eins in der Tasche liegt und wo noch eins fehlt; der Tooltip des Platzes nennt die Empfehlung. Ein Knopf neben den Waffenplätzen öffnet den Reiter, ebenso `/mentor spielweise`.
@@ -214,14 +243,17 @@ Jeder Standard-Guide bekommt einen Reiter „Spielweise“: wie die Klasse spiel
 - Inhalte für die Guides von Jäger, Krieger, Paladin, Priester und Schurke, recherchiert auf bekannten Guide-Seiten für WoW Forever; Einträge, die Mentor aus Spieldaten abgeleitet hat, weil keine Quelle sie abdeckt, sind gekennzeichnet.
 - Neue Fassung aller fünf Standard-Guides; die bisherige Fassung bleibt wählbar.
 - Guide-Import und KI-Prompt kennen das neue Feld „playstyle“.
+
+#### Geändert
+
 - Hinweise zu Rotation, Werten und Ausrüstung sind aus dem Reiter „Tipps“ in den neuen Reiter gewandert.
 - Die Reiter brechen in zwei Reihen um, wenn das Fenster zu schmal ist (Jäger haben jetzt sieben Reiter).
 
-## 1.6.0 (2026-12-02)
+## [1.6.0] - 2026-12-02
 
 Hunters get a "Pets" tab: food, happiness and missing abilities for every pet, also those in the stable, plus ammunition, quivers and stable masters.
 
-### New
+### Added
 
 - "Pets" tab (hunters): your summoned pet with happiness, damage share and diet, and the food in your bags it eats. The game itself decides what counts as food. Command: `/mentor pets`.
 - Every pet, also the ones in your stable, shows which pet abilities from your guide it knows and which are due for its level but missing. Mentor remembers your stable at every visit to a stable master.
@@ -234,6 +266,8 @@ Hunters get a "Pets" tab: food, happiness and missing abilities for every pet, a
 
 Jäger bekommen einen Reiter „Begleiter“: Futter, Zufriedenheit und fehlende Fähigkeiten für jedes Tier, auch im Stall, dazu Munition, Köcher und Stallmeister.
 
+#### Neu
+
 - Reiter „Begleiter“ (Jäger): dein gerufener Begleiter mit Zufriedenheit, Schadensanteil und Ernährung, dazu das Futter in deinen Taschen, das er frisst. Was als Futter zählt, entscheidet das Spiel selbst. Befehl: `/mentor begleiter`.
 - Jedes Tier, auch die im Stall, zeigt, welche Begleiter-Fähigkeiten aus deinem Guide es kann und welche für seine Stufe fällig sind, aber fehlen. Mentor merkt sich deinen Stall bei jedem Besuch beim Stallmeister.
 - Erinnerung im Chat, wenn dein Begleiter nicht mehr glücklich ist, mit dem Futter, das du dabeihast, oder, wenn du keins hast, was er frisst. In den Optionen abschaltbar.
@@ -241,11 +275,11 @@ Jäger bekommen einen Reiter „Begleiter“: Futter, Zufriedenheit und fehlende
 - Köcher und Munitionsbeutel: Plätze deines eigenen und die Köcher oder Beutel vom Händler mit mehr Plätzen für deine Stufe. Köcher, deren Händler nur eine Quelle nennt, sind als noch nicht belegt markiert.
 - Stallmeister: Mentor merkt sich jeden Stallmeister, den du ansprichst, zeigt sie auf der Weltkarte (dort und in den Optionen abschaltbar) und findet den nächsten mit `/mentor stall` oder einem neuen Werkzeug-Makro.
 
-## 1.5.0 (2026-12-02)
+## [1.5.0] - 2026-12-02
 
 A new "Quests" tab lists your class quests by level, step by step, with waypoints. Hunters come first.
 
-### New
+### Added
 
 - "Quests" tab: the quest lines of your class by level. Each step says what to do next (accept, tame, collect, turn in) and where, with a "Set waypoint" button. Mentor reads your progress from your quest log, so finished steps tick off by themselves. Command: `/mentor quests`.
 - Hunter quests for every hunter race: the first class quest at level 1 or 2, the taming quests at level 10 (human, dwarf, night elf, orc and troll, tauren, Skyborne), Ogtinc's quests from level 50, and the epic bow quest line at level 60.
@@ -256,16 +290,18 @@ A new "Quests" tab lists your class quests by level, step by step, with waypoint
 
 Ein neuer Reiter „Quests“ zeigt die Klassenquests nach Stufe, Schritt für Schritt und mit Zielen auf der Karte. Den Anfang machen die Jäger.
 
+#### Neu
+
 - Reiter „Quests“: die Questreihen deiner Klasse nach Stufe. Jeder Schritt sagt, was als Nächstes zu tun ist (annehmen, zähmen, besorgen, abgeben) und wo, mit der Schaltfläche „Ziel setzen“. Mentor liest den Fortschritt aus deinem Questlog, erledigte Schritte haken sich selbst ab. Befehl: `/mentor quests`.
 - Jäger-Quests für alle Jäger-Völker: die erste Klassenquest auf Stufe 1 oder 2, die Zähm-Quests auf Stufe 10 (Mensch, Zwerg, Nachtelf, Orc und Troll, Tauren, Himmelsgeborene), Ogtincs Aufträge ab Stufe 50 und die epische Bogen-Questreihe auf Stufe 60.
 - Namen von Quests, NPCs und Gegenständen kommen aus deinem Spiel, in der Sprache deines Spiels.
 - Die epische Bogen-Questreihe steht als noch nicht spielbar da: Sie beginnt mit einem Gegenstand aus einem Schlachtzug, den WoW Forever noch nicht geöffnet hat (Stand 02.12.2026).
 
-## 1.4.0 (2026-12-02)
+## [1.4.0] - 2026-12-02
 
 Before you switch guides, Mentor shows what the switch costs, and it tells you what the next trainer visit will cost.
 
-### New
+### Added
 
 - "Use" in the guide list first shows a preview: how many talent points you would reset and spend anew, which trainer spells are still missing and roughly what they cost, and which key items you lack.
 - Mentor remembers trainer prices at every trainer visit. Trainer tasks on the "Now" tab show roughly what they cost and how much money you have; when nothing is due, the tab names the next trainer visit and its cost. Prices Mentor has not seen yet are counted as unknown.
@@ -276,16 +312,18 @@ Before you switch guides, Mentor shows what the switch costs, and it tells you w
 
 Bevor du den Guide wechselst, zeigt Mentor, was der Wechsel kostet, und sagt dir, was der nächste Lehrerbesuch kostet.
 
+#### Neu
+
 - „Verwenden“ in der Guide-Liste zeigt erst eine Vorschau: wie viele Talentpunkte du zurücksetzen und neu verteilen würdest, welche Lehrer-Zauber noch fehlen und was sie etwa kosten, und welche Schlüssel-Gegenstände dir fehlen.
 - Mentor merkt sich die Lehrerpreise bei jedem Lehrerbesuch. Lehrer-Aufgaben im Reiter „Jetzt“ zeigen, was sie etwa kosten und wie viel Geld du hast; ist gerade nichts fällig, nennt der Reiter den nächsten Lehrerbesuch und seine Kosten. Preise, die Mentor noch nicht gesehen hat, zählen als unbekannt.
 - Das Talentfenster markiert Talente mit mehr Punkten, als der Guide dort auf deiner Stufe hat, mit rotem Rahmen und „Anders“. Der Reiter „Jetzt“ listet, was zurückzusetzen ist und was der Guide stattdessen will.
 - Guides können Schlüssel-Gegenstände nennen (neues Feld `keyItems`: Gegenstand, Stufe, Grund). Mentor prüft Taschen und Ausrüstung, führt fehlende als Aufgabe und im Stufenbuch, und der Import prüft, ob es den Gegenstand gibt.
 
-## 1.3.0 (2026-12-02)
+## [1.3.0] - 2026-12-02
 
 Every guide shows which game version and date it is based on, and older editions of a guide stay available.
 
-### New
+### Added
 
 - The guide window, the guide list in the settings and the import preview show the date and the game version a guide is based on, e.g. "As of 2026-12-01 · WoW Forever 1.60.1".
 - The "Now" tab warns when your game is on a newer patch than the guide, or when the guide is more than 120 days old.
@@ -301,18 +339,23 @@ Every guide shows which game version and date it is based on, and older editions
 
 Jeder Guide zeigt, auf welchem Spielstand und Datum er beruht, und ältere Fassungen eines Guides bleiben abrufbar.
 
+#### Neu
+
 - Guide-Fenster, Guide-Liste in den Einstellungen und Import-Vorschau zeigen Datum und Spielstand eines Guides, z. B. „Stand 01.12.2026 · WoW Forever 1.60.1“.
 - Der Reiter „Jetzt“ weist darauf hin, wenn dein Spiel auf einem neueren Patch ist als der Guide oder der Guide älter als 120 Tage ist.
 - Guides können Fassungen haben. Eine neue Fassung ersetzt nie die, die du spielst: Mentor sagt einmal Bescheid, dass es eine neue gibt, und du wechselst in den Einstellungen, wann du willst. Ältere Fassungen bleiben dort aufgeführt und lassen sich verwenden oder exportieren.
 - Importierst du eine andere Fassung eines deiner Guides, bleibt die bisherige erhalten, statt überschrieben zu werden.
 - Der KI-Prompt und der Talent-Link-Import tragen deinen Spielstand und die Fassung ein.
+
+#### Geändert
+
 - Der Infoblock fürs Feedback nennt Fassung und Spielstand des aktiven Guides.
 
-## 1.2.0 (2026-12-02)
+## [1.2.0] - 2026-12-02
 
 Easier to use: shorter export texts, waypoints in capitals, and Mentor in the AddOn menu at the minimap.
 
-### New
+### Added
 
 - Exporting a guide offers "Only my language". It is on by default and makes the text much shorter; untick it to export every language.
 - Mentor Forever has an entry in the game's AddOn menu at the minimap (left click: window, right click: options). It stays there when you hide the minimap button.
@@ -326,35 +369,45 @@ Easier to use: shorter export texts, waypoints in capitals, and Mentor in the Ad
 
 Leichter zu bedienen: kürzere Export-Texte, Ziele in Hauptstädten und Mentor im AddOn-Menü an der Minikarte.
 
+#### Neu
+
 - Beim Exportieren eines Guides gibt es „Nur meine Sprache“. Das ist voreingestellt und macht den Text viel kürzer; ohne Haken werden alle Sprachen exportiert.
 - Mentor Forever hat einen Eintrag im AddOn-Menü des Spiels an der Minikarte (Linksklick: Fenster, Rechtsklick: Optionen). Er bleibt, auch wenn du den Minikarten-Knopf ausblendest.
+
+#### Geändert
+
 - Erlaubt eine Stadtkarte keine Markierung, setzt Mentor sie auf der Zonenkarte um die Stadt, statt aufzugeben.
 - Der Minikarten-Knopf folgt eckigen Minikarten anderer Addons, statt daneben zu hängen.
 
-## 1.1.0 (2026-12-02)
+## [1.1.0] - 2026-12-02
 
 The hunter features now live in the hunter module, which talks to the core through a fixed module interface. It is still one download, and your settings are carried over.
+
+### Added
+
+- If the module with your class guide is missing from the AddOns folder, the "Now" tab says which one and how to get it back.
+- /mentor debug lists the loaded modules.
 
 ### Changed
 
 - The "Taming" tab, the taming spots on the world map, their two options, `/mentor tame` and the "Taming" tool macro come from the hunter module (MentorForever_Hunter) instead of the core.
 - Your taming settings (map spots, taming tab, chosen view) move to the hunter module automatically.
 
-### New
-
-- If the module with your class guide is missing from the AddOns folder, the "Now" tab says which one and how to get it back.
-- /mentor debug lists the loaded modules.
-
 ### Deutsch
 
 Die Jäger-Funktionen stecken jetzt im Jäger-Modul, das über eine feste Modul-Schnittstelle mit dem Kern spricht. Es bleibt ein Download, und deine Einstellungen werden übernommen.
 
-- Der Reiter „Zähmen“, die Zähm-Orte auf der Weltkarte, ihre beiden Optionen, `/mentor tame` und das Werkzeug-Makro „Zähmen“ kommen aus dem Jäger-Modul (MentorForever_Hunter) statt aus dem Kern.
-- Deine Zähm-Einstellungen (Orte auf der Karte, Reiter Zähmen, gewählte Ansicht) ziehen automatisch ins Jäger-Modul um.
+#### Neu
+
 - Fehlt das Modul mit dem Guide deiner Klasse im AddOns-Ordner, sagt der Reiter „Jetzt“, welches es ist und wie du es zurückbekommst.
 - /mentor debug nennt die geladenen Module.
 
-## 1.0.2 (2026-12-02)
+#### Geändert
+
+- Der Reiter „Zähmen“, die Zähm-Orte auf der Weltkarte, ihre beiden Optionen, `/mentor tame` und das Werkzeug-Makro „Zähmen“ kommen aus dem Jäger-Modul (MentorForever_Hunter) statt aus dem Kern.
+- Deine Zähm-Einstellungen (Orte auf der Karte, Reiter Zähmen, gewählte Ansicht) ziehen automatisch ins Jäger-Modul um.
+
+## [1.0.2] - 2026-12-02
 
 Code-quality release. Almost nothing changes in the game; the code now follows fixed coding guidelines (docs/coding-guidelines.md in the repository).
 
@@ -368,11 +421,13 @@ Code-quality release. Almost nothing changes in the game; the code now follows f
 
 Code-Qualität. Im Spiel ändert sich fast nichts; der Code folgt jetzt festen Code-Regeln (docs/coding-guidelines.md im Repository).
 
+#### Geändert
+
 - Der KI-Prompt in den Einstellungen nennt die Spielversion deines Clients statt eines festen „1.60.1“ und stimmt so auch nach einem Forever-Patch.
 - Der eingebaute Jäger-Guide hat eine neue Kennung (hunter-bm-standard), wie die anderen eingebauten Guides. Dein gewählter Guide wird automatisch übernommen.
 - Die Lehrer-Zeile in /mentor debug ist englisch wie die übrige Debug-Ausgabe.
 
-## 1.0.1 (2026-12-02)
+## [1.0.1] - 2026-12-02
 
 Bug-fix release. No new features.
 
@@ -392,6 +447,8 @@ Bug-fix release. No new features.
 
 Fehlerkorrektur. Keine neuen Funktionen.
 
+#### Behoben
+
 - Begleiter-Fähigkeiten sind erst fällig, wenn auch dein Begleiter die nötige Stufe hat, nicht nur du. Bis dahin stehen sie grau unter „Wartet auf deinen Begleiter“ mit „Ab Begleiterstufe 12. Dein Begleiter ist Stufe 11.“, und Mentor schickt dich dafür nicht mehr zum Tierausbilder. Ohne gerufenen Begleiter bittet Mentor, ihn zu rufen. Beim Tierausbilder sind solche Ränge gesperrt, und „Empfohlenes erlernen“ lässt sie aus.
 - Was dein Begleiter gelernt hat, merkt sich Mentor jetzt je Tier statt je Charakter. Ein neu gezähmtes Tier gilt nicht mehr als eins, das die Ränge des vorigen schon kann. Die bisherige Liste geht an den ersten Begleiter, den Mentor nach dem Update sieht.
 - Der Reiter „Jetzt“ zeigt nur, was zu deiner aktuellen Stufe passt, auch unter Stufe 10. Was von früheren Stufen noch fehlt, steht unter „Nachholen“.
@@ -402,11 +459,11 @@ Fehlerkorrektur. Keine neuen Funktionen.
 - Ein importierter Guide wird erst nach einer Rückfrage gelöscht.
 - Eine alte importierte Kopie eines eingebauten Guides verdeckt den neueren eingebauten Guide nicht mehr. Die Kopie gilt nur, wenn ihr Datum neuer ist; die Import-Vorschau sagt, welcher verwendet wird.
 
-## 1.0.0 (2026-12-01)
+## [1.0.0] - 2026-12-01
 
 First release. Tested in game with a level 12 hunter.
 
-### New
+### Added
 
 - Guide window that knows your class and level: what to do now, a catch-up list for anything you missed, the whole guide by level, macros and tips. Done tasks disappear on their own.
 - Class guides from level 1 to 60 for Hunter (Beast Mastery), Warrior (Arms), Paladin (Retribution), Priest (Shadow) and Rogue (Combat), the last four with an endgame part.
@@ -421,6 +478,8 @@ First release. Tested in game with a level 12 hunter.
 
 Erste Veröffentlichung, im Spiel getestet mit einem Jäger auf Stufe 12.
 
+#### Neu
+
 - Guide-Fenster, das Klasse und Stufe kennt: was jetzt dran ist, eine Nachhol-Liste für Verpasstes, der ganze Guide nach Stufen, Makros und Tipps. Erledigtes verschwindet von selbst.
 - Klassen-Guides von Stufe 1 bis 60 für Jäger (Tierherrschaft), Krieger (Waffen), Paladin (Vergeltung), Priester (Schatten) und Schurke (Kampf), die letzten vier mit Endgame-Teil.
 - Talent-Ratgeber im Talentfenster und Lehrer-Ratgeber beim Klassenlehrer und Tierausbilder, in den Farben des Guides.
@@ -430,7 +489,9 @@ Erste Veröffentlichung, im Spiel getestet mit einem Jäger auf Stufe 12.
 - Sieben Sprachen: Englisch, Deutsch, Französisch, Spanisch (EU und Lateinamerika), brasilianisches Portugiesisch und Russisch.
 - Feedback aus dem Spiel: `/mentor feedback` mit kurzem Formular und Link zu den GitHub-Issues.
 
-## 0.3.2 (test build, 2026-12-01)
+## [0.3.2] - 2026-12-01
+
+Test build, not published.
 
 ### Fixed
 
@@ -438,9 +499,15 @@ Erste Veröffentlichung, im Spiel getestet mit einem Jäger auf Stufe 12.
 
 ### Deutsch
 
-- Behoben: Lehrer-Aufgaben für noch nicht gelernte Zauber zeigten „Das Spiel gibt dazu keine Auskunft. Prüfe es selbst.“ Mentor erkennt sie jetzt richtig als nicht gelernt, die Zeile entfällt, und das Nachholen funktioniert wie gedacht.
+Testversion, nicht veröffentlicht.
 
-## 0.3.1 (test build, 2026-12-01)
+#### Behoben
+
+- Lehrer-Aufgaben für noch nicht gelernte Zauber zeigten „Das Spiel gibt dazu keine Auskunft. Prüfe es selbst.“ Mentor erkennt sie jetzt richtig als nicht gelernt, die Zeile entfällt, und das Nachholen funktioniert wie gedacht.
+
+## [0.3.1] - 2026-12-01
+
+Test build, not published.
 
 ### Changed
 
@@ -452,24 +519,39 @@ Erste Veröffentlichung, im Spiel getestet mit einem Jäger auf Stufe 12.
 
 ### Deutsch
 
+Testversion, nicht veröffentlicht.
+
+#### Neu
+
 - Jäger: neun weitere Tiere zum Zähmen für Ränge von Begleiter-Fähigkeiten, die noch kein Tier hatten (Charge 4, Sonic Blast 3, Pinch 4, Mine! 2 und 3, Dismember 4, Tendon Rip 4 und 5, Dust Cloud 4). Die Ansicht „Fähigkeiten lernen“ und die Weltkarte zeigen sie; nur noch 4 Ränge sind ohne bekanntes Tier.
-- Behoben: Methuselah Crab steht jetzt an seinen richtigen Orten in den Sümpfen des Elends.
 
-## 0.3.0 (test build, 2026-12-01)
+#### Behoben
 
-### New
+- Methuselah Crab steht jetzt an seinen richtigen Orten in den Sümpfen des Elends.
+
+## [0.3.0] - 2026-12-01
+
+Test build, not published.
+
+### Added
 
 - Talent window: the talent your guide wants next gets a green frame and the word "Next"; missed points are orange, finished talents gold, and later talents show the level they are due. Points you set but have not applied yet count right away. The tooltip says which rank comes next and shows the guide's note. Can be switched off in the settings.
 
 ### Deutsch
 
+Testversion, nicht veröffentlicht.
+
+#### Neu
+
 - Talentfenster: Das Talent, das dein Guide als Nächstes will, bekommt einen grünen Rahmen und das Wort „Jetzt“; verpasste Punkte sind orange, fertige Talente golden, und spätere Talente zeigen die Stufe, ab der sie dran sind. Gesetzte, noch nicht übernommene Punkte zählen sofort. Der Tooltip nennt den nächsten Rang und zeigt den Hinweis aus dem Guide. In den Einstellungen abschaltbar.
 
-## 0.2.0 (test build, 2026-12-01)
+## [0.2.0] - 2026-12-01
+
+Test build, not published.
 
 Second test build, with the findings from the first play test.
 
-### New
+### Added
 
 - Find trainer now gives directions: if the best trainer is across the sea, Mentor lists the boat, zeppelin, portal or tram to take in the chat and moves the waypoint on to the next step after each ride. It also avoids trainers in zones far above your level (a level 11 Night Elf in Auberdine is sent to Darnassus, not to Felwood). Routes come only from documented connections; docks not yet confirmed in the game are marked.
 - Feedback: a button in the guide window, in the settings and `/mentor feedback` open a small window with a link to a feedback form (no account or sign-in needed), a link to GitHub issues and an info block with addon version, class, level, race, language and active guide (no character names). The form link fills in the info block for you. The game cannot open links, so you copy them with Ctrl+C.
@@ -492,25 +574,47 @@ Second test build, with the findings from the first play test.
 
 ### Deutsch
 
+Testversion, nicht veröffentlicht.
+
 Zweite Testversion mit den Befunden aus dem ersten Spieltest.
+
+#### Neu
 
 - Lehrer finden mit Wegbeschreibung: Liegt der beste Lehrer jenseits des Meeres, nennt Mentor im Chat Schiff, Zeppelin, Portal oder Tiefenbahn und setzt die Markierung nach jeder Fahrt auf den nächsten Schritt. Lehrer in Zonen weit über deiner Stufe meidet Mentor (ein Nachtelf der Stufe 11 in Auberdine kommt nach Darnassus, nicht in den Teufelswald). Nur belegte Verbindungen; noch nicht im Spiel bestätigte Anleger sind markiert.
 - Feedback: Ein Knopf im Guide-Fenster, in den Optionen und `/mentor feedback` öffnen ein kleines Fenster mit dem Link zu einem Feedback-Formular (ohne Konto und Anmeldung), dem Link zu den GitHub-Issues und einem Infoblock mit Addon-Version, Klasse, Stufe, Volk, Sprache und aktivem Guide (keine Charakternamen). Der Formular-Link trägt den Infoblock selbst ein. Links öffnen kann das Spiel nicht, du kopierst sie mit Strg+C.
 - Jäger-Guide: alle Notizen, Tipps, Talent- und Makrobeschreibungen jetzt in allen sechs Sprachen (Englisch, Deutsch, Französisch, Spanisch, Portugiesisch, Russisch). Französisch, Spanisch, Portugiesisch und Russisch noch von Muttersprachlern zu prüfen.
-- Geändert: Das Guide-Fenster öffnet sich beim Stufenaufstieg nicht mehr von selbst. In den Einstellungen einschaltbar, nie im Kampf.
-- Geändert: Makro-Aufgaben bleiben offen, bis das Makro auf einer Aktionsleiste liegt; die Aufgabe bietet dann an, es aufzunehmen und abzulegen.
-- Geändert: Lehrerfenster mit Statuswort an jedem Zauber, helleren Rahmen mit Schein und einem klareren Tooltip, der sagt, was zu tun ist und warum (z. B. warum man etwas auslassen kann).
-- Geändert: Zähm-Orte auf der Weltkarte sind größere, farbige Pfoten mit Schatten; ein Schalter im Filtermenü der Weltkarte blendet sie ein und aus. Tiernamen erscheinen in der Sprache des Spiels.
-- Geändert: Den KI-Prompt in den Einstellungen gibt es jetzt in allen sechs Sprachen (Französisch, Spanisch, Portugiesisch und Russisch noch von Muttersprachlern zu prüfen).
-- Behoben: Die Mentor-Module zeigen in der Addon-Liste das Mentor-Symbol statt eines Fragezeichens.
-- Behoben: Von Mentor angelegte Makros haben immer ein Symbol; das Begleiter-Makro des Jägers nutzt das Symbol von „Tier rufen“.
-- Behoben: Der Tierausbilder (z. B. Silvaria) wird erkannt: sein Fenster wird wie das der Wildtierausbildung markiert, gekaufte Ränge merkt sich Mentor, und die Begleiter-Aufgabe geht weiter zu „Begleiter ausbilden“.
-- Behoben: Verwaiste Talentknoten mit unmöglicher Position in den Spieldaten werden übergangen; der Jäger-Guide findet so jedes Talent im Forever-Baum.
 
-## 0.1.0 (first test build, 2026-12-01)
+#### Geändert
 
-### New
+- Das Guide-Fenster öffnet sich beim Stufenaufstieg nicht mehr von selbst. In den Einstellungen einschaltbar, nie im Kampf.
+- Makro-Aufgaben bleiben offen, bis das Makro auf einer Aktionsleiste liegt; die Aufgabe bietet dann an, es aufzunehmen und abzulegen.
+- Lehrerfenster mit Statuswort an jedem Zauber, helleren Rahmen mit Schein und einem klareren Tooltip, der sagt, was zu tun ist und warum (z. B. warum man etwas auslassen kann).
+- Zähm-Orte auf der Weltkarte sind größere, farbige Pfoten mit Schatten; ein Schalter im Filtermenü der Weltkarte blendet sie ein und aus. Tiernamen erscheinen in der Sprache des Spiels.
+- Den KI-Prompt in den Einstellungen gibt es jetzt in allen sechs Sprachen (Französisch, Spanisch, Portugiesisch und Russisch noch von Muttersprachlern zu prüfen).
 
+#### Behoben
+
+- Die Mentor-Module zeigen in der Addon-Liste das Mentor-Symbol statt eines Fragezeichens.
+- Von Mentor angelegte Makros haben immer ein Symbol; das Begleiter-Makro des Jägers nutzt das Symbol von „Tier rufen“.
+- Der Tierausbilder (z. B. Silvaria) wird erkannt: sein Fenster wird wie das der Wildtierausbildung markiert, gekaufte Ränge merkt sich Mentor, und die Begleiter-Aufgabe geht weiter zu „Begleiter ausbilden“.
+- Verwaiste Talentknoten mit unmöglicher Position in den Spieldaten werden übergangen; der Jäger-Guide findet so jedes Talent im Forever-Baum.
+
+## [0.1.0] - 2026-12-01
+
+Test build, not published.
+
+### Added
+
+- Guide window (`/mentor` or `/mf`): movable, resizable, position and size are saved.
+- Class and level are detected automatically; the guide moves on when you level up.
+- Tasks per level with automatic tick-off for learned spells, spent talent points and created macros.
+- Catch-up list for anything missed at earlier levels.
+- Create the guide's macros with one click and drag them to your action bar (out of combat).
+- Hunter levelling guide built in.
+- Import your own guides as plain text, with a line-by-line check, including spells that don't exist in the game.
+- Minimap button with a counter of open tasks.
+- Instructions and a ready-made prompt in the settings for writing guides with an AI assistant.
+- 7 languages: English, German, French, Spanish (Europe, Latin America), Portuguese (Brazil), Russian.
 - Find trainer: a button in the guide window, on trainer tasks and `/mentor trainer` marks the nearest class trainer for your faction (TomTom arrow if installed, otherwise a map pin). Hunters can also find the nearest pet trainer (right-click or `/mentor pettrainer`).
 - Trainer and taming data module (MentorForever_Data), loaded only when needed.
 - Hunters: taming spots on the world map. Hover a paw pin for beast, family, level and ability rank; click to set a waypoint (TomTom or the game's map pin).
@@ -541,6 +645,20 @@ Zweite Testversion mit den Befunden aus dem ersten Spieltest.
 
 ### Deutsch
 
+Testversion, nicht veröffentlicht.
+
+#### Neu
+
+- Guide-Fenster (`/mentor` oder `/mf`): verschiebbar, in der Größe änderbar, Position und Größe bleiben gespeichert.
+- Klasse und Stufe werden automatisch erkannt; beim Aufstieg geht der Guide weiter.
+- Aufgaben je Stufe, die sich bei gelernten Zaubern, gesetzten Talentpunkten und angelegten Makros selbst abhaken.
+- Nachhol-Liste für alles, was auf früheren Stufen offen geblieben ist.
+- Makros aus dem Guide per Knopf anlegen und in die Aktionsleiste ziehen (außerhalb des Kampfes).
+- Jäger-Levelguide eingebaut.
+- Eigene Guides als Klartext importieren, mit zeilengenauer Prüfung, auch gegen Zauber, die es im Spiel nicht gibt.
+- Knopf an der Minikarte mit Zähler für offene Aufgaben.
+- Anleitung und fertiger Prompt in den Einstellungen, um Guides mit einem KI-Assistenten zu schreiben.
+- 7 Sprachen: Englisch, Deutsch, Französisch, Spanisch (Europa, Lateinamerika), Portugiesisch (Brasilien), Russisch.
 - Lehrer finden: Ein Knopf im Guide-Fenster, an Lehrer-Aufgaben und `/mentor lehrer` markieren den nächsten Klassenlehrer deiner Fraktion (TomTom-Pfeil, falls installiert, sonst Kartenmarkierung). Jäger finden auch den nächsten Tierausbilder (Rechtsklick oder `/mentor tierlehrer`).
 - Datenmodul für Lehrer und Zähm-Orte (MentorForever_Data), wird nur bei Bedarf geladen.
 - Jäger: Zähm-Orte auf der Weltkarte. Tooltip der Pfote mit Tier, Familie, Stufe und Fähigkeitsrang; Klick setzt das Ziel (TomTom oder Kartenmarkierung des Spiels).
@@ -557,58 +675,40 @@ Zweite Testversion mit den Befunden aus dem ersten Spieltest.
 - Der Jäger-Guide trägt an jedem Talent die Zauber-ID; Talente werden so auch im lateinamerikanisch-spanischen Client gefunden.
 - Jäger: Begleiter-Fähigkeiten im Guide (`petAbilities`). Der eingebaute Jäger-Guide enthält jetzt Knurren, Große Ausdauer, Natürliche Rüstung und die Widerstände vom Tierausbilder, dazu Biss und Klaue als optional. Das Fenster des Tierausbilders markiert sie wie beim Klassenlehrer, und das Stufenbuch zeigt, woher jeder Rang kommt: Tierausbilder oder Zähmen, mit den Tieren, die ihn lehren, Begleiterstufe, Ausbildungspunkten und Familien.
 - Mentor-Werkzeuge als Makro: Im Reiter Makros gibt es einen neuen Abschnitt, aus dem du Guide-Fenster, Lehrer finden und (Jäger) Tierausbilder finden und den Reiter Zähmen in die Aktionsleiste ziehst. Ein eigenes Makro mit gleichem Namen überschreibt Mentor nie.
-- Geändert: Die Rahmen im Guide-Fenster folgen überall den Guide-Farben. Unter „Als Nächstes“ pulsiert nur die erste Aufgabe als nächster Schritt, weitere Aufgaben deiner Stufe sind grün statt orange. Im Stufenbuch ist alles über deiner Stufe grau (noch nicht verfügbar), Offenes unter deiner Stufe orange (nachholen), deine Stufe grün.
-- Geändert: Die Rahmen für nächsten Schritt, Empfohlenes und Nachholen sind im Guide-Fenster jetzt bewegt.
-- Geändert: Code nach aktuellen API-Regeln aufgeräumt. Mentor nutzt nur noch die aktuellen Spielfunktionen (C_SpellBook, C_Spell, C_AddOns, Settings, C_CurrencyInfo, SetResizeBounds) und keine veralteten mehr. Die einzige globale Tabelle heißt jetzt `MentorForever` (vorher `Mentor`, das auch ein anderes Addon nutzen könnte). Mentor zeichnet nicht mehr neu, wenn andere Addons laden oder Zauberdaten anfordern.
-- Geändert: Die Addon-Liste zeigt Namen und Beschreibungen der Mentor-Module standardmäßig auf Englisch; Deutsch und die anderen Sprachen erscheinen im jeweiligen Client.
-- Behoben: Knopftexte ragen nicht mehr über den Knopf hinaus. Knöpfe wachsen mit dem Text, nehmen bei Bedarf eine kleinere Schrift und kürzen erst zuletzt. Das betraf etwa die Sprachknöpfe in den Optionen und „Tierausbilder finden“ auf Französisch, Spanisch, Portugiesisch und Russisch.
 
-## Basics (since the start)
+#### Geändert
 
-The core of the addon, part of every build.
+- Die Rahmen im Guide-Fenster folgen überall den Guide-Farben. Unter „Als Nächstes“ pulsiert nur die erste Aufgabe als nächster Schritt, weitere Aufgaben deiner Stufe sind grün statt orange. Im Stufenbuch ist alles über deiner Stufe grau (noch nicht verfügbar), Offenes unter deiner Stufe orange (nachholen), deine Stufe grün.
+- Die Rahmen für nächsten Schritt, Empfohlenes und Nachholen sind im Guide-Fenster jetzt bewegt.
+- Code nach aktuellen API-Regeln aufgeräumt. Mentor nutzt nur noch die aktuellen Spielfunktionen (C_SpellBook, C_Spell, C_AddOns, Settings, C_CurrencyInfo, SetResizeBounds) und keine veralteten mehr. Die einzige globale Tabelle heißt jetzt `MentorForever` (vorher `Mentor`, das auch ein anderes Addon nutzen könnte). Mentor zeichnet nicht mehr neu, wenn andere Addons laden oder Zauberdaten anfordern.
+- Die Addon-Liste zeigt Namen und Beschreibungen der Mentor-Module standardmäßig auf Englisch; Deutsch und die anderen Sprachen erscheinen im jeweiligen Client.
 
-### New
+#### Behoben
 
-- Guide window (`/mentor` or `/mf`): movable, resizable, position and size are saved.
-- Class and level are detected automatically; the guide moves on when you level up.
-- Tasks per level with automatic tick-off for learned spells, spent talent points and created macros.
-- Catch-up list for anything missed at earlier levels.
-- Create the guide's macros with one click and drag them to your action bar (out of combat).
-- Hunter levelling guide built in.
-- Import your own guides as plain text, with a line-by-line check, including spells that don't exist in the game.
-- Minimap button with a counter of open tasks.
-- Instructions and a ready-made prompt in the settings for writing guides with an AI assistant.
-- 7 languages: English, German, French, Spanish (Europe, Latin America), Portuguese (Brazil), Russian.
-
-### Deutsch
-
-Der Kern des Addons, in jeder Version enthalten.
-
-- Guide-Fenster (`/mentor` oder `/mf`): verschiebbar, in der Größe änderbar, Position und Größe bleiben gespeichert.
-- Klasse und Stufe werden automatisch erkannt; beim Aufstieg geht der Guide weiter.
-- Aufgaben je Stufe, die sich bei gelernten Zaubern, gesetzten Talentpunkten und angelegten Makros selbst abhaken.
-- Nachhol-Liste für alles, was auf früheren Stufen offen geblieben ist.
-- Makros aus dem Guide per Knopf anlegen und in die Aktionsleiste ziehen (außerhalb des Kampfes).
-- Jäger-Levelguide eingebaut.
-- Eigene Guides als Klartext importieren, mit zeilengenauer Prüfung, auch gegen Zauber, die es im Spiel nicht gibt.
-- Knopf an der Minikarte mit Zähler für offene Aufgaben.
-- Anleitung und fertiger Prompt in den Einstellungen, um Guides mit einem KI-Assistenten zu schreiben.
-- 7 Sprachen: Englisch, Deutsch, Französisch, Spanisch (Europa, Lateinamerika), Portugiesisch (Brasilien), Russisch.
+- Knopftexte ragen nicht mehr über den Knopf hinaus. Knöpfe wachsen mit dem Text, nehmen bei Bedarf eine kleinere Schrift und kürzen erst zuletzt. Das betraf etwa die Sprachknöpfe in den Optionen und „Tierausbilder finden“ auf Französisch, Spanisch, Portugiesisch und Russisch.
 
 <!--
-Template for later versions (copy, fill in, delete empty groups) / Muster für spätere Versionen:
+Template for a new version (copy, fill in, delete empty groups) / Muster für eine neue Version:
 
-## 1.0.1 (YYYY-MM-DD)
+## [1.2.3] - YYYY-MM-DD
 
-### New
+### Added
 - …
 ### Changed
+- …
+### Removed
 - …
 ### Fixed
 - …
 
 ### Deutsch
-- Neu: …
-- Geändert: …
-- Behoben: …
+
+#### Neu
+- …
+#### Geändert
+- …
+#### Entfernt
+- …
+#### Behoben
+- …
 -->

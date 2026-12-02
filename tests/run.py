@@ -2749,6 +2749,8 @@ def main():
     test_rules.main_part(check)
     import test_pr  # pull request template (.github/pull_request_template.md)
     test_pr.main_part(check)
+    import test_release  # releases (rule V6): CHANGELOG, release notes, workflow
+    test_release.main_part(check)
     print()
     if FAILS:
         print("%d of %d checks failed." % (len(FAILS), COUNT))
