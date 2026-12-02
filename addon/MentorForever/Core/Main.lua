@@ -148,6 +148,7 @@ SlashCmdList.MENTORFOREVER = function(msg)
   elseif cmd == "reset" then ns.Window.ResetPosition(); Util.Print(L.RESET_DONE)
   elseif cmd == "stufen" or cmd == "levels" then ns.Window.Show("levels")
   elseif cmd == "makros" or cmd == "macros" then ns.Window.Show("macros")
+  elseif cmd == "spielweise" or cmd == "playstyle" or cmd == "gear" then ns.Window.Show("playstyle")
   elseif cmd == "lehrer" or cmd == "trainer" then ns.Trainers.FindAndMark("class")
   elseif cmd == "tierlehrer" or cmd == "pettrainer" or cmd == "pet" then ns.Trainers.FindAndMark("pet")
   elseif not ns.Modules.RunCommand(cmd) then Util.Print(L.SLASH_HELP) end

@@ -20,7 +20,8 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 
 **Available now**
 
-- **Guide window** that detects your class and level automatically. Tabs: *Now*, *Levels*, *Macros*, *Tips*, *Quests*. Movable and resizable.
+- **Guide window** that detects your class and level automatically. Tabs: *Now*, *Levels*, *Playstyle*, *Macros*, *Tips*, *Quests*. Movable and resizable.
+- **Playstyle, rotation, stats and gear.** The *Playstyle* tab explains how the guide's class plays, the rotation for your level range, the stat priority and the recommended gear per level range and before the raid, with the guide sites it is based on. Each piece shows whether you wear it, wear an alternative, carry it or still miss it; small marks on the character frame and a line in item tooltips show the same, and Mentor tells you in chat when a recommended item lands in your bags (can be turned off).
 - **Class quests by level.** The *Quests* tab lists the quest lines of your class step by step: what to do next, where, and a button for a waypoint. Progress comes from your quest log. First content: all hunter class quests (taming quests of every hunter race, Ogtinc's quests, the epic bow line). Quest, NPC and item names come from your game.
 - **Catch-up list.** Everything open up to your level, oldest first: talent points, trainer visits, macros.
 - **Done tasks disappear on their own.** Mentor reads the game: talents you spent, spells you learned and macros you created drop off the list.
@@ -75,6 +76,7 @@ To build the zip yourself from this repository: `python3 tools/package.py` (resu
 | `/mentor import` | Open the import window |
 | `/mentor options` | Open the settings |
 | `/mentor levels` | Open the window on the *Levels* tab |
+| `/mentor playstyle` | Open the window on the *Playstyle* tab |
 | `/mentor macros` | Open the window on the *Macros* tab |
 | `/mentor quests` | Open the window on the *Quests* tab (class quests) |
 | `/mentor trainer` | Mark the nearest class trainer |
@@ -86,7 +88,7 @@ To build the zip yourself from this repository: `python3 tools/package.py` (resu
 | `/mentor debug` | Show diagnostic info to copy into a bug report |
 | `/mentor reset` | Reset window position and size |
 
-German aliases work too: `optionen`, `stufen`, `makros`, `talente`, `lehrer`, `tierlehrer`, `begleiter`, `stall`.
+German aliases work too: `optionen`, `stufen`, `spielweise`, `makros`, `talente`, `lehrer`, `tierlehrer`, `begleiter`, `stall`.
 
 ## Languages
 
@@ -140,7 +142,8 @@ Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 
 **Schon da**
 
-- **Guide-Fenster**, das Klasse und Stufe selbst erkennt. Reiter: *Jetzt*, *Stufen*, *Makros*, *Tipps*, *Quests*. Verschiebbar und in der Größe änderbar. Rahmen in den Guide-Farben (Grün jetzt, Orange nachholen, Grau noch nicht verfügbar, Gold erlernt), der nächste Schritt pulsiert.
+- **Guide-Fenster**, das Klasse und Stufe selbst erkennt. Reiter: *Jetzt*, *Stufen*, *Spielweise*, *Makros*, *Tipps*, *Quests*. Verschiebbar und in der Größe änderbar. Rahmen in den Guide-Farben (Grün jetzt, Orange nachholen, Grau noch nicht verfügbar, Gold erlernt), der nächste Schritt pulsiert.
+- **Spielweise, Rotation, Werte und Ausrüstung.** Der Reiter *Spielweise* erklärt, wie die Klasse des Guides spielt, die Rotation für deinen Stufenabschnitt, die Werte-Priorität und die empfohlene Ausrüstung je Stufenabschnitt und vor dem Schlachtzug, mit den Guide-Seiten, auf denen sie beruht. Jedes Teil zeigt, ob du es trägst, eine Alternative trägst, es dabeihast oder es noch fehlt; kleine Marken im Charakterfenster und eine Zeile im Gegenstands-Tooltip zeigen dasselbe, und Mentor meldet im Chat, wenn ein empfohlenes Teil in deiner Tasche landet (abschaltbar).
 - **Klassenquests nach Stufe.** Der Reiter *Quests* zeigt die Questreihen deiner Klasse Schritt für Schritt: was als Nächstes zu tun ist, wo, und eine Schaltfläche für ein Ziel auf der Karte. Den Fortschritt liest Mentor aus deinem Questlog. Erster Inhalt: alle Jäger-Klassenquests (Zähm-Quests aller Jäger-Völker, Ogtincs Aufträge, die epische Bogen-Questreihe). Namen von Quests, NPCs und Gegenständen kommen aus deinem Spiel.
 - **Nachhol-Liste.** Alles Offene bis zu deiner Stufe, das Älteste zuerst: Talentpunkte, Lehrerbesuche, Makros.
 - **Erledigtes verschwindet von selbst.** Mentor liest aus dem Spiel, welche Talente verteilt, welche Zauber gelernt und welche Makros angelegt sind, und nimmt sie aus der Liste.
@@ -195,6 +198,7 @@ Die Zip-Datei selbst bauen: `python3 tools/package.py` (Ergebnis in `dist/`).
 | `/mentor import` | Import-Fenster öffnen |
 | `/mentor optionen` | Einstellungen öffnen |
 | `/mentor stufen` | Fenster mit dem Reiter *Stufen* öffnen |
+| `/mentor spielweise` | Fenster mit dem Reiter *Spielweise* öffnen |
 | `/mentor makros` | Fenster mit dem Reiter *Makros* öffnen |
 | `/mentor klassenquests` | Fenster mit dem Reiter *Quests* öffnen (Klassenquests) |
 | `/mentor lehrer` | Nächsten Klassenlehrer markieren |
