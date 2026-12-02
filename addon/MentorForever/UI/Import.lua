@@ -33,6 +33,13 @@ local function showResult(g, rep, extra)
     lines[#lines + 1] = "|cff7fd17f" .. L.IMPORT_OK:format(Util.Text(g.title), className(g.class), countOrder(g), #(g.trainer or {}), #(g.macros or {})) .. "|r"
     for _, x in ipairs(extra or {}) do lines[#lines + 1] = x end
     if MentorForeverDB and MentorForeverDB.guides and MentorForeverDB.guides[g.id] then lines[#lines + 1] = L.IMPORT_REPLACES end
+    -- Gleiche Kennung wie ein eingebauter Guide: sagen, welcher danach gilt.
+    local builtin = ns.Guides.Builtin(g.id)
+    if builtin then
+      local date = type(builtin.updated) == "string" and builtin.updated or "?"
+      if ns.Guides.ImportNewer(g, builtin) then lines[#lines + 1] = "|cffffd100" .. L.IMPORT_REPLACES_BUILTIN:format(date) .. "|r"
+      else lines[#lines + 1] = "|cffff9020" .. L.IMPORT_OLDER_THAN_BUILTIN:format(date) .. "|r" end
+    end
   end
   if #rep.errors > 0 then
     lines[#lines + 1] = "|cffff6060" .. L.IMPORT_ERRORS:format(#rep.errors) .. "|r"

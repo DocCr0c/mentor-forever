@@ -1074,6 +1074,11 @@ T("WINDOW_CATCHUP",
   de="Nachholen", en="Catch up", fr="Rattrapage", es="Pendientes", pt="Pendências",
   ru="Пропущенное")
 
+T("WINDOW_PET_WAITING",
+  de="Wartet auf deinen Begleiter", en="Waiting for your pet", fr="En attente de votre familier",
+  es="Esperando a tu mascota", pt="Aguardando seu ajudante", ru="Ждет вашего питомца",
+  uses=["PETS"], note="Überschrift im Reiter „Jetzt“: Begleiter-Fähigkeiten, für die das Tier noch zu jung ist.")
+
 T("WINDOW_NEXT",
   de="Als Nächstes", en="Up next", fr="Ensuite", es="A continuación", pt="A seguir",
   ru="Далее", uses=["NEXT"])
@@ -1273,6 +1278,26 @@ T("PET_LEVEL_TP",
   fr="Familier niveau %d, %d points d’entraînement", es="Mascota de nivel %d, %d puntos de entrenamiento",
   pt="Ajudante nível %d, %d pontos de treinamento", ru="Питомец %d-го уровня, очки обучения: %d",
   uses=["PETS", "UNIT_LEVEL_TEMPLATE", "TRAINING_POINTS_LABEL"])
+
+T("PET_WAIT_LEVEL",
+  de="Ab Begleiterstufe %d. Dein Begleiter ist Stufe %d.",
+  en="From pet level %d. Your pet is level %d.",
+  fr="À partir du niveau %d du familier. Votre familier est niveau %d.",
+  es="A partir del nivel %d de la mascota. Tu mascota es de nivel %d.",
+  pt="A partir do nível %d do ajudante. Seu ajudante é nível %d.",
+  ru="С %d-го уровня питомца. Ваш питомец %d-го уровня.",
+  uses=["PETS", "UNIT_LEVEL_TEMPLATE"],
+  note="Begleiter-Fähigkeit wartet auf die Tierstufe. 1. %d = nötige Begleiterstufe, 2. %d = Stufe des gerufenen Begleiters.")
+
+T("PET_CALL_HINT",
+  de="Ruf deinen Begleiter, damit Mentor seine Stufe sieht. Noch keiner? Dann zähm zuerst ein Tier.",
+  en="Call your pet so Mentor can see its level. None yet? Tame a beast first.",
+  fr="Appelez votre familier pour que Mentor voie son niveau. Pas encore de familier ? Domptez d’abord une bête.",
+  es="Llama a tu mascota para que Mentor vea su nivel. ¿Aún no tienes? Doma primero una bestia.",
+  pt="Chame seu ajudante para que o Mentor veja o nível dele. Ainda não tem? Dome uma fera primeiro.",
+  ru="Призовите питомца, чтобы Mentor увидел его уровень. Питомца еще нет? Сначала приручите зверя.",
+  uses=["PETS"],
+  note="Kein Begleiter gerufen: Mentor kennt seine Stufe nicht und schickt deshalb nicht zum Tierausbilder.")
 
 T("PET_ONLY_FAMILIES",
   de="Nur: %s", en="Only: %s", fr="Uniquement : %s", es="Solo: %s", pt="Somente: %s", ru="Только: %s",
@@ -1548,6 +1573,15 @@ T("SETTINGS_DELETE",
   de="Löschen", en="Delete", fr="Supprimer", es="Eliminar", pt="Excluir", ru="Удалить",
   uses=["DELETE"], note="Französisch ausgeschrieben, GlobalStrings kürzt dort („Suppr.“).")
 
+T("SETTINGS_DELETE_CONFIRM",
+  de="Guide „%s“ löschen? Das lässt sich nicht rückgängig machen.",
+  en="Delete the guide \"%s\"? This cannot be undone.",
+  fr="Supprimer le guide « %s » ? Cette action est irréversible.",
+  es="¿Eliminar la guía «%s»? No se puede deshacer.",
+  pt="Excluir o guia \"%s\"? Isso não pode ser desfeito.",
+  ru="Удалить руководство «%s»? Это действие нельзя отменить.",
+  uses=["DELETE"], note="Rückfrage vor dem Löschen eines importierten Guides. %s = Titel des Guides.")
+
 T("SETTINGS_IMPORT",
   de="Guide importieren …", en="Import guide …", fr="Importer un guide…", es="Importar guía…",
   pt="Importar guia…", ru="Импорт руководства…",
@@ -1614,6 +1648,24 @@ T("IMPORT_REPLACES",
   pt="Substitui seu guia atual com o mesmo identificador.",
   ru="Заменяет ваше текущее руководство с тем же идентификатором.",
   uses=["REPLACE"])
+
+T("IMPORT_REPLACES_BUILTIN",
+  de="Ersetzt den eingebauten Guide (Stand %s).",
+  en="Replaces the built-in guide (dated %s).",
+  fr="Remplace le guide intégré (version du %s).",
+  es="Reemplaza la guía integrada (versión del %s).",
+  pt="Substitui o guia embutido (versão de %s).",
+  ru="Заменяет встроенное руководство (версия от %s).",
+  uses=["REPLACE"], note="%s = Datum des eingebauten Guides (JJJJ-MM-TT).")
+
+T("IMPORT_OLDER_THAN_BUILTIN",
+  de="Nicht neuer als der eingebaute Guide (Stand %s). Mentor verwendet weiter den eingebauten; gib deinem Guide eine eigene Kennung oder ein neueres Datum.",
+  en="Not newer than the built-in guide (dated %s). Mentor keeps using the built-in one; give your guide its own ID or a newer date.",
+  fr="Pas plus récent que le guide intégré (version du %s). Mentor continue d’utiliser le guide intégré ; donnez à votre guide son propre identifiant ou une date plus récente.",
+  es="No es más reciente que la guía integrada (versión del %s). Mentor sigue usando la integrada; dale a tu guía un identificador propio o una fecha más reciente.",
+  pt="Não é mais novo que o guia embutido (versão de %s). O Mentor continua usando o embutido; dê ao seu guia um identificador próprio ou uma data mais recente.",
+  ru="Не новее встроенного руководства (версия от %s). Mentor продолжит использовать встроенное; задайте своему руководству собственный идентификатор или более позднюю дату.",
+  note="%s = Datum des eingebauten Guides (JJJJ-MM-TT). Gleiches Datum zählt als nicht neuer.")
 
 T("IMPORT_OK",
   de="Gültig: „%s“ für %s. %d Talentpunkte, %d Lehrer-Stufen, %d Makros.",

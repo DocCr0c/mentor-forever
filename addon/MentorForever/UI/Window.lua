@@ -53,15 +53,14 @@ local DO_TEXT = { learn = "STATUS_LEARN", skip = "STATUS_SKIP", optional = "STAT
 
 -- Rahmen eines Eintrags im Stufenbuch nach den Farbvorgaben: Gold gelernt, Grün jetzt lernen, Orange nachholen,
 -- Silber optional, Rot überspringen, Grau noch nicht verfügbar. Fällig ist, was auch „Jetzt“ zeigt
--- (unter Stufe 10 alles bis Stufe 9, sonst bis zur eigenen Stufe); nachzuholen ist Fälliges unter der eigenen Stufe ab 10.
+-- (Tasks.IsDue: bis zur eigenen Stufe); nachzuholen ist Fälliges unter der eigenen Stufe.
 local function levelFrame(level, current, known, todo)
   if todo == "info" then return nil end
   if todo == "skip" then return "ueberspringen" end
   if known then return "gelernt" end
   if todo == "optional" then return "optional" end
-  local due = level <= ((current < 10) and 9 or current)
-  if not due then return "gesperrt" end
-  if level < current and current >= 10 then return "nachholen" end
+  if not Tasks.IsDue(level, current) then return "gesperrt" end
+  if level < current then return "nachholen" end
   return "empfohlen"
 end
 Window.LevelFrame = levelFrame
@@ -98,7 +97,8 @@ end
 
 Window.PetSource = petSource
 
-local function macroError(why)
+local function macroError(why, m)
+  if why == "taken" and m then return L.TOOL_ERR_TAKEN:format(Game.MacroName(m)) end
   local key = ({ combat = "MACRO_ERR_COMBAT", loading = "MACRO_ERR_LOADING", toolong = "MACRO_ERR_TOOLONG", full = "MACRO_ERR_FULL" })[why]
   return L[key or "MACRO_ERR_API"]
 end
@@ -106,7 +106,7 @@ end
 local function macroAction(m, g)
   return function()
     local idx, why = Game.EnsureMacro(m, g)
-    if idx then Util.Print(L.MACRO_DONE, Game.MacroName(m)) else Util.Print(macroError(why)) end
+    if idx then Util.Print(L.MACRO_DONE, Game.MacroName(m)) else Util.Print(macroError(why, m)) end
     Window.Refresh()
   end
 end
@@ -114,8 +114,25 @@ end
 local function macroDrag(m, g)
   return function()
     local idx, why = Game.PickupMacro(m, g)
-    if not idx then Util.Print(macroError(why)) end
+    if not idx then Util.Print(macroError(why, m)) end
   end
+end
+
+-- Hinweis, wenn ein eigenes Makro des Spielers schon den Namen eines Guide-Makros trägt (Mentor fasst es nicht an).
+local function takenHint(m, g)
+  if not Game.MacroTaken(m, g) then return nil end
+  return "|cffff9020" .. L.TOOL_ERR_TAKEN:format(Game.MacroName(m)) .. "|r"
+end
+
+local function addLine(text, line)
+  if not line or line == "" then return text end
+  if not text or text == "" then return line end
+  return text .. "\n" .. line
+end
+
+-- „Ab Begleiterstufe 12. Dein Begleiter ist Stufe 11.“ für Begleiter-Fähigkeiten, die auf die Tierstufe warten.
+local function petWaitLine(need, have)
+  return "|cffaaaaaa" .. L.PET_WAIT_LEVEL:format(need, have) .. "|r"
 end
 
 -- Einträge für einen Reiter. Jeder Eintrag: { header = text } oder
@@ -144,18 +161,32 @@ local function taskEntry(t, g, frameSlug)
     e.icon = ns.Media("icon", "lehrer")
     local state = Game.State()
     local missing = Tasks.MissingSpells(t, state)
+    local teach = Tasks.ToTeach(t, state)
+    local waiting, need = Tasks.PetWaiting(t, state)
     local lines = {}
-    if #missing > 0 then
+    if t.status == "nopet" then
+      -- Kein Begleiter gerufen: Mentor kennt seine Stufe nicht und schickt nicht zum Tierausbilder.
+      e.title = L.TASK_PET
+      lines[1] = spellsLabel(missing)
+      lines[2] = "|cffaaaaaa" .. L.PET_CALL_HINT .. "|r"
+    elseif #missing > 0 then
       -- Schritt 1: beim Tierausbilder kaufen
       e.title = L.TASK_PET
       lines[1] = spellsLabel(missing)
       for _, it in ipairs(t.items) do if it.note then lines[#lines + 1] = Util.Text(it.note) end end
       e.action = { L.BTN_FIND_PET_TRAINER, function() ns.Trainers.FindAndMark("pet") end }
-    else
+    elseif #teach > 0 then
       -- Schritt 2: gekauft, dem Begleiter in der Wildtierausbildung beibringen
       e.title = L.TASK_PET_TEACH
-      lines[1] = spellsLabel(Tasks.ToTeach(t, state))
+      lines[1] = spellsLabel(teach)
       lines[2] = L.PET_TEACH_HINT
+    else
+      -- Alles Übrige wartet auf eine höhere Stufe des Begleiters: grau, ohne Knopf.
+      e.title = L.TASK_PET
+      e.frame = "gesperrt"
+    end
+    if #waiting > 0 and need and state.petLevel then
+      lines[#lines + 1] = spellsLabel(waiting) .. "\n" .. petWaitLine(need, state.petLevel)
     end
     e.detail = table.concat(lines, "\n")
   elseif t.kind == "macro" then
@@ -163,6 +194,8 @@ local function taskEntry(t, g, frameSlug)
     e.icon = (type(m.icon) == "number" and m.icon) or firstSpellIcon(m.body) or ns.Media("icon", "makro")
     e.detail = Util.Text(m.note)
     e.drag = macroDrag(m, g)
+    local taken = takenHint(m, g)
+    if taken then e.detail = addLine(e.detail, taken) end
     if Game.MacroExists(m) then
       -- Angelegt, aber noch auf keiner Aktionsleiste: Aufgabe bleibt, Knopf hängt das Makro an den Mauszeiger.
       e.title = L.TASK_MACRO_PLACE:format(Game.MacroName(m))
@@ -193,11 +226,13 @@ function build.now(g, out)
   local state = Game.State()
   local level = state.level
   local open = Tasks.Open(g, tasksFor(g), state)
-  local now, catch = {}, {}
+  local now, catch, waiting = {}, {}, {}
   for _, t in ipairs(open) do
-    if t.level >= level or level < 10 then now[#now + 1] = t else catch[#catch + 1] = t end
+    if t.status == "petlevel" then waiting[#waiting + 1] = t
+    elseif t.level >= level then now[#now + 1] = t
+    else catch[#catch + 1] = t end
   end
-  if #open == 0 then
+  if #now == 0 and #catch == 0 then
     out[#out + 1] = { icon = ns.Media("icon", "status-erledigt"), frame = "gelernt", title = L.WINDOW_ALL_DONE:format(level) }
   end
   if #now > 0 then
@@ -214,6 +249,11 @@ function build.now(g, out)
   if #catch > 0 then
     out[#out + 1] = { header = L.WINDOW_CATCHUP }
     for _, t in ipairs(catch) do out[#out + 1] = taskEntry(t, g, "nachholen") end
+  end
+  -- Begleiter-Fähigkeiten, für die das Tier noch zu jung ist: grau, damit niemand umsonst zum Tierausbilder läuft.
+  if #waiting > 0 then
+    out[#out + 1] = { header = L.WINDOW_PET_WAITING }
+    for _, t in ipairs(waiting) do out[#out + 1] = taskEntry(t, g, "gesperrt") end
   end
   local tip = currentTip(g, level)
   if tip then
@@ -247,20 +287,31 @@ function build.levels(g, out)
           title = first and spellsLabel(it.spells) or L.STATUS_INFO, detail = detail, spell = first }
       end
       for _, it in ipairs(lv.pet) do
-        local known = true
-        for _, id in ipairs(it.spells or {}) do if Game.PetAbilityKnown(id) ~= true then known = false end end
+        local known, need = true, nil
+        for _, id in ipairs(it.spells or {}) do
+          if Game.PetAbilityKnown(id) ~= true then
+            known = false
+            local n = state.petNeed and state.petNeed(id)
+            if n and (not need or n > need) then need = n end
+          end
+        end
         local frameSlug = levelFrame(level, state.level, known, it["do"])
+        -- Fällig nach der eigenen Stufe, aber der Begleiter ist noch zu jung: grau mit Hinweis.
+        local petWait = not known and need and state.petLevel and need > state.petLevel
+          and (frameSlug == "empfohlen" or frameSlug == "nachholen")
+        if petWait then frameSlug = "gesperrt" end
         local first = it.spells and it.spells[1]
         local detail = L.PET_PREFIX .. " · " .. L[DO_TEXT[it["do"]]]
         local src = first and petSource(first) or ""
         if src ~= "" then detail = detail .. "\n" .. src end
+        if petWait then detail = detail .. "\n" .. petWaitLine(need, state.petLevel) end
         if it.note then detail = detail .. "\n" .. Util.Text(it.note) end
         out[#out + 1] = { icon = (first and Game.SpellIcon(first)) or ns.Media("icon", "lehrer"), frame = frameSlug,
           title = first and spellsLabel(it.spells) or L.STATUS_INFO, detail = detail, spell = first }
       end
       for _, m in ipairs(lv.macros) do
         out[#out + 1] = { icon = firstSpellIcon(m.body) or ns.Media("icon", "makro"), title = L.TASK_MACRO:format(Game.MacroName(m)),
-          detail = Util.Text(m.note), drag = macroDrag(m, g), tooltip = { Game.MacroName(m), L.MACRO_DRAG_HINT } }
+          detail = addLine(Util.Text(m.note), takenHint(m, g)), drag = macroDrag(m, g), tooltip = { Game.MacroName(m), L.MACRO_DRAG_HINT } }
       end
       for _, tp in ipairs(lv.tips) do
         out[#out + 1] = { icon = ns.Media("icon", "tipp"), detail = Util.Text(tp.text) }
@@ -280,6 +331,7 @@ function build.macros(g, out)
       for _, o in ipairs(g.macros) do if o.key == m.replaces then detail = detail .. " · " .. L.MACRO_REPLACES:format(Game.MacroName(o)) end end
     end
     if m.note then detail = detail .. "\n" .. Util.Text(m.note) end
+    detail = addLine(detail, takenHint(m, g))
     -- Angelegt und auf der Leiste: erledigt (Knopf aktualisiert). Angelegt, nicht auf der Leiste: Knopf „Auf Leiste ziehen“.
     local placed = exists and Game.MacroOnBar(m) ~= false
     local action

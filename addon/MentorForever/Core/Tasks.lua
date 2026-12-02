@@ -41,17 +41,21 @@ function Tasks.Build(g)
   return out
 end
 
--- Fällige Aufgaben bis zur Stufe: unter Stufe 10 alles bis 9, sonst bis zur eigenen Stufe.
--- Ein ersetztes Makro entfällt, sobald das ersetzende fällig ist.
+-- Ist etwas aus dem Guide mit dieser Stufe schon dran? Nur, was zur eigenen Stufe passt: alles bis einschließlich
+-- der eigenen Stufe, nichts darüber (auch unter Stufe 10). Gilt für den Reiter „Jetzt“ und das Stufenbuch gleich.
+function Tasks.IsDue(taskLevel, level)
+  return type(taskLevel) == "number" and type(level) == "number" and taskLevel <= level
+end
+
+-- Fällige Aufgaben bis zur eigenen Stufe. Ein ersetztes Makro entfällt, sobald das ersetzende fällig ist.
 function Tasks.Due(g, tasks, level)
-  local maxLevel = level < 10 and 9 or level
   local replacedBy = {}
   for _, m in ipairs(g.macros or {}) do if m.replaces then replacedBy[m.replaces] = m end end
   local out = {}
   for _, t in ipairs(tasks) do
-    if t.level <= maxLevel then
+    if Tasks.IsDue(t.level, level) then
       local r = t.kind == "macro" and replacedBy[t.macro.key]
-      if not (r and r.level <= maxLevel) then out[#out + 1] = t end
+      if not (r and Tasks.IsDue(r.level, level)) then out[#out + 1] = t end
     end
   end
   return out
@@ -65,7 +69,10 @@ end
 
 -- Zustand einer Aufgabe: "done", "open" oder "unknown" (Spiel gibt keine Auskunft).
 -- state: { level, spellKnown(id) -> true/false/nil, petKnown(id) -> true/nil, talentRank(talent) -> Zahl/nil,
---          macroExists(macro) -> true/false/nil, macroOnBar(macro) -> true/false/nil }
+--          macroExists(macro) -> true/false/nil, macroOnBar(macro) -> true/false/nil,
+--          petLevel (Stufe des gerufenen Begleiters oder nil), petNeed(id) -> nötige Begleiterstufe oder nil }
+-- Begleiter-Aufgaben haben zusätzlich "teach" (gekauft, noch beibringen), "petlevel" (Begleiter noch zu jung)
+-- und "nopet" (kein Begleiter gerufen).
 -- Ein Makro ist erst erledigt, wenn es angelegt ist und auf einer Aktionsleiste liegt. Angelegt, aber nicht auf der
 -- Leiste, bleibt es offen (Fenster bietet dann „Auf Leiste ziehen“ an). Ohne Auskunft über die Leisten zählt „angelegt“.
 function Tasks.Status(t, state)
@@ -75,10 +82,14 @@ function Tasks.Status(t, state)
     return r >= t.rank and "done" or "open"
   elseif t.kind == "pet" then
     -- Zwei Schritte: beim Tierausbilder kaufen (petBought), dann dem Begleiter beibringen (petKnown).
-    local missing, teach = Tasks.MissingSpells(t, state), Tasks.ToTeach(t, state)
+    -- Beides geht erst, wenn der Begleiter die nötige Stufe hat (Tasks.PetWaiting). Ohne gerufenen Begleiter
+    -- kennt Mentor weder seine Stufe noch, was er schon kann: Status "nopet".
+    local missing, teach, waiting = Tasks.MissingSpells(t, state), Tasks.ToTeach(t, state), Tasks.PetWaiting(t, state)
+    if #missing == 0 and #teach == 0 and #waiting == 0 then return "done" end
+    if state.petLevel == nil and state.petNeed then return "nopet" end
     if #missing > 0 then return "unknown" end
     if #teach > 0 then return "teach" end
-    return "done"
+    return "petlevel"
   elseif t.kind == "trainer" then
     local unknown = false
     local known = knownCheck(t, state)
@@ -111,8 +122,17 @@ function Tasks.Open(g, tasks, state)
   return out
 end
 
+-- Reicht die Stufe des Begleiters für diese Begleiter-Fähigkeit? true, wenn das Spiel keine Auskunft gibt
+-- (kein Begleiter da oder nötige Stufe unbekannt): dann entscheidet der Status "nopet" bzw. das Spiel selbst.
+local function petReady(id, state)
+  local need = state.petNeed and state.petNeed(id)
+  if type(need) ~= "number" or type(state.petLevel) ~= "number" then return true, need end
+  return need <= state.petLevel, need
+end
+
 -- Einzelne Zauber einer Lehrer-Aufgabe, die noch fehlen (für die Anzeige „noch zu lernen“).
--- Bei Begleiter-Fähigkeiten: noch nicht gekauft (weder gekauft noch dem Begleiter beigebracht).
+-- Bei Begleiter-Fähigkeiten: noch nicht gekauft (weder gekauft noch dem Begleiter beigebracht) und für die Stufe
+-- des Begleiters schon zu haben. Was auf eine höhere Begleiterstufe wartet, liefert Tasks.PetWaiting.
 function Tasks.MissingSpells(t, state)
   local out = {}
   local known = knownCheck(t, state)
@@ -120,22 +140,43 @@ function Tasks.MissingSpells(t, state)
     for _, id in ipairs(it.spells or {}) do
       local have = known and known(id) == true
       if not have and t.kind == "pet" and state.petBought then have = state.petBought(id) == true end
-      if not have then out[#out + 1] = id end
+      if not have and (t.kind ~= "pet" or petReady(id, state)) then out[#out + 1] = id end
     end
   end
   return out
 end
 
--- Begleiter-Fähigkeiten, die der Jäger schon gekauft, dem Begleiter aber noch nicht beigebracht hat.
+-- Begleiter-Fähigkeiten, die der Jäger schon gekauft, dem Begleiter aber noch nicht beigebracht hat
+-- (nur solche, für die der Begleiter alt genug ist).
 function Tasks.ToTeach(t, state)
   local out = {}
   if t.kind ~= "pet" or not state.petBought then return out end
   for _, it in ipairs(t.items or {}) do
     for _, id in ipairs(it.spells or {}) do
-      if state.petBought(id) == true and not (state.petKnown and state.petKnown(id) == true) then out[#out + 1] = id end
+      if state.petBought(id) == true and not (state.petKnown and state.petKnown(id) == true) and petReady(id, state) then
+        out[#out + 1] = id
+      end
     end
   end
   return out
+end
+
+-- Begleiter-Fähigkeiten einer Aufgabe, für die der Begleiter noch zu jung ist (noch nicht beigebracht).
+-- Gibt (Liste der Zauber-IDs, niedrigste nötige Begleiterstufe) zurück; leer ohne Begleiter oder ohne Stufenangabe.
+function Tasks.PetWaiting(t, state)
+  local out, minNeed = {}, nil
+  if t.kind ~= "pet" then return out end
+  for _, it in ipairs(t.items or {}) do
+    for _, id in ipairs(it.spells or {}) do
+      local knows = state.petKnown and state.petKnown(id) == true
+      local ready, need = petReady(id, state)
+      if not knows and not ready then
+        out[#out + 1] = id
+        if not minNeed or need < minNeed then minNeed = need end
+      end
+    end
+  end
+  return out, minNeed
 end
 
 -- Alles, was der Guide zu einer Stufe sagt (für das Stufenbuch).

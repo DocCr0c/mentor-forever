@@ -52,13 +52,15 @@ end
 -- Status einer Fähigkeit beim Lehrer.
 -- entry: Treffer aus BuildIndex oder nil (Guide sagt nichts). serviceType: "available", "unavailable", "used".
 -- Gibt einen Schlüssel aus Advisor.STATUS zurück oder nil (keine Markierung).
-function Advisor.Classify(entry, serviceType, dueLevel)
+-- petBlocked: Begleiter-Fähigkeit, für die das gerufene Tier noch zu jung ist; dann gesperrt, auch wenn das Spiel
+-- sie anbietet (so kauft „Empfohlenes erlernen“ nichts, das man noch nicht beibringen kann).
+function Advisor.Classify(entry, serviceType, dueLevel, petBlocked)
   if not entry then return nil end
   local what = entry.item["do"]
   if what == "info" then return nil end
   if serviceType == "used" then return "learned" end
   if what == "skip" then return "skip" end
-  if serviceType == "unavailable" then return "locked" end
+  if serviceType == "unavailable" or petBlocked then return "locked" end
   if what == "optional" then return "optional" end
   if what == "learn" then
     if dueLevel and entry.level < dueLevel then return "catchup" end
@@ -230,9 +232,14 @@ function Advisor.Service(index)
     end
   end
   if not entry then return nil end
-  -- Fällig richtet sich in der Wildtierausbildung nach der Stufe des Begleiters, sonst nach der eigenen.
-  local due = kind == "pet" and (Game.PetLevel() or Game.Level()) or Game.Level()
-  local status = Advisor.Classify(entry, serviceType, Advisor.DueLevel(gi, due))
+  -- Fällig richtet sich nach der eigenen Stufe (die Stufen im Guide sind Spielerstufen). Begleiter-Fähigkeiten
+  -- brauchen zusätzlich die Begleiterstufe aus dem Datenmodul; ist das gerufene Tier zu jung, bleiben sie gesperrt.
+  local petNeed, petHave
+  if pet then
+    petNeed, petHave = Game.PetAbilityLevel(entry.id), Game.PetLevel()
+    if not (petNeed and petHave and petNeed > petHave) then petNeed, petHave = nil, nil end
+  end
+  local status = Advisor.Classify(entry, serviceType, Advisor.DueLevel(gi, Game.Level()), petNeed ~= nil)
   -- Was das Spiel als erlernt zeigt, merkt sich Mentor für die Aufgabenliste (das Spiel verrät es sonst nicht sicher).
   if serviceType == "used" and kind == "pet" then Game.RememberPetAbility(entry.id) end
   if serviceType == "used" and shop then Game.RememberPetBought(entry.id) end
@@ -244,7 +251,7 @@ function Advisor.Service(index)
     cost = okc and tonumber(plain(c)) or 0
   end
   return { index = index, name = name, spellID = id, serviceType = serviceType, status = status,
-    level = entry.level, item = entry.item, cost = cost, pet = pet, shop = shop }
+    level = entry.level, item = entry.item, cost = cost, pet = pet, shop = shop, petNeed = petNeed, petHave = petHave }
 end
 
 -- Alle Fähigkeiten in der aktuellen Liste des Lehrers (wie gefiltert), nur solche, zu denen der Guide etwas sagt.
@@ -318,15 +325,17 @@ function Advisor.StatusWord(svc)
   return "|c" .. st.color .. word .. "|r", key
 end
 
--- Markierung je Zeile: Rahmen, farbiger Schein (gut sichtbar auf Forevers dunklem Fenster) und Status-Wort.
--- In einer eigenen Tabelle statt als Feld an Blizzards Knöpfen, damit nichts davon fremde Werte berührt.
+-- Markierung je Zeile: Rahmen, farbiger Schein (gut sichtbar auf Forevers dunklem Fenster) und ein kleines
+-- Statussymbol an der oberen linken Ecke des Zaubersymbols. Das Status-Wort mit Stufe steht im Tooltip; als Text in
+-- der Zeile lag es über „Benötigt: …“ (Spieltest). In einer eigenen Tabelle statt als Feld an Blizzards Knöpfen,
+-- damit nichts davon fremde Werte berührt.
 local marks = setmetatable({}, { __mode = "k" })
 function Advisor.Mark(button) return marks[button] and marks[button].frame end
-function Advisor.Label(button) return marks[button] and marks[button].label end
+function Advisor.Badge(button) return marks[button] and marks[button].badge end
 
 local function hideMark(mark)
   if not mark then return end
-  mark.frame:Hide(); mark.glow:Hide(); mark.label:Hide()
+  mark.frame:Hide(); mark.glow:Hide(); mark.badge:Hide()
 end
 
 local function decorate(button)
@@ -344,7 +353,7 @@ local function decorate(button)
     mark = {
       frame = button:CreateTexture(nil, "OVERLAY", nil, 7),
       glow = button:CreateTexture(nil, "OVERLAY", nil, 6),
-      label = button:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall"),
+      badge = button:CreateTexture(nil, "OVERLAY", nil, 7),
     }
     mark.glow:SetBlendMode("ADD")
     marks[button] = mark
@@ -368,11 +377,13 @@ local function decorate(button)
   else
     mark.glow:Hide()
   end
-  local word = Advisor.StatusWord(svc)
-  mark.label:ClearAllPoints()
-  mark.label:SetPoint("BOTTOMRIGHT", button, "BOTTOMRIGHT", -10, 8)
-  mark.label:SetText(word or "")
-  mark.label:SetShown(word ~= nil)
+  local badge = st.icon and ns.Media("iconSmall", st.icon)
+  mark.badge:ClearAllPoints()
+  mark.badge:SetSize(16, 16)
+  mark.badge:SetPoint("CENTER", icon or button, "TOPLEFT", 2, -2)
+  if badge then mark.badge:SetTexture(badge) end
+  mark.badge:SetAlpha(locked and 0.6 or 1)
+  mark.badge:SetShown(badge ~= nil)
 end
 Advisor.Decorate = decorate
 
@@ -385,6 +396,7 @@ function Advisor.TooltipLine(svc)
   if s == "skip" then return L.TRAINER_TIP_SKIP end
   if s == "learned" then return L.TRAINER_TIP_LEARNED end
   if s == "locked" then
+    if svc.petNeed and svc.petHave then return L.PET_WAIT_LEVEL:format(svc.petNeed, svc.petHave) end
     local planned = plannedStatus(svc)
     if planned == "skip" then return L.TRAINER_TIP_SKIP end
     if planned then return L.TRAINER_TIP_LOCKED:format(L[Advisor.STATUS[planned].text], svc.level) end
@@ -397,9 +409,9 @@ local function addTooltip(tooltip, index)
   local svc = Advisor.Service(index)
   if not svc then return end
   tooltip:AddLine(" ")
-  local key = svc.status == "locked" and plannedStatus(svc) or svc.status
-  if key and Advisor.STATUS[key] then
-    tooltip:AddLine(L.ADDON_NAME .. ": " .. colored(key))
+  local word = Advisor.StatusWord(svc)
+  if word then
+    tooltip:AddLine(L.ADDON_NAME .. ": " .. word)
   else
     tooltip:AddLine(L.ADDON_NAME, 1, 0.82, 0)
   end
