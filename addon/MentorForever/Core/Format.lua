@@ -297,8 +297,29 @@ function Format.Parse(text)
   return data, vrep
 end
 
--- Guide as an import text, e.g. for sharing.
-function Format.Export(g)
+-- A text field: a table whose keys are all language codes and whose values are all strings.
+local function isText(t)
+  if type(t) ~= "table" or next(t) == nil then return false end
+  for k, v in pairs(t) do
+    if not ns.Util.TEXT_CODES[k] or type(v) ~= "string" then return false end
+  end
+  return true
+end
+
+-- Copy of a guide in which every text field holds only one language (the text the player would see in it).
+local function oneLanguage(v, code)
+  if type(v) ~= "table" then return v end
+  if isText(v) then return { [code] = ns.Util.Text(v, code) } end
+  local out = {}
+  for k, x in pairs(v) do out[k] = oneLanguage(x, code) end
+  return out
+end
+Format.OneLanguage = oneLanguage
+
+-- Guide as an import text, e.g. for sharing. With code ("de", "en" …) only that language is kept, which makes
+-- built-in guides less than half as long (a sixth for guides in all six languages).
+function Format.Export(g, code)
+  if code then g = oneLanguage(g, code) end
   return Format.HEADER .. "\n" .. ns.Json.Encode(g, "  ")
 end
 

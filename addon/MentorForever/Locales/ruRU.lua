@@ -300,6 +300,7 @@ L.SETTINGS_BUILTIN = "встроенное"
 L.SETTINGS_IMPORTED = "импортировано"
 L.SETTINGS_USE = "Использовать"
 L.SETTINGS_EXPORT = "Как текст"
+L.EXPORT_ONE_LANGUAGE = "Только мой язык (намного короче)"
 L.SETTINGS_DELETE = "Удалить"  -- terms: DELETE
 L.SETTINGS_DELETE_CONFIRM = "Удалить руководство «%s»? Это действие нельзя отменить."  -- terms: DELETE
 L.SETTINGS_IMPORT = "Импорт руководства…"  -- terms: HUD_EDIT_MODE_IMPORT_LAYOUT

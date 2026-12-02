@@ -1076,6 +1076,18 @@ def smoke():
         local r, why = NS.Waypoint.Set(1429, 1.5, 0.4, 'Test'); assert(not r and why == 'place')
         r, why = NS.Waypoint.Set(9999, 0.5, 0.5, 'Test'); assert(not r and why == 'map')
       end)
+      step('Target on the parent map when a city map forbids it', function()
+        MOCK.parents, MOCK.worldOffset = { [9999] = 1429 }, { [9999] = { 200, 300, 100 } }
+        local r = NS.Waypoint.Set(9999, 0.5, 0.5, 'Test')
+        local p = MOCK.waypoint and MOCK.waypoint.position
+        assert(r == 'map' and MOCK.waypoint.uiMapID == 1429 and math.abs(p.x - 0.25) < 1e-9
+          and math.abs(p.y - 0.35) < 1e-9, 'pin not moved to the parent map')
+        MOCK.parents[1429] = 9998
+        MOCK.parents[9999] = nil
+        local r2, why = NS.Waypoint.Set(9999, 0.5, 0.5, 'Test')
+        assert(not r2 and why == 'map', 'no parent map must still fail')
+        MOCK.parents, MOCK.worldOffset = nil, nil
+      end)
       step('Target with TomTom', function()
         rawset(_G, 'TomTom', {
           AddWaypoint = function(self, m, x, y, o) MOCK.tomtom = { m, x, y, o.title }; return 'uid' end,
@@ -1346,11 +1358,11 @@ def smoke():
       step('Module interface: hunter module', function()
         local M = NS.Modules
         local h = M.Get('hunter')
-        assert(h and h.api == 1 and h.version == '1.1.0', 'hunter module not registered with its TOC version')
+        assert(h and h.api == 1 and h.version == '1.2.0', 'hunter module not registered with its TOC version')
         assert(M.Tab('tame') and #M.settings >= 2 and #WorldMapFrame.dataProviders == 1, 'hunter hooks missing')
         assert(M.Storage('hunter') == MentorForeverDB.modules.hunter, 'storage area not in MentorForeverDB.modules')
         assert(M.CharStorage('hunter') == MentorForeverCharDB.modules.hunter, 'character storage area missing')
-        assert(M.Summary():find('hunter 1.1.0', 1, true), 'debug summary: ' .. M.Summary())
+        assert(M.Summary():find('hunter 1.2.0', 1, true), 'debug summary: ' .. M.Summary())
         NS.Settings.Refresh()
         local box
         for _, f in ipairs(MOCK.frames) do
@@ -1388,6 +1400,52 @@ def smoke():
         -- A saved tab of a module that is not loaded falls back to "now".
         NS.Window.Show('notloaded'); MOCK.runTimers()
         assert(NS.Window.tab == 'now' and #NS.Window.Entries('notloaded') == 0, 'unknown tab not handled')
+      end)
+      step('Export in one language', function()
+        local g = NS.activeGuide
+        local all, one = NS.Format.Export(g), NS.Format.Export(g, 'en')
+        assert(#one * 2 < #all, ('one language not much shorter: %d of %d'):format(#one, #all))
+        local back, rep = NS.Format.Parse(one)
+        assert(back and #rep.errors == 0, 'one-language export is not a valid import text')
+        assert(back.title.en == NS.Util.Text(g.title, 'en') and back.title.de == nil, 'title not in English only')
+        NS.Settings.Export(g)
+        local box, opt = MentorForeverCopyFrame.box, MentorForeverCopyFrame.option
+        assert(opt._shown and opt:GetChecked() == true and box:GetText() == NS.Format.Export(g, 'de'),
+          'export does not start with "only my language" (German client)')
+        opt:SetChecked(false); opt._scripts.OnClick(opt)
+        assert(box:GetText() == all and MentorForeverDB.exportAllLanguages == true, 'unticking does not export all')
+        NS.Settings.Export(g)
+        assert(opt:GetChecked() == false, 'choice not remembered')
+        opt:SetChecked(true); opt._scripts.OnClick(opt)
+        assert(MentorForeverDB.exportAllLanguages == nil, 'choice not reset')
+        NS.Widgets.ShowCopy('x', 'y')
+        assert(not opt._shown, 'option shown on a plain copy window')
+      end)
+      step('AddOn menu at the minimap and square minimaps', function()
+        local c = MOCK.compartment
+        assert(c and c.text == 'Mentor Forever' and type(c.icon) == 'string', 'no entry in the AddOn menu')
+        local shown = NS.Window.IsShown()
+        c.func(nil, { buttonName = 'LeftButton' })
+        assert(NS.Window.IsShown() ~= shown, 'left click does not toggle the window')
+        c.func(nil, { buttonName = 'LeftButton' })
+        c.func(nil, { buttonName = 'RightButton' })
+        c.funcOnEnter(MentorForeverMinimapButton)
+        assert(not table.concat(MOCK.tooltip, '\n'):find(NS.L.MINIMAP_DRAG, 1, true), 'menu tooltip mentions dragging')
+        c.funcOnLeave()
+        local O = NS.Minimap.Offset
+        local x, y = O(0, 140, 140, 'ROUND')
+        assert(math.abs(x - 76) < 1e-9 and math.abs(y) < 1e-9, 'round: wrong place')
+        x, y = O(45, 140, 140, 'ROUND')
+        assert(math.abs(x - 76 * math.cos(math.rad(45))) < 1e-9, 'round: not on the circle')
+        x, y = O(45, 140, 140, 'SQUARE')
+        assert(math.abs(x - 76) < 1e-9 and math.abs(y - 76) < 1e-9, 'square: not in the corner')
+        x, y = O(225, 140, 140, 'CORNER-TOPLEFT')
+        assert(math.abs(x + 76) < 1e-9 and math.abs(y + 76) < 1e-9, 'square quarter of a corner minimap')
+        x, y = O(135, 140, 140, 'CORNER-TOPLEFT')
+        assert(math.abs(x + 76 * math.cos(math.rad(45))) < 1e-9, 'round quarter of a corner minimap')
+        rawset(_G, 'GetMinimapShape', function() return 'SQUARE' end)
+        NS.Minimap.Update()
+        rawset(_G, 'GetMinimapShape', nil)
       end)
       step('Missing class module', function()
         local g = NS.activeGuide
