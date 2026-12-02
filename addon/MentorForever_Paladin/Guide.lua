@@ -9,6 +9,7 @@ MentorForever.RegisterGuide({
   title = { de = "Paladin: Vergeltung 1–60", en = "Paladin: Retribution 1–60", fr = "Paladin : Vindicte 1–60", es = "Paladín: Reprensión 1–60", pt = "Paladino: Retribuição 1–60", ru = "Паладин: Воздаяние 1–60" },
   author = "Mentor Forever",
   updated = "2026-12-01",
+  game = "1.60.1.71139", -- rule W2: game version this guide is based on
   talents = {
     {
       key = "def",

@@ -105,7 +105,8 @@ function Guides.ClientGame()
 end
 
 local function dayNumber(iso)
-  local y, m, d = type(iso) == "string" and iso:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)$")
+  if type(iso) ~= "string" then return nil end
+  local y, m, d = iso:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)$")
   if not y then return nil end
   y, m, d = tonumber(y), tonumber(m), tonumber(d)
   -- Days since a fixed day (proleptic Gregorian calendar); pure arithmetic, works without os.time.
@@ -134,7 +135,8 @@ end
 
 -- Date "YYYY-MM-DD" in the order of the player's language (text DATE_FORMAT with {d}, {m}, {y}).
 function Guides.FormatDate(iso)
-  local y, m, d = type(iso) == "string" and iso:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)$")
+  local y, m, d
+  if type(iso) == "string" then y, m, d = iso:match("^(%d%d%d%d)%-(%d%d)%-(%d%d)$") end
   if not y then return tostring(iso or "?") end
   return (ns.L.DATE_FORMAT:gsub("{d}", d):gsub("{m}", m):gsub("{y}", y))
 end

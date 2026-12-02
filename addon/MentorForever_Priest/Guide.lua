@@ -9,6 +9,7 @@ MentorForever.RegisterGuide({
   title = { de = "Priester: Schatten 1–60", en = "Priest: Shadow 1–60", fr = "Prêtre : Ombre 1–60", es = "Sacerdote: Sombra 1–60", pt = "Sacerdote: Sombra 1–60", ru = "Жрец: Тьма 1–60" },
   author = "Mentor Forever",
   updated = "2026-12-01",
+  game = "1.60.1.71139", -- rule W2: game version this guide is based on
   talents = {
     {
       key = "st",

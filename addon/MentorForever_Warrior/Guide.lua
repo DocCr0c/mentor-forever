@@ -9,6 +9,7 @@ MentorForever.RegisterGuide({
   title = { de = "Krieger: Waffen 1–60", en = "Warrior: Arms 1–60", fr = "Guerrier : Armes 1–60", es = "Guerrero: Armas 1–60", pt = "Guerreiro: Armas 1–60", ru = "Воин: Оружие 1–60" },
   author = "Mentor Forever",
   updated = "2026-12-01",
+  game = "1.60.1.71139", -- rule W2: game version this guide is based on
   talents = {
     {
       key = "ir",

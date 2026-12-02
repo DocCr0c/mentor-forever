@@ -8,8 +8,21 @@ local DEFAULTS_DB = { language = "auto", guides = {}, talentMap = {}, minimap = 
 local DEFAULTS_CHAR = {}
 
 -- Set the character's active guide (built-in or imported)
+-- Once per new edition: tell the player in chat that one exists; the chosen edition stays active.
+local function announceEdition(g)
+  local newer = g and ns.Guides.NewerEdition(g)
+  local char = MentorForeverCharDB
+  if not (newer and char) then return end
+  char.seenEdition = char.seenEdition or {}
+  local e = ns.Guides.Edition(newer)
+  if char.seenEdition[newer.id] == e then return end
+  char.seenEdition[newer.id] = e
+  Util.Print(L.GUIDE_NEW_EDITION, e, ns.Guides.FormatDate(newer.updated), ns.Guides.Edition(g))
+end
+
 function ns.SelectGuide()
   ns.activeGuide = ns.Guides.ForRace(ns.Guides.Active(Game.Class()), Game.Race())
+  announceEdition(ns.activeGuide)
   if ns.Window then ns.Window.ClearCache(); ns.Window.Refresh(true) end
   if ns.Minimap then ns.Minimap.Update() end
 end

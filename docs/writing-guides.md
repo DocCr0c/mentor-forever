@@ -28,9 +28,16 @@ You can write a guide by hand or with an AI. The ready-made AI prompt is in the 
 | title | yes | text per language | at most 120 characters per language |
 | author | no | your name | at most 60 characters |
 | updated | no | `"2026-12-01"` | format YYYY-MM-DD |
+| game | no | `"1.60.1.71139"` | game version the guide is based on: patch and build (`/dump GetBuildInfo()`) |
+| edition | no | `2` | whole number 1 to 999, default 1; raise it when you change the content of a shared guide |
 
 - [ ] The id names class and play style, e.g. `warrior-arms-anna`.
 - [ ] The title names class, play style and level range, e.g. "Warrior: Arms 1–60".
+
+Mentor shows `updated` and `game` in the window header, the guide list and the import preview, and warns when the
+client runs a newer patch than `game` or when `updated` is older than 120 days. A new `edition` does not replace
+the old one: whoever imports it keeps the older edition in the guide list and stays on the one they chose until
+they switch.
 
 ### Talents
 
@@ -150,7 +157,8 @@ Allowed: `HUMAN`, `DWARF`, `NIGHTELF`, `GNOME`, `ORC`, `UNDEAD`, `TAUREN`, `TROL
 ### Before you share it
 
 - [ ] First line `!MENTOR1!`, then valid JSON.
-- [ ] format, version, id, class and title set; author and updated too.
+- [ ] format, version, id, class and title set; author, updated and game too.
+- [ ] Changed an already shared guide: same id, `edition` raised by one, `updated` set to today.
 - [ ] 51 points in `talentOrder`, each of their talents also in `talents`.
 - [ ] Talent fields, ranks and names checked against the Forever tree.
 - [ ] Every trainer level from 1 to 60, every rank with learn, optional or skip.
@@ -191,9 +199,16 @@ Du kannst einen Guide von Hand oder mit einer KI schreiben. Den fertigen KI-Prom
 | title | ja | Text je Sprache | höchstens 120 Zeichen je Sprache |
 | author | nein | dein Name | höchstens 60 Zeichen |
 | updated | nein | `"2026-12-01"` | Form JJJJ-MM-TT |
+| game | nein | `"1.60.1.71139"` | Spielstand, auf dem der Guide beruht: Patch und Build (`/dump GetBuildInfo()`) |
+| edition | nein | `2` | ganze Zahl 1 bis 999, ohne Angabe 1; erhöhen, wenn du den Inhalt eines weitergegebenen Guides änderst |
 
 - [ ] Die id nennt Klasse und Spielweise, z. B. `warrior-arms-anna`.
 - [ ] Der Titel nennt Klasse, Spielweise und Stufenbereich, z. B. „Krieger: Waffen 1–60“.
+
+Mentor zeigt `updated` und `game` im Fensterkopf, in der Guide-Liste und in der Import-Vorschau und warnt, wenn
+der Client einen neueren Patch hat als `game` oder `updated` älter als 120 Tage ist. Eine neue `edition` ersetzt
+die alte nicht: Wer sie importiert, behält die ältere Fassung in der Guide-Liste und bleibt bei der gewählten,
+bis er wechselt.
 
 ### Talente
 
@@ -313,7 +328,8 @@ Erlaubt: `HUMAN`, `DWARF`, `NIGHTELF`, `GNOME`, `ORC`, `UNDEAD`, `TAUREN`, `TROL
 ### Bevor du ihn weitergibst
 
 - [ ] Erste Zeile `!MENTOR1!`, danach gültiges JSON.
-- [ ] format, version, id, class und title gesetzt; author und updated auch.
+- [ ] format, version, id, class und title gesetzt; author, updated und game auch.
+- [ ] Einen weitergegebenen Guide geändert: gleiche id, `edition` um eins erhöht, `updated` auf heute.
 - [ ] 51 Punkte in `talentOrder`, jedes Talent daraus auch in `talents`.
 - [ ] Talentfelder, Ränge und Namen gegen den Forever-Baum geprüft.
 - [ ] Jede Lehrerstufe von 1 bis 60, jeder Rang mit learn, optional oder skip.

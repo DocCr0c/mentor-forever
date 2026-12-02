@@ -27,6 +27,8 @@ local function guideLine()
   local kind = (ns.Guides.IsBuiltin and ns.Guides.IsBuiltin(src)) and "builtin" or "imported"
   local parts = { tostring(g.id or "?") }
   if src.updated then parts[#parts + 1] = tostring(src.updated) end
+  parts[#parts + 1] = "edition " .. tostring(ns.Guides.Edition and ns.Guides.Edition(src) or 1)
+  if src.game then parts[#parts + 1] = "game " .. tostring(src.game) end
   parts[#parts + 1] = kind
   if g ~= src then parts[#parts + 1] = "from talent link" end
   return table.concat(parts, ", ")

@@ -40,7 +40,7 @@ DECISIONS = ("learn", "optional", "skip")
 SOURCES = ("quest", "tome", "portal")  # rule decisions for ranks the class trainer does not sell
 MODULE = {"WARRIOR": "Warrior", "PALADIN": "Paladin", "HUNTER": "Hunter", "ROGUE": "Rogue", "PRIEST": "Priest",
           "SHAMAN": "Shaman", "MAGE": "Mage", "WARLOCK": "Warlock", "DRUID": "Druid"}
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 
 
 class GuideError(Exception):
@@ -204,7 +204,11 @@ def build(src, game):
     cd = ClassData(game, g["class"])
     out = {"format": "mentor-guide", "version": 1, "id": g["id"], "class": g["class"],
            "title": fill(g["title"], cd, "title"), "author": g.get("author", "Mentor Forever"),
-           "updated": g["updated"]}
+           "updated": g["updated"],
+           # Game version the guide is based on (shown with the date, rule W2: from gamedata.json only).
+           "game": game["build"]}
+    if g.get("edition", 1) > 1:
+        out["edition"] = g["edition"]
     if g.get("wowhead"):
         out["wowhead"] = g["wowhead"]
 
@@ -427,10 +431,18 @@ DEFAULT_SOURCE_TEXT = {
 }
 
 
+def guide_body(value):
+    """The RegisterGuide call of a Guide.lua as the generator writes it (the tests compare against this)."""
+    text = "MentorForever.RegisterGuide(" + to_lua(value) + ")\n"
+    # The stamp names the game version the guide was written for; it is data, not a version check (rule W2).
+    return re.sub(r'^(  game = "[^"]+",)$', r"\1 -- rule W2: game version this guide is based on", text,
+                  count=1, flags=re.M)
+
+
 def write_lua(path, header, value):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.write(header)
-        f.write("MentorForever.RegisterGuide(" + to_lua(value) + ")\n")
+        f.write(guide_body(value))
 
 
 def write_module(g, cd, src):

@@ -119,7 +119,7 @@ def main_part(check):
             built, _ = build_guides.build(mod, game)
             text = (folder / "Guide.lua").read_text(encoding="utf-8")
             body = text[text.index("MentorForever.RegisterGuide("):]
-            check(body == "MentorForever.RegisterGuide(" + build_guides.to_lua(built) + ")\n",
+            check(body == build_guides.guide_body(built),
                   "%s: Guide.lua is up to date (python3 tools/guides/build_guides.py)" % folder.name)
         print("  %s: %d trainer levels, import text %d characters" % (folder.name, len(g["trainer"]), size))
 
