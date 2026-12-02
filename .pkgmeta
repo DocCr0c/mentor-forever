@@ -1,5 +1,6 @@
-# Package description for the BigWigs packager (run locally, not via GitHub Actions).
-# Without the packager: python3 tools/package.py
+# Package description for the BigWigs packager. The release workflow (.github/workflows/release.yml) runs it:
+# a dry build on pushes to main, packaging and upload to GitHub and CurseForge on version tags (rule V6).
+# Locally: bash release.sh -d (no upload). Without the packager: python3 tools/package.py
 package-as: MentorForever
 
 move-folders:
@@ -28,7 +29,10 @@ ignore:
   - CONTRIBUTING.md
   - LICENSE
   - ruff.toml
+  - release
 
+# Release notes for this version only, cut from addon/MentorForever/CHANGELOG.md by tools/release_notes.py
+# before packaging. Not committed (.gitignore). The full CHANGELOG still ships in the MentorForever folder.
 manual-changelog:
-  filename: addon/MentorForever/CHANGELOG.md
+  filename: release/notes.md
   markup-type: markdown

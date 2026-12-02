@@ -6,7 +6,7 @@
 
 Mentor Forever knows your class and level and tells you what to do next: which talent point to spend, what to learn at the trainer, and which macros to set up. Anything you missed on earlier levels shows up in a catch-up list. Guides are plain text, so you can import your own or write one together with an AI.
 
-> Version 1.0.1, a bug-fix release. Feedback and bug reports are very welcome.
+> Version 1.10.3. Get it on [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) or from the [releases](https://github.com/DocCr0c/mentor-forever/releases). Feedback and bug reports are very welcome; what changed is in the [changelog](addon/MentorForever/CHANGELOG.md).
 
 ## Screenshots
 
@@ -17,8 +17,6 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 | ![Class trainer window with Mentor's frames and status words](docs/images/trainer.jpg) | ![World map with paw pins for tameable beasts](docs/images/taming-map.jpg) |
 
 ## Features
-
-**Available now**
 
 - **Guide window** that detects your class and level automatically. Tabs: *Now*, *Levels*, *Playstyle*, *Macros*, *Tips*, *Quests*. Movable and resizable.
 - **Playstyle, rotation, stats and gear.** The *Playstyle* tab explains how the guide's class plays, the rotation for your level range, the stat priority and the recommended gear per level range and before the raid, with the guide sites it is based on. Each piece shows whether you wear it, wear an alternative, carry it or still miss it; small marks on the character frame and a line in item tooltips show the same, and Mentor tells you in chat when a recommended item lands in your bags (can be turned off).
@@ -45,10 +43,6 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 - **Feedback from the game.** The letter button at the top right of the guide window, the *Feedback* button in the settings and `/mentor feedback` show a link to a short form (no account needed), a link to GitHub issues and an info block with version, class, level, race, language and guide, but no character names. Copy a link with Ctrl+C and open it in your browser; the form link already carries the info block.
 - **Talent builds from talentsforever.com.** Paste a talent link into the import window: Mentor takes the talents and their order from it and keeps the trainer, macros and tips of your guide. Links without an order get one from top to bottom, which you can check on the *Levels* tab.
 
-**Planned**
-
-- Guides for more classes.
-
 ## Installation
 
 Mentor Forever consists of several folders that belong together:
@@ -60,11 +54,11 @@ Mentor Forever consists of several folders that belong together:
 | `MentorForever_Hunter` | Also the hunter features: "Taming" and "Pets" tabs, taming spots and stable masters on the world map |
 | `MentorForever_Data` | Trainer and tame spot data, class quests and the talent trees of all classes, loads on demand |
 
-1. Download `MentorForever-<version>.zip` from the [latest release](https://github.com/DocCr0c/mentor-forever/releases/latest) (CurseForge page coming soon).
+1. Install it with the CurseForge app from [Mentor Forever Guide](https://www.curseforge.com/wow/addons/mentor-forever-guide), or download `MentorForever-<version>.zip` from the [latest release](https://github.com/DocCr0c/mentor-forever/releases/latest).
 2. Unpack it into the `Interface/AddOns` folder of your WoW Forever client, so all `MentorForever…` folders sit directly inside `AddOns`.
 3. Start the game and make sure *Mentor Forever* is enabled in the addon list.
 
-To build the zip yourself from this repository: `python3 tools/package.py` (result in `dist/`).
+To build the zip yourself from this repository: `python3 tools/package.py` (result in `dist/`). Releases are built by a GitHub Action from version tags; see [release/README.md](release/README.md).
 
 ## Commands
 
@@ -113,6 +107,8 @@ python3 tests/run.py
 | `tests/` | Format, import, task and smoke tests with a WoW mock, plus a check that no internal notes end up in the repository |
 | `tools/` | Packaging, graphics and locale generators |
 | `docs/` | Interfaces, guide checklist, data sources, logo |
+| `release/` | CurseForge description and logo, release checklist ([release/README.md](release/README.md)) |
+| `.github/workflows/` | The release workflow: dry build on `main`, upload on version tags |
 
 ## License
 
@@ -134,7 +130,7 @@ World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertai
 
 Mentor Forever kennt deine Klasse und Stufe und sagt dir, was als Nächstes dran ist: welcher Talentpunkt, was beim Lehrer zu lernen ist und welche Makros du anlegen solltest. Was du auf früheren Stufen verpasst hast, steht in einer Nachhol-Liste. Guides sind reiner Text, du kannst eigene importieren oder dir mit einer KI einen schreiben lassen.
 
-> Version 1.0.1, eine Fehlerkorrektur. Rückmeldungen und Fehlermeldungen sind sehr willkommen.
+> Version 1.10.3. Erhältlich auf [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) oder bei den [Releases](https://github.com/DocCr0c/mentor-forever/releases). Rückmeldungen und Fehlermeldungen sind sehr willkommen; was sich geändert hat, steht im [Changelog](addon/MentorForever/CHANGELOG.md).
 
 Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 
@@ -167,10 +163,6 @@ Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 - **Feedback aus dem Spiel.** Der Brief-Knopf oben rechts im Guide-Fenster, der Knopf *Feedback* in den Einstellungen und `/mentor feedback` zeigen einen Link zu einem kurzen Formular (ohne Konto), einen Link zu den GitHub-Issues und einen Infoblock mit Version, Klasse, Stufe, Volk, Sprache und Guide, aber ohne Charakternamen. Link mit Strg+C kopieren und im Browser öffnen; der Formular-Link bringt den Infoblock schon mit.
 - **Talentverteilung von talentsforever.com.** Talent-Link ins Import-Fenster einfügen: Mentor übernimmt Talente und Reihenfolge daraus, Lehrer, Makros und Tipps deines Guides bleiben. Links ohne Reihenfolge bekommen eine von oben nach unten, die du im Reiter *Stufen* prüfen kannst.
 
-**Geplant**
-
-- Guides für weitere Klassen.
-
 ## Installation
 
 Mentor Forever besteht aus mehreren Ordnern, die zusammengehören:
@@ -182,11 +174,11 @@ Mentor Forever besteht aus mehreren Ordnern, die zusammengehören:
 | `MentorForever_Hunter` | Zusätzlich die Jäger-Funktionen: Reiter „Zähmen“ und „Begleiter“, Zähm-Orte und Stallmeister auf der Weltkarte |
 | `MentorForever_Data` | Daten zu Lehrern und Zähm-Orten, Klassenquests und die Talentbäume aller Klassen, wird bei Bedarf geladen |
 
-1. `MentorForever-<Version>.zip` aus der [neuesten Version](https://github.com/DocCr0c/mentor-forever/releases/latest) herunterladen (CurseForge-Seite folgt).
+1. Mit der CurseForge-App von [Mentor Forever Guide](https://www.curseforge.com/wow/addons/mentor-forever-guide) installieren, oder `MentorForever-<Version>.zip` aus der [neuesten Version](https://github.com/DocCr0c/mentor-forever/releases/latest) herunterladen.
 2. In den Ordner `Interface/AddOns` deines WoW-Forever-Clients entpacken, sodass alle `MentorForever…`-Ordner direkt in `AddOns` liegen.
 3. Spiel starten und in der Addon-Liste prüfen, dass *Mentor Forever* aktiv ist.
 
-Die Zip-Datei selbst bauen: `python3 tools/package.py` (Ergebnis in `dist/`).
+Die Zip-Datei selbst bauen: `python3 tools/package.py` (Ergebnis in `dist/`). Releases baut eine GitHub Action aus Versions-Tags; siehe [release/README.md](release/README.md).
 
 ## Befehle
 
@@ -235,6 +227,8 @@ python3 tests/run.py
 | `tests/` | Tests für Format, Import, Aufgaben und Rauchtest mit WoW-Nachbildung, dazu eine Prüfung, dass keine internen Notizen ins Repository geraten |
 | `tools/` | Packen, Grafiken und Sprachdateien erzeugen |
 | `docs/` | Schnittstellen, Guide-Checkliste, Datenquellen, Logo |
+| `release/` | CurseForge-Beschreibung und -Bild, Release-Checkliste ([release/README.md](release/README.md)) |
+| `.github/workflows/` | Der Release-Workflow: Probe-Bau auf `main`, Upload bei Versions-Tags |
 
 ## Lizenz
 

@@ -1,0 +1,76 @@
+# The only workflow of this repository (rules Q1 and V6).
+# - Push to main: dry build with the BigWigs packager, nothing is uploaded.
+# - Tag vX.Y.Z: checks the tag against TOC and CHANGELOG, then packages and uploads to
+#   GitHub Releases and CurseForge. Needs the secrets CF_API_KEY and CF_PROJECT_ID (see release/README.md).
+# Secrets: there is no pull_request trigger, the dry build gets no secrets, and the upload job only runs for a tag
+# pushed to DocCr0c/mentor-forever itself. Forks and pull requests never see the secrets; they are never printed.
+# The packager reads "## Interface: 16001" from MentorForever.toc and maps it to WoW Forever, game version 1.60.1.
+name: Release
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+  workflow_dispatch:
+
+# A newer push to main cancels the running dry build; every tag has its own group.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+permissions:
+  contents: read
+
+jobs:
+  dry-build:
+    if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+      - name: Release notes of the current version
+        run: python3 tools/release_notes.py "$(sed -n 's/^## Version:[[:space:]]*//p' addon/MentorForever/MentorForever.toc | tr -d '\r')" --out release/notes.md
+      - name: Dry build (no upload)
+        uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0
+        with:
+          args: -d
+          pandoc: "false"
+
+  release:
+    if: ${{ github.repository == 'DocCr0c/mentor-forever' && github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # create the GitHub release
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          fetch-depth: 0
+      - name: Check secrets
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          CF_PROJECT_ID: ${{ secrets.CF_PROJECT_ID }}
+        run: |
+          missing=""
+          [ -n "$CF_API_KEY" ] || missing="$missing CF_API_KEY"
+          [ -n "$CF_PROJECT_ID" ] || missing="$missing CF_PROJECT_ID"
+          if [ -n "$missing" ]; then
+            echo "::error::Missing repository secrets:$missing (see release/README.md). Nothing was uploaded."
+            exit 1
+          fi
+      - name: Check tag against TOC and CHANGELOG (rule V6)
+        run: python3 tests/test_release.py --tag "$GITHUB_REF_NAME"
+      - name: Release notes since the previous tag
+        run: |
+          prev=$(git describe --tags --abbrev=0 --match 'v*.*.*' "${GITHUB_REF_NAME}^" 2>/dev/null || echo v1.0.0)
+          python3 tools/release_notes.py "$GITHUB_REF_NAME" --since "$prev" --out release/notes.md
+      - name: Package and upload to GitHub and CurseForge
+        uses: BigWigsMods/packager@01e8631a69c69d7654c788d152630d5fed9e3812 # v2.7.0
+        with:
+          args: -p ${{ secrets.CF_PROJECT_ID }}
+          pandoc: "false"
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}
