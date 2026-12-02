@@ -102,7 +102,7 @@ def check_common(where, e, sources, keys):
 
 RACES = {"HUMAN", "DWARF", "NIGHTELF", "GNOME", "ORC", "UNDEAD", "TAUREN", "TROLL", "SKYBORNE"}
 CQ_NPC_KEYS = {"npc", "map", "x", "y", "name", "src", "loc", "check"}
-CQ_CHAIN_KEYS = {"key", "class", "races", "level", "title", "src", "check", "closed", "steps"}
+CQ_CHAIN_KEYS = {"key", "class", "races", "faction", "level", "title", "src", "check", "closed", "steps"}
 CQ_STEP_KEYS = {"quest", "quests", "giver", "turnin", "tame", "items", "startItem", "fromTrainer", "kill", "dungeon",
                 "rewards", "name", "check"}
 
@@ -154,6 +154,12 @@ def check_class_quests(cq, sources, trainers):
         for r in c.get("races") or []:
             if r not in RACES:
                 fail(f"{w}: race {r}")
+        if "faction" in c and c["faction"] not in ("Alliance", "Horde"):
+            fail(f"{w}: faction {c['faction']}")
+        # Skyborne play on both factions: a chain they share with races of one faction must name that faction.
+        if "SKYBORNE" in (c.get("races") or []) and "faction" not in c and (
+                len(c["races"]) > 1 or c.get("key", "").endswith(("-alliance", "-horde"))):
+            fail(f"{w}: Skyborne chain bound to one faction needs faction")
         if not (isinstance(c.get("level"), int) and 1 <= c["level"] <= 60):
             fail(f"{w}: level {c.get('level')}")
         if c.get("src") not in sources:

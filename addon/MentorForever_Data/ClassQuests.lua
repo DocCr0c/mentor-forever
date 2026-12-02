@@ -438,7 +438,7 @@ D.ClassQuests = {
     } },
 
     -- Mage, level 15: robe (Skyborne take the Alliance chain, Orcs the Horde chain); no dungeon
-    { key = "mage-15-alliance", class = "MAGE", races = { "HUMAN", "GNOME", "SKYBORNE" }, level = 15, title = 1941, src = "fcmage", steps = {
+    { key = "mage-15-alliance", class = "MAGE", races = { "HUMAN", "GNOME", "SKYBORNE" }, faction = "Alliance", level = 15, title = 1941, src = "fcmage", steps = {
       { quest = 1919, turnin = 5497, fromTrainer = true, name = { enUS = "Report to Jennea" } }, -- optional breadcrumb
       { quest = 1920, giver = 5497, items = { { id = 7292, count = 3 } }, name = { enUS = "Investigate the Blue Recluse" } },
       { quest = 1921, giver = 5497, items = { { id = 2589, count = 10 }, { id = 7249, count = 6 } }, name = { enUS = "Gathering Materials" } },
@@ -454,12 +454,12 @@ D.ClassQuests = {
     -- Mage, level 20 (available from 1): Research Access, new in Forever; reward is the ability Study (1302508).
     -- A quest ID may appear in one chain only, so only the Alliance giver is listed; the Horde giver is Owen Thadd
     -- (211022, Undercity, no position in the sources, NPC entry "owen" above).
-    { key = "mage-research", class = "MAGE", races = { "HUMAN", "GNOME", "SKYBORNE" }, level = 20, title = 97286, src = "ccmage", steps = {
+    { key = "mage-research", class = "MAGE", races = { "HUMAN", "GNOME", "SKYBORNE" }, faction = "Alliance", level = 20, title = 97286, src = "ccmage", steps = {
       { quest = 97286, giver = "garion", name = { enUS = "Research Access" } }, -- hand-in at Stormwind 49.0, 86.5 (fcmage), NPC not named
     } },
 
     -- Mage, level 26: second robe; no dungeon
-    { key = "mage-26-alliance", class = "MAGE", races = { "HUMAN", "GNOME", "SKYBORNE" }, level = 26, title = 1942, src = "fcmage", steps = {
+    { key = "mage-26-alliance", class = "MAGE", races = { "HUMAN", "GNOME", "SKYBORNE" }, faction = "Alliance", level = 26, title = 1942, src = "fcmage", steps = {
       { quest = 1939, giver = 5497, turnin = "andromath", name = { enUS = "High Sorcerer Andromath" } },
       { quest = 1938, giver = "andromath", items = { { id = 7266, count = 1 } }, name = { enUS = "Ur's Treatise on Shadow Magic" } },
       { quest = 1940, giver = "andromath", items = { { id = 7267, count = 8 } }, name = { enUS = "Pristine Spider Silk" } },
@@ -557,23 +557,23 @@ D.ClassQuests = {
       { quest = 94638, giver = "druidUrsendris", turnin = "druidUrsendris", kill = 1, name = { enUS = "Strength and Mercy" } },
     } },
     -- new in Forever: the way to Moonglade for Skyborne; accepting Moonglade teaches Teleport: Moonglade (Warcraft Tavern)
-    { key = "druid-moonglade-skyborne-alliance", class = "DRUID", races = { "SKYBORNE" }, level = 10, title = 94914, src = "fcdruid", check = true, steps = {
+    { key = "druid-moonglade-skyborne-alliance", class = "DRUID", races = { "SKYBORNE" }, faction = "Alliance", level = 10, title = 94914, src = "fcdruid", check = true, steps = {
       { quest = 94912, giver = 270459, turnin = 5504, name = { enUS = "Child of Nature" } },
       { quest = 94914, giver = 5504, turnin = "druidDendrite", name = { enUS = "Moonglade" } },
     } },
-    { key = "druid-moonglade-skyborne-horde", class = "DRUID", races = { "SKYBORNE" }, level = 10, title = 94913, src = "fcdruid", check = true, steps = {
+    { key = "druid-moonglade-skyborne-horde", class = "DRUID", races = { "SKYBORNE" }, faction = "Horde", level = 10, title = 94913, src = "fcdruid", check = true, steps = {
       { quest = 94911, giver = "druidMuln", turnin = 3033, name = { enUS = "Child of Nature" } },
       { quest = 94913, giver = 3033, turnin = "druidDendrite", name = { enUS = "Moonglade" } },
     } },
     -- Druid, level 14: Cure Poison (Alliance in Darkshore, Horde in The Barrens); no dungeon
-    { key = "druid-poison-alliance", class = "DRUID", races = { "NIGHTELF", "SKYBORNE" }, level = 14, title = 6125, src = "fcdruid", check = true, steps = {
+    { key = "druid-poison-alliance", class = "DRUID", races = { "NIGHTELF", "SKYBORNE" }, faction = "Alliance", level = 14, title = 6125, src = "fcdruid", check = true, steps = {
       { quest = 6121, giver = 4217, turnin = "druidDendrite", name = { enUS = "Lessons Anew" } },
       { quest = 6122, giver = "druidDendrite", turnin = "druidAlanndarian", name = { enUS = "The Principal Source" } }, -- fill the sampler at the cave mouth by Cliffspring Falls
       { quest = 6123, giver = "druidAlanndarian", turnin = "druidAlanndarian", name = { enUS = "Gathering the Cure" } }, -- 5 Earthroot, 12 Lunar Fungus
       { quest = 6124, giver = "druidAlanndarian", turnin = "druidAlanndarian", name = { enUS = "Curing the Sick" } }, -- salve on 10 Sickly Deer
       { quest = 6125, turnin = 4217, name = { enUS = "Power over Poison" } }, -- giver: Dendrite per ForeverChanges
     } },
-    { key = "druid-poison-horde", class = "DRUID", races = { "TAUREN", "SKYBORNE" }, level = 14, title = 6130, src = "fcdruid", check = true, steps = {
+    { key = "druid-poison-horde", class = "DRUID", races = { "TAUREN", "SKYBORNE" }, faction = "Horde", level = 14, title = 6130, src = "fcdruid", check = true, steps = {
       { quest = 6126, giver = 3033, turnin = "druidDendrite", name = { enUS = "Lessons Anew" } },
       { quest = 6127, giver = "druidDendrite", turnin = "druidTonga", name = { enUS = "The Principal Source" } }, -- pool on top of Dreadmist Peak
       { quest = 6128, giver = "druidTonga", turnin = "druidTonga", name = { enUS = "Gathering the Cure" } }, -- 5 Earthroot, 5 Kodo Horn
@@ -581,13 +581,13 @@ D.ClassQuests = {
       { quest = 6130, giver = "druidDendrite", turnin = 3033, name = { enUS = "Power over Poison" } },
     } },
     -- Druid, level 16: Aquatic Form; reward Aquarius Belt or Idol of Shifting Tides (new in Forever); no dungeon
-    { key = "druid-aquatic-alliance", class = "DRUID", races = { "NIGHTELF", "SKYBORNE" }, level = 16, title = 5061, src = "fcdruid", check = true, steps = {
+    { key = "druid-aquatic-alliance", class = "DRUID", races = { "NIGHTELF", "SKYBORNE" }, faction = "Alliance", level = 16, title = 5061, src = "fcdruid", check = true, steps = {
       { quest = 27, giver = 4217, turnin = "druidDendrite", name = { enUS = "A Lesson to Learn" } },
       { quest = 29, giver = "druidDendrite", turnin = "druidTajarri", items = { { id = 15877, count = 1 } }, name = { enUS = "Trial of the Lake" } }, -- Shrine Bauble from Lake Elune'ara, 5 min
       { quest = 272, giver = "druidTajarri", turnin = "druidDendrite", items = { { id = 15885, count = 1 } }, name = { enUS = "Trial of the Sea Lion" } }, -- halves 15882/15883: Darkshore 48.9, 11.3 and Westfall 18.0, 33.1
       { quest = 5061, giver = "druidDendrite", turnin = 4217, rewards = { 16608, 263411 }, name = { enUS = "Aquatic Form" } },
     } },
-    { key = "druid-aquatic-horde", class = "DRUID", races = { "TAUREN", "SKYBORNE" }, level = 16, title = 31, src = "fcdruid", check = true, steps = {
+    { key = "druid-aquatic-horde", class = "DRUID", races = { "TAUREN", "SKYBORNE" }, faction = "Horde", level = 16, title = 31, src = "fcdruid", check = true, steps = {
       { quest = 26, giver = 3033, turnin = "druidDendrite", name = { enUS = "A Lesson to Learn" } },
       { quest = 28, giver = "druidDendrite", turnin = "druidTajarri", items = { { id = 15877, count = 1 } }, name = { enUS = "Trial of the Lake" } },
       { quest = 30, giver = "druidTajarri", turnin = "druidDendrite", items = { { id = 15885, count = 1 } }, name = { enUS = "Trial of the Sea Lion" } }, -- halves: Silverpine Forest 29.6, 29.5 and The Barrens 56.7, 8.3
@@ -696,7 +696,7 @@ D.ClassQuests = {
     } },
     -- Shaman, level 20: Call of Water, reward Water Totem (5177); the Classic quest 96 also teaches Healing Stream Totem.
     -- Skyborne per ivsham only (not in the quest data); a lost Water Sapta: 972, 1103, 94616 (left out here).
-    { key = "shaman-20-horde", class = "SHAMAN", races = { "ORC", "TAUREN", "TROLL", "SKYBORNE" }, level = 20, title = 96, src = "fcsham", steps = {
+    { key = "shaman-20-horde", class = "SHAMAN", races = { "ORC", "TAUREN", "TROLL", "SKYBORNE" }, faction = "Horde", level = 20, title = 96, src = "fcsham", steps = {
       { quests = { 1528, 1529, 2985, 2986 }, turnin = "shamIslen", fromTrainer = true, name = { enUS = "Call of Water" }, check = true },
       { quest = 1530, giver = "shamIslen", turnin = "shamBrine", name = { enUS = "Call of Water" } },
       { quest = 1535, giver = "shamBrine", turnin = "shamBrine", name = { enUS = "Call of Water" } },
@@ -740,13 +740,13 @@ D.ClassQuests = {
       { quest = 95753, giver = "shamOddTotemStart", turnin = "shamOddTotemEnd", name = { enUS = "Challenge of the Desert Wolf" } },
     } },
     -- Shaman, level 50: Horde only in the quest data
-    { key = "shaman-50-horde", class = "SHAMAN", races = { "ORC", "TAUREN", "TROLL", "SKYBORNE" }, level = 50, title = 8413, src = "fcsham", steps = {
+    { key = "shaman-50-horde", class = "SHAMAN", races = { "ORC", "TAUREN", "TROLL", "SKYBORNE" }, faction = "Horde", level = 50, title = 8413, src = "fcsham", steps = {
       { quests = { 8410, 8411 }, turnin = "shamBathrah", fromTrainer = true, name = { enUS = "Elemental Mastery" } },
       { quest = 8412, giver = "shamBathrah", turnin = "shamBathrah", name = { enUS = "Spirit Totem" } },
       { quest = 8413, giver = "shamBathrah", turnin = "shamBathrah", dungeon = true, rewards = { 20369, 20503, 20556 }, name = { enUS = "Da Voodoo" } },
     } },
     -- Shaman, level 58: Darkreaver in Scholomance (Horde); the Alliance version starts at Eldrun Stormbreaker
-    { key = "shaman-58-horde", class = "SHAMAN", races = { "ORC", "TAUREN", "TROLL", "SKYBORNE" }, level = 58, title = 7668, src = "fcsham", steps = {
+    { key = "shaman-58-horde", class = "SHAMAN", races = { "ORC", "TAUREN", "TROLL", "SKYBORNE" }, faction = "Horde", level = 58, title = 7668, src = "fcsham", steps = {
       { quest = 7667, giver = 13417, turnin = 13417, name = { enUS = "Material Assistance" } },
       { quests = { 7668, 8258 }, giver = 13417, turnin = 13417, dungeon = true, rewards = { 18807, 20134 }, name = { enUS = "The Darkreaver Menace" } },
       { quest = 8259, giver = 13417, turnin = 13417, rewards = { 20134 }, name = { enUS = "A More Fitting Reward" }, check = true },

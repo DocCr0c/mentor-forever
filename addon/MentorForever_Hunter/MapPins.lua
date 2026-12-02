@@ -288,6 +288,7 @@ end
 -- Left click: set the waypoint and confirm briefly in chat.
 function MapPins.SetWaypoint(map, x, y, e)
   local name = MapPins.CreatureName(e)
+  core.Travel.Stop() -- a new target ends an older "Find trainer" route (it would clear or move this marker)
   local result, why = core.Waypoint.Set(map, x, y, name)
   if result then Util.Print(L.TRAINER_WAYPOINT_SET, name)
   elseif why == "map" then Util.Print(L.MAP_PIN_FAILED)
@@ -376,6 +377,7 @@ function Pin:OnMouseClickAction(button)
   local st = self.spot.stable
   if st then
     local name = core.Trainers.Name(st)
+    core.Travel.Stop()
     if core.Waypoint.Set(self.mapID, self.spot.x, self.spot.y, name) then Util.Print(L.TRAINER_WAYPOINT_SET, name)
     else Util.Print(L.MAP_PIN_FAILED) end
   else

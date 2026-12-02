@@ -27,6 +27,7 @@ ignore:
   - .github
   - CONTRIBUTING.md
   - LICENSE
+  - ruff.toml
 
 manual-changelog:
   filename: addon/MentorForever/CHANGELOG.md

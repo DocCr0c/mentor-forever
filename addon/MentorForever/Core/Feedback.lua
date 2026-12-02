@@ -30,7 +30,8 @@ local function guideLine()
   parts[#parts + 1] = "edition " .. tostring(ns.Guides.Edition and ns.Guides.Edition(src) or 1)
   if src.game then parts[#parts + 1] = "game " .. tostring(src.game) end
   parts[#parts + 1] = kind
-  if g ~= src then parts[#parts + 1] = "from talent link" end
+  -- g ~= src only says "race view"; guides made from a talent link carry the ID suffix "-link" (Core/TalentLink.lua).
+  if type(src.id) == "string" and src.id:match("%-link$") then parts[#parts + 1] = "from talent link" end
   return table.concat(parts, ", ")
 end
 

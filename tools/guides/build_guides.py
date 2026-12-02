@@ -40,7 +40,7 @@ DECISIONS = ("learn", "optional", "skip")
 SOURCES = ("quest", "tome", "portal")  # rule decisions for ranks the class trainer does not sell
 MODULE = {"WARRIOR": "Warrior", "PALADIN": "Paladin", "HUNTER": "Hunter", "ROGUE": "Rogue", "PRIEST": "Priest",
           "SHAMAN": "Shaman", "MAGE": "Mage", "WARLOCK": "Warlock", "DRUID": "Druid"}
-VERSION = "1.9.0"
+VERSION = "1.10.0"
 
 
 class GuideError(Exception):
@@ -625,9 +625,14 @@ def load_source(name):
 def main():
     with open(os.path.join(HERE, "gamedata.json"), encoding="utf-8") as f:
         game = json.load(f)
-    want = sys.argv[1:]
+    want = [w.lower() for w in sys.argv[1:]]
     names = sorted(n[:-3] for n in os.listdir(os.path.join(HERE, "classes"))
                    if n.endswith(".py") and not n.startswith("_"))
+    unknown = [w for w in want if w not in names]
+    if unknown:
+        # e.g. "hunter": its Guide.lua is maintained by hand, there is no source to build from
+        print("ERROR: no guide source for %s (known: %s)" % (", ".join(unknown), ", ".join(names)))
+        return 1
     if want:
         names = [n for n in names if n in want]
     failed = 0

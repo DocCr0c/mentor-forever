@@ -58,17 +58,36 @@ end
 -- MentorForeverDB.trainersSeen, for "find nearest": kind "class", "pet" or "stable" (stable master, from the
 -- hunter module); trade = true marks profession trainers, which the finder skips. Arriving at the target of
 -- "find nearest" removes its marker. Returns the NPC ID or nil.
-function Trainers.Remember(kind, trade)
+-- unsure = true: the window showed no spell of the guide, so it may be a weapon master or riding trainer. Then it
+-- only counts as a class trainer when the data module lists it as one; otherwise kind becomes "other", which neither
+-- "find nearest" nor an active route counts as a class trainer.
+function Trainers.Remember(kind, trade, unsure)
   local guid = UnitGUID and UnitGUID("npc")
   if not guid then return nil end
   local npc = tonumber(select(6, strsplit("-", guid)) or "")
   if not npc then return nil end
+  -- Without the data module (e.g. in combat) nothing can be checked; then it stays a class trainer as before.
+  if unsure and kind == "class" and not trade and Data.Load() and not Trainers.InData(npc, "class") then
+    kind = Trainers.InData(npc, "pet") and "pet" or "other"
+  end
   if ns.Travel and ns.Travel.active then ns.Travel.Arrived(npc, (not trade) and kind or nil) end
   local map, x, y = Data.PlayerPlace()
   MentorForeverDB.trainersSeen[npc] = { name = UnitName("npc"), map = map, x = x, y = y,
     faction = playerFaction(), class = Game.Class(), seen = date and date("%Y-%m-%d") or nil,
     trade = trade, kind = kind }
   return npc
+end
+
+-- Does the data module list this NPC as a trainer of this kind (for the player's class when kind is "class")?
+function Trainers.InData(npc, kind)
+  local d = Data.Load()
+  local class = Game.Class()
+  for _, t in ipairs(d and d.Trainers or {}) do
+    if type(t) == "table" and t.npc == npc and t.kind == kind and (kind ~= "class" or t.class == class) then
+      return true
+    end
+  end
+  return false
 end
 
 -- Display name: seen in the game > provided by the client > English name from the data.

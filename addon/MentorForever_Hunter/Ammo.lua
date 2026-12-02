@@ -58,6 +58,8 @@ local function inventoryItem(slot) return GetInventoryItemID and try(GetInventor
 
 -- "arrow", "bullet" or nil (no ranged weapon that uses ammo).
 function Ammo.Kind()
+  -- The Forever paper doll hides the ammo slot when the realm needs no ammo (C_PaperDollInfo.AmmoNeeded).
+  if C_PaperDollInfo and try(C_PaperDollInfo.AmmoNeeded) == false then return nil end
   if UnitUsesAmmo and try(UnitUsesAmmo, "player") == false then return nil end
   local classID, sub = itemClass(inventoryItem(RANGED_SLOT))
   if classID ~= WEAPON then return nil end

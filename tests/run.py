@@ -1920,6 +1920,152 @@ def smoke():
           for i = 2, #list do assert(list[i].level > list[i - 1].level, 'ammo list not sorted by level') end
         end
       end)
+      step('Fixes 1.10.0: hunter module', function()
+        local H = NS.Modules.Get('hunter')
+        -- Slot 1 of the stable is the current pet: not "in the stable", even while it is dismissed.
+        MOCK.stable = {
+          [1] = { name = 'Testlehrer', level = 20, familyName = 'Wolf', icon = 1, happinessLevel = 3,
+                  petAbilities = {} },
+          [2] = { name = 'Kralle', level = 18, familyName = 'Katze', icon = 1, happinessLevel = 2,
+                  petAbilities = {} },
+        }
+        MOCK.npcGuid = 'Creature-0-0-0-0-6749-0'
+        MOCK.fire('PET_STABLE_SHOW')
+        local petLevel = MOCK.petLevel
+        MOCK.petLevel = nil
+        local pets = H.PetCare.StabledPets()
+        assert(#pets == 1 and pets[1].name == 'Kralle', 'dismissed current pet listed as stabled: ' .. #pets)
+        MOCK.petLevel = petLevel
+        -- PET_STABLE_UPDATE away from the stable does not wipe the remembered stable
+        MOCK.fire('PET_STABLE_CLOSED')
+        MOCK.stable = {}
+        MOCK.fire('PET_STABLE_UPDATE')
+        assert(#MentorForeverCharDB.modules.hunter.stable.pets == 2, 'stable wiped by an update outside the stable')
+        MOCK.npcGuid = nil
+        -- A realm without ammo (C_PaperDollInfo.AmmoNeeded false): no ammo advice
+        MOCK.items[2504] = { name = 'Bogen', icon = 135490, class = 2, sub = 2 }
+        MOCK.inventory = { [18] = 2504 }
+        assert(H.Ammo.Kind() == 'arrow', 'bow uses arrows')
+        MOCK.ammoNeeded = false
+        assert(H.Ammo.Kind() == nil, 'ammo advice although the realm needs no ammo')
+        MOCK.ammoNeeded = nil
+        -- Arrows with an ammo pouch: the pouch does not count as a quiver
+        MOCK.items[2102] = { name = 'Kleiner Munitionsbeutel', icon = 1, class = 11, sub = 3 }
+        MOCK.inventory = { [18] = 2504, [0] = 2512, [21] = 2102 }
+        MOCK.containers = { [1] = { size = 6 } }
+        MOCK.ammoCount, MOCK.level = 150, 20
+        local all = {}
+        for _, e in ipairs(NS.Window.Entries('pets')) do all[#all + 1] = (e.title or '') .. ' ' .. (e.detail or '') end
+        assert(table.concat(all, '\n'):find(NS.L.AMMO_NO_BAG, 1, true), 'ammo pouch counted as a quiver for arrows')
+        MOCK.inventory, MOCK.containers, MOCK.ammoCount, MOCK.level = {}, {}, nil, 13
+        MOCK.stable = {}
+        -- Unknown pet family: family-only abilities are not reported as missing
+        local ranks = { [1] = { name = 'Dive', rank = 1, petLevel = 1, families = { 'Bat' } },
+          [2] = { name = 'Growl', rank = 1, petLevel = 1 } }
+        local guide = { petAbilities = { { level = 1, items = { { ['do'] = 'learn', spells = { 1, 2 } } } } } }
+        local r = H.PetCare.AbilityReport(guide, { level = 10 }, function() return nil end,
+          function(id) return ranks[id] end)
+        assert(#r.missing == 1 and r.missing[1] == 2, 'family-only ability missing for an unknown family')
+        -- ... and an ability the pet knows counts even if its family is not in the list
+        r = H.PetCare.AbilityReport(guide, { level = 10, familyKey = 'Wolf' }, function(id) return id == 1 end,
+          function(id) return ranks[id] end)
+        assert(r.known[1] == 1, 'known ability of another family not counted as known')
+        -- A map pin waypoint ends an older "Find trainer" route
+        NS.Travel.active = { steps = {}, i = 1 }
+        H.MapPins.SetWaypoint(1429, 0.5, 0.5, { npc = 1 })
+        assert(NS.Travel.active == nil, 'map pin waypoint keeps the old route')
+      end)
+      step('Fixes 1.10.0: core', function()
+        -- Forever has 30 character macros (Constants.MacroConsts), not 18
+        local c, a = NS.Game.MacroLimits()
+        assert(c == 30 and a == 120, 'macro limits ' .. tostring(c) .. '/' .. tostring(a))
+        -- Class quests: Skyborne get only the chains of their own faction
+        local chains = { { key = 'a', class = 'DRUID', level = 14, races = { 'NIGHTELF', 'SKYBORNE' },
+          faction = 'Alliance', steps = { {} } },
+          { key = 'h', class = 'DRUID', level = 14, races = { 'TAUREN', 'SKYBORNE' }, faction = 'Horde',
+            steps = { {} } },
+          { key = 'n', class = 'DRUID', level = 10, races = { 'SKYBORNE' }, steps = { {} } } }
+        local list = NS.ClassQuests.ForPlayer(chains, 'DRUID', 'SKYBORNE', 'Horde')
+        assert(#list == 2 and list[1].key == 'n' and list[2].key == 'h', 'Skyborne get the other faction\'s chain')
+        assert(#NS.ClassQuests.ForPlayer(chains, 'DRUID', 'SKYBORNE') == 3, 'without a faction all chains')
+        -- Imported playstyle with a non-text stat or "how" is refused, not saved to break the tab later
+        local src = NS.activeGuide.source or NS.activeGuide
+        local g = {}
+        for k, v in pairs(src) do g[k] = v end
+        local ps = {}
+        for k, v in pairs(src.playstyle) do ps[k] = v end
+        g.playstyle = ps
+        ps.stats = { { level = 1, order = { 'AGI', {} } } }
+        local rep = NS.Format.Validate(g)
+        assert(#rep.errors > 0, 'stat order with a table accepted')
+        ps.stats = src.playstyle.stats
+        ps.gear = { { level = 5, items = { { slot = 'RANGED', item = 4362, how = 5 } } } }
+        rep = NS.Format.Validate(g)
+        assert(#rep.errors > 0, 'gear how as a number accepted')
+        -- ... and an old saved guide with such values does not break the tab
+        assert(NS.PlaystyleTab.ItemWhere({ slot = 'RANGED', how = 5 }):find('5', 1, true), 'how as a number')
+        local how = NS.PlaystyleTab.ItemWhere({ slot = 'RANGED', how = 'trade' })
+        assert(how:find('trade', 1, true) and not how:find('GEAR_HOW', 1, true), 'unknown how: ' .. how)
+        assert(NS.PlaystyleTab.StatLine({ 'AGI', true }):find('true', 1, true), 'stat as a boolean')
+        -- Error lines stay right with a code fence after the header
+        local _, frep = NS.Format.Parse('!MENTOR1!\n```json\n{\n"a": tru')
+        local line = frep.errors[1] and frep.errors[1].line
+        assert(line == 4, 'error line ' .. tostring(line))
+        -- Two macros replacing the same one: the earlier replacement already hides it
+        local mg = { macros = { { key = 'A', level = 1 }, { key = 'B', level = 20, replaces = 'A' },
+          { key = 'C', level = 40, replaces = 'A' } } }
+        local tasks = { { kind = 'macro', level = 1, macro = mg.macros[1] },
+          { kind = 'macro', level = 20, macro = mg.macros[2] } }
+        local due = NS.Tasks.Due(mg, tasks, 25)
+        assert(#due == 1 and due[1].macro.key == 'B', 'replaced macro still shown')
+        -- A trainer without any spell of the guide (weapon master) is no class trainer
+        MOCK.npcGuid = 'Creature-0-0-0-0-99901-0'
+        NS.Trainers.Remember('class', nil, true)
+        assert(MentorForeverDB.trainersSeen[99901].kind == 'other', 'weapon master saved as class trainer')
+        MentorForeverDB.trainersSeen[99901] = nil
+        MOCK.npcGuid = nil
+        -- A character that never chose a guide also gets the newer imported copy of a built-in guide
+        local builtin = NS.Guides.Builtin('hunter-bm-standard')
+        local copy = {}
+        for k, v in pairs(builtin) do copy[k] = v end
+        copy.updated = '2099-01-01'
+        local savedGuide, savedEdition, savedCopy = MentorForeverCharDB.guide, MentorForeverCharDB.edition,
+          MentorForeverDB.guides['hunter-bm-standard']
+        MentorForeverCharDB.guide, MentorForeverCharDB.edition = nil, nil
+        MentorForeverDB.guides['hunter-bm-standard'] = copy
+        assert(NS.Guides.Active('HUNTER') == copy, 'newer imported copy ignored without a chosen guide')
+        -- ... and an edition shadowed by the other copy is still found by its number
+        copy.edition, copy.updated = 9, '2000-01-01'
+        assert(NS.Guides.Get('hunter-bm-standard', 9) == copy, 'shadowed imported edition not found')
+        MentorForeverDB.guides['hunter-bm-standard'] = savedCopy
+        MentorForeverCharDB.guide, MentorForeverCharDB.edition = savedGuide, savedEdition
+        -- Quest and item data is requested once; only Mentor's own answers redraw the tab
+        assert(NS.ClassQuests.DataArrived('quest', 123456789) == false, 'unrequested quest data counted')
+        -- An item the client cannot load is requested once, not on every redraw
+        local requests, req = 0, C_Item.RequestLoadItemDataByID
+        local getName = C_Item.GetItemNameByID
+        C_Item.GetItemNameByID = function() return nil end
+        C_Item.RequestLoadItemDataByID = function() requests = requests + 1 end
+        NS.Game.ItemName(987654); NS.Game.ItemName(987654)
+        C_Item.RequestLoadItemDataByID, C_Item.GetItemNameByID = req, getName
+        assert(requests == 1, 'item requested ' .. requests .. ' times')
+        -- Without the data module nothing is downgraded: the trainer stays a class trainer
+        local load = NS.Data.Load
+        NS.Data.Load = function() return nil, 'combat' end
+        MOCK.npcGuid = 'Creature-0-0-0-0-99902-0'
+        NS.Trainers.Remember('class', nil, true)
+        NS.Data.Load = load
+        assert(MentorForeverDB.trainersSeen[99902].kind == 'class', 'trainer downgraded without data')
+        MentorForeverDB.trainersSeen[99902] = nil
+        MOCK.npcGuid = nil
+        -- The bug report names a guide from a talent link only for such guides
+        local active = NS.activeGuide
+        NS.activeGuide = { id = 'hunter-bm-standard' }
+        assert(not NS.Feedback.Info():find('talent link', 1, true), 'normal guide reported as from a talent link')
+        NS.activeGuide = { id = 'hunter-link' }
+        assert(NS.Feedback.Info():find('from talent link', 1, true), 'talent link guide not reported')
+        NS.activeGuide = active
+      end)
       step('Minimap', function()
         MentorForeverMinimapButton:Click('LeftButton'); MentorForeverMinimapButton:Click('RightButton')
       end)
