@@ -84,18 +84,30 @@ local function listed(it, id)
   return false
 end
 
+-- Is the worn item at least as good as every recommendation for its slot? Then Mentor does not suggest a weaker
+-- one (play test 1.10.0: a gun for level 5 suggested over a better bow for level 11). atLeast(worn, recommended)
+-- compares two item IDs and answers true, false or nil (unknown, e.g. item not loaded yet; counts as not better).
+function Playstyle.WornIsBetter(entries, equippedId, atLeast)
+  if not (equippedId and atLeast) or #entries == 0 then return false end
+  for _, e in ipairs(entries) do
+    if listed(e.item, equippedId) or atLeast(equippedId, e.item.item) ~= true then return false end
+  end
+  return true
+end
+
 -- Mark of one slot in the character frame:
 --   "bis"      the worn item is recommended for this slot (or an alternative)
 --   "bags"     a recommended item for this slot is in the bags or bank and not worn: put it on
 --   "missing"  there is a recommendation, the player has none of it
---   nil        no recommendation for this slot at this level
+--   nil        no recommendation for this slot at this level, or the worn item is better (atLeast, optional)
 -- Second value: the entries for the slot (for the tooltip).
-function Playstyle.SlotMark(ps, level, slot, equippedId, owned)
+function Playstyle.SlotMark(ps, level, slot, equippedId, owned, atLeast)
   local entries = Playstyle.SlotEntries(ps, level, slot)
   if #entries == 0 then return nil, entries end
   for _, e in ipairs(entries) do
     if equippedId and listed(e.item, equippedId) then return "bis", entries end
   end
+  if Playstyle.WornIsBetter(entries, equippedId, atLeast) then return nil, entries end
   for _, e in ipairs(entries) do
     if Playstyle.ItemState(e.item, owned) == "bags" then return "bags", entries end
   end

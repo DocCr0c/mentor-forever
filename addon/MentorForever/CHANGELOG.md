@@ -22,6 +22,35 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.10.1 (2026-12-02)
+
+Fixes from a play test with a level 13 hunter that was updated from 1.0.0.
+
+### New
+
+- Now tab: every open task has a tick box. Tick off what you have already done (for example a quest the game cannot check); it moves to "Checked off" at the bottom, is saved per character and can be unticked again.
+
+### Fixed
+
+- Macros: macros Mentor created in 1.0.0 are recognised again instead of being reported as "your own macro with the same name".
+- Macros tab: guide texts name macros by their name instead of internal codes like "M06"; a macro that replaces an existing one offers "Update" instead of "Create"; macros for a later level are greyed out.
+- Quests tab: chains for a later level (or closed ones) are folded to one row with the number of quests and can be shown with one click; English quest and NPC names are marked as such on non-English clients; "Set waypoint" now also writes where the target is, how far away, and the route by ship or zeppelin to chat.
+- Pets tab: a pet without its own name no longer shows its family twice; one known stable master is named in the singular.
+- Character window: no item is recommended over a better one you already wear (a level 5 gun was suggested over a level 11 bow).
+- Window: all tabs use the same font size; a long header line puts the guide date on its own line instead of running into the tabs; lines in the lists have a little more room, so a grey line no longer touches the line above it.
+
+### Deutsch
+
+Korrekturen aus einem Spieltest mit einem Jäger auf Stufe 13, der von 1.0.0 aktualisiert wurde.
+
+- Neu, Reiter „Jetzt“: Jede offene Aufgabe hat ein Häkchenfeld. Hake ab, was du schon erledigt hast (zum Beispiel eine Quest, die das Spiel nicht prüfen kann); sie wandert nach unten zu „Abgehakt“, wird pro Charakter gespeichert und lässt sich wieder zurücknehmen.
+- Makros: Makros, die Mentor in 1.0.0 angelegt hat, werden wieder erkannt, statt als „eigenes Makro mit gleichem Namen“ gemeldet zu werden.
+- Reiter „Makros“: Guide-Texte nennen Makros mit ihrem Namen statt mit internen Kürzeln wie „M06“; ein Makro, das ein vorhandenes ersetzt, bietet „Aktualisieren“ statt „Anlegen“; Makros für eine spätere Stufe sind grau.
+- Reiter „Quests“: Reihen für eine spätere Stufe (oder geschlossene) sind zu einer Zeile mit der Zahl der Quests eingeklappt und lassen sich mit einem Klick zeigen; englische Quest- und NPC-Namen sind in nicht englischen Clients als solche markiert; „Ziel setzen“ schreibt jetzt auch in den Chat, wo das Ziel liegt, wie weit es entfernt ist und den Weg per Schiff oder Zeppelin.
+- Reiter „Begleiter“: Ein Tier ohne eigenen Namen zeigt seine Familie nicht mehr doppelt; ein bekannter Stallmeister steht in der Einzahl.
+- Charakterfenster: Es wird kein Gegenstand mehr empfohlen, wenn du schon einen besseren trägst (ein Gewehr für Stufe 5 wurde statt eines Bogens für Stufe 11 vorgeschlagen).
+- Fenster: Alle Reiter haben dieselbe Schriftgröße; eine lange Kopfzeile setzt das Guide-Datum in eine eigene Zeile, statt in die Reiter zu laufen; Zeilen in den Listen haben etwas mehr Abstand, damit eine graue Zeile die Zeile darüber nicht mehr berührt.
+
 ## 1.10.0 (2026-12-02)
 
 Final bug-fix release: a review of all code since 1.0.0. No new features; from now on only the guides are updated.

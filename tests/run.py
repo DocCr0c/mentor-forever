@@ -1065,6 +1065,13 @@ def smoke():
         assert(NS.Game.MacroExists(m) == true and not NS.Game.MacroTaken(m, g), 'Mentor macro from 1.0.0 not detected')
         assert(NS.Game.EnsureMacro(m, g) == own and #MOCK.macros == n, 'Mentor macro from 1.0.0 not updated')
         assert(MentorForeverCharDB.guideMacros[m.key] == name, 'macro not remembered')
+        -- The game hands the text back with its own line endings and a line break at the end (play test 1.10.0)
+        MOCK.macros[own].body = NS.Game.MacroBody(m):gsub('\n', '\r\n') .. '\n'
+        MentorForeverCharDB.guideMacros = {}
+        assert(NS.Game.MacroExists(m) == true and not NS.Game.MacroTaken(m, g),
+          'Mentor macro from 1.0.0 with other line endings not detected')
+        assert(NS.Game.NormalizeMacroBody('a \r\nb\n\n') == 'a\nb', 'macro text not normalised')
+        assert(NS.Game.NormalizeMacroBody('/cast A') ~= NS.Game.NormalizeMacroBody('/cast B'), 'different texts match')
         -- Created by Mentor and later changed by the player: stays Mentor's macro
         MOCK.macros[own].body = MOCK.macros[own].body .. '\n/say hallo'
         assert(not NS.Game.MacroTaken(m, g), 'changed Mentor macro counts as foreign')
@@ -2066,6 +2073,137 @@ def smoke():
         assert(NS.Feedback.Info():find('from talent link', 1, true), 'talent link guide not reported')
         NS.activeGuide = active
       end)
+      step('Fixes 1.10.1', function()
+        local L, g = NS.L, NS.activeGuide
+        -- Catch-up list: tick by hand, saved per character, can be taken back
+        MentorForeverFrame.tabs.now:Click(); MOCK.runTimers()
+        local function first(pred)
+          for _, e in ipairs(NS.Window.Entries('now')) do if pred(e) then return e end end
+        end
+        local e = first(function(x) return x.check and not x.check.on end)
+        assert(e and e.check.title == L.CATCHUP_MARK, 'no tick box on an open task')
+        local title = e.title
+        e.check.func()
+        assert(first(function(x) return x.header == L.CATCHUP_CHECKED_HEADER end), 'no "checked off" section')
+        local back = first(function(x) return x.check and x.check.on end)
+        assert(back and back.frame == 'gelernt' and back.title:find(title, 1, true) and not back.action,
+          'ticked task not moved down')
+        assert(not first(function(x) return x.check and not x.check.on and x.title == title end),
+          'ticked task still open')
+        assert(next(MentorForeverCharDB.checked[g.id]), 'tick not saved per character')
+        back.check.func()
+        assert(not first(function(x) return x.header == L.CATCHUP_CHECKED_HEADER end)
+          and not next(MentorForeverCharDB.checked[g.id]), 'tick not taken back')
+        -- A tick on a task the game reports as done is removed
+        local t = { key = 'x' }
+        NS.Tasks.SetChecked(g, t, true)
+        assert(NS.Tasks.IsChecked(g, t), 'tick not set')
+        local open, checked = NS.Tasks.Open(g, {}, { level = 1 })
+        assert(#open == 0 and #checked == 0, 'empty task list')
+        NS.Tasks.SetChecked(g, t, false)
+        assert(not NS.Tasks.IsChecked(g, t) and NS.Tasks.IsChecked({ id = 'none' }, t) == false, 'tick not removed')
+        -- Macro codes in guide texts become the macro's name in quotes of the language
+        local fake = { macros = { { key = 'M06', name = { de = 'Fallen', en = 'Traps' } } },
+          levels = { { notes = { de = 'Nimm M06, nicht M99.', en = 'Use M06.' } } } }
+        NS.Guides.ResolveMacroRefs(fake)
+        assert(fake.levels[1].notes.de == 'Nimm „Fallen“, nicht M99.' and fake.levels[1].notes.en == 'Use “Traps”.',
+          'macro code not resolved: ' .. fake.levels[1].notes.de)
+        local function codes(x, depth)
+          for k, v in pairs(x) do
+            local code = type(v) == 'string' and k ~= 'key' and k ~= 'replaces' and v:find('%f[%w]M%d%d%f[%W]')
+            if code then return v end
+            if type(v) == 'table' and depth < 10 then local f = codes(v, depth + 1) if f then return f end end
+          end
+        end
+        for _, bg in ipairs(NS.Guides.builtin) do
+          local left = codes(bg, 1)
+          assert(not left, 'macro code left in ' .. bg.id .. ': ' .. tostring(left))
+        end
+        -- Macros tab: the replacement updates the existing macro; macros for later levels are grey
+        local m6, m8
+        for _, m in ipairs(g.macros) do if m.key == 'M06' then m6 = m elseif m.key == 'M08' then m8 = m end end
+        local macros = {}
+        for i, m in ipairs(MOCK.macros) do macros[i] = m end
+        wipe(MOCK.macros); MentorForeverCharDB.guideMacros = {}
+        NS.Game.EnsureMacro(m6, g)
+        local function row(m)
+          for _, x in ipairs(NS.Window.Entries('macros')) do
+            if x.title == NS.Game.MacroName(m) and x.detail:find(L.MACRO_FROM_LEVEL:format(m.level), 1, true)
+              and (not m.replaces or x.detail:find(L.MACRO_REPLACES:match('^[^%%]*'), 1, true)) then return x end
+          end
+        end
+        local level = MOCK.level
+        MOCK.level = m8.level
+        local r8 = row(m8)
+        assert(r8 and r8.action and r8.action[1] == L.MACRO_UPDATE, 'replacement offers "Create" instead of "Update"')
+        MOCK.level = m8.level - 1
+        r8 = row(m8)
+        assert(r8.frame == 'gesperrt', 'macro for a later level not grey: ' .. tostring(r8.frame))
+        MOCK.level = level
+        wipe(MOCK.macros)
+        for i, m in ipairs(macros) do MOCK.macros[i] = m end
+        MentorForeverCharDB.guideMacros = {}
+        -- Pets tab: no family twice, one stable master in the singular
+        local H = NS.Modules.Get('hunter')
+        local list = H.Stables.List
+        H.Stables.List = function() return { {} } end
+        MOCK.petLevel, MOCK.petFamily = 12, 'Testlehrer'
+        local text = {}
+        for _, x in ipairs(NS.Window.Entries('pets')) do
+          text[#text + 1] = (x.title or '') .. '|' .. (x.detail or '')
+        end
+        text = table.concat(text, '\n')
+        assert(text:find(L.STABLE_KNOWN_ONE, 1, true), 'one stable master not in the singular')
+        assert(text:find('Testlehrer · ' .. L.PETS_LEVEL:format(12) .. '|', 1, true), 'family shown twice')
+        H.Stables.List, MOCK.petFamily = list, nil
+        -- Character frame: no recommendation for a slot whose worn item is better
+        local P = NS.Playstyle
+        local ps = { gear = { { level = 10, items = { { item = 4362, slot = 'RANGED' } } } } }
+        local better = function(worn, rec) return worn == 999 and rec == 4362 end
+        assert(#P.SlotEntries(ps, 13, 18) == 1, 'test gear not found')
+        local none = function() return 'missing' end
+        assert(P.SlotMark(ps, 13, 18, 999, none, better) == nil, 'worse item recommended over a better one')
+        assert(P.SlotMark(ps, 13, 18, 998, none, better) == 'missing', 'recommendation lost')
+        assert(P.SlotMark(ps, 13, 18, 4362, none, better) == 'bis', 'worn recommendation not marked')
+        assert(P.WornIsBetter({ { item = { item = 4362 } } }, 999, better) == true
+          and P.WornIsBetter({ { item = { item = 4362 } } }, 999, function() return nil end) == false
+          and P.WornIsBetter({}, 999, better) == false, 'WornIsBetter wrong')
+        -- Window: all tabs in one font, header stamp on its own line when too long
+        MentorForeverFrame:SetWidth(900)
+        NS.Window.Refresh(true)
+        local fonts = {}
+        for _, b in pairs(MentorForeverFrame.tabs) do if b:IsShown() then fonts[b._font or 'none'] = true end end
+        local n = 0
+        for _ in pairs(fonts) do n = n + 1 end
+        assert(n == 1, 'tabs in different fonts')
+        MentorForeverFrame:SetWidth(300)
+        NS.Window.Refresh(true)
+        n, fonts = 0, {}
+        for _, b in pairs(MentorForeverFrame.tabs) do if b:IsShown() then fonts[b._font or 'none'] = true end end
+        for _ in pairs(fonts) do n = n + 1 end
+        assert(n == 1, 'tabs in different fonts in a narrow window')
+        -- Header: a narrow header puts the stamp on a second line, and the tabs move down with it
+        local sub = MentorForeverFrame.sub
+        local getWidth = sub.GetWidth
+        local function tabTop()
+          local b = MentorForeverFrame.tabs.now
+          local points = rawget(b, '_points')
+          local p = points and points[1]
+          return p and p[#p]
+        end
+        sub.GetWidth = function() return 2000 end
+        NS.Window.Refresh(true)
+        local oneLine, top1 = sub:GetText(), tabTop()
+        sub.GetWidth = function() return 60 end
+        NS.Window.Refresh(true)
+        local twoLines, top2 = sub:GetText(), tabTop()
+        sub.GetWidth = getWidth
+        assert(not oneLine:find('\n', 1, true) and twoLines:find('\n', 1, true), 'stamp not moved to a second line')
+        assert(top1 == -54 and (top2 == nil or top2 < top1), 'tabs not below the header: '
+          .. tostring(top1) .. ' / ' .. tostring(top2))
+        MentorForeverFrame:SetWidth(440)
+        NS.Window.Refresh(true)
+      end)
       step('Minimap', function()
         MentorForeverMinimapButton:Click('LeftButton'); MentorForeverMinimapButton:Click('RightButton')
       end)
@@ -2160,13 +2298,18 @@ def smoke():
         local _, hi = find(entries, function(e) return e.header == head end)
         assert(hi, 'taming chain header missing (title from the game)')
         local path = entries[hi + 1]
-        assert(path.frame == 'naechster-schritt' and path.action and path.title == "The Hunter's Path",
-          'first step not marked as next or without waypoint')
+        -- Name not in the game's cache: the English name, marked as such on a German client
+        assert(path.frame == 'naechster-schritt' and path.action
+          and path.title == L.CLASSQUEST_NAME_EN:format("The Hunter's Path") and path.title ~= "The Hunter's Path",
+          'first step not marked as next, without waypoint or English name not marked')
         MOCK.waypoint = nil
+        local printed = #MOCK.printed
         path.action[2]()
         assert(MOCK.waypoint and MOCK.waypoint.uiMapID == 1426, 'waypoint not set to the trainer in Dun Morogh')
-        assert(find(entries, function(e) return e.header == L.CLASSQUEST_HEADER:format(1, 'Etched Rune') end),
-          'level 1 class quest missing')
+        local said = table.concat(MOCK.printed, '\n', printed + 1)
+        assert(said:find(L.GOTO_TARGET:match('^[^%%]*'), 1, true), 'no destination line in chat: ' .. said)
+        local rune = L.CLASSQUEST_HEADER:format(1, L.CLASSQUEST_NAME_EN:format('Etched Rune'))
+        assert(find(entries, function(e) return e.header == rune end), 'level 1 class quest missing')
         assert(not find(entries, function(e) return e.header and e.header:find("Etched Tablet", 1, true) end),
           'quest of another race shown')
         local function has(text)
@@ -2174,6 +2317,22 @@ def smoke():
         end
         assert(has(L.CLASSQUEST_FROM_LEVEL:format(50)), 'level 50 chain not marked as later')
         assert(has(L.CLASSQUEST_CLOSED:format('2026-12-02')), 'epic bow not marked as closed')
+        -- Chains for later (or closed) are folded to one row; "Show" unfolds them for this session
+        local later, li = find(entries, function(e) return e.detail
+          and e.detail:find(L.CLASSQUEST_FROM_LEVEL:format(50), 1, true) end)
+        assert(later.frame == 'gesperrt' and later.action and later.action[1] == L.CLASSQUEST_SHOW_STEPS
+          and later.detail:find(L.CLASSQUEST_STEP_COUNT:match('^[^%%]*'), 1, true), 'later chain not folded')
+        local before = #entries
+        local nextHeader = entries[li + 1] and entries[li + 1].header
+        assert(nextHeader, 'folded chain shows its steps')
+        later.action[2]()
+        entries = NS.Window.Entries('quests')
+        assert(#entries > before, 'unfolding shows no steps')
+        later = find(entries, function(e) return e.action and e.action[1] == L.CLASSQUEST_HIDE_STEPS end)
+        assert(later, 'unfolded chain has no hide button')
+        later.action[2]()
+        entries = NS.Window.Entries('quests')
+        assert(#entries == before and not next(NS.ClassQuests.unfolded), 'folding again does not work')
         -- On the first taming quest: the breadcrumb counts as done, the beast is the task
         on[6064] = true
         entries = NS.Window.Entries('quests')
@@ -2196,7 +2355,10 @@ def smoke():
           and e.detail:find(L.CLASSQUEST_ACCEPT:format('Elayaa Easewind'), 1, true) end)
         assert(sky, 'skyborne taming chain missing')
         sky.action[2]()
-        assert(MOCK.waypoint and MOCK.waypoint.uiMapID == 2521, 'skyborne waypoint not on Zephras Isle')
+        -- From Dun Morogh this is a route: the marker shows the next step, the target stays Zephras Isle
+        assert(MOCK.waypoint and NS.Travel.active and NS.Travel.active.map == 2521,
+          'skyborne waypoint not on Zephras Isle')
+        NS.Travel.Stop()
         MOCK.race = nil
         SlashCmdList.MENTORFOREVER('quests'); MOCK.runTimers()
         assert(NS.Window.tab == 'quests', '/mentor quests does not open the tab')

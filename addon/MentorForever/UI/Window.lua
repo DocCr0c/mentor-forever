@@ -15,8 +15,10 @@ local TAB_TEXT = { now = "WINDOW_TAB_NOW", levels = "WINDOW_TAB_LEVELS", playsty
   macros = "WINDOW_TAB_MACROS", tips = "WINDOW_TAB_TIPS" }
 local TAB_WIDTH, TAB_GAP = 92, 4
 local TAB_MIN_WIDTH, TAB_ROW_HEIGHT = 72, 26
+local HEADER_LINE = 14 -- height of one header line; with one line the tabs start at -54 as before
 local ICON = 28
 local PAD = 8
+local CHECK_SIZE = 24
 
 local frame, content, scroll, rows, headers
 local tasksCache = {}
@@ -243,6 +245,18 @@ local function taskEntry(t, g, frameSlug)
   return e
 end
 
+-- Adds the tick box to a task entry of the "Now" tab (ticking off by hand, Tasks.SetChecked).
+local function checkable(e, t, g, on)
+  e.check = { on = on, tip = on and L.CATCHUP_UNMARK_HINT or L.CATCHUP_MARK_HINT,
+    title = on and L.CATCHUP_UNMARK or L.CATCHUP_MARK,
+    func = function()
+      Tasks.SetChecked(g, t, not on)
+      Window.Refresh(true)
+      if ns.Minimap and ns.Minimap.Update then ns.Minimap.Update() end
+    end }
+  return e
+end
+
 local function currentTip(g, level)
   local best
   for _, tp in ipairs(g.tips or {}) do
@@ -293,7 +307,7 @@ function build.now(g, out)
   end
   local state = Game.State()
   local level = state.level
-  local open = Tasks.Open(g, tasksFor(g), state)
+  local open, checked = Tasks.Open(g, tasksFor(g), state)
   local now, catch, waiting = {}, {}, {}
   for _, t in ipairs(open) do
     if t.status == "petlevel" then waiting[#waiting + 1] = t
@@ -312,7 +326,9 @@ function build.now(g, out)
   end
   if #now > 0 then
     out[#out + 1] = { header = L.WINDOW_NEXT }
-    for i, t in ipairs(now) do out[#out + 1] = taskEntry(t, g, i == 1 and "naechster-schritt" or "empfohlen") end
+    for i, t in ipairs(now) do
+      out[#out + 1] = checkable(taskEntry(t, g, i == 1 and "naechster-schritt" or "empfohlen"), t, g, false)
+    end
   end
   -- Notes without a checkbox at the player's level (e.g. class quest)
   local info = Tasks.Level(g, level)
@@ -323,7 +339,16 @@ function build.now(g, out)
   end
   if #catch > 0 then
     out[#out + 1] = { header = L.WINDOW_CATCHUP }
-    for _, t in ipairs(catch) do out[#out + 1] = taskEntry(t, g, "nachholen") end
+    for _, t in ipairs(catch) do out[#out + 1] = checkable(taskEntry(t, g, "nachholen"), t, g, false) end
+  end
+  -- Ticked off by hand: at the bottom, greyed, the tick can be taken back.
+  if #checked > 0 then
+    out[#out + 1] = { header = L.CATCHUP_CHECKED_HEADER }
+    for _, t in ipairs(checked) do
+      local e = checkable(taskEntry(t, g, "gelernt"), t, g, true)
+      e.action, e.title = nil, "|cffaaaaaa" .. (e.title or "") .. "|r"
+      out[#out + 1] = e
+    end
   end
   -- Pet abilities the pet is still too young for: grey, so nobody walks to the pet trainer for nothing.
   if #waiting > 0 then
@@ -413,12 +438,18 @@ function build.macros(g, out)
   local list = {}
   for _, m in ipairs(g.macros or {}) do list[#list + 1] = m end
   table.sort(list, function(a, b) if a.level ~= b.level then return a.level < b.level end return a.key < b.key end)
+  local level = Game.Level()
   for _, m in ipairs(list) do
     local exists = Game.MacroExists(m)
     local detail = L.MACRO_FROM_LEVEL:format(m.level)
+    -- A macro that replaces an existing Mentor macro updates that one (same slot): button "Update", not "Create".
+    local upgrade = false
     if m.replaces then
       for _, o in ipairs(g.macros) do
-        if o.key == m.replaces then detail = detail .. " · " .. L.MACRO_REPLACES:format(Game.MacroName(o)) end
+        if o.key == m.replaces then
+          detail = detail .. " · " .. L.MACRO_REPLACES:format(Game.MacroName(o))
+          upgrade = upgrade or Game.MacroExists(o) == true
+        end
       end
     end
     if m.note then detail = detail .. "\n" .. Util.Text(m.note) end
@@ -427,11 +458,12 @@ function build.macros(g, out)
     local placed = exists and Game.MacroOnBar(m) ~= false
     local action
     if exists and not placed then action = { L.MACRO_PICKUP, macroDrag(m, g) }
-    else action = { exists and L.MACRO_UPDATE or L.MACRO_CREATE, macroAction(m, g) } end
+    else action = { (exists or upgrade) and L.MACRO_UPDATE or L.MACRO_CREATE, macroAction(m, g) } end
     if exists and not placed then detail = detail .. "\n|cffff9020" .. L.MACRO_NOT_ON_BAR .. "|r" end
     out[#out + 1] = {
       icon = (type(m.icon) == "number" and m.icon) or firstSpellIcon(m.body) or ns.Media("icon", "makro"),
-      frame = placed and "gelernt" or (exists and "nachholen" or "empfohlen"),
+      -- Macros for a later level: grey (its spells are not learned yet), creating it early still works.
+      frame = placed and "gelernt" or (exists and "nachholen" or (m.level > level and "gesperrt" or "empfohlen")),
       title = Game.MacroName(m), detail = detail, action = action,
       drag = macroDrag(m, g),
       tooltip = { Game.MacroName(m), (exists and not placed) and L.MACRO_PICKUP_HINT or L.MACRO_DRAG_HINT } }
@@ -527,8 +559,15 @@ local function newRow()
   r.detail = r:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
   r.detail:SetJustifyH("LEFT")
   r.detail:SetWordWrap(true)
+  -- A little room between lines: wrapped lines and a grey line after them touched (play test 1.10.0).
+  if r.detail.SetSpacing then r.detail:SetSpacing(2) end
   r.action = W.Button(r, "", 96, 170)
   r.action:SetHeight(20)
+  -- Tick box for ticking a task off by hand ("Now" tab)
+  r.check = CreateFrame("CheckButton", nil, r, "UICheckButtonTemplate")
+  r.check:SetSize(CHECK_SIZE, CHECK_SIZE)
+  r.check:SetScript("OnClick", function(self) if self.func then self.func() end end)
+  W.Tooltip(r.check, function(self) return { self.tipTitle, self.tip } end)
   r:SetScript("OnDragStart", function(self) if self.dragFunc then self.dragFunc() end end)
   r:SetScript("OnClick", function(self)
     -- Item rows: shift-click links the item in chat, ctrl-click shows it in the dressing room (game standard).
@@ -629,7 +668,8 @@ local function render(entries)
         r.action:SetText(e.action[1])
       end
       local textLeft = PAD + ICON + 10
-      local textWidth = width - textLeft - PAD - (hasAction and (r.action:GetWidth() + 8) or 0)
+      local checkWidth = e.check and (CHECK_SIZE + 4) or 0
+      local textWidth = width - textLeft - PAD - checkWidth - (hasAction and (r.action:GetWidth() + 8) or 0)
       r.icon:SetTexture(e.icon or ns.Media("icon", "mentor"))
       setFrame(r, e.frame)
       r.title:ClearAllPoints()
@@ -644,10 +684,19 @@ local function render(entries)
       local dh = (e.detail and e.detail ~= "") and r.detail:GetStringHeight() or 0
       local h = math.max(ICON + 8, th + dh + 12)
       r:SetSize(width, h)
+      if e.check then
+        r.check:ClearAllPoints()
+        r.check:SetPoint("TOPRIGHT", -PAD + 4, -2)
+        r.check:SetChecked(e.check.on == true)
+        r.check.func, r.check.tip, r.check.tipTitle = e.check.func, e.check.tip, e.check.title
+        r.check:Show()
+      else
+        r.check:Hide()
+      end
       if hasAction then
         r.action:SetScript("OnClick", e.action[2])
         r.action:ClearAllPoints()
-        r.action:SetPoint("TOPRIGHT", -PAD, -4)
+        r.action:SetPoint("TOPRIGHT", -PAD - checkWidth, -4)
         r.action:Show()
       else
         r.action:Hide()
@@ -704,33 +753,53 @@ local function tabButton(t)
   return frame.tabs[t]
 end
 
--- Tabs side by side; with five tabs they get narrower so they fit in the window.
-local function layoutTabs()
+-- Tabs side by side, all the same width and font. They are as wide as the longest label needs (at least
+-- TAB_WIDTH) as far as the window allows; below TAB_MIN_WIDTH they go into two rows. When the longest label does
+-- not fit, all labels get the small font together (play test 1.10.0: one tab in a smaller font looked broken).
+local function layoutTabs(top)
   local shown = {}
   for _, t in ipairs(allTabs()) do
     if tabVisible(t) then shown[#shown + 1] = t else tabButton(t):Hide() end
   end
   local avail = (frame:GetWidth() or DEFAULT.w) - 24
+  local need = TAB_MIN_WIDTH
+  for _, t in ipairs(shown) do need = math.max(need, W.NeededWidth(tabButton(t))) end
+  local function widthFor(n) return math.floor((avail - TAB_GAP * (n - 1)) / n) end
   -- Too many tabs for one row (e.g. hunters with Taming and Pets): two rows, the list moves down.
   local perRow = #shown
-  if #shown > 1 and (avail - TAB_GAP * (#shown - 1)) / #shown < TAB_MIN_WIDTH then perRow = math.ceil(#shown / 2) end
-  local w = math.min(TAB_WIDTH, math.floor((avail - TAB_GAP * (perRow - 1)) / perRow))
+  if #shown > 1 and widthFor(#shown) < TAB_MIN_WIDTH then perRow = math.ceil(#shown / 2) end
+  local w = math.min(math.max(TAB_WIDTH, need), widthFor(perRow))
+  local small = w < need
   local prev, rowStart
   for i, t in ipairs(shown) do
     local b = tabButton(t)
     b:ClearAllPoints()
     -- Fixed width for W.Button: the text gets smaller or truncated if needed, the button does not get wider.
-    b.minWidth, b.maxWidth = w, w
+    b.minWidth, b.maxWidth, b.smallFont = w, w, small
     W.FitButton(b)
-    if i == 1 then b:SetPoint("TOPLEFT", 12, -54); rowStart = b
+    if i == 1 then b:SetPoint("TOPLEFT", 12, top); rowStart = b
     elseif (i - 1) % perRow == 0 then b:SetPoint("TOPLEFT", rowStart, "BOTTOMLEFT", 0, -2); rowStart = b
     else b:SetPoint("LEFT", prev, "RIGHT", TAB_GAP, 0) end
     b:Show()
     prev = b
   end
   if scroll then
-    scroll:SetPoint("TOPLEFT", 10, perRow < #shown and -82 - TAB_ROW_HEIGHT or -82)
+    scroll:SetPoint("TOPLEFT", 10, top - 28 - (perRow < #shown and TAB_ROW_HEIGHT or 0))
   end
+end
+
+-- Header line: level, class, guide and its stamp. When it is too long for one line, the stamp moves to a second
+-- line instead of breaking somewhere inside it. Returns where the tabs start (below the header).
+local function layoutHeader(main, stamp)
+  local sub = frame.sub
+  local full = stamp and (main .. "  |cffaaaaaa(" .. stamp .. ")|r") or main
+  sub:SetText(full)
+  local width = sub:GetWidth() or 0
+  if stamp and width > 0 and sub.GetUnboundedStringWidth and sub:GetUnboundedStringWidth() > width then
+    sub:SetText(main .. "\n|cffaaaaaa(" .. stamp .. ")|r")
+  end
+  local h = math.max(HEADER_LINE, math.ceil(sub:GetStringHeight() or HEADER_LINE))
+  return -(32 + h + 8)
 end
 
 local function create()
@@ -849,11 +918,11 @@ function Window.Refresh(now)
     return
   end
   if not tabVisible(Window.tab or "now") then Window.tab = "now" end
-  layoutTabs()
   frame.titleText:SetText(L.WINDOW_TITLE)
   frame.logo:SetTexture(ns.Media("icon", "mentor"))
   frame.trainer.icon:SetTexture(ns.Media("icon", "lehrer-finden"))
   frame.feedback.icon:SetTexture(ns.Media("icon", "feedback"))
+  -- Labels first (the language may have changed), then the layout measures them.
   for _, t in ipairs(allTabs()) do
     local b = tabButton(t)
     b:SetText(tabText(t))
@@ -861,8 +930,8 @@ function Window.Refresh(now)
   end
   local g = guide()
   local stamp = g and ns.Guides.StampText(g)
-  frame.sub:SetText(L.WINDOW_HEADER:format(Game.Level(), Game.ClassName() or "")
-    .. (g and ("  ·  " .. Util.Text(g.title)) or "") .. (stamp and ("  |cffaaaaaa(" .. stamp .. ")|r") or ""))
+  layoutTabs(layoutHeader(L.WINDOW_HEADER:format(Game.Level(), Game.ClassName() or "")
+    .. (g and ("  ·  " .. Util.Text(g.title)) or ""), stamp))
   local scrollTo = render(Window.Entries(Window.tab))
   if Window.tab == "levels" and Window.jumpToLevel and scrollTo then
     Window.jumpToLevel = false

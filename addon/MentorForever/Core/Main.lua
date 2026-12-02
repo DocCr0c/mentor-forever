@@ -135,6 +135,12 @@ local function debugInfo()
     local keys = {}
     for _, t in ipairs(open) do keys[#keys + 1] = t.key .. "=" .. tostring(t.status) end
     lines[#lines + 1] = "Open: " .. table.concat(keys, " ")
+    local macros = {}
+    for _, m in ipairs(g.macros or {}) do
+      local who, idx = Game.MacroOwnerInfo(m, g)
+      if who ~= "missing" then macros[#macros + 1] = tostring(m.key) .. "=" .. who .. "@" .. tostring(idx) end
+    end
+    lines[#lines + 1] = "Macros: " .. (#macros > 0 and table.concat(macros, " ") or "-")
   end
   ns.Widgets.ShowCopy(L.DEBUG_TITLE, table.concat(lines, "\n"))
 end

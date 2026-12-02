@@ -325,6 +325,28 @@ T("CATCHUP_UNMARK",
   de="Haken entfernen", en="Uncheck", fr="Décocher", es="Desmarcar", pt="Desmarcar",
   ru="Снять отметку")
 
+T("CATCHUP_MARK_HINT",
+  de="Von Hand als erledigt abhaken. Mentor zeigt den Eintrag dann unter „Abgehakt“ und zählt ihn nicht mehr mit.",
+  en="Tick this off by hand. Mentor then lists it under “Checked off” and stops counting it.",
+  fr="Cocher à la main comme terminé. Mentor l’affiche alors sous « Coché » et ne le compte plus.",
+  es="Márcalo a mano como hecho. Mentor lo mostrará en «Marcado» y dejará de contarlo.",
+  pt="Marque à mão como concluído. O Mentor passa a mostrá-lo em “Marcado” e deixa de contá-lo.",
+  ru="Отметить вручную как выполненное. Mentor покажет запись в разделе «Отмечено» и перестанет ее учитывать.",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("CATCHUP_UNMARK_HINT",
+  de="Haken entfernen: Der Eintrag kommt zurück in die Liste.",
+  en="Remove the tick: the entry goes back into the list.",
+  fr="Retirer la coche : l’entrée revient dans la liste.",
+  es="Quitar la marca: la entrada vuelve a la lista.",
+  pt="Remover a marca: a entrada volta para a lista.",
+  ru="Снять отметку: запись вернется в список.",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("CATCHUP_CHECKED_HEADER",
+  de="Abgehakt", en="Checked off", fr="Coché", es="Marcado", pt="Marcado", ru="Отмечено",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"], note="Header above the tasks ticked off by hand.")
+
 # ---------------------------------------------------------------------------
 section("Talents")
 
@@ -491,6 +513,17 @@ T("ROUTE_FOUND",
   de="Nächster Lehrer: %s, %s.", en="Nearest trainer: %s, %s.", fr="Maître le plus proche : %s, %s.",
   es="Instructor más cercano: %s, %s.", pt="Instrutor mais próximo: %s, %s.", ru="Ближайший учитель: %s, %s.",
   note="%s = NPC name, %s = zone and coordinates. The directions (ROUTE_HEADER) follow.")
+
+T("GOTO_TARGET",
+  de="Ziel: %s, %s.", en="Destination: %s, %s.", fr="Destination : %s, %s.",
+  es="Destino: %s, %s.", pt="Destino: %s, %s.", ru="Цель: %s, %s.",
+  note="Quest giver or other place marked from the window. %s = name, %s = zone and coordinates.")
+
+T("GOTO_TARGET_DIST",
+  de="Ziel: %s, %s, %d Meter entfernt.", en="Destination: %s, %s, %d yards away.",
+  fr="Destination : %s, %s, à %d mètres.", es="Destino: %s, %s, a %d metros.",
+  pt="Destino: %s, %s, a %d metros.", ru="Цель: %s, %s, расстояние %d м.",
+  note="Like GOTO_TARGET, with the straight-line distance (same wording as TRAINER_FOUND).")
 
 T("ROUTE_HEADER",
   de="So kommst du hin (die Markierung zeigt immer auf den nächsten Schritt):",
@@ -1289,6 +1322,16 @@ T("STABLE_KNOWN",
   pt="O Mentor conhece %d mestres de estábulo. Eles estão marcados no mapa-múndi.",
   ru="Mentor знает хозяев стойл: %d. Они отмечены на карте мира.",
   uses=["MINIMAP_TRACKING_STABLEMASTER"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("STABLE_KNOWN_ONE",
+  de="Mentor kennt einen Stallmeister. Er steht als Markierung auf der Weltkarte.",
+  en="Mentor knows one stable master. They are marked on the world map.",
+  fr="Mentor connaît un maître des écuries. Il est indiqué sur la carte du monde.",
+  es="Mentor conoce un maestro de establos. Está marcado en el mapa del mundo.",
+  pt="O Mentor conhece um mestre de estábulo. Ele está marcado no mapa-múndi.",
+  ru="Mentor знает одного хозяина стойл. Он отмечен на карте мира.",
+  uses=["MINIMAP_TRACKING_STABLEMASTER"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
+  note="Singular of STABLE_KNOWN (exactly one stable master).")
 
 T("STABLE_NONE_KNOWN",
   de="Noch kein Stallmeister bekannt. Sprich einen an, dann merkt Mentor ihn sich.",
@@ -3172,3 +3215,20 @@ T("CLASSQUEST_CLOSED",
   pt="Ainda não jogável: o raide necessário ainda não está aberto no WoW Forever (em %s).",
   ru="Пока недоступно: нужный рейд в WoW Forever еще не открыт (на %s).",
   uses=["RAID"], note="%s = date of the statement (YYYY-MM-DD).")
+
+T("CLASSQUEST_STEP_COUNT",
+  de="Quests in dieser Reihe: %d", en="Quests in this chain: %d", fr="Quêtes de cette suite : %d",
+  es="Misiones de esta cadena: %d", pt="Missões desta série: %d", ru="Заданий в цепочке: %d",
+  uses=["QUESTS_LABEL"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
+
+T("CLASSQUEST_SHOW_STEPS", gs="SHOW", note="Button: unfolds the steps of a chain for later levels.")
+
+T("CLASSQUEST_HIDE_STEPS",
+  de="Ausblenden", en="Hide", fr="Masquer", es="Ocultar", pt="Ocultar", ru="Скрыть",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"], note="Button: folds the steps again.")
+
+T("CLASSQUEST_NAME_EN",
+  de="%s (englischer Name)", en="%s", fr="%s (nom anglais)", es="%s (nombre en inglés)",
+  pt="%s (nome em inglês)", ru="%s (название на английском)",
+  note="A quest or NPC name the game could not give yet; %s is the English name from the data.",
+  check=["frFR", "esES", "esMX", "ptBR", "ruRU"])

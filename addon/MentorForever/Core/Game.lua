@@ -309,16 +309,25 @@ local function ownedMacros()
   return MentorForeverCharDB.guideMacros
 end
 
+-- Macro text in a comparable form: the game hands back a stored macro with its own line endings and may add a
+-- line break at the end, so line endings, spaces at line ends and empty lines at the start and end do not count.
+function Game.NormalizeMacroBody(body)
+  if type(body) ~= "string" then return nil end
+  body = body:gsub("\r\n?", "\n"):gsub("[ \t]+\n", "\n"):gsub("[ \t]+$", "")
+  return (body:gsub("^\n+", ""):gsub("\n+$", ""))
+end
+local normalize = Game.NormalizeMacroBody
+
 -- Does the macro at slot idx belong to Mentor? Yes if Mentor created it under this name for this key,
--- or if its text is exactly what Mentor would create (macros from version 1.0.0 that Mentor has not
--- remembered yet, and account-wide macros from another character). Mentor then remembers such macros.
+-- or if its text is what Mentor would create (macros from version 1.0.0 that Mentor has not remembered yet,
+-- and account-wide macros from another character). Mentor then remembers such macros.
 local function ownsMacro(m, idx)
   if not (idx and GetMacroInfo) then return false end
   local name, _, body = GetMacroInfo(idx)
   local owned = ownedMacros()
   if owned and m.key and name and owned[m.key] == name then return true end
   local want = m.body and Game.MacroBody(m)
-  if want and type(body) == "string" and body == want then
+  if want and type(body) == "string" and normalize(body) == normalize(want) then
     if owned and m.key and name then owned[m.key] = name end
     return true
   end
@@ -336,6 +345,13 @@ local function ownsForGuide(m, idx, guide)
   if ownsMacro(m, idx) then return true end
   local old = replacedMacro(m, guide)
   return old ~= nil and ownsMacro(old, idx)
+end
+
+-- For /mentor debug: how Mentor sees a guide macro ("missing", "mentor", "foreign"; plus the slot).
+function Game.MacroOwnerInfo(m, guide)
+  local idx = Game.FindMacro(m)
+  if not idx then return "missing" end
+  return ownsForGuide(m, idx, guide) and "mentor" or "foreign", idx
 end
 
 -- Does the player have an own macro with the name of this guide macro? Then Mentor leaves it alone.
@@ -590,6 +606,13 @@ function Game.ItemLink(id)
   if not (C_Item and C_Item.GetItemInfo) then return nil end
   local _, link = Try(C_Item.GetItemInfo, id)
   return link
+end
+
+-- Item level of an item (C_Item.GetDetailedItemLevelInfo, documented for Forever); nil until the game knows it.
+function Game.ItemLevel(id)
+  if not (C_Item and C_Item.GetDetailedItemLevelInfo) or type(id) ~= "number" then return nil end
+  local lvl = Try(C_Item.GetDetailedItemLevelInfo, id)
+  return type(lvl) == "number" and lvl > 0 and lvl or nil
 end
 
 -- Item ID in an inventory slot of the character (1 head ... 18 ranged), nil if empty.
