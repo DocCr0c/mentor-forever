@@ -1457,6 +1457,8 @@ def main():
     test_standalone("test_data.py", [])
     import test_rules  # coding guidelines (docs/coding-guidelines.md)
     test_rules.main_part(check)
+    import test_pr  # pull request template (.github/pull_request_template.md)
+    test_pr.main_part(check)
     print()
     if FAILS:
         print("%d of %d checks failed." % (len(FAILS), COUNT))
