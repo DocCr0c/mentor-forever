@@ -55,7 +55,7 @@ def core(lua):
     for f in ["Core/Init.lua", "Core/Util.lua", "Core/Json.lua", "Core/Format.lua"]:
         load(lua, ADDON / f)
     for f in ["Core/Migrate.lua", "Core/LocaleDefaults.lua", "Core/Guides.lua", "Core/Tasks.lua",
-              "Core/Switch.lua", "Core/Prompt.lua"]:
+              "Core/Switch.lua", "Core/Prompt.lua", "Core/Playstyle.lua"]:
         if (ADDON / f).exists():
             load(lua, ADDON / f)
 
@@ -620,6 +620,95 @@ def test_switch(lua):
     check(len(human["keyItems"]) == 1, "a key item for trolls is hidden from humans")
 
 
+def test_playstyle(lua):
+    """1.7.0: playstyle part of a guide (Core/Format.lua checks, Core/Playstyle.lua logic)."""
+    print("Playstyle, stats and gear")
+    lua.execute("""
+      PS_G = { format = 'mentor-guide', version = 1, id = 'ps-test', class = 'WARRIOR', title = { de = 'T' },
+        playstyle = {
+          about = { de = 'So geht es' },
+          phases = { { level = 1, title = { de = '1-9' }, text = { de = 'a' }, spells = { 78 } },
+                     { level = 10, title = { de = '10-59' }, text = { de = 'b' } },
+                     { level = 60, title = { de = 'Furor' }, text = { de = 'c' } },
+                     { level = 60, title = { de = 'Schutz' }, text = { de = 'd' } } },
+          stats = { { level = 1, order = { 'STR', 'STA' } },
+                    { level = 60, order = { 'HIT', 'STR', 'CRIT' }, note = { de = 'Treffer bis 8 %' },
+                      title = { de = 'Furor' } } },
+          gear = { { level = 20, title = { de = 'Stufe 20' }, items = {
+                     { slot = 'TWOHAND', item = 1001, derived = true } } },
+                   { level = 60, title = { de = 'Vor dem Schlachtzug' }, items = {
+                     { slot = 'HEAD', item = 2001, alt = { 2002 }, place = { de = 'Blackrocktiefen' }, how = 'drop' },
+                     { slot = 'FINGER', item = 2101 }, { slot = 'FINGER', item = 2102 },
+                     { slot = 'MAINHAND', item = 2201 } } } },
+          sources = { 'Icy Veins', 'Warcraft Tavern' } } }
+    """)
+    rep = lua.eval("function(g) local r = MOCK_NS.Format.Validate(g); local e, w = {}, {} "
+                   "for _, x in ipairs(r.errors) do e[#e+1] = x.code .. ':' .. tostring(x.args[1]) end "
+                   "for _, x in ipairs(r.warnings) do w[#w+1] = x.code .. ':' .. tostring(x.args[1]) end "
+                   "return table.concat(e, ' '), table.concat(w, ' ') end")
+    g = lua.eval("PS_G")
+    errs, warns = rep(g)
+    check(errs == "" and warns == "", "valid playstyle: no errors (%s) or warnings (%s)" % (errs, warns))
+    lua.execute("PS_G.playstyle.stats[1].order[3] = 'LUCK'; PS_G.playstyle.gear[2].items[1].slot = 'HAT'; "
+                "PS_G.playstyle.sources[3] = 'https://example.com'; PS_G.playstyle.extra = 1; "
+                "PS_G.playstyle.gear[2].items[2].derived = 'yes'")
+    errs, warns = rep(g)
+    check("badValue:playstyle.gear[2].items[1].slot" in errs and "badValue:playstyle.sources" in errs
+          and "type:playstyle.gear[2].items[2].derived" in errs,
+          "wrong slot, link as source and non-boolean derived are errors: %s" % errs)
+    check("badValue:playstyle.stats[1].order" in warns and "unknownField:playstyle" in warns,
+          "unknown stat key and field are warnings: %s" % warns)
+    lua.execute("PS_G.playstyle.stats[1].order[3] = nil; PS_G.playstyle.gear[2].items[1].slot = 'HEAD'; "
+                "PS_G.playstyle.sources[3] = nil; PS_G.playstyle.extra = nil; "
+                "PS_G.playstyle.gear[2].items[2].derived = nil")
+    lua.execute("PS_G2 = { playstyle = { about = { de = 'x' } } }")
+    check(rep(lua.eval("PS_G2"))[0].count("about") == 0, "about alone is enough")
+    lua.execute("PS_G3 = { format = 'mentor-guide', version = 1, id = 'x-y', class = 'WARRIOR', title = { de = 'T' }, "
+                "playstyle = { phases = {} } }")
+    check("missing:playstyle.about" in rep(lua.eval("PS_G3"))[0], "playstyle without about is rejected")
+    # Game check: gear items must exist
+    exists = lua.eval("function(g) local r = MOCK_NS.Format.CheckGame(g, { ItemExists = function(id) "
+                      "return id ~= 2002 end }); local e = {} for _, x in ipairs(r.errors) do "
+                      "e[#e+1] = x.code .. ':' .. tostring(x.args[2]) end return table.concat(e, ' ') end")
+    check(exists(g) == "noSuchItem:2002", "an alternative that does not exist is reported: %s" % exists(g))
+
+    pm = lua.eval("MOCK_NS.Playstyle")
+    ps = lua.eval("PS_G.playstyle")
+    def cur(lst, lv):
+        return list(pm.Current(lst, lv).values())
+    check(cur(ps.phases, 5) == [1] and cur(ps.phases, 59) == [2] and cur(ps.phases, 60) == [3, 4],
+          "current rotation per level, two roles at 60")
+    check(cur(ps.gear, 19) == [] and cur(ps.gear, 20) == [1] and cur(ps.gear, 60) == [2], "current gear group")
+    lua.execute("PS_OWN = {}")
+    owned = lua.eval("function(id) return PS_OWN[id] end")
+    item = lua.eval("PS_G.playstyle.gear[2].items[1]")
+    def state():
+        return tuple(pm.ItemState(item, owned))
+    check(state() == ("unknown", 2001), "no answer from the game: unknown")
+    lua.execute("PS_OWN = { [2001] = false, [2002] = false }")
+    check(state() == ("missing", 2001), "missing")
+    lua.execute("PS_OWN[2002] = 'bank'")
+    check(state() == ("bags", 2002), "alternative in the bank: put it on")
+    lua.execute("PS_OWN[2002] = 'equipped'")
+    check(state() == ("alt", 2002), "alternative worn")
+    lua.execute("PS_OWN[2001] = 'equipped'")
+    check(state() == ("equipped", 2001), "recommended item worn")
+    lua.execute("PS_OWN = { [2001] = 'equipped', [2101] = 'equipped', [2102] = 'bags', [2201] = false }")
+    have, total = pm.GroupSummary(lua.eval("PS_G.playstyle.gear[2]"), owned)
+    check((have, total) == (2, 4), "group summary: 2 of 4 worn (got %s/%s)" % (have, total))
+    def mark(slot, eq):
+        return pm.SlotMark(ps, 60, slot, eq, owned)[0]
+    check(mark(1, 2001) == "bis" and mark(1, 9999) == "missing", "head slot: recommended worn or not")
+    check(mark(11, 2101) == "bis" and mark(12, 7777) == "bags", "rings: either ring counts, the other in the bags")
+    check(mark(16, None) == "missing" and mark(17, None) is None, "main hand missing, off hand without advice")
+    check(mark(1, 2001) and pm.SlotMark(ps, 30, 1, 2001, owned)[0] is None, "below the group's level: no mark")
+    check(pm.SlotMark(ps, 30, 16, None, owned)[0] == "missing", "level 30: the two-hander of the level 20 group")
+    found = pm.FindItem(ps, 2002)
+    check(len(found) == 1 and found[1]["alt"] is True and found[1]["item"]["slot"] == "HEAD",
+          "an item is found in the gear list as an alternative")
+    check(len(pm.FindItem(ps, 5)) == 0, "items outside the list are not found")
+
+
 def test_shipped():
     """Guides.SHIPPED (classes whose module comes with the download) matches the class module folders."""
     print("Shipped class modules")
@@ -867,7 +956,7 @@ def smoke():
       step('Window', function()
         SlashCmdList.MENTORFOREVER(''); MOCK.runTimers(); assert(NS.Window.IsShown(), 'window not open')
       end)
-      for _, tab in ipairs({ 'now', 'levels', 'macros', 'tips', 'tame', 'now' }) do
+      for _, tab in ipairs({ 'now', 'levels', 'playstyle', 'macros', 'tips', 'tame', 'now' }) do
         step('Tab ' .. tab, function() MentorForeverFrame.tabs[tab]:Click(); MOCK.runTimers() end)
       end
       step('Button width', function()
@@ -1865,6 +1954,7 @@ def main():
     test_editions(lua)
     test_archive(lua)
     test_switch(lua)
+    test_playstyle(lua)
     test_shipped()
     test_pkgmeta()
     test_toc_icons()
