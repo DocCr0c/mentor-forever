@@ -265,6 +265,14 @@
    "pt": "Cinturão de Placa do General",
    "ru": "Латный ремень генерала"
   },
+  "16608": {
+   "de": "Wassermann-Gürtel",
+   "en": "Aquarius Belt",
+   "es": "Cinturón acuario",
+   "fr": "Ceinture du Verseau",
+   "pt": "Cinturão de Aquarius",
+   "ru": "Пояс Водолея"
+  },
   "16975": {
    "de": "Warsongschärpe",
    "en": "Warsong Sash",
@@ -344,6 +352,14 @@
    "fr": "Cape changeante",
    "pt": "Manto Cambiante",
    "ru": "Изменчивый плащ"
+  },
+  "18807": {
+   "de": "Helm der latenten Macht",
+   "en": "Helm of Latent Power",
+   "es": "Yelmo de Poder latente",
+   "fr": "Casque du pouvoir latent",
+   "pt": "Elmo do Poder Latente",
+   "ru": "Шлем Скрытой силы"
   },
   "19047": {
    "de": "Weisheit der Holzschlundfeste",
@@ -793,6 +809,14 @@
    "pt": "Túnica Presamatos",
    "ru": "Мундир Древобрюхов"
   },
+  "252504": {
+   "de": "Lederkapuze des Grubenkämpfers",
+   "en": "Brawler's Leather Hood",
+   "es": "Caperuza de cuero de camorrista",
+   "fr": "Chaperon de bagarreur en cuir",
+   "pt": "Capuz de Couro do Brigão",
+   "ru": "Кожаный капюшон бойца"
+  },
   "252521": {
    "de": "Ledergürtel des Pirschers",
    "en": "Stalker's Leather Belt",
@@ -968,6 +992,22 @@
    "fr": "Mauvais chapeau",
    "pt": "Chapéu Ruim",
    "ru": "Дурная шляпа"
+  },
+  "263411": {
+   "de": "Götze der wandelnden Gezeiten",
+   "en": "Idol of Shifting Tides",
+   "es": "Ídolo de las mareas cambiantes",
+   "fr": "Idole des flots changeants",
+   "pt": "Ídolo das Marés Cambiantes",
+   "ru": "Идол переменчивых приливов"
+  },
+  "263412": {
+   "de": "Totem der Geladenen Flammen",
+   "en": "Totem of Charged Flames",
+   "es": "Tótem de las llamas cargadas",
+   "fr": "Totem des flammes chargées",
+   "pt": "Totem das Chamas Carregadas",
+   "ru": "Тотем заряженного пламени"
   },
   "263430": {
    "de": "Windgebundener Zauberstab",
@@ -1209,6 +1249,38 @@
    "pt": "Incunábulo de Infusão",
    "ru": "Манускрипт вливания"
   },
+  "280604": {
+   "de": "Wut des Sturms",
+   "en": "Rage of the Storm",
+   "es": "Ira de la Tormenta",
+   "fr": "Rage du cyclone",
+   "pt": "Ira da Tempestade",
+   "ru": "Ярость бури"
+  },
+  "280605": {
+   "de": "Klaue des Gezeitenbringers",
+   "en": "Tidebringer's Claw",
+   "es": "Garra de invocamareas",
+   "fr": "Griffe de porte-marées",
+   "pt": "Garra do Arauto das Marés",
+   "ru": "Коготь волновяза"
+  },
+  "280607": {
+   "de": "Griff des Blitzschlags",
+   "en": "Lightning's Grasp",
+   "es": "Presa del relámpago",
+   "fr": "Emprise de la foudre",
+   "pt": "Garra do Relâmpago",
+   "ru": "Капкан молнии"
+  },
+  "280696": {
+   "de": "Schutz des Elementaristen",
+   "en": "Elementalist's Guard",
+   "es": "Guardia de elementalista",
+   "fr": "Garde d’élémentaliste",
+   "pt": "Guarda do Elementalista",
+   "ru": "Бастион повелителя стихий"
+  },
   "281274": {
    "de": "Behelfsmäßiger Sturmrufer",
    "en": "Makeshift Stormcaller",
@@ -1384,6 +1456,38 @@
    "fr": "Poudre éclipsante",
    "pt": "Pó de Clarão",
    "ru": "Воспламеняющийся порошок"
+  },
+  "5175": {
+   "de": "Erdtotem",
+   "en": "Earth Totem",
+   "es": "Tótem de tierra",
+   "fr": "Totem de terre",
+   "pt": "Totem da Terra",
+   "ru": "Тотем земли"
+  },
+  "5176": {
+   "de": "Feuertotem",
+   "en": "Fire Totem",
+   "es": "Tótem de Fuego",
+   "fr": "Totem de feu",
+   "pt": "Totem do Fogo",
+   "ru": "Тотем огня"
+  },
+  "5177": {
+   "de": "Wassertotem",
+   "en": "Water Totem",
+   "es": "Tótem de agua",
+   "fr": "Totem d'eau",
+   "pt": "Totem da Água",
+   "ru": "Тотем воды"
+  },
+  "5178": {
+   "de": "Lufttotem",
+   "en": "Air Totem",
+   "es": "Tótem de aire",
+   "fr": "Totem d'air",
+   "pt": "Totem do Ar",
+   "ru": "Тотем воздуха"
   },
   "5249": {
    "de": "Brennender Span",
@@ -1593,6 +1697,14 @@
    "pt": "Chá de Cardo",
    "ru": "Артишоковый чай"
   },
+  "8345": {
+   "de": "Wolfskopfhelm",
+   "en": "Wolfshead Helm",
+   "es": "Yelmo cabeza de lobo",
+   "fr": "Casque tête-de-loup",
+   "pt": "Elmo Cabeça de Lobo",
+   "ru": "Волкоголовый шлем"
+  },
   "9264": {
    "de": "Elixier der Schattenmacht",
    "en": "Elixir of Shadow Power",
@@ -1669,13 +1781,16 @@
   6392,
   6414,
   6460,
+  6473,
   6627,
   6685,
   6686,
+  6687,
   6691,
   6695,
   6830,
   7001,
+  7230,
   7353,
   7436,
   7684,
@@ -1687,14 +1802,21 @@
   7717,
   7718,
   7719,
+  9413,
   9448,
+  9449,
   9452,
+  9477,
   10141,
   10247,
   10250,
   10251,
   10252,
   10253,
+  10410,
+  10411,
+  10412,
+  10413,
   11662,
   11684,
   11815,
@@ -1764,13 +1886,18 @@
   20035,
   20036,
   20037,
+  20134,
+  20369,
+  20503,
   20534,
   20536,
+  20556,
   22232,
   22241,
   22254,
   22267,
   22268,
+  22274,
   22313,
   22321,
   22334,
@@ -1826,6 +1953,7 @@
   273023,
   273040,
   273043,
+  279841,
   279843,
   279865,
   279895,

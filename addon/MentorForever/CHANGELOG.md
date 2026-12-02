@@ -22,6 +22,26 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.9.0 (2026-12-02)
+
+The last two classes get their standard guide: Shaman (Enhancement) and Druid (Feral), level 1 to 60 with endgame part, playstyle tab and class quests. Every class now has a built-in guide.
+
+### New
+
+- Shaman guide (Enhancement), level 1 to 60: talent path, trainer visits, totems from the totem quests, macros, tips, a note for every shaman race and an endgame part. Researched from known guide sites for WoW Forever; anything not confirmed is marked "to verify".
+- Druid guide (Feral), level 1 to 60: talent path, trainer visits, forms and spells from the druid class quests, macros, tips, a note for every druid race and an endgame part for cat and bear, researched the same way.
+- Both guides fill the "Playstyle" tab: how the class plays, rotation per level range, stat priority and recommended gear.
+- "Quests" tab: the class quests of shamans (Earth, Fire, Water and Air totem quests and more) and druids (Bear Form, Aquatic Form, Cure Poison, Cat Form and more), with steps, quest givers and waypoints where the sources give a position.
+
+### Deutsch
+
+Die letzten beiden Klassen bekommen ihren Standard-Guide: Schamane (Verstärkung) und Druide (Wilder Kampf), Stufe 1 bis 60 mit Endgame-Teil, Reiter „Spielweise“ und Klassenquests. Damit hat jede Klasse einen eingebauten Guide.
+
+- Schamanen-Guide (Verstärkung), Stufe 1 bis 60: Talentpfad, Lehrerbesuche, Totems aus den Totem-Quests, Makros, Tipps, eine Notiz für jedes Schamanen-Volk und ein Endgame-Teil. Recherchiert auf bekannten Guide-Seiten für WoW Forever; was nicht bestätigt ist, ist mit „zu prüfen“ markiert.
+- Druiden-Guide (Wilder Kampf), Stufe 1 bis 60: Talentpfad, Lehrerbesuche, Gestalten und Zauber aus den Druiden-Klassenquests, Makros, Tipps, eine Notiz für jedes Druiden-Volk und ein Endgame-Teil für Katze und Bär, genauso recherchiert.
+- Beide Guides füllen den Reiter „Spielweise“: wie die Klasse spielt, Rotation je Stufenabschnitt, Werte-Priorität und empfohlene Ausrüstung.
+- Reiter „Quests“: die Klassenquests der Schamanen (Erd-, Feuer-, Wasser- und Luft-Totem-Quests und mehr) und Druiden (Bärengestalt, Wassergestalt, Heilmittel gegen Gift, Katzengestalt und mehr), mit Schritten, Questgebern und Wegmarken, wo die Quellen einen Ort nennen.
+
 ## 1.8.0 (2026-12-02)
 
 Two new standard guides: Mage (Frost) and Warlock (Affliction), level 1 to 60 with endgame part, playstyle tab and class quests.

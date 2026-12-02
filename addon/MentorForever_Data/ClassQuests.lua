@@ -17,6 +17,15 @@ D.Sources.fcmage = { name = "ForeverChanges: Mage quests", url = "https://foreve
 D.Sources.ccmage = { name = "Conquest Capped: WoW Forever Mage Class Quests", url = "https://conquestcapped.com/guides/wow-forever/mage-class-quests/", date = "2026-11-26", note = "Quest, NPC and item IDs; only source for A Lesson in Literacy (82084) and Scalebeard (90789)" }
 D.Sources.ivmage = { name = "Icy Veins: WoW Forever Mage Class Quests", url = "https://www.icy-veins.com/wow-forever/mage-class-quests", date = "2026-10-27", note = "Order of the chains, places of quest items, rewards" }
 
+D.Sources.fcdruid = { name = "ForeverChanges: Druid quests", url = "https://foreverchanges.pro/quests/druid", date = "2026-12-02", note = "Quest IDs, chains, givers, positions and objectives read from the Forever client 1.60.1.71139; facts only" }
+D.Sources.ccdruid = { name = "Conquest Capped: WoW Forever Druid Forms", url = "https://conquestcapped.com/guides/wow-forever/wow-forever-druid-forms/", date = "2026-11-26", note = "NPC, quest and item IDs of the Bear, Aquatic and Cat Form chains" }
+D.Sources.wtdruid = { name = "Warcraft Tavern: Druid Aquatic Form & Cure Poison Quests / Skyborne Druid Quests", url = "https://www.warcrafttavern.com/forever/guides/druid-aquatic-form-cure-poison-quests/", date = "2026-12-02", note = "Positions of Tajarri, Alanndarian Nightsong, Tonga Runetotem, Lotheluum Starbreeze and Urs'endris; spells each chain teaches" }
+D.Sources.ivdruid = { name = "Icy Veins: WoW Forever Druid Class Quests", url = "https://www.icy-veins.com/wow-forever/druid-class-quests", date = "2026-10-31", note = "Order of the Bear, Aquatic and Cat Form chains; places of quest items" }
+
+D.Sources.fcsham = { name = "ForeverChanges: Shaman quests", url = "https://foreverchanges.pro/quests/shaman", date = "2026-12-02", note = "Quest IDs, chains, givers, positions, objectives and rewards read from the Forever client 1.60.1.71139; facts only" }
+D.Sources.ccsham = { name = "Conquest Capped: WoW Forever Shaman Totem Quests", url = "https://conquestcapped.com/guides/wow-forever/wow-forever-shaman-totem-quests/", date = "2026-11-25", note = "NPC and item IDs of the totem quests; Teo Hammerstorm as 257446 (Trainers.lua: 37115)" }
+D.Sources.ivsham = { name = "Icy Veins: WoW Forever Shaman Class Quests", url = "https://www.icy-veins.com/wow-forever/shaman-class-quests", date = "2026-10-31", note = "Order of the chains; Skyborne take the Horde water chain; Horde chain of The Tempest's Weapons without quest IDs" }
+
 D.ClassQuests = {
   -- NPCs that are not in Trainers.lua: quest givers and beasts to tame. A step refers to them by key.
   -- Without map, x, y there is no waypoint; with map alone the zone is shown.
@@ -100,6 +109,51 @@ D.ClassQuests = {
     tirth = { npc = 6548, name = { enUS = "Magus Tirth" }, src = "ccmage", check = true }, -- Thousand Needles 78.3, 75.7 (fcmage); uiMapID to check
     sanath = { npc = 8395, map = 1447, x = 0.281, y = 0.501, name = { enUS = "Sanath Lim-yo" }, src = "ccmage", loc = "fcmage" },
     xylem = { npc = 8379, map = 1447, x = 0.292, y = 0.402, name = { enUS = "Archmage Xylem" }, src = "ccmage", loc = "fcmage" },
+    -- Druid (1.9.0)
+    druidDendrite = { npc = 11802, map = 1450, x = 0.562, y = 0.305, name = { enUS = "Dendrite Starblaze" }, src = "ccdruid", loc = "fcdruid" },
+    druidBearSpirit = { npc = 11956, map = 1450, name = { enUS = "Great Bear Spirit" }, src = "ccdruid", check = true }, -- "northwestern Moonglade" (fcdruid), no position
+    druidLunaclaw = { npc = 12138, name = { enUS = "Lunaclaw" }, src = "ccdruid", check = true }, -- summoned at the Moonkin Stone (Darkshore 42, 45 or The Barrens 42, 60 per Icy Veins)
+    druidLotheluum = { npc = 252359, map = 2521, x = 0.640, y = 0.751, name = { enUS = "Lotheluum Starbreeze" }, src = "ccdruid", loc = "wtdruid" }, -- trains druids since the hotfix of 2026-11-05
+    druidUrsendris = { npc = 255853, map = 2521, x = 0.698, y = 0.617, name = { enUS = "Urs'endris" }, src = "ccdruid", loc = "wtdruid" },
+    druidUrendra = { npc = 258443, map = 2521, x = 0.539, y = 0.654, name = { enUS = "Ur'endra" }, src = "ccdruid", loc = "wtdruid" },
+    druidMuln = { map = 1412, x = 0.335, y = 0.225, name = { enUS = "Muln Earthfury" }, src = "fcdruid", check = true }, -- giver of Child of Nature (Horde); NPC ID in no source
+    druidTajarri = { npc = 11799, map = 1450, x = 0.366, y = 0.402, name = { enUS = "Tajarri" }, src = "ccdruid", loc = "wtdruid" },
+    druidAlanndarian = { map = 1439, x = 0.377, y = 0.407, name = { enUS = "Alanndarian Nightsong" }, src = "fcdruid", loc = "wtdruid", check = true }, -- NPC ID in no Forever source
+    druidTonga = { map = 1413, x = 0.522, y = 0.319, name = { enUS = "Tonga Runetotem" }, src = "fcdruid", loc = "wtdruid", check = true }, -- NPC ID in no Forever source
+    druidCatSpirit = { npc = 11957, map = 1450, name = { enUS = "Great Cat Spirit" }, src = "ccdruid", check = true }, -- "hill in southern Moonglade above the bridge" (ccdruid), Icy Veins 44, 73; no confirmed position
+    druidAvatar = { npc = 272054, map = 1450, x = 0.440, y = 0.735, name = { enUS = "Avatar of Saeyleenan" }, src = "ccdruid", loc = "fcdruid" },
+    druidTorwa = { map = 1449, x = 0.716, y = 0.760, name = { enUS = "Torwa Pathfinder" }, src = "fcdruid", check = true }, -- NPC ID in no Forever source
+    -- Shaman (1.9.0)
+    -- Classic manifestations have no NPC ID in the sources.
+    shamCanaga = { npc = 5887, map = 1411, x = 0.424, y = 0.692, name = { enUS = "Canaga Earthcaller" }, src = "ccsham", loc = "fcsham" },
+    shamEarthDurotar = { map = 1411, x = 0.440, y = 0.762, name = { enUS = "Minor Manifestation of Earth" }, src = "fcsham" },
+    shamRavenfeather = { npc = 5888, map = 1412, x = 0.443, y = 0.768, name = { enUS = "Seer Ravenfeather" }, src = "ccsham", loc = "fcsham" },
+    shamEarthMulgore = { map = 1412, x = 0.520, y = 0.804, name = { enUS = "Minor Manifestation of Earth" }, src = "fcsham", check = true }, -- 1520 ends here, 1521 starts at Durotar 44/76.2 (data error at fcsham)
+    shamEarthDunMorogh = { map = 1426, x = 0.250, y = 0.619, name = { enUS = "Minor Manifestation of Earth" }, src = "fcsham" },
+    shamEarthZephras = { npc = 251166, map = 2521, x = 0.497, y = 0.239, name = { enUS = "Minor Manifestation of Earth" }, src = "ccsham", loc = "fcsham" },
+    shamIngrid = { npc = 258113, map = 1426, x = 0.476, y = 0.519, name = { enUS = "Ingrid Dunwald" }, src = "ccsham", loc = "fcsham" }, -- 47.4/52.0 for 96243
+    shamBruegs = { npc = 257597, map = 1426, x = 0.876, y = 0.437, name = { enUS = "Bruegs Kindleborn" }, src = "ccsham", loc = "fcsham" },
+    shamBraldir = { npc = 257808, map = 1432, x = 0.321, y = 0.661, name = { enUS = "Braldir Ashmantle" }, src = "ccsham", loc = "fcsham" },
+    shamBrazierLoch = { map = 1432, x = 0.319, y = 0.645, name = { enUS = "Brazier of the Dormant Flame" }, src = "fcsham" },
+    shamKranal = { npc = 5907, map = 1413, x = 0.560, y = 0.199, name = { enUS = "Kranal Fiss" }, src = "ccsham", loc = "fcsham" },
+    shamTelf = { npc = 5900, map = 1411, x = 0.386, y = 0.590, name = { enUS = "Telf Joolam" }, src = "ccsham", loc = "fcsham" },
+    shamBrazierDurotar = { map = 1411, x = 0.390, y = 0.582, name = { enUS = "Brazier of the Dormant Flame" }, src = "fcsham" },
+    shamSessaria = { npc = 252382, map = 2521, x = 0.583, y = 0.785, name = { enUS = "Sessaria Skystride" }, src = "ccsham", loc = "fcsham" },
+    shamOlariaan = { npc = 268592, map = 2521, x = 0.512, y = 0.862, name = { enUS = "Olariaan Swiftburn" }, src = "ccsham", loc = "fcsham" },
+    shamEldrun = { npc = 258098, map = 1455, x = 0.476, y = 0.135, name = { enUS = "Eldrun Stormbreaker" }, src = "ccsham", loc = "fcsham" },
+    shamNorric = { npc = 258043, map = 1432, x = 0.419, y = 0.190, name = { enUS = "Norric Lochthane" }, src = "ccsham", loc = "fcsham" },
+    shamHervdana = { npc = 258203, map = 1437, x = 0.657, y = 0.764, name = { enUS = "Hervdana Saegrund" }, src = "ccsham", loc = "fcsham" },
+    shamShrineWestfall = { map = 1436, x = 0.455, y = 0.597, name = { enUS = "Forgotten Shrine" }, src = "fcsham" },
+    shamWaterWestfall = { map = 1436, x = 0.464, y = 0.593, name = { enUS = "Minor Manifestation of Water" }, src = "fcsham" },
+    shamIslen = { npc = 5901, map = 1413, x = 0.658, y = 0.438, name = { enUS = "Islen Waterseer" }, src = "ccsham", loc = "fcsham" },
+    shamBrine = { npc = 5899, map = 1413, x = 0.434, y = 0.774, name = { enUS = "Brine" }, src = "ccsham", loc = "fcsham" },
+    shamBrazierSilverpine = { map = 1421, x = 0.383, y = 0.446, name = { enUS = "Brazier of Everfount" }, src = "fcsham" },
+    shamWaterSilverpine = { map = 1421, name = { enUS = "Minor Manifestation of Water" }, src = "fcsham", check = true }, -- no position in the source
+    shamPrate = { npc = 5905, map = 1441, x = 0.535, y = 0.426, name = { enUS = "Prate Cloudseer" }, src = "ccsham", loc = "fcsham" },
+    shamVeyric = { npc = 259023, map = 1417, x = 0.598, y = 0.276, name = { enUS = "Veyric Thunderhame" }, src = "ccsham", loc = "fcsham" },
+    shamBathrah = { npc = 6176, map = 1416, x = 0.804, y = 0.669, name = { enUS = "Bath'rah the Windwatcher" }, src = "ccsham", loc = "fcsham" },
+    shamOddTotemStart = { map = 1446, x = 0.430, y = 0.413, name = { enUS = "Odd Totem" }, src = "fcsham" },
+    shamOddTotemEnd = { map = 1446, x = 0.457, y = 0.378, name = { enUS = "Odd Totem" }, src = "fcsham" },
   },
 
   -- One chain per quest line. races: only these races (nil = all). title: quest whose name heads the chain.
@@ -468,5 +522,238 @@ D.ClassQuests = {
     --   { quests = { 9362, 90789 }, name = { enUS = "Warlord Krellian" } },
     --   { quest = 9364, kill = 50, name = { enUS = "Fragmented Magic" } },
     -- } },
+    -- Druid (1.9.0)
+    -- Druid (1.9.0)
+    -- Druid, level 1: class letter in the starting area (Skyborne: level 2); no dungeon
+    { key = "druid-intro-nightelf", class = "DRUID", races = { "NIGHTELF" }, level = 1, title = 3120, src = "fcdruid", steps = {
+      { quest = 3120, giver = "ilthalaine", turnin = 3597, name = { enUS = "Verdant Sigil" } },
+    } },
+    { key = "druid-intro-tauren", class = "DRUID", races = { "TAUREN" }, level = 1, title = 3094, src = "fcdruid", steps = {
+      { quest = 3094, giver = "grull", turnin = 3060, name = { enUS = "Verdant Note" } },
+    } },
+    -- new in Forever; the Folded Parchment (282420) is handed to you
+    { key = "druid-intro-skyborne", class = "DRUID", races = { "SKYBORNE" }, level = 2, title = 92485, src = "fcdruid", steps = {
+      { quest = 92485, giver = "rorian", turnin = 251373, name = { enUS = "A Student of Nature" } },
+    } },
+    -- Druid, level 10: Bear Form (the last hand-in teaches it); Night Elves and Tauren also learn the way to Moonglade
+    -- Heeding the Call comes from Kal, Fylerian Nightwing or Denatharion (Alliance); Gennia Runetotem, Gart Mistrunner or Innkeeper Pala (Horde, 5928)
+    { key = "druid-bear-nightelf", class = "DRUID", races = { "NIGHTELF" }, level = 10, title = 6001, src = "fcdruid", steps = {
+      { quests = { 5923, 5924, 5925 }, turnin = 4217, fromTrainer = true, name = { enUS = "Heeding the Call" } },
+      { quest = 5921, giver = 4217, turnin = "druidDendrite", name = { enUS = "Moonglade" } },
+      { quest = 5929, giver = "druidDendrite", turnin = "druidBearSpirit", name = { enUS = "Great Bear Spirit" } },
+      { quest = 5931, turnin = 4217, check = true, name = { enUS = "Back to Darnassus" } }, -- giver: Dendrite per ForeverChanges, the spirit in Classic
+      { quest = 6001, giver = 4217, turnin = 4217, items = { { id = 15208, count = 1 } }, check = true, name = { enUS = "Body and Heart" } }, -- Cenarion Moondust at the Moonkin Stone east of Auberdine, Lunaclaw; hand-in from ccdruid
+    } },
+    { key = "druid-bear-tauren", class = "DRUID", races = { "TAUREN" }, level = 10, title = 6002, src = "fcdruid", steps = {
+      { quests = { 5926, 5927, 5928 }, turnin = 3033, fromTrainer = true, name = { enUS = "Heeding the Call" } },
+      { quest = 5922, giver = 3033, turnin = "druidDendrite", name = { enUS = "Moonglade" } },
+      { quest = 5930, giver = "druidDendrite", turnin = "druidBearSpirit", name = { enUS = "Great Bear Spirit" } },
+      { quest = 5932, turnin = 3033, check = true, name = { enUS = "Back to Thunder Bluff" } },
+      { quest = 6002, giver = 3033, turnin = 3033, items = { { id = 15710, count = 1 } }, check = true, name = { enUS = "Body and Heart" } }, -- Cenarion Lunardust at the Moonkin Stone west of Camp Taurajo, Lunaclaw
+    } },
+    -- new in Forever: teaches Bear Form, Growl and Maul (Warcraft Tavern); Ur'endra in a cave in the Shen'dar Highlands
+    { key = "druid-bear-skyborne", class = "DRUID", races = { "SKYBORNE" }, level = 10, title = 94638, src = "fcdruid", steps = {
+      { quest = 94006, giver = "druidLotheluum", turnin = "druidUrsendris", name = { enUS = "The Great Ursera Spirit" } },
+      { quest = 94638, giver = "druidUrsendris", turnin = "druidUrsendris", kill = 1, name = { enUS = "Strength and Mercy" } },
+    } },
+    -- new in Forever: the way to Moonglade for Skyborne; accepting Moonglade teaches Teleport: Moonglade (Warcraft Tavern)
+    { key = "druid-moonglade-skyborne-alliance", class = "DRUID", races = { "SKYBORNE" }, level = 10, title = 94914, src = "fcdruid", check = true, steps = {
+      { quest = 94912, giver = 270459, turnin = 5504, name = { enUS = "Child of Nature" } },
+      { quest = 94914, giver = 5504, turnin = "druidDendrite", name = { enUS = "Moonglade" } },
+    } },
+    { key = "druid-moonglade-skyborne-horde", class = "DRUID", races = { "SKYBORNE" }, level = 10, title = 94913, src = "fcdruid", check = true, steps = {
+      { quest = 94911, giver = "druidMuln", turnin = 3033, name = { enUS = "Child of Nature" } },
+      { quest = 94913, giver = 3033, turnin = "druidDendrite", name = { enUS = "Moonglade" } },
+    } },
+    -- Druid, level 14: Cure Poison (Alliance in Darkshore, Horde in The Barrens); no dungeon
+    { key = "druid-poison-alliance", class = "DRUID", races = { "NIGHTELF", "SKYBORNE" }, level = 14, title = 6125, src = "fcdruid", check = true, steps = {
+      { quest = 6121, giver = 4217, turnin = "druidDendrite", name = { enUS = "Lessons Anew" } },
+      { quest = 6122, giver = "druidDendrite", turnin = "druidAlanndarian", name = { enUS = "The Principal Source" } }, -- fill the sampler at the cave mouth by Cliffspring Falls
+      { quest = 6123, giver = "druidAlanndarian", turnin = "druidAlanndarian", name = { enUS = "Gathering the Cure" } }, -- 5 Earthroot, 12 Lunar Fungus
+      { quest = 6124, giver = "druidAlanndarian", turnin = "druidAlanndarian", name = { enUS = "Curing the Sick" } }, -- salve on 10 Sickly Deer
+      { quest = 6125, turnin = 4217, name = { enUS = "Power over Poison" } }, -- giver: Dendrite per ForeverChanges
+    } },
+    { key = "druid-poison-horde", class = "DRUID", races = { "TAUREN", "SKYBORNE" }, level = 14, title = 6130, src = "fcdruid", check = true, steps = {
+      { quest = 6126, giver = 3033, turnin = "druidDendrite", name = { enUS = "Lessons Anew" } },
+      { quest = 6127, giver = "druidDendrite", turnin = "druidTonga", name = { enUS = "The Principal Source" } }, -- pool on top of Dreadmist Peak
+      { quest = 6128, giver = "druidTonga", turnin = "druidTonga", name = { enUS = "Gathering the Cure" } }, -- 5 Earthroot, 5 Kodo Horn
+      { quest = 6129, giver = "druidTonga", turnin = "druidTonga", name = { enUS = "Curing the Sick" } }, -- salve on 10 Sickly Gazelles
+      { quest = 6130, giver = "druidDendrite", turnin = 3033, name = { enUS = "Power over Poison" } },
+    } },
+    -- Druid, level 16: Aquatic Form; reward Aquarius Belt or Idol of Shifting Tides (new in Forever); no dungeon
+    { key = "druid-aquatic-alliance", class = "DRUID", races = { "NIGHTELF", "SKYBORNE" }, level = 16, title = 5061, src = "fcdruid", check = true, steps = {
+      { quest = 27, giver = 4217, turnin = "druidDendrite", name = { enUS = "A Lesson to Learn" } },
+      { quest = 29, giver = "druidDendrite", turnin = "druidTajarri", items = { { id = 15877, count = 1 } }, name = { enUS = "Trial of the Lake" } }, -- Shrine Bauble from Lake Elune'ara, 5 min
+      { quest = 272, giver = "druidTajarri", turnin = "druidDendrite", items = { { id = 15885, count = 1 } }, name = { enUS = "Trial of the Sea Lion" } }, -- halves 15882/15883: Darkshore 48.9, 11.3 and Westfall 18.0, 33.1
+      { quest = 5061, giver = "druidDendrite", turnin = 4217, rewards = { 16608, 263411 }, name = { enUS = "Aquatic Form" } },
+    } },
+    { key = "druid-aquatic-horde", class = "DRUID", races = { "TAUREN", "SKYBORNE" }, level = 16, title = 31, src = "fcdruid", check = true, steps = {
+      { quest = 26, giver = 3033, turnin = "druidDendrite", name = { enUS = "A Lesson to Learn" } },
+      { quest = 28, giver = "druidDendrite", turnin = "druidTajarri", items = { { id = 15877, count = 1 } }, name = { enUS = "Trial of the Lake" } },
+      { quest = 30, giver = "druidTajarri", turnin = "druidDendrite", items = { { id = 15885, count = 1 } }, name = { enUS = "Trial of the Sea Lion" } }, -- halves: Silverpine Forest 29.6, 29.5 and The Barrens 56.7, 8.3
+      { quest = 31, giver = "druidDendrite", turnin = 3033, rewards = { 16608, 263411 }, name = { enUS = "Aquatic Form" } },
+    } },
+    -- Druid, level 20: Cat Form, new in Forever (the last hand-in teaches Cat Form, Claw, Prowl and Rip); relics in the Stormrage Barrow Den
+    { key = "druid-cat-nightelf", class = "DRUID", races = { "NIGHTELF" }, level = 20, title = 98396, src = "fcdruid", steps = {
+      { quest = 98393, giver = 4217, turnin = "druidDendrite", name = { enUS = "The Great Cat Spirit" } },
+      { quest = 98394, giver = "druidDendrite", turnin = "druidCatSpirit", name = { enUS = "The Great Cat Spirit" } },
+      { quest = 98396, giver = "druidCatSpirit", turnin = "druidCatSpirit", items = { { id = 280502, count = 1 }, { id = 280679, count = 1 }, { id = 280680, count = 1 } }, name = { enUS = "The Great Cat Spirit" } },
+      { quest = 98731, giver = "druidCatSpirit", turnin = "druidDendrite", name = { enUS = "Blessings of the Great Cat Spirit" } },
+      { quest = 98397, giver = "druidDendrite", turnin = 4217, name = { enUS = "To Darnassus" } },
+    } },
+    { key = "druid-cat-tauren", class = "DRUID", races = { "TAUREN" }, level = 20, title = 98342, src = "fcdruid", steps = {
+      { quest = 98340, giver = 3033, turnin = "druidDendrite", name = { enUS = "The Great Cat Spirit" } },
+      { quest = 98405, giver = "druidDendrite", turnin = "druidCatSpirit", name = { enUS = "The Great Cat Spirit" } },
+      { quest = 98342, giver = "druidCatSpirit", turnin = "druidCatSpirit", items = { { id = 280502, count = 1 }, { id = 280679, count = 1 }, { id = 280680, count = 1 } }, name = { enUS = "The Great Cat Spirit" } },
+      { quest = 98739, giver = "druidCatSpirit", turnin = "druidDendrite", name = { enUS = "Blessings of the Great Cat Spirit" } },
+      { quest = 98362, giver = "druidDendrite", turnin = 3033, name = { enUS = "To Thunder Bluff" } },
+    } },
+    -- Skyborne take the middle part with the Avatar of Saeyleenan. Start (98393 Mathrengyl / 98340 Turak) and end
+    -- (98397 To Darnassus / 98362 To Thunder Bluff) are the faction quests above; a quest ID may appear in one chain only.
+    { key = "druid-cat-skyborne", class = "DRUID", races = { "SKYBORNE" }, level = 20, title = 98404, src = "fcdruid", steps = {
+      { quest = 98341, giver = "druidDendrite", turnin = "druidAvatar", name = { enUS = "The Great Windborne Cat Spirit" } },
+      { quest = 98404, giver = "druidAvatar", turnin = "druidAvatar", items = { { id = 280502, count = 1 }, { id = 280679, count = 1 }, { id = 280680, count = 1 } }, name = { enUS = "The Great Windborne Cat Spirit" } },
+      { quest = 98738, giver = "druidAvatar", turnin = "druidDendrite", name = { enUS = "Blessings of the Great Windborne Cat Spirit" } },
+    } },
+    -- Druid, level 50 (quest level 52): A Better Ingredient; with the dungeon Sunken Temple. ForeverChanges names Turak
+    -- and Sheal Runetotem as givers of 9063; the Alliance giver is not named, hence fromTrainer and check = true.
+    { key = "druid-torwa", class = "DRUID", level = 50, title = 9053, src = "fcdruid", check = true, steps = {
+      { quest = 9063, turnin = "druidTorwa", fromTrainer = true, name = { enUS = "Torwa Pathfinder" } },
+      { quest = 9052, giver = "druidTorwa", turnin = "druidTorwa", name = { enUS = "Bloodpetal Poison" } }, -- 8 Bloodcap, 8 Gorishi Stings (item IDs to check)
+      { quest = 9051, giver = "druidTorwa", turnin = "druidTorwa", name = { enUS = "Toxic Test" } }, -- elite; stab a Devilsaur with the Devilsaur Barb
+      { quest = 9053, giver = "druidTorwa", turnin = "druidTorwa", dungeon = true, rewards = { 22274, 22272, 22458 }, name = { enUS = "A Better Ingredient" } },
+    } },
+    -- Shaman (1.9.0)
+    -- Shaman (1.9.0)
+    -- Shaman, level 1: class letter in the starting area (Skyborne: level 2)
+    { key = "shaman-intro-orc", class = "SHAMAN", races = { "ORC" }, level = 1, title = 3089, src = "fcsham", steps = {
+      { quest = 3089, giver = "gornek", turnin = 3157, name = { enUS = "Rune-Inscribed Parchment" } },
+    } },
+    { key = "shaman-intro-troll", class = "SHAMAN", races = { "TROLL" }, level = 1, title = 3084, src = "fcsham", steps = {
+      { quest = 3084, giver = "gornek", turnin = 3157, name = { enUS = "Rune-Inscribed Tablet" } },
+    } },
+    { key = "shaman-intro-tauren", class = "SHAMAN", races = { "TAUREN" }, level = 1, title = 3093, src = "fcsham", steps = {
+      { quest = 3093, giver = "grull", turnin = 3062, name = { enUS = "Rune-Inscribed Note" } },
+    } },
+    -- new in Forever; Teo Hammerstorm: 37115 in Trainers.lua, 257446 at Conquest Capped
+    { key = "shaman-intro-dwarf", class = "SHAMAN", races = { "DWARF" }, level = 1, title = 98581, src = "fcsham", steps = {
+      { quest = 98581, giver = "sten", turnin = 37115, name = { enUS = "Archaic Rune" }, check = true },
+    } },
+    -- new in Forever, level 2; the Humming Recall Crystal is handed to you
+    { key = "shaman-intro-skyborne", class = "SHAMAN", races = { "SKYBORNE" }, level = 2, title = 92484, src = "fcsham", steps = {
+      { quest = 92484, giver = "rorian", turnin = 251374, name = { enUS = "Embracing the Elements" } },
+    } },
+    -- Shaman, level 4: Call of Earth, reward Earth Totem (5175); the Classic quests also teach Stoneskin Totem.
+    -- A lost Earth Sapta comes again from the quest giver (1463, 1462, 94472; left out here).
+    { key = "shaman-4-durotar", class = "SHAMAN", races = { "ORC", "TROLL" }, level = 4, title = 1516, src = "fcsham", steps = {
+      { quest = 1516, giver = "shamCanaga", turnin = "shamCanaga", items = { { id = 6640, count = 2 } }, name = { enUS = "Call of Earth" } },
+      { quest = 1517, giver = "shamCanaga", turnin = "shamEarthDurotar", name = { enUS = "Call of Earth" } },
+      { quest = 1518, giver = "shamEarthDurotar", turnin = "shamCanaga", name = { enUS = "Call of Earth" } },
+    } },
+    { key = "shaman-4-tauren", class = "SHAMAN", races = { "TAUREN" }, level = 4, title = 1519, src = "fcsham", steps = {
+      { quest = 1519, giver = "shamRavenfeather", turnin = "shamRavenfeather", name = { enUS = "Call of Earth" } },
+      { quest = 1520, giver = "shamRavenfeather", turnin = "shamEarthMulgore", name = { enUS = "Call of Earth" } },
+      { quest = 1521, giver = "shamEarthMulgore", turnin = "shamRavenfeather", name = { enUS = "Call of Earth" } },
+    } },
+    { key = "shaman-4-dwarf", class = "SHAMAN", races = { "DWARF" }, level = 4, title = 94373, src = "fcsham", steps = {
+      { quest = 94373, giver = 37115, turnin = 37115, items = { { id = 264356, count = 2 } }, name = { enUS = "Call of Earth" } },
+      { quest = 94374, giver = 37115, turnin = "shamEarthDunMorogh", name = { enUS = "Call of Earth" } },
+      { quest = 94375, giver = "shamEarthDunMorogh", turnin = 37115, name = { enUS = "Call of Earth" } },
+    } },
+    -- new in Forever, level 4 from level 3; the Signet of Akir drops from Al'Aketh Converts (ccsham)
+    { key = "shaman-4-skyborne", class = "SHAMAN", races = { "SKYBORNE" }, level = 3, title = 92466, src = "fcsham", steps = {
+      { quest = 92466, giver = 251374, turnin = 251374, items = { { id = 251924, count = 1 } }, name = { enUS = "Call of Earth" } },
+      { quest = 92467, giver = 251374, turnin = "shamEarthZephras", name = { enUS = "Call of Earth" } },
+      { quest = 92468, giver = "shamEarthZephras", turnin = 251374, name = { enUS = "Call of Earth" } },
+    } },
+    -- level 10 fallback for Dwarves who missed the earth quest at Teo Hammerstorm
+    { key = "shaman-10-dwarf-earth", class = "SHAMAN", races = { "DWARF" }, level = 10, title = 96243, src = "fcsham", check = true, steps = {
+      { quest = 96243, giver = "shamIngrid", turnin = 37115, name = { enUS = "Call of Earth" } },
+    } },
+    -- Shaman, level 10: Call of Fire, reward Fire Totem (5176) and Totem of Charged Flames (263412)
+    { key = "shaman-10-horde", class = "SHAMAN", races = { "ORC", "TAUREN", "TROLL" }, level = 10, title = 1527, src = "fcsham", steps = {
+      { quests = { 1522, 1523, 2983, 2984 }, turnin = "shamKranal", fromTrainer = true, name = { enUS = "Call of Fire" } },
+      { quest = 1524, giver = "shamKranal", turnin = "shamTelf", name = { enUS = "Call of Fire" } },
+      { quest = 1525, giver = "shamTelf", turnin = "shamTelf", items = { { id = 5026, count = 1 }, { id = 6652, count = 1 } }, name = { enUS = "Call of Fire" } },
+      { quest = 1526, giver = "shamTelf", turnin = "shamBrazierDurotar", name = { enUS = "Call of Fire" } },
+      { quest = 1527, giver = "shamBrazierDurotar", turnin = "shamKranal", name = { enUS = "Call of Fire" } },
+    } },
+    { key = "shaman-10-dwarf", class = "SHAMAN", races = { "DWARF" }, level = 10, title = 94468, src = "fcsham", steps = {
+      { quest = 94449, giver = "shamIngrid", turnin = "shamBruegs", name = { enUS = "Call of Fire" } },
+      { quest = 94465, giver = "shamBruegs", turnin = "shamBraldir", name = { enUS = "Call of Fire" } },
+      { quest = 94466, giver = "shamBraldir", turnin = "shamBraldir", name = { enUS = "Call of Fire" } },
+      { quest = 94467, giver = "shamBraldir", turnin = "shamBrazierLoch", name = { enUS = "Call of Fire" } },
+      { quest = 94468, giver = "shamBrazierLoch", turnin = "shamBruegs", name = { enUS = "Call of Fire" } },
+    } },
+    -- new in Forever: back to Zephras Isle by skycutter from the Skywatcher Plateau in Mulgore (98517);
+    -- Aarnor Galestrike (Shen'dar) is a second contact. Kuramaa only takes Fire damage (ccsham).
+    { key = "shaman-10-skyborne", class = "SHAMAN", races = { "SKYBORNE" }, level = 10, title = 97257, src = "fcsham", steps = {
+      { quest = 98517, turnin = "shamSessaria", name = { enUS = "Call of Fire" }, check = true },
+      { quest = 97243, giver = "shamSessaria", turnin = "shamOlariaan", name = { enUS = "Call of Fire" } },
+      { quest = 97244, giver = "shamOlariaan", turnin = "shamOlariaan", items = { { id = 277267, count = 1 } }, name = { enUS = "Call of Fire" } },
+      { quest = 97245, giver = "shamOlariaan", turnin = "shamOlariaan", items = { { id = 277269, count = 1 } }, name = { enUS = "Call of Fire" } },
+      { quest = 97257, giver = "shamOlariaan", turnin = "shamSessaria", name = { enUS = "Call of Fire" } },
+    } },
+    -- Shaman, level 20: Call of Water, reward Water Totem (5177); the Classic quest 96 also teaches Healing Stream Totem.
+    -- Skyborne per ivsham only (not in the quest data); a lost Water Sapta: 972, 1103, 94616 (left out here).
+    { key = "shaman-20-horde", class = "SHAMAN", races = { "ORC", "TAUREN", "TROLL", "SKYBORNE" }, level = 20, title = 96, src = "fcsham", steps = {
+      { quests = { 1528, 1529, 2985, 2986 }, turnin = "shamIslen", fromTrainer = true, name = { enUS = "Call of Water" }, check = true },
+      { quest = 1530, giver = "shamIslen", turnin = "shamBrine", name = { enUS = "Call of Water" } },
+      { quest = 1535, giver = "shamBrine", turnin = "shamBrine", name = { enUS = "Call of Water" } },
+      { quest = 1536, giver = "shamBrine", turnin = "shamBrine", name = { enUS = "Call of Water" } },
+      { quest = 1534, giver = "shamBrine", turnin = "shamBrine", name = { enUS = "Call of Water" } },
+      { quest = 220, giver = "shamBrine", turnin = "shamIslen", name = { enUS = "Call of Water" } },
+      { quest = 63, giver = "shamIslen", turnin = "shamBrazierSilverpine", name = { enUS = "Call of Water" } },
+      { quest = 100, giver = "shamBrazierSilverpine", turnin = "shamWaterSilverpine", name = { enUS = "Call of Water" } },
+      { quest = 96, giver = "shamWaterSilverpine", turnin = "shamIslen", name = { enUS = "Call of Water" } },
+    } },
+    { key = "shaman-20-dwarf", class = "SHAMAN", races = { "DWARF" }, level = 20, title = 94505, src = "fcsham", steps = {
+      { quest = 94494, giver = "shamEldrun", turnin = "shamNorric", name = { enUS = "Call of Water" } },
+      { quest = 94495, giver = "shamNorric", turnin = "shamHervdana", name = { enUS = "Call of Water" } },
+      { quest = 94497, giver = "shamHervdana", turnin = "shamHervdana", name = { enUS = "Call of Water" } },
+      { quest = 94499, giver = "shamHervdana", turnin = "shamHervdana", name = { enUS = "Call of Water" } },
+      { quest = 94500, giver = "shamHervdana", turnin = "shamHervdana", name = { enUS = "Call of Water" } },
+      { quest = 94501, giver = "shamHervdana", turnin = "shamNorric", name = { enUS = "Call of Water" } },
+      { quest = 94502, giver = "shamNorric", turnin = "shamShrineWestfall", name = { enUS = "Call of Water" } },
+      { quest = 94503, giver = "shamShrineWestfall", turnin = "shamWaterWestfall", name = { enUS = "Call of Water" } },
+      { quest = 94505, giver = "shamWaterWestfall", turnin = "shamNorric", name = { enUS = "Call of Water" } },
+    } },
+    -- Shaman, level 30: Call of Air, reward Air Totem (5178). The Horde chain of The Tempest's Weapons
+    -- (Prate Cloudseer, Rau Cliffrunner, Bath'rah; ivsham) has no quest IDs in the sources yet.
+    { key = "shaman-30-horde", class = "SHAMAN", races = { "ORC", "TAUREN", "TROLL" }, level = 30, title = 1531, src = "fcsham", steps = {
+      { quests = { 1531, 1532 }, turnin = "shamPrate", name = { enUS = "Call of Air" } },
+    } },
+    -- new in Forever, level 35 from 30; no giver in the source
+    { key = "shaman-30-skyborne", class = "SHAMAN", races = { "SKYBORNE" }, level = 30, title = 96136, src = "fcsham", check = true, steps = {
+      { quest = 96136, turnin = "shamPrate", name = { enUS = "Call of Air" } },
+    } },
+    -- new in Forever: Call of Air leads into The Tempest's Weapons (dungeon, twisted totems from four zones, elite ritual)
+    { key = "shaman-30-dwarf", class = "SHAMAN", races = { "DWARF" }, level = 30, title = 96016, src = "fcsham", steps = {
+      { quest = 94789, giver = "shamEldrun", turnin = "shamVeyric", name = { enUS = "Call of Air" } },
+      { quest = 96264, giver = "shamVeyric", turnin = "shamVeyric", dungeon = true, name = { enUS = "Elemental Aid" } },
+      { quest = 79358, giver = "shamVeyric", turnin = "shamVeyric", name = { enUS = "Storm, Earth, and Fire" } },
+      { quest = 96135, giver = "shamVeyric", turnin = "shamVeyric", name = { enUS = "Heed My Call" } },
+      { quest = 96016, giver = "shamVeyric", turnin = "shamBathrah", rewards = { 280604, 280607, 280605 }, name = { enUS = "The Tempest's Weapons" } },
+    } },
+    -- Shaman, level 37 (quest level 45): both factions, timed run in Tanaris
+    { key = "shaman-37-desertwolf", class = "SHAMAN", level = 37, title = 95753, src = "fcsham", steps = {
+      { quest = 95753, giver = "shamOddTotemStart", turnin = "shamOddTotemEnd", name = { enUS = "Challenge of the Desert Wolf" } },
+    } },
+    -- Shaman, level 50: Horde only in the quest data
+    { key = "shaman-50-horde", class = "SHAMAN", races = { "ORC", "TAUREN", "TROLL", "SKYBORNE" }, level = 50, title = 8413, src = "fcsham", steps = {
+      { quests = { 8410, 8411 }, turnin = "shamBathrah", fromTrainer = true, name = { enUS = "Elemental Mastery" } },
+      { quest = 8412, giver = "shamBathrah", turnin = "shamBathrah", name = { enUS = "Spirit Totem" } },
+      { quest = 8413, giver = "shamBathrah", turnin = "shamBathrah", dungeon = true, rewards = { 20369, 20503, 20556 }, name = { enUS = "Da Voodoo" } },
+    } },
+    -- Shaman, level 58: Darkreaver in Scholomance (Horde); the Alliance version starts at Eldrun Stormbreaker
+    { key = "shaman-58-horde", class = "SHAMAN", races = { "ORC", "TAUREN", "TROLL", "SKYBORNE" }, level = 58, title = 7668, src = "fcsham", steps = {
+      { quest = 7667, giver = 13417, turnin = 13417, name = { enUS = "Material Assistance" } },
+      { quests = { 7668, 8258 }, giver = 13417, turnin = 13417, dungeon = true, rewards = { 18807, 20134 }, name = { enUS = "The Darkreaver Menace" } },
+      { quest = 8259, giver = 13417, turnin = 13417, rewards = { 20134 }, name = { enUS = "A More Fitting Reward" }, check = true },
+      { quest = 7669, giver = 13417, turnin = 13417, name = { enUS = "Again Into the Great Ossuary" } },
+    } },
+    { key = "shaman-58-dwarf", class = "SHAMAN", races = { "DWARF" }, level = 58, title = 97168, src = "fcsham", check = true, steps = {
+      { quest = 97168, giver = "shamEldrun", turnin = "shamEldrun", name = { enUS = "Material Assistance" } },
+    } },
   },
 }

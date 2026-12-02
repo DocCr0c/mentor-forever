@@ -27,7 +27,7 @@ GENERATED = {
     **{f"MentorForever/Locales/{lang}.lua": "tools/locales/build_locales.py"
        for lang in ("deDE", "enUS", "frFR", "esES", "esMX", "ptBR", "ruRU")},
     **{f"MentorForever_{cls}/Guide.lua": "tools/guides/build_guides.py"
-       for cls in ("Warrior", "Paladin", "Priest", "Rogue", "Mage", "Warlock")},
+       for cls in ("Warrior", "Paladin", "Priest", "Rogue", "Mage", "Warlock", "Shaman", "Druid")},
 }
 
 # Data tables and text tables: one record or one text per line, never wrapped (rule F1 exception).

@@ -22,6 +22,7 @@ Guides.MODULES = {
 -- (WINDOW_MODULE_MISSING); for the other classes there is simply no built-in guide yet.
 Guides.SHIPPED = {
   WARRIOR = true, PALADIN = true, HUNTER = true, ROGUE = true, PRIEST = true, MAGE = true, WARLOCK = true,
+  SHAMAN = true, DRUID = true,
 }
 
 -- Called from a class module. The guide is checked; a faulty guide is rejected.
