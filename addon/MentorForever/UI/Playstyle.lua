@@ -23,6 +23,8 @@ local function atLeast(worn, recommended)
   if not (a and b) then return nil end
   return a >= b
 end
+-- Worn item ID when it is at least as good as the gear entry (counts as covered, see Core WornBetterFor).
+local function better(it) return P.WornBetterFor(it, Game.EquippedItem, atLeast) end
 
 -- Texts ----------------------------------------------------------------------
 
@@ -59,18 +61,22 @@ PlaystyleTab.ItemWhere = itemWhere
 -- Tab ------------------------------------------------------------------------
 
 -- Gear row: border per the colour scheme. Gold worn, silver alternative worn, green in the bags (put it on),
--- orange missing in the group for the player's level, grey a group for a higher level.
-local STATE_FRAME = { equipped = "gelernt", alt = "optional", bags = "empfohlen", missing = "nachholen" }
-local STATE_TEXT = { equipped = "GEAR_STATE_EQUIPPED", alt = "GEAR_STATE_ALT", bags = "GEAR_STATE_BAGS",
-  missing = "GEAR_STATE_MISSING" }
+-- orange missing in the group for the player's level, grey a group for a higher level. Silver also when the player
+-- wears something at least as good.
+local STATE_FRAME = { equipped = "gelernt", alt = "optional", better = "optional", bags = "empfohlen",
+  missing = "nachholen" }
+local STATE_TEXT = { equipped = "GEAR_STATE_EQUIPPED", alt = "GEAR_STATE_ALT", better = "GEAR_STATE_BETTER",
+  bags = "GEAR_STATE_BAGS", missing = "GEAR_STATE_MISSING" }
 
 local function gearEntry(it, current, future)
-  local state, id = P.ItemState(it, owned)
+  local state, id = P.ItemState(it, owned, better)
   local lines = { itemWhere(it) }
   local st = STATE_TEXT[state]
   if st and not future then
     local text = L[st]
-    if state == "alt" or (state == "bags" and id ~= it.item) then text = text .. ": " .. itemName(id) end
+    if state == "alt" or state == "better" or (state == "bags" and id ~= it.item) then
+      text = text .. ": " .. itemName(id)
+    end
     lines[#lines + 1] = (state == "missing" and GREY or GREEN) .. text .. "|r"
   end
   if it.alt and #it.alt > 0 then
@@ -79,10 +85,14 @@ local function gearEntry(it, current, future)
     lines[#lines + 1] = GREY .. L.GEAR_ALTERNATIVES:format(table.concat(names, ", ")) .. "|r"
   end
   if it.note then lines[#lines + 1] = Util.Text(it.note) end
+  -- Crafted: read the profession as where it comes from, not as a requirement (play test 1.10.2).
+  if it.how == "craft" and (state == "missing" or state == "unknown") then
+    lines[#lines + 1] = GREY .. L.GEAR_CRAFT_BUY .. "|r"
+  end
   if it.derived then lines[#lines + 1] = GREY .. L.GEAR_DERIVED .. "|r" end
   local frame
   if future then frame = "gesperrt"
-  elseif current or state == "equipped" or state == "alt" then frame = STATE_FRAME[state] end
+  elseif current or state == "equipped" or state == "alt" or state == "better" then frame = STATE_FRAME[state] end
   return { icon = Game.ItemIcon(it.item) or ns.Media("icon", "ausruestung"), frame = frame,
     title = itemName(it.item), detail = table.concat(lines, "\n"), item = it.item }
 end
@@ -129,7 +139,7 @@ function PlaystyleTab.Build(g, out)
     if ps.gear and #ps.gear > 0 then
       local cur = P.CurrentSet(ps.gear, level)
       for i, grp in ipairs(ps.gear) do
-        local have, total = P.GroupSummary(grp, owned)
+        local have, total = P.GroupSummary(grp, owned, better)
         local future = grp.level > level
         out[#out + 1] = { header = L.PLAYSTYLE_GEAR:format(Util.Text(grp.title), have, total) }
         if future then
@@ -157,8 +167,10 @@ end
 
 -- Character frame ------------------------------------------------------------
 
--- Small corner mark per slot: green check worn as recommended, green arrow in the bags, orange missing.
-local MARK_ICON = { bis = "status-erledigt", bags = "status-lernen", missing = "status-nachholen" }
+-- Small corner mark per slot: green check worn as recommended or something at least as good, green arrow in the
+-- bags, orange missing.
+local MARK_ICON = { bis = "status-erledigt", better = "status-erledigt", bags = "status-lernen",
+  missing = "status-nachholen" }
 local marked = {} -- slot button -> mark texture
 
 local function markSlot(button)
@@ -193,8 +205,16 @@ local function slotLines(tooltip, slot)
   local ps = playstyle()
   if not (ps and hintsOn()) then return end
   local entries = P.SlotEntries(ps, Game.Level(), slot)
-  if #entries == 0 or P.WornIsBetter(entries, Game.EquippedItem(slot), atLeast) then return end
+  if #entries == 0 then return end
   tooltip:AddLine(" ")
+  if P.WornIsBetter(entries, Game.EquippedItem(slot), atLeast) then
+    -- The worn item beats the recommendation: say so instead of suggesting a weaker one.
+    tooltip:AddLine(GREEN .. "Mentor:|r " .. CHECK .. L.GEAR_TOOLTIP_BETTER, 1, 1, 1, true)
+    local names = {}
+    for i, e in ipairs(entries) do names[i] = itemName(e.item.item) end
+    tooltip:AddLine(GREY .. L.GEAR_TOOLTIP_RECOMMENDED:format(table.concat(names, ", ")) .. "|r", 1, 1, 1, true)
+    return
+  end
   tooltip:AddLine(GREEN .. L.GEAR_TOOLTIP_SLOT .. "|r")
   for _, e in ipairs(entries) do
     local state = P.ItemState(e.item, owned)
@@ -279,7 +299,7 @@ function PlaystyleTab.UpdateBadge()
       GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
       GameTooltip:SetText(L.ADDON_NAME, 1, 1, 1)
       for _, i in ipairs(p and P.Current(p.gear, Game.Level()) or {}) do
-        local have, total = P.GroupSummary(p.gear[i], owned)
+        local have, total = P.GroupSummary(p.gear[i], owned, better)
         GameTooltip:AddDoubleLine(Util.Text(p.gear[i].title), have .. "/" .. total, 1, 0.82, 0, 1, 1, 1)
       end
       GameTooltip:AddLine(L.GEAR_BADGE_HINT, nil, nil, nil, true)
@@ -300,7 +320,7 @@ local function checkNewItems(silent)
   announced = announced or {}
   for _, i in ipairs(P.Current(ps.gear, Game.Level())) do
     for _, it in ipairs(ps.gear[i].items or {}) do
-      local state, id = P.ItemState(it, owned)
+      local state, id = P.ItemState(it, owned, better)
       if state == "bags" and not announced[id] then
         announced[id] = true
         if not silent and hintsOn() then

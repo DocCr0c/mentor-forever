@@ -2165,7 +2165,7 @@ def smoke():
         local better = function(worn, rec) return worn == 999 and rec == 4362 end
         assert(#P.SlotEntries(ps, 13, 18) == 1, 'test gear not found')
         local none = function() return 'missing' end
-        assert(P.SlotMark(ps, 13, 18, 999, none, better) == nil, 'worse item recommended over a better one')
+        assert(P.SlotMark(ps, 13, 18, 999, none, better) == 'better', 'worse item recommended over a better one')
         assert(P.SlotMark(ps, 13, 18, 998, none, better) == 'missing', 'recommendation lost')
         assert(P.SlotMark(ps, 13, 18, 4362, none, better) == 'bis', 'worn recommendation not marked')
         assert(P.WornIsBetter({ { item = { item = 4362 } } }, 999, better) == true
@@ -2292,6 +2292,50 @@ def smoke():
         NS.Guides.ResolveMacroRefs(fake)
         assert(fake.levels[1].notes.de == '„Nahkampf“ darf raus, „Nahkampf“ (Taste 2) auch.',
           'macro name twice: ' .. fake.levels[1].notes.de)
+      end)
+      step('Fixes 1.10.3', function()
+        local L, P, Game, g = NS.L, NS.Playstyle, NS.Game, NS.activeGuide
+        -- A slot whose worn item is at least as good counts as covered (play test: 0/2 with a better bow)
+        local gun = { item = 4362, slot = 'RANGED', how = 'craft', note = { de = 'Ingenieurskunst (50)' } }
+        local boots = { item = 252425, slot = 'FEET', how = 'craft' }
+        local grp = { level = 5, title = { de = 'Leveln' }, items = { gun, boots } }
+        local none = function() return false end
+        local worn = { [18] = 999, [8] = 997 }
+        local equipped = function(slot) return worn[slot] end
+        local ilvl = { [999] = 20, [4362] = 12, [997] = 5, [252425] = 10 }
+        local atLeast = function(a, b) return ilvl[a] >= ilvl[b] end
+        assert(P.WornBetterFor(gun, equipped, atLeast) == 999 and P.WornBetterFor(boots, equipped, atLeast) == nil,
+          'WornBetterFor wrong')
+        assert(P.WornBetterFor(gun, equipped, nil) == nil and P.WornBetterFor(gun, function() return 4362 end,
+          atLeast) == nil, 'WornBetterFor without comparison or with the recommendation itself')
+        local better = function(it) return P.WornBetterFor(it, equipped, atLeast) end
+        local st, id = P.ItemState(gun, none, better)
+        assert(st == 'better' and id == 999, 'ItemState: ' .. tostring(st))
+        assert(P.ItemState(gun, none) == 'missing', 'ItemState without better changed')
+        local have, total = P.GroupSummary(grp, none, better)
+        assert(have == 1 and total == 2, 'summary ' .. have .. '/' .. total)
+        assert(P.GroupSummary(grp, none) == 0, 'summary without better changed')
+        local ps = { gear = { grp } }
+        assert(P.SlotMark(ps, 13, 18, 999, none, atLeast) == 'better'
+          and P.SlotMark(ps, 13, 8, 997, none, atLeast) == 'missing', 'slot marks')
+        -- Playstyle tab: the same count, "already better" row, crafted items not read as a requirement
+        local keep, eq, lvl = g.playstyle, Game.EquippedItem, Game.ItemLevel
+        g.playstyle, Game.EquippedItem, Game.ItemLevel = ps, equipped, function(i) return ilvl[i] end
+        local text = {}
+        for _, x in ipairs(NS.Window.Entries('playstyle')) do
+          text[#text + 1] = (x.header or '') .. '|' .. (x.title or '') .. '|' .. (x.detail or '') .. '|'
+            .. tostring(x.frame)
+        end
+        g.playstyle, Game.EquippedItem, Game.ItemLevel = keep, eq, lvl
+        text = table.concat(text, '\n')
+        assert(text:find(L.PLAYSTYLE_GEAR:format('Leveln', 1, 2), 1, true), 'tab summary not 1/2')
+        assert(text:find(L.GEAR_STATE_BETTER .. ': ', 1, true), 'no "already better" line')
+        local _, crafts = text:gsub(L.GEAR_CRAFT_BUY:gsub('%p', '%%%0'), '')
+        assert(crafts == 1, 'craft hint ' .. crafts .. 'x, expected only on the missing boots')
+        local keys = { 'GEAR_STATE_BETTER', 'GEAR_CRAFT_BUY', 'GEAR_TOOLTIP_BETTER', 'GEAR_TOOLTIP_RECOMMENDED' }
+        for _, k in ipairs(keys) do
+          assert(L[k] ~= k, 'text missing: ' .. k)
+        end
       end)
       step('Minimap', function()
         MentorForeverMinimapButton:Click('LeftButton'); MentorForeverMinimapButton:Click('RightButton')
