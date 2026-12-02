@@ -22,6 +22,24 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.10.3 (2026-12-02)
+
+Fixes from a play test of 1.10.2 with a level 13 hunter.
+
+### Fixed
+
+- Character window: a slot where you already wear something as good as the recommendation (by item level) shows a check mark and says so in its tooltip, together with the recommendation. Before, the mark and tooltip lines simply disappeared.
+- Character window and Playstyle tab: such slots now count as covered in the gear summary (it read 0/2 although the bow was better than the recommended gun), and the gear row says "You already wear something as good or better".
+- Playstyle tab: crafted items you do not have say that you can also get them from a crafter or the auction house, so the profession no longer reads like a requirement.
+
+### Deutsch
+
+Korrekturen aus einem Spieltest von 1.10.2 mit einem Jäger auf Stufe 13.
+
+- Charakterfenster: Ein Platz, an dem du schon Gleichwertiges oder Besseres als die Empfehlung trägst (nach Gegenstandsstufe), zeigt ein Häkchen und sagt das im Tooltip, zusammen mit der Empfehlung. Vorher verschwanden Symbol und Tooltip-Zeilen einfach.
+- Charakterfenster und Reiter „Spielweise“: Solche Plätze zählen in der Ausrüstungs-Übersicht als erledigt (dort stand 0/2, obwohl der Bogen besser war als das empfohlene Gewehr), und die Zeile sagt „Du trägst schon Gleichwertiges oder Besseres“.
+- Reiter „Spielweise“: Hergestellte Teile, die du nicht hast, sagen, dass du sie auch von einem Handwerker oder im Auktionshaus bekommst. Der Beruf liest sich so nicht mehr wie eine Voraussetzung.
+
 ## 1.10.2 (2026-12-02)
 
 Fixes from a play test of 1.10.1 with a level 13 hunter.

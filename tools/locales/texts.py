@@ -2934,12 +2934,12 @@ T("PLAYSTYLE_GEAR_NOW",
   es="Este es tu equipo para ahora", pt="Este é o seu equipamento para agora", ru="Это ваше снаряжение на сейчас")
 
 T("PLAYSTYLE_GEAR_HINT",
-  de="Gold: angelegt · Silber: Alternative angelegt · Grün: in der Tasche oder Bank, anlegen · Orange: fehlt noch. Umschalt-Klick verlinkt im Chat, Strg-Klick zeigt das Teil in der Anprobe.",
-  en="Gold: worn · Silver: alternative worn · Green: in your bags or bank, put it on · Orange: still missing. Shift-click links it in chat, Ctrl-click shows it in the dressing room.",
-  fr="Or : porté · Argent : alternative portée · Vert : dans vos sacs ou à la banque, à équiper · Orange : manquant. Maj-clic pour le lier dans la discussion, Ctrl-clic pour l’essayer dans la cabine d’essayage.",
-  es="Oro: puesto · Plata: alternativa puesta · Verde: en tus bolsas o en el banco, póntelo · Naranja: aún falta. Mayús-clic lo enlaza en el chat, Ctrl-clic lo muestra en el probador.",
-  pt="Dourado: equipado · Prateado: alternativa equipada · Verde: nas bolsas ou no banco, equipe · Laranja: ainda falta. Shift-clique cria o link no bate-papo, Ctrl-clique mostra no provador.",
-  ru="Золото: надето · Серебро: надета замена · Зеленый: в сумках или банке, наденьте · Оранжевый: еще нет. Shift-щелчок — ссылка в чат, Ctrl-щелчок — примерочная.",
+  de="Gold: angelegt · Silber: Alternative oder Gleichwertiges angelegt · Grün: in der Tasche oder Bank, anlegen · Orange: fehlt noch. Umschalt-Klick verlinkt im Chat, Strg-Klick zeigt das Teil in der Anprobe.",
+  en="Gold: worn · Silver: alternative or something as good worn · Green: in your bags or bank, put it on · Orange: still missing. Shift-click links it in chat, Ctrl-click shows it in the dressing room.",
+  fr="Or : porté · Argent : alternative ou équivalent porté · Vert : dans vos sacs ou à la banque, à équiper · Orange : manquant. Maj-clic pour le lier dans la discussion, Ctrl-clic pour l’essayer dans la cabine d’essayage.",
+  es="Oro: puesto · Plata: alternativa o algo igual puesto · Verde: en tus bolsas o en el banco, póntelo · Naranja: aún falta. Mayús-clic lo enlaza en el chat, Ctrl-clic lo muestra en el probador.",
+  pt="Dourado: equipado · Prateado: alternativa ou algo igual equipado · Verde: nas bolsas ou no banco, equipe · Laranja: ainda falta. Shift-clique cria o link no bate-papo, Ctrl-clique mostra no provador.",
+  ru="Золото: надето · Серебро: надета замена или не хуже · Зеленый: в сумках или банке, наденьте · Оранжевый: еще нет. Shift-щелчок — ссылка в чат, Ctrl-щелчок — примерочная.",
   uses=["DRESSUP_FRAME"], check=["fr", "es", "pt", "ru"],
   note="Colours of the gear rows. Dressing room: name of the game's DressUpFrame.")
 
@@ -2967,6 +2967,21 @@ T("GEAR_STATE_BAGS",
 T("GEAR_STATE_MISSING",
   de="Fehlt noch", en="Still missing", fr="Manquant", es="Aún falta", pt="Ainda falta", ru="Еще нет")
 
+T("GEAR_STATE_BETTER",
+  de="Du trägst schon Gleichwertiges oder Besseres", en="You already wear something as good or better",
+  fr="Vous portez déjà un équivalent ou mieux", es="Ya llevas algo igual o mejor", pt="Você já usa algo igual ou melhor",
+  ru="Уже надето не хуже", check=["fr", "es", "pt", "ru"],
+  note="Gear row: the worn item has at least the item level of the recommendation; “: <item name>” follows.")
+
+T("GEAR_CRAFT_BUY",
+  de="Hergestellt: Ohne den Beruf bekommst du es von einem Handwerker oder im Auktionshaus.",
+  en="Crafted: without the profession, get it from a crafter or the auction house.",
+  fr="Fabriqué : sans le métier, obtenez-le auprès d’un artisan ou à l’hôtel des ventes.",
+  es="Fabricado: sin la profesión, consíguelo de un artesano o en la casa de subastas.",
+  pt="Fabricado: sem a profissão, consiga com um artesão ou na casa de leilões.",
+  ru="Создается профессией: без нее возьмите у ремесленника или на аукционе.", check=["fr", "es", "pt", "ru"],
+  note="Gear row of a crafted item the player does not have: the profession is a source, not a requirement.")
+
 T("GEAR_ALTERNATIVES",
   de="Alternativen: %s", en="Alternatives: %s", fr="Alternatives : %s", es="Alternativas: %s", pt="Alternativas: %s",
   ru="Замены: %s")
@@ -2982,6 +2997,20 @@ T("GEAR_DERIVED",
 T("GEAR_TOOLTIP_SLOT",
   de="Mentor empfiehlt hier:", en="Mentor recommends here:", fr="Mentor recommande ici :", es="Mentor recomienda aquí:",
   pt="O Mentor recomenda aqui:", ru="Mentor рекомендует сюда:")
+
+T("GEAR_TOOLTIP_BETTER",
+  de="Du trägst hier schon Gleichwertiges oder Besseres als die Empfehlung.",
+  en="What you wear here is as good as the recommendation or better.",
+  fr="Ce que vous portez ici vaut la recommandation ou mieux.",
+  es="Lo que llevas aquí es igual o mejor que la recomendación.",
+  pt="O que você usa aqui é igual ou melhor que a recomendação.",
+  ru="Надетый здесь предмет не хуже рекомендации.", check=["fr", "es", "pt", "ru"],
+  note="Character slot tooltip when the worn item has at least the item level of every recommendation.")
+
+T("GEAR_TOOLTIP_RECOMMENDED",
+  de="Guide-Empfehlung: %s", en="Guide recommendation: %s", fr="Recommandation du guide : %s",
+  es="Recomendación de la guía: %s", pt="Recomendação do guia: %s", ru="Совет руководства: %s",
+  check=["fr", "es", "pt", "ru"], note="%s = item names, below GEAR_TOOLTIP_BETTER.")
 
 T("GEAR_TOOLTIP_BIS",
   de="empfohlen für %s (%s)", en="recommended for %s (%s)", fr="recommandé pour %s (%s)", es="recomendado para %s (%s)",

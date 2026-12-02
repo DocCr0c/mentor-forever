@@ -30,11 +30,12 @@ end
 -- State of one gear entry:
 --   "equipped"  the recommended item is worn
 --   "alt"       an alternative is worn (good enough)
+--   "better"    the player wears something at least as good in the slot (only with better, see WornBetterFor)
 --   "bags"      the recommended item or an alternative is in the bags or the bank, but not worn
 --   "missing"   none of them
 --   "unknown"   the game gave no answer
--- Second value: the item ID the state is about.
-function Playstyle.ItemState(it, owned)
+-- Second value: the item ID the state is about. better(it) is optional and answers the worn item ID or nil.
+function Playstyle.ItemState(it, owned, better)
   local main = owned(it.item)
   if main == "equipped" then return "equipped", it.item end
   local carried = (main == "bags" or main == "bank") and it.item or nil
@@ -45,18 +46,21 @@ function Playstyle.ItemState(it, owned)
     if (s == "bags" or s == "bank") and not carried then carried = id end
     if s == nil then unknown = true end
   end
+  local worn = better and better(it)
+  if worn then return "better", worn end
   if carried then return "bags", carried end
   if unknown then return "unknown", it.item end
   return "missing", it.item
 end
 
--- How many entries of a gear group are covered (recommended item or alternative worn), and how many there are.
-function Playstyle.GroupSummary(grp, owned)
+-- How many entries of a gear group are covered (recommended item, alternative or something at least as good worn),
+-- and how many there are. better as in ItemState (optional).
+function Playstyle.GroupSummary(grp, owned, better)
   local have, total = 0, 0
   for _, it in ipairs(grp.items or {}) do
     total = total + 1
-    local s = Playstyle.ItemState(it, owned)
-    if s == "equipped" or s == "alt" then have = have + 1 end
+    local s = Playstyle.ItemState(it, owned, better)
+    if s == "equipped" or s == "alt" or s == "better" then have = have + 1 end
   end
   return have, total
 end
@@ -95,11 +99,24 @@ function Playstyle.WornIsBetter(entries, equippedId, atLeast)
   return true
 end
 
+-- Item ID the player wears in a slot of the gear entry when it is not the entry or an alternative but at least as
+-- good (atLeast as in WornIsBetter), else nil. equipped(slot) answers the worn item ID or nil. Play test 1.10.2: the
+-- slot hid its recommendation for a better bow, but the summary still counted it as missing (0/2).
+function Playstyle.WornBetterFor(it, equipped, atLeast)
+  if not (equipped and atLeast) then return nil end
+  for _, slot in ipairs(ns.Format.GEAR_SLOTS[it.slot] or {}) do
+    local id = equipped(slot)
+    if id and not listed(it, id) and atLeast(id, it.item) == true then return id end
+  end
+  return nil
+end
+
 -- Mark of one slot in the character frame:
 --   "bis"      the worn item is recommended for this slot (or an alternative)
+--   "better"   the worn item is at least as good as every recommendation for this slot (atLeast, optional)
 --   "bags"     a recommended item for this slot is in the bags or bank and not worn: put it on
 --   "missing"  there is a recommendation, the player has none of it
---   nil        no recommendation for this slot at this level, or the worn item is better (atLeast, optional)
+--   nil        no recommendation for this slot at this level
 -- Second value: the entries for the slot (for the tooltip).
 function Playstyle.SlotMark(ps, level, slot, equippedId, owned, atLeast)
   local entries = Playstyle.SlotEntries(ps, level, slot)
@@ -107,7 +124,7 @@ function Playstyle.SlotMark(ps, level, slot, equippedId, owned, atLeast)
   for _, e in ipairs(entries) do
     if equippedId and listed(e.item, equippedId) then return "bis", entries end
   end
-  if Playstyle.WornIsBetter(entries, equippedId, atLeast) then return nil, entries end
+  if Playstyle.WornIsBetter(entries, equippedId, atLeast) then return "better", entries end
   for _, e in ipairs(entries) do
     if Playstyle.ItemState(e.item, owned) == "bags" then return "bags", entries end
   end
