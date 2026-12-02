@@ -22,6 +22,30 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.6.0 (2026-12-02)
+
+Hunters get a "Pets" tab: food, happiness and missing abilities for every pet, also those in the stable, plus ammunition, quivers and stable masters.
+
+### New
+
+- "Pets" tab (hunters): your summoned pet with happiness, damage share and diet, and the food in your bags it eats. The game itself decides what counts as food. Command: `/mentor pets`.
+- Every pet, also the ones in your stable, shows which pet abilities from your guide it knows and which are due for its level but missing. Mentor remembers your stable at every visit to a stable master.
+- Reminder in chat when your pet is no longer happy, with the food you carry or, if you have none, what it eats. Can be turned off in the options.
+- Ammunition: your supply with a warning in chat when it drops below one stack and when it runs out (can be turned off), the merchant arrows or bullets for your level and from which level better ones are sold.
+- Quiver and ammo pouch: slots of yours and the merchant quivers or pouches with more slots for your level. Quivers whose merchant only one source names are marked as not yet confirmed.
+- Stable masters: Mentor remembers every stable master you talk to, shows them on the world map (can be turned off there and in the options) and finds the nearest one with `/mentor stable` or a new tool macro.
+
+### Deutsch
+
+Jäger bekommen einen Reiter „Begleiter“: Futter, Zufriedenheit und fehlende Fähigkeiten für jedes Tier, auch im Stall, dazu Munition, Köcher und Stallmeister.
+
+- Reiter „Begleiter“ (Jäger): dein gerufener Begleiter mit Zufriedenheit, Schadensanteil und Ernährung, dazu das Futter in deinen Taschen, das er frisst. Was als Futter zählt, entscheidet das Spiel selbst. Befehl: `/mentor begleiter`.
+- Jedes Tier, auch die im Stall, zeigt, welche Begleiter-Fähigkeiten aus deinem Guide es kann und welche für seine Stufe fällig sind, aber fehlen. Mentor merkt sich deinen Stall bei jedem Besuch beim Stallmeister.
+- Erinnerung im Chat, wenn dein Begleiter nicht mehr glücklich ist, mit dem Futter, das du dabeihast, oder, wenn du keins hast, was er frisst. In den Optionen abschaltbar.
+- Munition: dein Vorrat mit Warnung im Chat, wenn er unter einen Stapel fällt und wenn er leer ist (abschaltbar), die Pfeile oder Kugeln vom Händler für deine Stufe und ab welcher Stufe es bessere gibt.
+- Köcher und Munitionsbeutel: Plätze deines eigenen und die Köcher oder Beutel vom Händler mit mehr Plätzen für deine Stufe. Köcher, deren Händler nur eine Quelle nennt, sind als noch nicht belegt markiert.
+- Stallmeister: Mentor merkt sich jeden Stallmeister, den du ansprichst, zeigt sie auf der Weltkarte (dort und in den Optionen abschaltbar) und findet den nächsten mit `/mentor stall` oder einem neuen Werkzeug-Makro.
+
 ## 1.5.0 (2026-12-02)
 
 A new "Quests" tab lists your class quests by level, step by step, with waypoints. Hunters come first.

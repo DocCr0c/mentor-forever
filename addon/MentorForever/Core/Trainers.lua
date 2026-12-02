@@ -54,6 +54,23 @@ function Trainers.List(kind, class)
   return list, (not d) and why or nil
 end
 
+-- Remembers the NPC the player is speaking to (UnitGUID "npc") with its location in
+-- MentorForeverDB.trainersSeen, for "find nearest": kind "class", "pet" or "stable" (stable master, from the
+-- hunter module); trade = true marks profession trainers, which the finder skips. Arriving at the target of
+-- "find nearest" removes its marker. Returns the NPC ID or nil.
+function Trainers.Remember(kind, trade)
+  local guid = UnitGUID and UnitGUID("npc")
+  if not guid then return nil end
+  local npc = tonumber(select(6, strsplit("-", guid)) or "")
+  if not npc then return nil end
+  if ns.Travel and ns.Travel.active then ns.Travel.Arrived(npc, (not trade) and kind or nil) end
+  local map, x, y = Data.PlayerPlace()
+  MentorForeverDB.trainersSeen[npc] = { name = UnitName("npc"), map = map, x = x, y = y,
+    faction = playerFaction(), class = Game.Class(), seen = date and date("%Y-%m-%d") or nil,
+    trade = trade, kind = kind }
+  return npc
+end
+
 -- Display name: seen in the game > provided by the client > English name from the data.
 function Trainers.Name(e)
   return e.localName or Data.NpcName(e.npc) or e.name or ("NPC " .. tostring(e.npc))
@@ -124,28 +141,45 @@ function Trainers.Nearest(kind, opts)
   return other, nil, "continent"
 end
 
+-- Chat texts per kind: none known, found, found by route, only on another continent, marker without distance.
+-- Stable masters are only known once visited (or from the data module).
+local TEXTS = {
+  class = { none = "TRAINER_NONE_KNOWN", found = "TRAINER_FOUND", route = "ROUTE_FOUND",
+    continent = "TRAINER_NONE_ON_CONTINENT", pin = "MAP_PIN_TRAINER" },
+  pet = { none = "TRAINER_NONE_PET", found = "TRAINER_FOUND", route = "ROUTE_FOUND",
+    continent = "TRAINER_NONE_ON_CONTINENT", pin = "MAP_PIN_TRAINER" },
+  stable = { none = "STABLE_NONE_KNOWN", found = "STABLE_FOUND", route = "STABLE_FOUND_ROUTE",
+    continent = "STABLE_NONE_ON_CONTINENT", pin = "STABLE_PIN" },
+}
+
 -- Finds and marks the nearest trainer and writes the result to chat.
--- kind: "class" (default) or "pet" (hunters only).
+-- kind: "class" (default), "pet" or "stable" (stable master); the last two only for hunters.
 function Trainers.FindAndMark(kind)
   kind = kind or "class"
-  if kind == "pet" and Game.Class() ~= "HUNTER" then Util.Print(L.TRAINER_PET_ONLY_HUNTER); return end
+  if kind ~= "class" and Game.Class() ~= "HUNTER" then
+    Util.Print(kind == "stable" and L.STABLE_ONLY_HUNTER or L.TRAINER_PET_ONLY_HUNTER)
+    return
+  end
   local e, dist, note, steps = Trainers.Nearest(kind)
+  -- Without the data module the stable masters seen in the game still count.
+  if not e and dist == "data" and kind == "stable" then dist = "none" end
   if not e then
     if dist == "combat" then Util.Print(L.TRAINER_ERR_COMBAT)
     elseif dist == "data" then Util.Print(L.TRAINER_ERR_DATA)
-    else Util.Print(kind == "pet" and L.TRAINER_NONE_PET or L.TRAINER_NONE_KNOWN) end
+    else Util.Print(L[(TEXTS[kind] or TEXTS.class).none]) end
     return
   end
+  local texts = TEXTS[kind] or TEXTS.class
   local name = Trainers.Name(e)
   local place = ("%s %.1f, %.1f"):format(Data.MapName(e.map), e.x * 100, e.y * 100)
   if note == "continent" then
-    Util.Print(L.TRAINER_NONE_ON_CONTINENT:format(place))
+    Util.Print(L[texts.continent]:format(place))
   elseif note == "route" then
-    Util.Print(L.ROUTE_FOUND:format(name, place))
+    Util.Print(L[texts.route]:format(name, place))
   elseif dist then
-    Util.Print(L.TRAINER_FOUND:format(name, place, math.floor(dist + 0.5)))
+    Util.Print(L[texts.found]:format(name, place, math.floor(dist + 0.5)))
   else
-    Util.Print(L.MAP_PIN_TRAINER:format(name .. ", " .. place))
+    Util.Print(L[texts.pin]:format(name .. ", " .. place))
   end
   if e.check and not e.seen and not e.verified then Util.Print("|cffaaaaaa(" .. L.TRAINER_UNVERIFIED .. ")|r") end
   -- With a route: steps go to chat, the marker points at the first one and moves on after each trip.

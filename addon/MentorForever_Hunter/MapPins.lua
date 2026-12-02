@@ -1,8 +1,9 @@
 -- Mentor Forever – Hunter: taming spots on the world map and the taming data behind the "Taming" tab.
 -- Paw markers from MentorForever_Data.Taming and .TamingSpecial (special beasts), tooltip with beast, level,
 -- ability rank and special trait; left click sets the waypoint (TomTom, otherwise the built-in map marker).
--- The core attaches the data provider to WorldMapFrame (module interface, mapProviders); the pin template
--- MentorForeverTamingPinTemplate comes from MapPins.xml. The data module loads only when the map opens.
+-- Also the stable masters the hunter knows (Stables.lua). The core attaches the data provider to WorldMapFrame
+-- (module interface, mapProviders); the pin template MentorForeverTamingPinTemplate comes from MapPins.xml. The data
+-- module loads only when the map opens.
 local _, ns = ...
 local core = MentorForever
 local L = core.L
@@ -15,6 +16,8 @@ MapPins.TEMPLATE = "MentorForeverTamingPinTemplate"
 local PIN_SIZE = 30
 -- Warm tone that stands out from the beige map; beasts that are too high stay grey.
 local PIN_COLOR = { 1, 0.72, 0.2 }
+-- Stable masters: the trainer marker in a cooler tone, so they differ from the paws.
+local STABLE_COLOR = { 0.55, 0.85, 1 }
 
 local index        -- [UiMapID] = { { entry, x, y }, … }
 local waitingForCombat
@@ -320,8 +323,32 @@ function Pin:OnLoad()
   if self.UseFrameLevelType then self:UseFrameLevelType("PIN_FRAME_LEVEL_PET_TAMER") end
 end
 
+-- Stable master marker: spot = { x, y, stable = entry from Trainers.List("stable") }.
+local function acquireStable(self, spot)
+  local path = core.Media("icon", "pin-lehrer")
+  self.Texture:SetTexture(path)
+  self.Highlight:SetTexture(path)
+  self.Shadow:SetTexture(path)
+  self.Texture:SetDesaturated(false)
+  self.Texture:SetVertexColor(STABLE_COLOR[1], STABLE_COLOR[2], STABLE_COLOR[3])
+  self.Texture:SetAlpha(1)
+  self:SetPosition(spot.x, spot.y)
+end
+
+function MapPins.ShowStableTooltip(owner, e)
+  local tip = GameTooltip
+  tip:SetOwner(owner, "ANCHOR_RIGHT")
+  tip:SetText(core.Trainers.Name(e), 1, 0.82, 0)
+  tip:AddLine(L.STABLE_HEADER, 1, 1, 1)
+  if e.seen then tip:AddLine(L.STABLE_SEEN, 0.6, 0.85, 0.6, true)
+  elseif not e.verified then tip:AddLine(L.TRAINER_UNVERIFIED, 0.7, 0.7, 0.7, true) end
+  tip:AddLine(L.MAP_PIN_CLICK, 0.6, 0.6, 0.6, true)
+  tip:Show()
+end
+
 function Pin:OnAcquired(spot, mapID)
   self.spot, self.mapID = spot, mapID
+  if spot.stable then return acquireStable(self, spot) end
   local path = core.Media("icon", "pin-zaehm-ort")
   self.Texture:SetTexture(path)
   self.Highlight:SetTexture(path)
@@ -335,7 +362,9 @@ function Pin:OnAcquired(spot, mapID)
 end
 
 function Pin:OnMouseEnter()
-  if self.spot then MapPins.ShowTooltip(self, self.spot.entry) end
+  if not self.spot then return end
+  if self.spot.stable then MapPins.ShowStableTooltip(self, self.spot.stable)
+  else MapPins.ShowTooltip(self, self.spot.entry) end
 end
 
 function Pin:OnMouseLeave()
@@ -343,7 +372,13 @@ function Pin:OnMouseLeave()
 end
 
 function Pin:OnMouseClickAction(button)
-  if button == "LeftButton" and self.spot then
+  if button ~= "LeftButton" or not self.spot then return end
+  local st = self.spot.stable
+  if st then
+    local name = core.Trainers.Name(st)
+    if core.Waypoint.Set(self.mapID, self.spot.x, self.spot.y, name) then Util.Print(L.TRAINER_WAYPOINT_SET, name)
+    else Util.Print(L.MAP_PIN_FAILED) end
+  else
     MapPins.SetWaypoint(self.mapID, self.spot.x, self.spot.y, self.spot.entry)
   end
 end
@@ -366,21 +401,32 @@ function Provider:RemoveAllData()
   self:GetMap():RemoveAllPinsByTemplate(MapPins.TEMPLATE)
 end
 
+-- Stable masters on this map (own visits and data module); pins only on the map where they stand.
+function MapPins.StableSpots(mapID)
+  local out = {}
+  local Stables = ns.Stables
+  if not (Stables and Stables.MapEnabled() and Game.Class() == "HUNTER") then return out end
+  for _, e in ipairs(Stables.List()) do
+    if e.map == mapID then out[#out + 1] = { x = e.x, y = e.y, stable = e } end
+  end
+  return out
+end
+
 function Provider:RefreshAllData()
   self:RemoveAllData()
-  if not MapPins.Enabled() then return end
   local map = self:GetMap()
   local mapID = map:GetMapID()
   if not mapID then return end
-  local idx, why = ensureIndex()
-  if not idx then
-    waitingForCombat = (why == "combat")
-    return
-  end
   preparePin()
-  for _, spot in ipairs(idx[mapID] or {}) do
-    map:AcquirePin(MapPins.TEMPLATE, spot, mapID)
+  if MapPins.Enabled() then
+    local idx, why = ensureIndex()
+    if idx then
+      for _, spot in ipairs(idx[mapID] or {}) do map:AcquirePin(MapPins.TEMPLATE, spot, mapID) end
+    else
+      waitingForCombat = (why == "combat")
+    end
   end
+  for _, spot in ipairs(MapPins.StableSpots(mapID)) do map:AcquirePin(MapPins.TEMPLATE, spot, mapID) end
 end
 
 -- Redraw if the map is open (level up, setting, end of combat).
@@ -399,6 +445,10 @@ function MapPins.AddMapFilter()
     root:CreateTitle(L.ADDON_NAME)
     root:CreateCheckbox(L.MAP_FILTER_TAMING, function() return MapPins.Enabled() end, function()
       MapPins.SetEnabled(not MapPins.Enabled())
+      if core.Settings then core.Settings.Refresh() end
+    end)
+    root:CreateCheckbox(L.STABLE_HEADER, function() return ns.Stables.MapEnabled() end, function()
+      ns.Stables.SetMapEnabled(not ns.Stables.MapEnabled())
       if core.Settings then core.Settings.Refresh() end
     end)
   end)

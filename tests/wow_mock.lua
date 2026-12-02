@@ -103,7 +103,6 @@ function UnitClass() return "Jäger", MOCK.class end
 function UnitRace() return "Zwerg", MOCK.race or "Dwarf" end
 function UnitName() return "Testlehrer" end
 function UnitCreatureFamily(unit) if unit == "pet" then return MOCK.petFamily end end
-function UnitGUID() return "Creature-0-0-0-0-3352-0" end
 function UnitFactionGroup() return "Alliance" end
 AddonCompartmentFrame = { RegisterAddon = function(self, data) MOCK.compartment = data end }
 function GetCursorPosition() return 120, 130 end
@@ -264,3 +263,50 @@ end
 -- Menus (Blizzard_Menu): Menu.ModifyMenu remembers the extension per menu tag
 MOCK.menus = {}
 Menu = { ModifyMenu = function(tag, f) MOCK.menus[tag] = f end }
+
+-- Pets, stable, bags and items as in the Forever client (C_PetInfo, C_StableInfo, C_Container, C_Item).
+-- MOCK.containers[bag] = { size = n, [slot] = { id = itemID, count = n } }, MOCK.items[id] = { name, icon, class,
+-- sub, stack }, MOCK.inventory[slot] = itemID (0 ammo, 18 ranged, 20 + bag for bags), MOCK.stable[slot] = pet info.
+MOCK.happiness, MOCK.foodTypes, MOCK.edible = 3, { "Fleisch", "Fisch" }, {}
+MOCK.containers, MOCK.items, MOCK.inventory, MOCK.stable = {}, {}, {}, {}
+Constants = Constants or {}
+Constants.PetConsts = { MAX_STABLE_SLOTS = 2 }
+NUM_BAG_SLOTS = 4
+function HasPetUI() return MOCK.petLevel ~= nil, MOCK.petLevel ~= nil end
+C_PetInfo = {
+  GetPetHappiness = function() return MOCK.happiness, 100, 0 end,
+  GetPetFoodTypes = function() return MOCK.foodTypes end,
+  CanPetEatItem = function(id) return MOCK.edible[id] or false end,
+}
+C_StableInfo = {
+  GetStablePetInfo = function(slot) return MOCK.stable[slot] end,
+  GetStablePetFoodTypes = function(slot) return MOCK.stable[slot] and MOCK.stable[slot].foods or {} end,
+}
+local function bagItem(bag, slot) local b = MOCK.containers[bag]; return b and b[slot] end
+C_Container = {
+  GetContainerNumSlots = function(bag) local b = MOCK.containers[bag]; return b and b.size or 0 end,
+  GetContainerItemID = function(bag, slot) local it = bagItem(bag, slot); return it and it.id end,
+  GetContainerItemInfo = function(bag, slot)
+    local it = bagItem(bag, slot); return it and { itemID = it.id, stackCount = it.count } or nil
+  end,
+  ContainerIDToInventoryID = function(bag) return 20 + bag end,
+}
+C_Item = C_Item or {}
+local itemName, itemIcon = C_Item.GetItemNameByID, C_Item.GetItemIconByID
+C_Item.GetItemNameByID = function(id) return MOCK.items[id] and MOCK.items[id].name or itemName(id) end
+C_Item.GetItemIconByID = function(id) return MOCK.items[id] and MOCK.items[id].icon or itemIcon(id) end
+C_Item.GetItemMaxStackSizeByID = function(id) return MOCK.items[id] and MOCK.items[id].stack end
+C_Item.GetItemInfoInstant = function(id)
+  local it = MOCK.items[id]
+  if not it then return nil end
+  return id, nil, nil, nil, it.icon, it.class, it.sub
+end
+function GetInventoryItemID(_, slot) return MOCK.inventory[slot] end
+function GetInventoryItemCount(_, slot)
+  if slot == 0 then return MOCK.inventory[0] and (MOCK.ammoCount or 0) or 0 end
+  return MOCK.inventory[slot] and 1 or 0
+end
+function UnitGUID(unit)
+  if unit == "npc" and MOCK.npcGuid then return MOCK.npcGuid end
+  return "Creature-0-0-0-0-3352-0"
+end
