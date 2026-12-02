@@ -102,6 +102,9 @@ def fetch_items(build):
     ids |= {int(x) for x in re.findall(r"\bitem = (\d+)", text)}
     for alt in re.findall(r"\balt = \{([\d,\s]*)\}", text):
         ids |= {int(x) for x in re.findall(r"\d+", alt)}
+    # hunter ammunition and quivers (1.10.2): their names are the fallback until the game has loaded the item
+    with open(os.path.join(ROOT, "addon", "MentorForever_Hunter", "Ammo.lua"), encoding="utf-8") as f:
+        ids |= {int(x) for x in re.findall(r"\bitem = (\d+)", f.read())}
     items = {}
     for code, loc in LANG.items():
         for r in table("ItemSparse", build, loc):

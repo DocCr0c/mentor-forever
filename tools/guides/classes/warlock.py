@@ -438,19 +438,19 @@ GUIDE = {
     # key: (English talent name, reason)
     "talents": {
         "ic": ("Improved Corruption", T(
-            de="−0,4 Sek. Zauberzeit und +2 % Schaden für {Corruption} pro Rang (5/5: sofort, +10 %). Der erste Punkt bringt am meisten; danach wirkst du Schaden über Zeit auch im Laufen.",
-            en="−0.4 sec cast time and +2% damage for {Corruption} per rank (5/5: instant, +10%). The first point gives the most; after that you apply damage over time on the move.",
-            fr="−0,4 s d’incantation et +2 % de dégâts pour {Corruption} par rang (5/5 : instantané, +10 %). Le premier point rapporte le plus ; ensuite vous posez vos dégâts sur la durée en courant.",
-            es="−0,4 s de lanzamiento y +2 % de daño para {Corruption} por rango (5/5: instantáneo, +10 %). El primer punto es el que más aporta; después aplicas el daño en el tiempo en movimiento.",
-            pt="−0,4 s de conjuração e +2% de dano para {Corruption} por grau (5/5: instantâneo, +10%). O primeiro ponto rende mais; depois você aplica dano ao longo do tempo em movimento.",
-            ru="−0,4 сек. времени применения и +2% к урону «{Corruption}» за ранг (5/5: мгновенно, +10%). Первое очко дает больше всего; дальше периодический урон накладывается на бегу.")),
+            de="-0,4 Sek. Zauberzeit und +2 % Schaden für {Corruption} pro Rang (5/5: sofort, +10 %). Der erste Punkt bringt am meisten; danach wirkst du Schaden über Zeit auch im Laufen.",
+            en="-0.4 sec cast time and +2% damage for {Corruption} per rank (5/5: instant, +10%). The first point gives the most; after that you apply damage over time on the move.",
+            fr="-0,4 s d’incantation et +2 % de dégâts pour {Corruption} par rang (5/5 : instantané, +10 %). Le premier point rapporte le plus ; ensuite vous posez vos dégâts sur la durée en courant.",
+            es="-0,4 s de lanzamiento y +2 % de daño para {Corruption} por rango (5/5: instantáneo, +10 %). El primer punto es el que más aporta; después aplicas el daño en el tiempo en movimiento.",
+            pt="-0,4 s de conjuração e +2% de dano para {Corruption} por grau (5/5: instantâneo, +10%). O primeiro ponto rende mais; depois você aplica dano ao longo do tempo em movimento.",
+            ru="-0,4 сек. времени применения и +2% к урону «{Corruption}» за ранг (5/5: мгновенно, +10%). Первое очко дает больше всего; дальше периодический урон накладывается на бегу.")),
         "sup": ("Suppression", T(
-            de="+1 % Trefferchance und −4 % Bedrohung pro Rang (5/5: +5 %, −20 %). Kaum noch Fehlschläge mit Schaden über Zeit und {Fear} gegen gleichstufige Gegner.",
-            en="+1% hit chance and −4% threat per rank (5/5: +5%, −20%). Hardly any misses with damage over time and {Fear} against same-level enemies.",
-            fr="+1 % de toucher et −4 % de menace par rang (5/5 : +5 %, −20 %). Presque plus d’échecs avec les dégâts sur la durée et {Fear} contre des ennemis de même niveau.",
-            es="+1 % de golpe y −4 % de amenaza por rango (5/5: +5 %, −20 %). Casi sin fallos con el daño en el tiempo y {Fear} contra enemigos de tu nivel.",
-            pt="+1% de acerto e −4% de ameaça por grau (5/5: +5%, −20%). Quase sem erros com dano ao longo do tempo e {Fear} contra inimigos do mesmo nível.",
-            ru="+1% к меткости и −4% к угрозе за ранг (5/5: +5%, −20%). Почти никаких промахов периодическим уроном и «{Fear}» по противникам своего уровня.")),
+            de="+1 % Trefferchance und -4 % Bedrohung pro Rang (5/5: +5 %, -20 %). Kaum noch Fehlschläge mit Schaden über Zeit und {Fear} gegen gleichstufige Gegner.",
+            en="+1% hit chance and -4% threat per rank (5/5: +5%, -20%). Hardly any misses with damage over time and {Fear} against same-level enemies.",
+            fr="+1 % de toucher et -4 % de menace par rang (5/5 : +5 %, -20 %). Presque plus d’échecs avec les dégâts sur la durée et {Fear} contre des ennemis de même niveau.",
+            es="+1 % de golpe y -4 % de amenaza por rango (5/5: +5 %, -20 %). Casi sin fallos con el daño en el tiempo y {Fear} contra enemigos de tu nivel.",
+            pt="+1% de acerto e -4% de ameaça por grau (5/5: +5%, -20%). Quase sem erros com dano ao longo do tempo e {Fear} contra inimigos do mesmo nível.",
+            ru="+1% к меткости и -4% к угрозе за ранг (5/5: +5%, -20%). Почти никаких промахов периодическим уроном и «{Fear}» по противникам своего уровня.")),
         "up": ("Unholy Power", T(
             de="+2 % Schaden aller Dämonen pro Rang (5/5: +10 %). Dein Dämon trifft härter, gerade wenn ab 20 der Sayaad mitkämpft.",
             en="+2% damage for all demons per rank (5/5: +10%). Your demon hits harder, especially once the Sayaad fights with you from 20.",

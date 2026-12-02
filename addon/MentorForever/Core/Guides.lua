@@ -37,6 +37,12 @@ function Guides.ResolveMacroRefs(g)
   end
   if not next(names) then return end
   local function fix(text, code)
+    -- "M02 (Melee)" with the macro's own name in brackets: name it once (play test 1.10.1 showed "Melee" (Melee)).
+    text = text:gsub("%f[%w](M%d%d) %(([^()]*)%)", function(key, inner)
+      local name = names[key] and ns.Util.Text(names[key], code)
+      if name and name ~= "" and inner == name then return key end
+      return nil
+    end)
     return (text:gsub("%f[%w]M%d%d%f[%W]", function(key)
       local name = names[key] and ns.Util.Text(names[key], code)
       if not name or name == "" then return nil end

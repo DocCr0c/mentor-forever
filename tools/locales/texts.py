@@ -734,6 +734,12 @@ T("MACRO_REPLACES",
   pt="substitui %s", ru="заменяет %s",
   uses=["REPLACE"])
 
+T("MACRO_REPLACES_MISSING",
+  de="ersetzt %s (noch nicht angelegt)", en="replaces %s (not created yet)",
+  fr="remplace %s (pas encore créée)", es="reemplaza a %s (aún no creada)",
+  pt="substitui %s (ainda não criada)", ru="заменяет %s (еще не создан)",
+  uses=["REPLACE"])
+
 # ---------------------------------------------------------------------------
 section("Import")
 
@@ -2259,14 +2265,14 @@ T("SWITCH_TALENTS_OFF",
 
 T("SWITCH_RESET",
   de="Zurücksetzen: %s", en="Reset: %s", fr="À réinitialiser : %s", es="Restablecer: %s",
-  pt="Redefinir: %s", ru="Сбросить: %s", note="%s = list like \"Talent 3 → 0, Talent 2 → 1\".")
+  pt="Redefinir: %s", ru="Сбросить: %s", note="%s = list like \"Talent 3 -> 0, Talent 2 -> 1\".")
 
 T("SWITCH_GUIDE_WANTS",
   de="Laut Guide: %s", en="Per the guide: %s", fr="Selon le guide : %s", es="Según la guía: %s",
-  pt="Segundo o guia: %s", ru="По руководству: %s", note="%s = list like \"Talent 0 → 2\".")
+  pt="Segundo o guia: %s", ru="По руководству: %s", note="%s = list like \"Talent 0 -> 2\".")
 
 T("SWITCH_RANK_CHANGE",
-  de="%s %d → %d", en="%s %d → %d", fr="%s %d → %d", es="%s %d → %d", pt="%s %d → %d", ru="%s %d → %d",
+  de="%s %d -> %d", en="%s %d -> %d", fr="%s %d -> %d", es="%s %d -> %d", pt="%s %d -> %d", ru="%s %d -> %d",
   note="%s = talent name, first %d = current rank, second %d = rank per the guide.")
 
 T("SWITCH_MORE",

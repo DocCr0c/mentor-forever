@@ -13,9 +13,27 @@ local function textWidth(fs)
   return fs:GetStringWidth() or 0
 end
 
+-- Highlight font = the normal font in white. With GameFontHighlight, the selected window tab (LockHighlight) showed
+-- a smaller label sitting higher than the other tabs in the Forever client (play test 1.10.1). A copy of the normal
+-- font keeps size and position and only changes the colour.
+local whiteFonts = {}
+local function whiteCopy(base, name)
+  if whiteFonts[name] == nil then
+    local f = CreateFont and base and CreateFont(name)
+    if f then
+      f:SetFontObject(base)
+      f:SetTextColor(1, 1, 1)
+    end
+    whiteFonts[name] = f or false
+  end
+  return whiteFonts[name] or nil
+end
+
 local function setFonts(b, small)
-  b:SetNormalFontObject(small and GameFontNormalSmall or GameFontNormal)
-  b:SetHighlightFontObject(small and GameFontHighlightSmall or GameFontHighlight)
+  local normal = small and GameFontNormalSmall or GameFontNormal
+  b:SetNormalFontObject(normal)
+  b:SetHighlightFontObject(whiteCopy(normal, small and "MentorForeverButtonFontWhiteSmall"
+    or "MentorForeverButtonFontWhite") or (small and GameFontHighlightSmall or GameFontHighlight))
   b:SetDisabledFontObject(small and GameFontDisableSmall or GameFontDisable)
 end
 
