@@ -135,13 +135,17 @@ def test_a1_file_header():
 def test_w2_game_version():
     """W2: no game version hard-coded in addon code (comments and the data module's source list are fine)."""
     print("W2 game version")
+    m = re.search(r'ns\.VERSION\s*=\s*"([^"]+)"', (CORE / "Core" / "Init.lua").read_text(encoding="utf-8"))
+    addon_version = m.group(1) if m else None
     for p in lua_files():
         if rel(p).startswith("addon/MentorForever_Data/"):
             continue
         lines = p.read_text(encoding="utf-8").splitlines()
         code = strip_lua_comments("\n".join(lines)).splitlines()
         for no, line in enumerate(code, 1):
-            if GAME_VERSION.search(line) and not opted_out(lines[no - 1], "W2"):
+            # The addon's own version (from 1.10.0 on it looks like a game version) is not a game version.
+            hits = [v for v in GAME_VERSION.findall(line) if v != addon_version]
+            if hits and not opted_out(lines[no - 1], "W2"):
                 check(False, "W2 %s:%d: game version hard-coded" % (rel(p), no))
 
 

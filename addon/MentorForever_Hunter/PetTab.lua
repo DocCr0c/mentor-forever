@@ -40,6 +40,7 @@ end
 local function familyIcon(localName)
   local key = PetCare.FamilyKey(localName)
   if not key then return nil end
+  MapPins.Load() -- the family list comes with the map index; the "Pets" tab may be opened first
   local _, icon = MapPins.FamilyName(key)
   return icon
 end
@@ -137,8 +138,11 @@ local function ammoEntries(out)
     frame = low and "nachholen" or nil, title = s.item and PetCare.ItemName(s.item) or L.AMMO_TITLE,
     detail = table.concat(lines, "\n") }
   -- Quiver (arrows) or ammo pouch (bullets)
+  local bagKind = s.kind == "arrow" and "quiver" or "pouch"
   local bag = Ammo.Bag()
-  local bags = Ammo.BAGS[s.kind == "arrow" and "quiver" or "pouch"]
+  -- Arrows only go into a quiver and bullets only into an ammo pouch; the wrong kind counts as no bag.
+  if bag and bag.kind ~= bagKind then bag = nil end
+  local bags = Ammo.BAGS[bagKind]
   local now, later = Ammo.BetterBag(bags, bag and bag.slots or 0, level)
   local blines = {}
   if bag then

@@ -20,9 +20,18 @@ local function owned(id) return Game.ItemOwned(id) end
 
 -- Texts ----------------------------------------------------------------------
 
+-- Text for a value of an enumerated field (STAT_AGI, GEAR_HOW_DROP ...). ns.L answers a missing key with the key
+-- itself, so an unknown value (imported guide, newer format) shows as written. Non-strings never crash the tab.
+local function valueText(prefix, v, upper)
+  if type(v) ~= "string" then return tostring(v) end
+  local key = prefix .. (upper and v:upper() or v)
+  local t = L[key]
+  return (t and t ~= key) and t or v
+end
+
 local function statLine(order)
   local parts = {}
-  for i, k in ipairs(order or {}) do parts[i] = L["STAT_" .. k] or k end
+  for i, k in ipairs(order or {}) do parts[i] = valueText("STAT_", k) end
   return table.concat(parts, "  >  ")
 end
 
@@ -32,9 +41,9 @@ end
 
 -- "Head · Blackrock Spire · Drop"
 local function itemWhere(it)
-  local parts = { L["SLOT_" .. it.slot] or it.slot }
+  local parts = { valueText("SLOT_", it.slot) }
   if it.place then parts[#parts + 1] = Util.Text(it.place) end
-  if it.how then parts[#parts + 1] = L["GEAR_HOW_" .. it.how:upper()] or it.how end
+  if it.how then parts[#parts + 1] = valueText("GEAR_HOW_", it.how, true) end
   return table.concat(parts, " · ")
 end
 
@@ -205,16 +214,30 @@ local isSlotOwner = {}
 local function hookCharacterFrame()
   if PlaystyleTab.hooked or not PaperDollItemSlotButton_Update then return end
   PlaystyleTab.hooked = true
+  -- Adds the lines once per tooltip build: the slot's OnEnter and the global function can both run in one frame.
+  local lastButton, lastTime
+  local function addSlotLines(button)
+    if GameTooltip:GetOwner() ~= button then return end
+    local now = GetTime and GetTime() or 0
+    if lastButton == button and lastTime == now then return end
+    lastButton, lastTime = button, now
+    slotLines(GameTooltip, button:GetID())
+    GameTooltip:Show()
+  end
   hooksecurefunc("PaperDollItemSlotButton_Update", function(button)
+    if not isSlotOwner[button] then
+      -- Forever's PaperDollFrame.xml binds OnEnter to the function itself, so the global hook below only runs on
+      -- the tooltip's 0.2 s refresh; hooking the slot's script adds the lines right away.
+      button:HookScript("OnEnter", addSlotLines)
+    end
     isSlotOwner[button] = true
     marked[button] = marked[button] or false
     markSlot(button)
   end)
   if PaperDollItemSlotButton_OnEnter then
     hooksecurefunc("PaperDollItemSlotButton_OnEnter", function(button)
-      if GameTooltip:GetOwner() ~= button then return end
-      slotLines(GameTooltip, button:GetID())
-      GameTooltip:Show()
+      lastTime = nil -- the tooltip was built anew (refresh tick), add the lines again
+      addSlotLines(button)
     end)
   end
   if TooltipDataProcessor and TooltipDataProcessor.AddTooltipPostCall and Enum and Enum.TooltipDataType then
@@ -284,9 +307,12 @@ end
 
 -- Events ---------------------------------------------------------------------
 
+-- Bags, gear and item names also feed the key-item tasks ("Now", minimap count) and the "Pets" tab, so every open tab
+-- is redrawn (Window.Refresh does nothing while the window is hidden).
 function PlaystyleTab.Refresh()
   updateMarks()
-  if ns.Window and ns.Window.tab == "playstyle" then ns.Window.Refresh() end
+  if ns.Window then ns.Window.Refresh() end
+  if ns.Minimap and ns.Minimap.Update then ns.Minimap.Update() end
 end
 
 local events = CreateFrame("Frame")

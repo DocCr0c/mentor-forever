@@ -69,7 +69,11 @@ local function rememberTrainer()
   -- Beast Training is the pet's window, not a trainer with a location.
   if Advisor and Advisor.IsBeastTraining() then return end
   local trade = (IsTradeskillTrainer and IsTradeskillTrainer()) and true or nil
-  ns.Trainers.Remember((Advisor and Advisor.IsPetShop()) and "pet" or "class", trade)
+  local services = Advisor and Advisor.Services() or {}
+  local shop = false
+  for _, svc in ipairs(services) do if svc.shop then shop = true end end
+  -- No spell of the guide in the window: perhaps a weapon master or riding trainer (Trainers.Remember decides).
+  ns.Trainers.Remember(shop and "pet" or "class", trade, #services == 0)
 end
 
 -- Dump the talent tree from the game, to match guides against it

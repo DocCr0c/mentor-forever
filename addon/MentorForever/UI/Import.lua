@@ -83,7 +83,7 @@ end
 -- Talent link from talentsforever.com: replaces the talent part of this class's guide.
 local function checkLink(text)
   local parts = ns.TalentLink.Split(text)
-  local base = parts and ns.Guides.Active(parts.class) or nil
+  local base = parts and ns.Guides.Active(parts.class, true) or nil
   if base and base.source then base = base.source end
   local g, info = ns.TalentLink.Import(text, base)
   if not g then

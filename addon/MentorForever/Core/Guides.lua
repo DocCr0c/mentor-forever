@@ -237,6 +237,11 @@ function Guides.Get(id, edition)
   if not id then return nil end
   local g = current(id)
   if not edition or (g and Guides.Edition(g) == edition) then return g end
+  -- The copy that current() did not pick (imported vs. built-in with the same ID) may be exactly that edition.
+  local imp = db() and db().guides and db().guides[id]
+  if imp and Guides.Edition(imp) == edition then return imp end
+  local builtin = Guides.Builtin(id)
+  if builtin and Guides.Edition(builtin) == edition then return builtin end
   local old = importedArchive(id)
   if old and old[edition] then return old[edition] end
   Guides.LoadArchive()
@@ -264,23 +269,26 @@ end
 -- The character's active guide: the chosen one in the chosen edition, otherwise the first that fits.
 -- The first time a guide is seen, its edition is pinned, so a later edition never replaces it on its own
 -- (maintainer's rule: the guide a player set up stays active until they switch).
-function Guides.Active(class)
+-- peek = true: only look (e.g. the import window), leave the "pinned edition missing" notice alone.
+function Guides.Active(class, peek)
   local char = MentorForeverCharDB
-  Guides.pinMissing = nil
+  if not peek then Guides.pinMissing = nil end
   if char and char.guide then
     local g = Guides.Get(char.guide, char.edition)
     if not g and char.edition then
       -- The pinned edition is gone (e.g. archive module not installed): use the current one and say so.
       g = Guides.Get(char.guide)
-      Guides.pinMissing = g and char.edition or nil
+      if not peek then Guides.pinMissing = g and char.edition or nil end
     end
     if g and g.class == class then
       if not char.edition then char.edition = Guides.Edition(g) end
       return g
     end
   end
-  -- Nothing chosen yet: the first guide that fits, always in its current edition.
-  return Guides.ForClass(class)[1]
+  -- Nothing chosen yet: the first guide that fits, always in its current edition (a newer imported copy of a
+  -- built-in guide counts for the whole account).
+  local first = Guides.ForClass(class)[1]
+  return first and current(first.id) or first
 end
 
 -- A newer edition than the one the character uses, or nil.

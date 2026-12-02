@@ -66,11 +66,16 @@ local function hasRace(c, race)
   return false
 end
 
--- The chains for a class and race, lowest level first.
-function ClassQuests.ForPlayer(chains, class, race)
+-- Skyborne play on both factions, so a chain they share with one faction's races names that faction.
+local function hasFaction(c, faction)
+  return c.faction == nil or faction == nil or faction == "Neutral" or c.faction == faction
+end
+
+-- The chains for a class, race and faction ("Alliance", "Horde"; nil: any), lowest level first.
+function ClassQuests.ForPlayer(chains, class, race, faction)
   local out = {}
   for _, c in ipairs(type(chains) == "table" and chains or {}) do
-    if validChain(c) and c.class == class and hasRace(c, race) then out[#out + 1] = c end
+    if validChain(c) and c.class == class and hasRace(c, race) and hasFaction(c, faction) then out[#out + 1] = c end
   end
   table.sort(out, function(a, b)
     if a.level ~= b.level then return a.level < b.level end
@@ -154,17 +159,34 @@ local function npcName(info)
   return (type(info.npc) == "number" and ns.Data.NpcName(info.npc)) or (info.name and info.name.enUS) or "?"
 end
 
+-- Quest and item data Mentor asked the game for: each ID once ("waiting", then "done"). Only an answer for one of
+-- them redraws the tab, so an ID the client cannot load does not redraw it over and over (rule P1).
+local requested = { quest = {}, item = {} }
+local function request(kind, id, fn)
+  if requested[kind][id] then return end
+  requested[kind][id] = "waiting"
+  Util.Try(fn, id)
+end
+
+-- For QUEST_DATA_LOAD_RESULT / ITEM_DATA_LOAD_RESULT: true if Mentor was waiting for exactly this ID.
+function ClassQuests.DataArrived(kind, id)
+  local t = requested[kind]
+  if not (t and t[id] == "waiting") then return false end
+  t[id] = "done"
+  return true
+end
+
 local function questName(step, id)
   local title = C_QuestLog and Util.Try(C_QuestLog.GetTitleForQuestID, id)
   if type(title) == "string" and title ~= "" then return title end
-  if C_QuestLog then Util.Try(C_QuestLog.RequestLoadQuestByID, id) end
+  if C_QuestLog then request("quest", id, C_QuestLog.RequestLoadQuestByID) end
   return (step.name and step.name.enUS) or ("#" .. tostring(id))
 end
 
 local function itemName(id)
   local name = C_Item and Util.Try(C_Item.GetItemNameByID, id)
   if type(name) == "string" and name ~= "" then return name end
-  if C_Item then Util.Try(C_Item.RequestLoadItemDataByID, id) end
+  if C_Item then request("item", id, C_Item.RequestLoadItemDataByID) end
   return L.CLASSQUEST_ITEM_ID:format(id)
 end
 
@@ -251,7 +273,8 @@ local function stepEntry(d, chain, status, i, nextStep, states, ids)
   if isNext then e.frame = status == "now" and "naechster-schritt" or "gesperrt" end
   if ns.Data.ValidPlace(map, x, y) then
     local title = npcName(target)
-    e.action = { L.BTN_WAYPOINT, function() ns.Waypoint.Set(map, x, y, title) end }
+    -- A new target ends an older "Find trainer" route, so reaching a trainer later does not clear this marker.
+    e.action = { L.BTN_WAYPOINT, function() ns.Travel.Stop(); ns.Waypoint.Set(map, x, y, title) end }
   end
   return e
 end
@@ -290,7 +313,8 @@ function ClassQuests.Build(out, q)
     out[#out + 1] = { detail = why == "combat" and L.TAMING_ERR_COMBAT or L.TRAINER_ERR_DATA }
     return
   end
-  local chains = ClassQuests.ForPlayer(d.ClassQuests.Chains, Game.Class(), Game.Race())
+  local faction = UnitFactionGroup and UnitFactionGroup("player") or nil
+  local chains = ClassQuests.ForPlayer(d.ClassQuests.Chains, Game.Class(), Game.Race(), faction)
   if #chains == 0 then
     out[#out + 1] = { detail = L.CLASSQUEST_NONE }
     return
@@ -326,7 +350,9 @@ end
 
 -- Quest log changes and names that arrive later redraw the tab while it is open (Window.Refresh is throttled).
 local events = CreateFrame("Frame")
-events:SetScript("OnEvent", function()
+events:SetScript("OnEvent", function(_, event, id)
+  if event == "QUEST_DATA_LOAD_RESULT" and not ClassQuests.DataArrived("quest", id) then return end
+  if event == "ITEM_DATA_LOAD_RESULT" and not ClassQuests.DataArrived("item", id) then return end
   if ns.Window and ns.Window.IsShown() and ns.Window.tab == "quests" then ns.Window.Refresh() end
 end)
 for _, e in ipairs({ "QUEST_ACCEPTED", "QUEST_TURNED_IN", "QUEST_REMOVED", "QUEST_LOG_UPDATE",

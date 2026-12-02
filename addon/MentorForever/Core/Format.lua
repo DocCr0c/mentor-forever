@@ -187,7 +187,9 @@ local function checkPlaystyle(rep, g)
         if not isInt(st.level, 1, 60) then rep:add("error", st, "range", where .. ".level", 1, 60) end
         if checkArray(rep, st, st.order, where .. ".order", 12, true) then
           for _, k in ipairs(st.order) do
-            if not Format.PLAYSTYLE_STATS[k] then rep:add("warn", st, "badValue", where .. ".order", tostring(k)) end
+            -- A non-text entry (null, number, list) would break the tab; an unknown name is only a warning.
+            if type(k) ~= "string" then rep:add("error", st, "type", where .. ".order", "string")
+            elseif not Format.PLAYSTYLE_STATS[k] then rep:add("warn", st, "badValue", where .. ".order", k) end
           end
         end
         checkText(rep, st, st.note, where .. ".note", false)
@@ -218,8 +220,10 @@ local function checkPlaystyle(rep, g)
                   if not isItemId(id) then rep:add("error", it, "range", w2 .. ".alt", 1, 999999) end
                 end
               end
-              if it.how ~= nil and not Format.GEAR_HOW[it.how] then
-                rep:add("warn", it, "badValue", w2 .. ".how", tostring(it.how))
+              if it.how ~= nil and type(it.how) ~= "string" then
+                rep:add("error", it, "type", w2 .. ".how", "string")
+              elseif it.how ~= nil and not Format.GEAR_HOW[it.how] then
+                rep:add("warn", it, "badValue", w2 .. ".how", it.how)
               end
               checkText(rep, it, it.place, w2 .. ".place", false, 80)
               checkText(rep, it, it.note, w2 .. ".note", false)
@@ -411,7 +415,8 @@ function Format.Parse(text)
   local _, headerLines = before:gsub("\n", "")
   local body = text:sub(e + 1)
   -- AIs often wrap the text in ``` fences; ignore them
-  body = body:gsub("\n```%s*$", "\n"):gsub("^%s*```[%w]*\n", "\n")
+  -- (the blank lines before the fence stay, so error line numbers still match the pasted text)
+  body = body:gsub("\n```%s*$", "\n"):gsub("^(%s*)```[%w]*\n", "%1\n")
   local data, lines, line, extra = ns.Json.Decode(body, headerLines + 1)
   if data == nil then
     rep.lastLine = line

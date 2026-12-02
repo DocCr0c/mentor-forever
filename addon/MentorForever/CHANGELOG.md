@@ -22,6 +22,52 @@ Feld „Changelog“ von CurseForge kopieren. Dieser Kommentar darf stehen bleib
 
 Nothing yet. / Noch nichts.
 
+## 1.10.0 (2026-12-02)
+
+Final bug-fix release: a review of all code since 1.0.0. No new features; from now on only the guides are updated.
+
+### Fixed
+
+- Pets tab: your own pet no longer shows up under "In the stable" while it is dismissed or dead.
+- Pets tab: the remembered stable is no longer emptied when the game sends a stable update away from the stable master.
+- Pets tab: happiness, food, ammunition and item names update while the tab is open, and the pet's family icon shows even if the Taming tab was never opened.
+- Ammunition: no ammo warnings or ammo advice when the realm does not need ammunition; an ammo pouch no longer counts as a quiver for arrows (and the other way round).
+- Pet abilities: for a pet family Mentor cannot recognise, abilities only some families learn are no longer listed as missing.
+- Quests tab: Skyborne only see the class quest chains of their own faction.
+- Quests tab: quests or items the game cannot load no longer make the tab redraw over and over.
+- Macros: Mentor now knows that a character has 30 macro slots (not 18), so guide macros no longer end up as account-wide macros early.
+- Waypoints: a quest, taming or stable waypoint is no longer removed or moved by an older "Find trainer" route.
+- Find trainer: weapon masters and other trainers without spells of your guide are no longer remembered as class trainers.
+- Guide switch preview: only counts spells and items for your own race (priest racial spells were listed as missing).
+- Guides: characters that never chose a guide also use a newer imported copy of the built-in guide; a pinned edition is found even when the other copy with the same ID is newer.
+- Import: a playstyle with a stat or "how" value that is not text is refused instead of breaking the Playstyle tab later; error line numbers are right again when the text starts with a code fence.
+- Playstyle tab: unknown values show as written instead of as an internal key; Mentor's lines in the character window tooltips appear right away.
+- Window: switching tabs starts at the top of the list.
+- Levels tab: when two macros replace the same macro, the earlier replacement already hides it.
+- Checking a talent link no longer hides the notice that your chosen guide edition is missing; bug reports only say "from talent link" for such guides.
+
+### Deutsch
+
+Letztes Fehlerkorrektur-Release: eine Durchsicht des ganzen Codes seit 1.0.0. Keine neuen Funktionen; ab jetzt werden nur noch die Guides aktualisiert.
+
+- Reiter „Begleiter“: Dein eigenes Tier steht nicht mehr unter „Im Stall“, wenn es weggeschickt oder tot ist.
+- Reiter „Begleiter“: Der gemerkte Stall wird nicht mehr geleert, wenn das Spiel fern vom Stallmeister eine Stall-Änderung meldet.
+- Reiter „Begleiter“: Zufriedenheit, Futter, Munition und Gegenstandsnamen aktualisieren sich bei offenem Reiter, und das Familiensymbol des Tiers erscheint auch, wenn der Reiter „Zähmen“ noch nie offen war.
+- Munition: Keine Munitionswarnungen und -tipps mehr, wenn der Realm keine Munition braucht; ein Munitionsbeutel zählt bei Pfeilen nicht mehr als Köcher (und umgekehrt).
+- Begleiter-Fähigkeiten: Bei einer Tierfamilie, die Mentor nicht erkennt, stehen Fähigkeiten nur bestimmter Familien nicht mehr als fehlend da.
+- Reiter „Quests“: Himmelsgeborene sehen nur die Klassenquest-Ketten ihrer eigenen Fraktion.
+- Reiter „Quests“: Quests oder Gegenstände, die das Spiel nicht laden kann, lassen den Reiter nicht mehr ständig neu zeichnen.
+- Makros: Mentor weiß jetzt, dass ein Charakter 30 Makroplätze hat (nicht 18); Guide-Makros landen also nicht mehr zu früh als accountweite Makros.
+- Wegmarken: Eine Quest-, Zähm- oder Stallmeister-Wegmarke wird nicht mehr von einem älteren „Lehrer finden“-Weg entfernt oder versetzt.
+- Lehrer finden: Waffenmeister und andere Lehrer ohne Zauber deines Guides werden nicht mehr als Klassenlehrer gemerkt.
+- Vorschau beim Guide-Wechsel: zählt nur Zauber und Gegenstände deines eigenen Volks (Volkszauber der Priester standen als fehlend da).
+- Guides: Charaktere ohne gewählten Guide nutzen auch eine neuere importierte Kopie des eingebauten Guides; eine festgelegte Fassung wird auch gefunden, wenn die andere Kopie mit derselben Kennung neuer ist.
+- Import: Eine Spielweise mit einem Wert oder einer Herkunft, die kein Text ist, wird abgelehnt, statt später den Reiter „Spielweise“ zu stören; Fehlerzeilen stimmen wieder, wenn der Text mit einem Code-Block beginnt.
+- Reiter „Spielweise“: Unbekannte Werte erscheinen wie geschrieben statt als interner Schlüssel; Mentors Zeilen in den Tooltips des Charakterfensters erscheinen sofort.
+- Fenster: Beim Wechsel des Reiters beginnt die Liste oben.
+- Reiter „Stufen“: Ersetzen zwei Makros dasselbe Makro, blendet schon die frühere Ersetzung es aus.
+- Ein geprüfter Talent-Link blendet den Hinweis auf eine fehlende gewählte Guide-Fassung nicht mehr aus; Fehlerberichte nennen „from talent link“ nur noch bei solchen Guides.
+
 ## 1.9.0 (2026-12-02)
 
 The last two classes get their standard guide: Shaman (Enhancement) and Druid (Feral), level 1 to 60 with endgame part, playstyle tab and class quests. Every class now has a built-in guide.

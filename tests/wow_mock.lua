@@ -84,8 +84,9 @@ DEFAULT_CHAT_FRAME = { AddMessage = function(_, m) table.insert(MOCK.printed, m)
 UISpecialFrames = {}
 ChatFontNormal = {}
 LOCALIZED_CLASS_NAMES_MALE = { HUNTER = "Jäger" }
-MAX_CHARACTER_MACROS = 18
-MAX_ACCOUNT_MACROS = 120
+-- Forever has no MAX_*_MACROS globals; its macro UI reads Constants.MacroConsts (MacroConstantsDocumentation).
+Constants = Constants or {}
+Constants.MacroConsts = { MAX_ACCOUNT_MACROS = 120, MAX_CHARACTER_MACROS = 30 }
 SlashCmdList = {}
 function GameTooltip_Hide() end
 function tinsert(t, v) table.insert(t, v) end
@@ -272,6 +273,7 @@ MOCK.containers, MOCK.items, MOCK.inventory, MOCK.stable = {}, {}, {}, {}
 Constants = Constants or {}
 Constants.PetConsts = { MAX_STABLE_SLOTS = 2 }
 NUM_BAG_SLOTS = 4
+C_PaperDollInfo = { AmmoNeeded = function() return MOCK.ammoNeeded ~= false end }
 function HasPetUI() return MOCK.petLevel ~= nil, MOCK.petLevel ~= nil end
 C_PetInfo = {
   GetPetHappiness = function() return MOCK.happiness, 100, 0 end,

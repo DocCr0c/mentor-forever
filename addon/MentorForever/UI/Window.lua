@@ -687,6 +687,8 @@ local function restorePosition()
 end
 
 local function setTab(name)
+  -- Another tab starts at the top; the scroll frame is shared and would keep the old position.
+  if name ~= Window.tab and scroll then scroll:SetVerticalScroll(0) end
   Window.tab = name
   if MentorForeverDB then MentorForeverDB.tab = name end
   Window.Refresh(true)

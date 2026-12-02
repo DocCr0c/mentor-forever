@@ -384,6 +384,15 @@ function Game.MacroOnBar(m)
   return name ~= nil and onBarCache.name[name] == true
 end
 
+-- Macro slots per character and per account. Forever's macro UI reads Constants.MacroConsts (30 and 120); the old
+-- globals are only a fallback.
+function Game.MacroLimits()
+  local c = Constants and Constants.MacroConsts
+  local maxChar = (c and c.MAX_CHARACTER_MACROS) or MAX_CHARACTER_MACROS or 30
+  local maxAcc = (c and c.MAX_ACCOUNT_MACROS) or MAX_ACCOUNT_MACROS or 120
+  return maxChar, maxAcc
+end
+
 -- Creates or updates the macro. A macro that replaces another one takes over its slot.
 -- Returns (index) or (nil, reason): combat, loading, toolong, full, api, taken (own macro of the same name).
 function Game.EnsureMacro(m, guide)
@@ -412,11 +421,11 @@ function Game.EnsureMacro(m, guide)
     return res or idx
   end
   local _, numChar = GetNumMacros()
-  local maxChar = MAX_CHARACTER_MACROS or 18
+  local maxChar, maxAcc = Game.MacroLimits()
   local perChar = (numChar or 0) < maxChar
   if not perChar then
     local numAcc = GetNumMacros()
-    if (numAcc or 0) >= (MAX_ACCOUNT_MACROS or 120) then return nil, "full" end
+    if (numAcc or 0) >= maxAcc then return nil, "full" end
   end
   local ok, res = pcall(CreateMacro, name, macroIcon(m), body, perChar)
   if not ok or not res then return nil, "full" end

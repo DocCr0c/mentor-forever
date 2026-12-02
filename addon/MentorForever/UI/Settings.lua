@@ -314,6 +314,8 @@ end
 function Settings_.PreviewText(g)
   local Switch = ns.Switch
   local level = Game.Level() or 1
+  -- Only what applies to this character's race (e.g. priest racial spells), as the guide will show it.
+  g = ns.Guides.ForRace(g, Game.Race()) or g
   local p = Switch.Preview(g, level, {
     nodes = Game.TalentNodes(),
     nodeOf = function(t) local n = Game.TalentNode(t, g.class); return n and n.nodeID end,

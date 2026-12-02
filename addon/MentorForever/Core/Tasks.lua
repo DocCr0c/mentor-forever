@@ -58,7 +58,11 @@ end
 -- Due tasks up to the player's level. A replaced macro drops out as soon as its replacement is due.
 function Tasks.Due(g, tasks, level)
   local replacedBy = {}
-  for _, m in ipairs(g.macros or {}) do if m.replaces then replacedBy[m.replaces] = m end end
+  -- Several macros may replace the same one; the earliest replacement counts.
+  for _, m in ipairs(g.macros or {}) do
+    local r = m.replaces and replacedBy[m.replaces]
+    if m.replaces and (not r or (tonumber(m.level) or 0) < (tonumber(r.level) or 0)) then replacedBy[m.replaces] = m end
+  end
   local out = {}
   for _, t in ipairs(tasks) do
     if Tasks.IsDue(t.level, level) then

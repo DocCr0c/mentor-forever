@@ -154,7 +154,10 @@ function PetCare.StabledPets()
   local activeKey = Game.PetKey()
   local out = {}
   for _, p in ipairs(s.pets) do
-    if type(p) == "table" and p.name and Game.PetKeyOf(p.name, p.family) ~= activeKey then out[#out + 1] = p end
+    -- Slot 1 is the current pet, not a stabled one, even while it is dismissed or dead.
+    if type(p) == "table" and p.name and not p.current and Game.PetKeyOf(p.name, p.family) ~= activeKey then
+      out[#out + 1] = p
+    end
   end
   return out, s.seen
 end
@@ -162,7 +165,9 @@ end
 -- Abilities per pet (point 31) ------------------------------------------------------------------------------------
 
 local function familyFits(rank, familyKey)
-  if not (rank and familyKey) then return true end
+  if not rank then return true end
+  -- Unknown family (e.g. a client language without family names): family-only ranks cannot be confirmed.
+  if not familyKey then return type(rank.families) ~= "table" end
   if type(rank.families) == "table" then
     for _, f in ipairs(rank.families) do if f == familyKey then return true end end
     return false

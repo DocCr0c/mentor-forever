@@ -3,3 +3,4 @@ dist/
 *.zip
 __pycache__/
 .release/
+.ruff_cache/
