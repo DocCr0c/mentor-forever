@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: Mentor Forever – Druid
+## Title-deDE: Mentor Forever – Druide
+## Title-frFR: Mentor Forever – Druide
+## Title-esES: Mentor Forever – Druida
+## Title-esMX: Mentor Forever – Druida
+## Title-ptBR: Mentor Forever – Druida
+## Title-ruRU: Mentor Forever – Друид
+## Notes: Druid guide for Mentor Forever. Loaded when needed.
+## Notes-deDE: Druide-Guide für Mentor Forever. Wird bei Bedarf geladen.
+## Author: DocCr0c
+## X-License: GPL-3.0-only
+## Version: 1.9.0
+## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
+## Dependencies: MentorForever
+## LoadOnDemand: 1
+
+Guide.lua

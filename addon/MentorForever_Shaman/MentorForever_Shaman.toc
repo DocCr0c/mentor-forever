@@ -1,0 +1,18 @@
+## Interface: 16001
+## Title: Mentor Forever – Shaman
+## Title-deDE: Mentor Forever – Schamane
+## Title-frFR: Mentor Forever – Chaman
+## Title-esES: Mentor Forever – Chamán
+## Title-esMX: Mentor Forever – Chamán
+## Title-ptBR: Mentor Forever – Xamã
+## Title-ruRU: Mentor Forever – Шаман
+## Notes: Shaman guide for Mentor Forever. Loaded when needed.
+## Notes-deDE: Schamane-Guide für Mentor Forever. Wird bei Bedarf geladen.
+## Author: DocCr0c
+## X-License: GPL-3.0-only
+## Version: 1.9.0
+## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
+## Dependencies: MentorForever
+## LoadOnDemand: 1
+
+Guide.lua
