@@ -978,8 +978,8 @@ def smoke():
       end)
       step('Tool macros', function()
         local TM = NS.ToolMacros
-        assert(#TM.Available('HUNTER') == 4 and #TM.Available('WARRIOR') == 2,
-          'pet trainer and taming macros only for hunters')
+        assert(#TM.Available('HUNTER') == 5 and #TM.Available('WARRIOR') == 2,
+          'pet trainer, taming and stable macros only for hunters')
         local t = TM.LIST[2]
         local n = #MOCK.macros
         local idx, why, m = TM.Ensure(t)
@@ -1478,6 +1478,158 @@ def smoke():
         MOCK.class = 'WARRIOR'; NS.Window.Refresh(true); MOCK.class = 'HUNTER'
         assert(NS.Window.tab == 'now' and not MentorForeverFrame.tabs.tame:IsShown(), 'taming tab visible for warriors')
         MOCK.level = 13
+      end)
+      step('Pets tab: no pet, warriors', function()
+        local H = NS.Modules.Get('hunter')
+        MOCK.petLevel, MOCK.petFamily = nil, nil
+        local rows = NS.Window.Entries('pets')
+        local text = {}
+        for _, e in ipairs(rows) do text[#text + 1] = (e.header or '') .. (e.title or '') .. (e.detail or '') end
+        text = table.concat(text, '\n')
+        assert(text:find(NS.L.PETS_NO_PET, 1, true), 'no hint without a pet: ' .. text)
+        assert(text:find(NS.L.PETS_STABLE_UNKNOWN, 1, true), 'no hint without a stable visit')
+        assert(text:find(NS.L.AMMO_NO_WEAPON, 1, true), 'no hint without a ranged weapon')
+        assert(text:find(NS.L.STABLE_NONE_KNOWN, 1, true), 'no hint without stable masters')
+        MentorForeverFrame.tabs.pets:Click(); MOCK.runTimers()
+        assert(NS.Window.tab == 'pets', 'pets tab does not open')
+        MOCK.class = 'WARRIOR'; NS.Window.Refresh(true); MOCK.class = 'HUNTER'
+        assert(NS.Window.tab == 'now' and not MentorForeverFrame.tabs.pets:IsShown(), 'pets tab visible for warriors')
+        SlashCmdList.MENTORFOREVER('begleiter'); MOCK.runTimers()
+        assert(NS.Window.tab == 'pets', 'command does not open the pets tab')
+        assert(H.PetTab and H.PetCare and H.Ammo and H.Stables, 'module parts not exposed')
+      end)
+      step('Pets tab: food and happiness', function()
+        local H = NS.Modules.Get('hunter')
+        MOCK.level, MOCK.petLevel, MOCK.petFamily = 20, 20, 'Wolf'
+        MentorForeverCharDB.petsLearned = nil
+        MOCK.items[117] = { name = 'Zähes Trockenfleisch', icon = 133972 }
+        MOCK.items[4536] = { name = 'Glänzender roter Apfel', icon = 133975 }
+        MOCK.edible = { [117] = true }
+        MOCK.bags = { [0] = { size = 4, [1] = { id = 117, count = 3 }, [2] = { id = 4536, count = 5 },
+                              [3] = { id = 117, count = 2 } } }
+        local food = H.PetCare.FoodInBags()
+        assert(#food == 1 and food[1].itemID == 117 and food[1].count == 5, 'food in bags wrong')
+        local rows = NS.Window.Entries('pets')
+        local all = {}
+        for _, e in ipairs(rows) do all[#all + 1] = (e.title or '') .. ' ' .. (e.detail or '') end
+        all = table.concat(all, '\n')
+        assert(all:find('Zähes Trockenfleisch (5)', 1, true) and not all:find('Apfel', 1, true), 'food list: ' .. all)
+        assert(all:find('Fleisch, Fisch', 1, true), 'diet missing: ' .. all)
+        assert(all:find(NS.L.PETS_HAPPINESS_3, 1, true), 'happiness missing')
+        assert(all:find('Fehlt laut Guide', 1, true), 'missing abilities not shown: ' .. all)
+        -- Reminder: once per drop, not when summoning, not when switched off
+        H.PetCare.ResetHappiness()
+        local n = #MOCK.printed
+        MOCK.happiness = 2; MOCK.fire('UNIT_HAPPINESS', 'pet')
+        assert(#MOCK.printed == n + 1 and MOCK.printed[#MOCK.printed]:find('Zähes Trockenfleisch', 1, true)
+          and MOCK.printed[#MOCK.printed]:find('Zauber6991', 1, true), 'no food reminder')
+        MOCK.fire('UNIT_HAPPINESS', 'pet')
+        assert(#MOCK.printed == n + 1, 'reminder repeated without a drop')
+        MOCK.edible = {}
+        MOCK.happiness = 1; MOCK.fire('UNIT_HAPPINESS', 'pet')
+        assert(MOCK.printed[#MOCK.printed]:find('Fleisch, Fisch', 1, true), 'no diet when there is no food')
+        MOCK.happiness = 3; MOCK.fire('UNIT_HAPPINESS', 'pet')
+        H.PetCare.SetRemindEnabled(false)
+        n = #MOCK.printed
+        MOCK.happiness = 2; MOCK.fire('UNIT_HAPPINESS', 'pet')
+        assert(#MOCK.printed == n, 'reminder despite the setting')
+        H.PetCare.SetRemindEnabled(true)
+        MOCK.happiness = 3; MOCK.edible = {}; MOCK.bags = {}
+      end)
+      step('Stable visit: pets and stable master', function()
+        local H = NS.Modules.Get('hunter')
+        local learned = NS.activeGuide.petAbilities[1].items[1].spells[1]
+        MOCK.stable = {
+          [1] = { name = 'Testlehrer', level = 20, familyName = 'Wolf', icon = 1, happinessLevel = 3,
+                  petAbilities = {} },
+          [2] = { name = 'Kralle', level = 18, familyName = 'Katze', icon = 132185, happinessLevel = 2,
+                  petAbilities = { learned }, foods = { 'Fleisch', 'Fisch' } },
+        }
+        MOCK.npcGuid = 'Creature-0-0-0-0-6749-0'
+        MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1429, 0.428, 0.659
+        MOCK.fire('PET_STABLE_SHOW')
+        local seen = MentorForeverDB.trainersSeen[6749]
+        assert(seen and seen.kind == 'stable' and seen.map == 1429, 'stable master not remembered')
+        local st = MentorForeverCharDB.modules.hunter.stable
+        assert(st and #st.pets == 2 and st.seen, 'stable not remembered')
+        local pets = H.PetCare.StabledPets()
+        assert(#pets == 1 and pets[1].name == 'Kralle', 'summoned pet listed as stabled')
+        local rows = NS.Window.Entries('pets')
+        local kralle
+        for _, e in ipairs(rows) do if (e.title or ''):find('Kralle', 1, true) then kralle = e end end
+        assert(kralle and kralle.detail:find('Kann:', 1, true) and kralle.detail:find('Stallbesuch', 1, true),
+          'stabled pet incomplete: ' .. tostring(kralle and kralle.detail))
+        -- Find nearest and the map
+        MOCK.playerX, MOCK.playerY = 0.5, 0.4
+        MOCK.waypoint = nil
+        SlashCmdList.MENTORFOREVER('stable')
+        assert(MOCK.waypoint and MOCK.waypoint.uiMapID == 1429, 'stable master not marked')
+        assert(MOCK.printed[#MOCK.printed - 1]:find('Stallmeister', 1, true), 'found text not about stable masters')
+        MOCK.npcGuid = 'Creature-0-0-0-0-6749-0'
+        MOCK.fire('PET_STABLE_SHOW')
+        assert(MOCK.waypoint == nil and NS.Travel.active == nil, 'marker stays after arriving at the stable master')
+        WorldMapFrame:Show(); MOCK.mapID = 1429; WorldMapFrame:RefreshAll()
+        local pin
+        for _, p in ipairs(MOCK.pins['MentorForeverTamingPinTemplate'] or {}) do
+          if p.spot.stable then pin = p end
+        end
+        assert(pin and pin.spot.stable.npc == 6749, 'no stable master on the map')
+        pin:OnMouseEnter()
+        assert(table.concat(MOCK.tooltip, '\n'):find('Stallmeister', 1, true), 'tooltip without stable master')
+        MOCK.waypoint = nil; pin:OnMouseClickAction('LeftButton')
+        assert(MOCK.waypoint, 'click on the stable pin sets no waypoint')
+        H.Stables.SetMapEnabled(false)
+        for _, p in ipairs(MOCK.pins['MentorForeverTamingPinTemplate'] or {}) do
+          assert(not p.spot.stable, 'stable pin despite the setting')
+        end
+        H.Stables.SetMapEnabled(true)
+        WorldMapFrame:Hide(); MOCK.npcGuid = nil; MOCK.waypoint = nil
+        MOCK.playerMap, MOCK.playerX, MOCK.playerY = 1429, 0.5, 0.4
+        MOCK.class = 'WARRIOR'; local n = #MOCK.printed; NS.Trainers.FindAndMark('stable'); MOCK.class = 'HUNTER'
+        assert(MOCK.printed[n + 1]:find(NS.L.STABLE_ONLY_HUNTER, 1, true), 'stable masters offered to warriors')
+      end)
+      step('Ammo and quiver', function()
+        local H = NS.Modules.Get('hunter')
+        MOCK.items[2504] = { name = 'Bogen', icon = 135490, class = 2, sub = 2 }
+        MOCK.items[2512] = { name = 'Grober Pfeil', icon = 132382, class = 6, sub = 2, stack = 200 }
+        MOCK.items[2515] = { name = 'Scharfer Pfeil', icon = 132382, class = 6, sub = 2, stack = 200 }
+        MOCK.items[2101] = { name = 'Leichter Köcher', icon = 134407, class = 11, sub = 2 }
+        MOCK.items[11362] = { name = 'Mittlerer Köcher', icon = 134407, class = 11, sub = 2 }
+        MOCK.inventory = { [18] = 2504, [0] = 2512, [21] = 2101 }
+        MOCK.bags = { [1] = { size = 6 } }
+        MOCK.ammoCount = 150
+        MOCK.level = 20
+        local s = H.Ammo.State()
+        assert(s and s.kind == 'arrow' and s.count == 150 and s.stack == 200 and H.Ammo.IsLow(s), 'ammo state wrong')
+        local bag = H.Ammo.Bag()
+        assert(bag and bag.item == 2101 and bag.slots == 6 and bag.kind == 'quiver', 'quiver not read')
+        local all = {}
+        for _, e in ipairs(NS.Window.Entries('pets')) do all[#all + 1] = (e.title or '') .. ' ' .. (e.detail or '') end
+        all = table.concat(all, '\n')
+        assert(all:find('Scharfer Pfeil (ab Stufe 10)', 1, true), 'better merchant ammo missing: ' .. all)
+        assert(all:find('Mittlerer Köcher, 10 Plätze', 1, true), 'better quiver missing: ' .. all)
+        assert(all:find('Vorrat: 150', 1, true), 'supply missing')
+        -- Warnings once per state, after the bags settle
+        local n = #MOCK.printed
+        MOCK.fire('BAG_UPDATE_DELAYED'); MOCK.fire('BAG_UPDATE_DELAYED'); MOCK.runTimers()
+        assert(#MOCK.printed == n + 1 and MOCK.printed[n + 1]:find('150', 1, true), 'no low-ammo warning')
+        MOCK.fire('BAG_UPDATE_DELAYED'); MOCK.runTimers()
+        assert(#MOCK.printed == n + 1, 'warning repeated')
+        MOCK.ammoCount = 0; MOCK.fire('BAG_UPDATE_DELAYED'); MOCK.runTimers()
+        assert(MOCK.printed[#MOCK.printed]:find(NS.L.AMMO_EMPTY, 1, true), 'no out-of-ammo warning')
+        MOCK.ammoCount = 400; MOCK.fire('BAG_UPDATE_DELAYED'); MOCK.runTimers()
+        n = #MOCK.printed
+        MOCK.ammoCount = 100; MOCK.fire('BAG_UPDATE_DELAYED'); MOCK.runTimers()
+        assert(#MOCK.printed == n + 1, 'no warning after refilling and running low again')
+        -- A gun takes bullets; a wand none
+        MOCK.items[2508] = { name = 'Flinte', class = 2, sub = 3 }
+        MOCK.inventory[18] = 2508
+        assert(H.Ammo.Kind() == 'bullet', 'gun does not use bullets')
+        MOCK.items[5069] = { name = 'Zauberstab', class = 2, sub = 19 }
+        MOCK.inventory[18] = 5069
+        assert(H.Ammo.Kind() == nil and H.Ammo.Check() == nil, 'wand uses ammo')
+        MOCK.inventory, MOCK.bags, MOCK.ammoCount, MOCK.level, MOCK.petLevel, MOCK.petFamily = {}, {}, nil, 13, nil, nil
+        MOCK.stable = {}
       end)
       step('Minimap', function()
         MentorForeverMinimapButton:Click('LeftButton'); MentorForeverMinimapButton:Click('RightButton')

@@ -56,6 +56,15 @@
    "ptBR": "Tudo",
    "ruRU": "Все"
   },
+  "AMMOSLOT": {
+   "deDE": "Munition",
+   "enUS": "Ammo",
+   "esES": "Munición",
+   "esMX": "Munición",
+   "frFR": "Munitions",
+   "ptBR": "Munição",
+   "ruRU": "Боеприпасы"
+  },
   "APPLY": {
    "deDE": "Übernehmen",
    "enUS": "Apply",
@@ -154,6 +163,15 @@
    "frFR": "Voulez-vous oublier tous vos talents ?",
    "ptBR": "Deseja desaprender todos os talentos?",
    "ruRU": "Вы уверены, что хотите забыть свои таланты?"
+  },
+  "CONTAINER_SLOTS": {
+   "deDE": "%1$d Platz %2$s",
+   "enUS": "%d Slot %s",
+   "esES": "%2$s de %1$d casillas",
+   "esMX": "%2$s de %1$d casillas",
+   "frFR": "%2$s %1$d emplacements",
+   "ptBR": "%2$s de %1$d compartimentos",
+   "ruRU": "%2$s (%1$d |4ячейка:ячейки:ячеек;)"
   },
   "CONTINENT": {
    "deDE": "Kontinent",
@@ -299,6 +317,15 @@
    "ptBR": "Importar",
    "ruRU": "Импорт"
   },
+  "INVTYPE_QUIVER": {
+   "deDE": "Köcher",
+   "enUS": "Quiver",
+   "esES": "Carcaj",
+   "esMX": "Carcaj",
+   "frFR": "Carquois",
+   "ptBR": "Aljava",
+   "ruRU": "Колчан"
+  },
   "ITEM_MIN_LEVEL": {
    "deDE": "Benötigt Stufe %d",
    "enUS": "Requires Level %d",
@@ -416,6 +443,15 @@
    "ptBR": "Selecionar todos",
    "ruRU": "Выбрать все"
   },
+  "MERCHANT": {
+   "deDE": "Händler",
+   "enUS": "Merchant",
+   "esES": "Mercader",
+   "esMX": "Mercader",
+   "frFR": "Marchand",
+   "ptBR": "Mercador",
+   "ruRU": "Торговец"
+  },
   "MINIMAP_LABEL": {
    "deDE": "Minikarte",
    "enUS": "Minimap",
@@ -506,6 +542,15 @@
    "ptBR": "opcional",
    "ruRU": "дополнительно"
   },
+  "PET": {
+   "deDE": "Begleiter",
+   "enUS": "Pet",
+   "esES": "Mascota",
+   "esMX": "Mascota",
+   "frFR": "Fam.",
+   "ptBR": "Ajudante",
+   "ruRU": "Питомец"
+  },
   "PETS": {
    "deDE": "Begleiter",
    "enUS": "Pets",
@@ -524,14 +569,50 @@
    "ptBR": "O nível da criatura é alto demais para que possa você domá-la",
    "ruRU": "Вы не можете приручить это животное, оно слишком высокого уровня"
   },
-  "PETTAME_UNITSCANTTAME": {
-   "deDE": "Ihr könnt Kreaturen nicht zähmen.",
-   "enUS": "You cannot tame creatures",
-   "esES": "No puedes domesticar criaturas",
-   "esMX": "No puedes domesticar criaturas",
-   "frFR": "Vous ne pouvez pas dompter de créatures",
-   "ptBR": "Você não pode domar criaturas",
-   "ruRU": "Вы не можете приручать животных"
+  "PET_DAMAGE_PERCENTAGE": {
+   "deDE": "Verursacht %d %% des normalen Schadens.",
+   "enUS": "Causes %d%% of normal damage",
+   "esES": "Causa %d%% de daño normal",
+   "esMX": "Inflige %d%% de daño normal",
+   "frFR": "Cause %d%% des dégâts normaux.",
+   "ptBR": "Causa %d%% de dano normal",
+   "ruRU": "Наносит %d%% от нормального урона"
+  },
+  "PET_DIET_TEMPLATE": {
+   "deDE": "|cffffd200Ernährung:|r %s",
+   "enUS": "|cffffd200Diet:|r %s",
+   "esES": "|cffffd200Dieta:|r %s",
+   "esMX": "|cffffd200Dieta:|r %s",
+   "frFR": "|cffffd200Régime :|r %s",
+   "ptBR": "|cffffd200Dieta:|r %s",
+   "ruRU": "|cffffd200Рацион питания:|r %s"
+  },
+  "PET_HAPPINESS1": {
+   "deDE": "Unzufrieden",
+   "enUS": "Unhappy",
+   "esES": "Descontento",
+   "esMX": "Descontento",
+   "frFR": "Mécontent",
+   "ptBR": "Infeliz",
+   "ruRU": "Несчастлив"
+  },
+  "PET_HAPPINESS2": {
+   "deDE": "Zufrieden",
+   "enUS": "Content",
+   "esES": "Contenido",
+   "esMX": "Contento",
+   "frFR": "Content",
+   "ptBR": "Contente",
+   "ruRU": "Доволен"
+  },
+  "PET_HAPPINESS3": {
+   "deDE": "Glücklich",
+   "enUS": "Happy",
+   "esES": "Feliz",
+   "esMX": "Feliz",
+   "frFR": "Heureux",
+   "ptBR": "Feliz",
+   "ruRU": "Счастлив"
   },
   "PET_SPELLS_TEMPLATE": {
    "deDE": "|cffffd200Begleiterfähigkeiten:|r %s",
@@ -650,6 +731,15 @@
    "ptBR": "Feitiços",
    "ruRU": "Заклинания"
   },
+  "SPELL_FAILED_NO_AMMO": {
+   "deDE": "Keine Munition",
+   "enUS": "Out of ammo",
+   "esES": "Sin munición",
+   "esMX": "Sin munición",
+   "frFR": "Plus de munitions",
+   "ptBR": "Sem munição",
+   "ruRU": "Кончились боеприпасы."
+  },
   "SPELL_FAILED_TRAINING_POINTS": {
    "deDE": "Nicht genug Ausbildungspunkte",
    "enUS": "Not enough training points",
@@ -658,6 +748,33 @@
    "frFR": "Pas assez de points d'entraînement",
    "ptBR": "Pontos de treinamento insuficientes",
    "ruRU": "Недостаточно очков обучения."
+  },
+  "STABLED_PETS": {
+   "deDE": "Tiere im Stall",
+   "enUS": "Stabled Pets",
+   "esES": "Mascotas en el establo",
+   "esMX": "Mascotas en el establo",
+   "frFR": "Familiers à l’écurie",
+   "ptBR": "Mascotes no estábulo",
+   "ruRU": "В стойле"
+  },
+  "STABLES": {
+   "deDE": "Ställe",
+   "enUS": "Stables",
+   "esES": "Establo",
+   "esMX": "Establos",
+   "frFR": "Ecuries",
+   "ptBR": "Estábulos",
+   "ruRU": "Стойла"
+  },
+  "STABLE_SUMMONED_PET_LABEL": {
+   "deDE": "Aktuell beschworener Begleiter",
+   "enUS": "Currently Summoned Pet",
+   "esES": "Mascota invocada actual",
+   "esMX": "Mascota invocada actualmente",
+   "frFR": "Familier actuellement invoqué",
+   "ptBR": "Ajudante evocado no momento",
+   "ruRU": "Призванный питомец"
   },
   "TALENT": {
    "deDE": "Talent",
