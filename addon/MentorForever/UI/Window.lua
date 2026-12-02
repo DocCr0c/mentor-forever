@@ -136,6 +136,27 @@ local function petWaitLine(need, have)
   return "|cffaaaaaa" .. L.PET_WAIT_LEVEL:format(need, have) .. "|r"
 end
 
+-- Gold line for trainer spells: "About 1g 20s (prices from your trainer visits), you have 85s", plus how
+-- many prices Mentor does not know yet. Empty without any spells.
+local function goldLine(ids)
+  if not ids or #ids == 0 then return "" end
+  local Switch = ns.Switch
+  local total, unknown = Switch.Cost(ids, Switch.Price)
+  local line
+  if unknown == #ids then
+    line = L.SWITCH_PRICES_UNKNOWN
+  else
+    line = L.TRAINER_GOLD_ABOUT:format(Util.Money(total), Util.Money(GetMoney and GetMoney() or 0))
+    if unknown > 0 then line = line .. " " .. L.TRAINER_GOLD_SOME_UNKNOWN:format(unknown) end
+  end
+  return "|cffaaaaaa" .. line .. "|r"
+end
+
+-- Item name for a key item, with the ID until the game has loaded the name.
+local function itemLabel(k)
+  return Game.ItemName(k.item) or L.SWITCH_ITEM_ID:format(k.item)
+end
+
 -- Entries for a tab. Each entry: { header = text } or
 -- { icon, frame, title, detail, action = { text, func }, drag = func, tooltip = { … } }
 local build = {}
@@ -157,7 +178,13 @@ local function taskEntry(t, g, frameSlug)
     local notes = {}
     for _, it in ipairs(t.items) do if it.note then notes[#notes + 1] = Util.Text(it.note) end end
     if #notes > 0 then e.detail = (e.detail ~= "" and (e.detail .. "\n") or "") .. table.concat(notes, " ") end
+    e.detail = addLine(e.detail, goldLine(missing))
     e.action = { L.BTN_FIND_TRAINER, function() ns.Trainers.FindAndMark("class") end }
+  elseif t.kind == "item" then
+    local k = t.keyItem
+    e.icon = Game.ItemIcon(k.item) or ns.Media("icon", "ausruestung")
+    e.title = L.TASK_ITEM:format(itemLabel(k))
+    e.detail = Util.Text(k.why)
   elseif t.kind == "pet" then
     e.icon = ns.Media("icon", "lehrer")
     local state = Game.State()
@@ -223,6 +250,40 @@ local function currentTip(g, level)
   return best
 end
 
+-- Talent difference of the character from guide g at this level (Core/Switch.lua), nil without talent data.
+function Window.TalentDiff(g, level)
+  if not (g and g.talents and g.talentOrder) then return nil end
+  local nodes = Game.TalentNodes()
+  if not nodes then return nil end
+  return ns.Switch.TalentDiff(g, level, nodes, function(t)
+    local n = Game.TalentNode(t, g.class)
+    return n and n.nodeID
+  end)
+end
+
+-- "Reset: Name 3 → 0, …" and "Per the guide: Name 0 → 2, …" (at most six each, the rest as "+ n").
+function Window.TalentDiffText(diff)
+  local function list(entries, name)
+    local parts = {}
+    for i, e in ipairs(entries) do
+      if i > 6 then parts[#parts + 1] = L.SWITCH_MORE:format(#entries - 6); break end
+      parts[#parts + 1] = L.SWITCH_RANK_CHANGE:format(name(e), e.rank, e.target)
+    end
+    return table.concat(parts, ", ")
+  end
+  local lines = {}
+  if #diff.off > 0 then
+    lines[#lines + 1] = L.SWITCH_RESET:format(list(diff.off, function(e)
+      return e.name or (e.talent and Util.Text(e.talent.name)) or "?"
+    end))
+  end
+  if #diff.want > 0 then
+    lines[#lines + 1] = L.SWITCH_GUIDE_WANTS:format(list(diff.want, function(e) return talentInfo(e.talent) end))
+  end
+  if diff.unknown > 0 then lines[#lines + 1] = "|cffaaaaaa" .. L.SWITCH_TALENTS_UNKNOWN:format(diff.unknown) .. "|r" end
+  return table.concat(lines, "\n")
+end
+
 function build.now(g, out)
   -- Guide possibly out of date, newer edition, missing pinned edition: one hint each, at the very top.
   for _, text in ipairs(ns.Guides.Notices(g)) do
@@ -241,6 +302,12 @@ function build.now(g, out)
   if #now == 0 and #catch == 0 then
     out[#out + 1] = { icon = ns.Media("icon", "status-erledigt"), frame = "gelernt",
       title = L.WINDOW_ALL_DONE:format(level) }
+  end
+  -- Talents spent differently from the guide (talent advisor, point 28): what to reset, what the guide wants.
+  local diff = Window.TalentDiff(g, level)
+  if diff and diff.move > 0 then
+    out[#out + 1] = { icon = ns.Media("icon", "umskillen"), frame = "nachholen",
+      title = L.SWITCH_TALENTS_OFF:format(diff.move), detail = Window.TalentDiffText(diff) }
   end
   if #now > 0 then
     out[#out + 1] = { header = L.WINDOW_NEXT }
@@ -262,6 +329,12 @@ function build.now(g, out)
     out[#out + 1] = { header = L.WINDOW_PET_WAITING }
     for _, t in ipairs(waiting) do out[#out + 1] = taskEntry(t, g, "gesperrt") end
   end
+  -- Gold for the next trainer visit, when nothing is due right now (point 29). Due visits show it in their task.
+  local visit = ns.Switch.NextVisit(g, level, Game.SpellKnown, ns.Switch.Price)
+  if visit and not visit.due then
+    out[#out + 1] = { icon = ns.Media("icon", "lehrer"), frame = "gesperrt",
+      title = L.TRAINER_NEXT_VISIT:format(visit.level), detail = goldLine(visit.ids) }
+  end
   local tip = currentTip(g, level)
   if tip then
     out[#out + 1] = { header = L.WINDOW_TIP }
@@ -273,7 +346,7 @@ function build.levels(g, out)
   local state = Game.State()
   for level = 1, 60 do
     local lv = Tasks.Level(g, level)
-    if lv.talent or #lv.trainer > 0 or #lv.pet > 0 or #lv.macros > 0 or #lv.tips > 0 then
+    if lv.talent or #lv.trainer > 0 or #lv.pet > 0 or #lv.macros > 0 or #lv.tips > 0 or #lv.items > 0 then
       local head = L.LEVEL_HEADER:format(level)
       if level == state.level then head = head .. "  |cff7fd17f(" .. L.LEVEL_CURRENT .. ")|r" end
       out[#out + 1] = { header = head, level = level }
@@ -322,6 +395,11 @@ function build.levels(g, out)
           title = L.TASK_MACRO:format(Game.MacroName(m)),
           detail = addLine(Util.Text(m.note), takenHint(m, g)), drag = macroDrag(m, g),
           tooltip = { Game.MacroName(m), L.MACRO_DRAG_HINT } }
+      end
+      for _, k in ipairs(lv.items) do
+        out[#out + 1] = { icon = Game.ItemIcon(k.item) or ns.Media("icon", "ausruestung"),
+          frame = levelFrame(level, state.level, Game.HasItem(k.item) == true, "learn"),
+          title = L.TASK_ITEM:format(itemLabel(k)), detail = Util.Text(k.why) }
       end
       for _, tp in ipairs(lv.tips) do
         out[#out + 1] = { icon = ns.Media("icon", "tipp"), detail = Util.Text(tp.text) }

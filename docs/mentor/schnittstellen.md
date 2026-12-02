@@ -172,7 +172,14 @@ MentorForever_Data = {
 
 - Forever's talent window is `PlayerSpellsFrame.TalentsFrame` (Blizzard_PlayerSpells, game type "camelot", buttons from Blizzard_SharedTalentUI). Mentor hooks `OnShow` of the frame, `UpdateVisualState` of each talent button and the event `TalentDisplay.TooltipCreated` (EventRegistry). It only draws its own textures and adds tooltip lines; it never spends talent points.
 - `TalentAdvisor.Plan(guide, level, rankOf)` walks `talentOrder`: the first open point that is due is `learn` (green, "Next"), further due points `catchup` (orange), points of later levels `locked` (only the level as a word), finished talents `learned` (gold). Ranks include points set but not yet applied (`currentRank`).
+- `TalentAdvisor.Off(guide, level, nodes, guideOf)` (1.4.0): every node with more points than the guide has there at this level gets `off` (red frame, "Differs"), also nodes the guide does not use.
 - Setting `MentorForeverDB.talentAdvisor = false` switches it off (nil counts as on).
+
+### Switch preview and trainer gold (`Core/Switch.lua`, 1.4.0)
+
+- Pure logic, the game data comes in as functions: `Switch.MissingSpells(g, level, known)`, `Switch.Cost(ids, priceOf)` (sum of known prices and number of unknown ones), `Switch.NextVisit(g, level, known, priceOf)` (what is due now, else the next trainer level), `Switch.TalentTargets(g, level)`, `Switch.TalentDiff(g, level, nodes, nodeOf)` (`move` = points beyond the guide, `missing`, `unknown`, lists `off` and `want`), `Switch.MissingItems(g, level, hasItem)`, `Switch.Preview(g, level, env)`.
+- Trainer prices are in no data file: `TrainerAdvisor.RecordPrices()` remembers the price of every spell a money trainer shows on `TRAINER_SHOW` in `MentorForeverDB.trainerPrices[spellID]` (copper, as shown, reputation discount included). The last talent reset price the game asks for (`CONFIRM_TALENT_WIPE`, whether Forever sends it is to be checked) is kept in `MentorForeverDB.respecCost`.
+- `Settings.ConfirmUse(g)` shows `Settings.PreviewText(g)` in a game dialog before "Use". The "Now" tab shows the gold line in trainer tasks, the next trainer visit and the talent difference (`Window.TalentDiff`).
 
 ### Tool macros (`Core/ToolMacros.lua`)
 
@@ -205,6 +212,7 @@ A guide is a Lua table (class module) or an import text (`!MENTOR1!` followed by
 
 - `game` (optional): game version the guide is based on, `patch.build` as `GetBuildInfo()` returns it. `updated` and `game` form the stamp (`Guides.Stamp`, `Guides.StampText`) shown in the window header, the guide list and the import preview. `Guides.Staleness(g)` reports a newer client patch (the build does not count) or an age over `Guides.STALE_DAYS` (120) days.
 - `edition` (optional, 1 to 999, default 1): a new edition of the same `id` does not replace the old one. Imported older editions are kept in `MentorForeverDB.guideArchive[id][edition]`, older built-in editions in the LoadOnDemand module `MentorForever_Archive` (written by `tools/guides/archive_guide.py`). `Guides.Get(id, edition)` finds any of them, `Guides.Editions(id)` lists them newest first, `Guides.Active(class)` keeps the edition the character chose (`char.edition`) until `Guides.SetActive(id, edition)`.
+- `keyItems` (optional, at most 20, 1.4.0): `{ "item": item ID, "level": 1-60, "why": text, "races": … }`, items the guide does not work without. They become tasks `i:<item ID>` (kind `item`), checked through `state.hasItem` (`Game.HasItem`: `C_Item.GetItemCount`, `C_Item.IsEquippedItem`); the import checks `C_Item.DoesItemExistByID` (`Format.CheckGame`, `ItemExists`).
 - `talentOrder[i]` is the point at level `9 + i` (first point at level 10).
 - `spell` (optional) on a talent: spell ID of the talent definition in the trait tree (which `Game.ReadTalents` reads per node as `spellID`). `Game.TalentNode` searches by it first, then by the names. In the example 12345 is a placeholder.
 - `do`: `learn`, `skip`, `optional` or `info` (a note only, e.g. a class quest).
@@ -375,7 +383,14 @@ MentorForever_Data = {
 
 - Forevers Talentfenster ist `PlayerSpellsFrame.TalentsFrame` (Blizzard_PlayerSpells, Spieltyp „camelot“, Knöpfe aus Blizzard_SharedTalentUI). Mentor hängt sich an `OnShow` des Fensters, an `UpdateVisualState` jedes Talentknopfs und an das Ereignis `TalentDisplay.TooltipCreated` (EventRegistry). Es zeichnet nur eigene Texturen und hängt Tooltip-Zeilen an; es verteilt nie Talentpunkte.
 - `TalentAdvisor.Plan(guide, level, rankOf)` geht `talentOrder` durch: der erste offene, fällige Punkt ist `learn` (grün, „Jetzt“), weitere fällige `catchup` (orange), Punkte späterer Stufen `locked` (nur die Stufe als Wort), fertige Talente `learned` (gold). Die Ränge zählen gesetzte, noch nicht übernommene Punkte mit (`currentRank`).
+- `TalentAdvisor.Off(guide, level, nodes, guideOf)` (1.4.0): Jeder Knoten mit mehr Punkten, als der Guide dort auf dieser Stufe hat, bekommt `off` (roter Rahmen, „Anders“), auch Knoten, die der Guide nicht nutzt.
 - Einstellung `MentorForeverDB.talentAdvisor = false` schaltet ab (nil gilt als an).
+
+### Wechsel-Vorschau und Lehrer-Gold (`Core/Switch.lua`, 1.4.0)
+
+- Reine Logik, die Spieldaten kommen als Funktionen: `Switch.MissingSpells(g, level, known)`, `Switch.Cost(ids, priceOf)` (Summe der bekannten Preise und Zahl der unbekannten), `Switch.NextVisit(g, level, known, priceOf)` (was jetzt fällig ist, sonst die nächste Lehrerstufe), `Switch.TalentTargets(g, level)`, `Switch.TalentDiff(g, level, nodes, nodeOf)` (`move` = Punkte über dem Guide, `missing`, `unknown`, Listen `off` und `want`), `Switch.MissingItems(g, level, hasItem)`, `Switch.Preview(g, level, env)`.
+- Lehrerpreise stehen in keiner Datendatei: `TrainerAdvisor.RecordPrices()` merkt sich bei `TRAINER_SHOW` den Preis jedes Zaubers, den ein Lehrer gegen Geld zeigt, in `MentorForeverDB.trainerPrices[spellID]` (Kupfer, wie angezeigt, mit Ruf-Rabatt). Den letzten Preis für das Zurücksetzen der Talente, den das Spiel verlangt (`CONFIRM_TALENT_WIPE`, ob Forever das sendet, ist zu prüfen), hält `MentorForeverDB.respecCost`.
+- `Settings.ConfirmUse(g)` zeigt vor „Verwenden“ `Settings.PreviewText(g)` in einem Spieldialog. Der Reiter „Jetzt“ zeigt die Gold-Zeile in Lehrer-Aufgaben, den nächsten Lehrerbesuch und die Talent-Abweichung (`Window.TalentDiff`).
 
 ### Werkzeug-Makros (`Core/ToolMacros.lua`)
 
@@ -408,6 +423,7 @@ Ein Guide ist eine Lua-Tabelle (Klassenmodul) oder ein Import-Text (`!MENTOR1!` 
 
 - `game` (optional): Spielstand, auf dem der Guide beruht, `Patch.Build` wie `GetBuildInfo()` ihn liefert. `updated` und `game` bilden den Stand (`Guides.Stamp`, `Guides.StampText`), den Fensterkopf, Guide-Liste und Import-Vorschau zeigen. `Guides.Staleness(g)` meldet einen neueren Client-Patch (der Build zählt nicht) oder ein Alter über `Guides.STALE_DAYS` (120) Tage.
 - `edition` (optional, 1 bis 999, ohne Angabe 1): Eine neue Fassung derselben `id` ersetzt die alte nicht. Importierte ältere Fassungen bleiben in `MentorForeverDB.guideArchive[id][edition]`, ältere eingebaute im LoadOnDemand-Modul `MentorForever_Archive` (geschrieben von `tools/guides/archive_guide.py`). `Guides.Get(id, edition)` findet jede davon, `Guides.Editions(id)` listet sie neueste zuerst, `Guides.Active(class)` behält die Fassung, die der Charakter gewählt hat (`char.edition`), bis `Guides.SetActive(id, edition)`.
+- `keyItems` (optional, höchstens 20, 1.4.0): `{ "item": Gegenstand-ID, "level": 1-60, "why": Text, "races": … }`, Gegenstände, ohne die der Guide nicht funktioniert. Sie werden Aufgaben `i:<Gegenstand-ID>` (Art `item`), geprüft über `state.hasItem` (`Game.HasItem`: `C_Item.GetItemCount`, `C_Item.IsEquippedItem`); der Import prüft `C_Item.DoesItemExistByID` (`Format.CheckGame`, `ItemExists`).
 - `talentOrder[i]` ist der Punkt auf Stufe `9 + i` (erster Punkt auf Stufe 10).
 - `spell` (optional) am Talent: Zauber-ID der Talent-Definition im Trait-Baum (die `Game.ReadTalents` je Knoten als `spellID` liest). `Game.TalentNode` sucht zuerst darüber, dann über die Namen. Im Beispiel ist 12345 ein Platzhalter.
 - `do`: `learn`, `skip`, `optional` oder `info` (nur Hinweis, z. B. Klassenquest).

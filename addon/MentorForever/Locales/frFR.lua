@@ -339,6 +339,33 @@ L.SETTINGS_OLD_EDITION = "ancienne édition"
 L.IMPORT_KEEPS_EDITION = "Nouvelle édition. Votre édition précédente %d est conservée comme ancienne édition."
 L.IMPORT_OLDER_EDITION = "Il s’agit d’une ancienne édition (%d). Elle est rangée parmi les anciennes ; l’édition actuelle %d reste."
 
+-- Core: switch preview, trainer gold, key items (Core/Switch.lua)
+L.TRAINER_GOLD_ABOUT = "Environ %s (prix relevés chez vos maîtres), vous avez %s."
+L.TRAINER_GOLD_SOME_UNKNOWN = "%d prix encore inconnus."
+L.SWITCH_PRICES_UNKNOWN = "Prix encore inconnus : Mentor les retiendra lors de votre prochaine visite chez le maître."
+L.TRAINER_NEXT_VISIT = "Prochaine visite chez le maître au niveau %d"
+L.TASK_ITEM = "À obtenir : %s"
+L.SWITCH_ITEM_ID = "Objet %d"
+L.SWITCH_ITEM_MISSING = "Manquant : %s"
+L.SWITCH_TALENTS_OFF = "%d points de talent diffèrent du guide"
+L.SWITCH_RESET = "À réinitialiser : %s"
+L.SWITCH_GUIDE_WANTS = "Selon le guide : %s"
+L.SWITCH_RANK_CHANGE = "%s %d → %d"
+L.SWITCH_MORE = "+ %d autres"
+L.SWITCH_TALENTS_UNKNOWN = "Mentor ne trouve pas %d talents du guide dans le jeu."
+L.SWITCH_TALENTS_NO_DATA = "Talents : le jeu ne répond pas pour le moment."
+L.SWITCH_TALENTS = "Talents : réinitialiser %d points, en répartir %d de nouveau."
+L.SWITCH_RESPEC = "Réinitialiser les talents coûte : %s"
+L.SWITCH_RESPEC_UNKNOWN = "inconnu (à vérifier)"
+L.SWITCH_TALENTS_SAME = "Talents : déjà conformes au guide."
+L.SWITCH_SPELLS = "Maître : %d sorts manquants,"
+L.SWITCH_GOLD = "environ %s."
+L.SWITCH_SPELLS_NONE = "Maître : aucun sort manquant."
+L.SWITCH_CONFIRM = "Passer à « %s » ?\n\n%s"
+L.TALENT_WORD_OFF = "Diffère"
+L.TALENT_STATUS_OFF = "Différent du guide"
+L.TALENT_TIP_OFF = "%d points ici ; jusqu’au niveau %d, le guide en prévoit %d ici."
+
 -- Core: import errors (Core/Format.lua, Core/Json.lua)
 L.IMPORT_ERR_empty = "Le champ est vide."
 L.IMPORT_ERR_header = "L’en-tête !MENTOR1! est manquant. Copiez le texte en entier."
@@ -385,6 +412,7 @@ L.IMPORT_ERR_do = "%s : « do » doit valoir learn, skip, optional ou info, pas 
 L.IMPORT_ERR_needsSpells = "%s : apprendre ou passer nécessite des ID de sort. Sinon, utilisez \"do\": \"info\" avec un texte."  -- terms: LEARN, RENOWN_LEVEL_UP_SKIP_BUTTON, SPELLS
 L.IMPORT_ERR_spellId = "%s : « %s » n’est pas un ID de sort."  -- terms: SPELLS
 L.IMPORT_ERR_noSuchSpell = "%s : l’ID de sort %s n’existe pas dans le jeu."  -- terms: SPELLS
+L.IMPORT_ERR_noSuchItem = "%s : l’ID d’objet %s n’existe pas dans le jeu."
 L.IMPORT_ERR_token = "%s : l’espace réservé {%s} n’est pas valide. Seul {spell:ID} est autorisé."
 L.IMPORT_ERR_replaces = "%s : remplace une macro qui n’existe pas (« %s »)."  -- terms: MACRO, REPLACE
 L.IMPORT_ERR_icon = "%s : icône non valide (ignorée)."

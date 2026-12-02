@@ -74,6 +74,7 @@ end
 local function gameCheck(g, rep)
   return ns.Format.CheckGame(g, {
     SpellExists = Game.SpellExists,
+    ItemExists = Game.ItemExists,
     PlayerClass = Game.Class,
     TalentByName = function(t) return Game.TalentNode(t, g.class) end,
   }, rep)

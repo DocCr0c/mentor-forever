@@ -339,6 +339,33 @@ L.SETTINGS_OLD_EDITION = "edição anterior"
 L.IMPORT_KEEPS_EDITION = "Nova edição. A sua edição anterior %d fica guardada como edição anterior."
 L.IMPORT_OLDER_EDITION = "É uma edição anterior (%d). Ela fica guardada como edição anterior; a edição atual %d continua."
 
+-- Core: switch preview, trainer gold, key items (Core/Switch.lua)
+L.TRAINER_GOLD_ABOUT = "Cerca de %s (preços das suas visitas ao instrutor), você tem %s."
+L.TRAINER_GOLD_SOME_UNKNOWN = "%d preços ainda desconhecidos."
+L.SWITCH_PRICES_UNKNOWN = "Preços ainda desconhecidos: o Mentor vai guardá-los na sua próxima visita ao instrutor."
+L.TRAINER_NEXT_VISIT = "Próxima visita ao instrutor no nível %d"
+L.TASK_ITEM = "Obter: %s"
+L.SWITCH_ITEM_ID = "Item %d"
+L.SWITCH_ITEM_MISSING = "Falta: %s"
+L.SWITCH_TALENTS_OFF = "%d pontos de talento diferem do guia"
+L.SWITCH_RESET = "Redefinir: %s"
+L.SWITCH_GUIDE_WANTS = "Segundo o guia: %s"
+L.SWITCH_RANK_CHANGE = "%s %d → %d"
+L.SWITCH_MORE = "+ %d outros"
+L.SWITCH_TALENTS_UNKNOWN = "O Mentor não encontra %d talentos do guia no jogo."
+L.SWITCH_TALENTS_NO_DATA = "Talentos: o jogo não responde no momento."
+L.SWITCH_TALENTS = "Talentos: redefinir %d pontos, distribuir %d pontos de novo."
+L.SWITCH_RESPEC = "Redefinir talentos custa: %s"
+L.SWITCH_RESPEC_UNKNOWN = "desconhecido (a verificar)"
+L.SWITCH_TALENTS_SAME = "Talentos: já combinam com o guia."
+L.SWITCH_SPELLS = "Instrutor: faltam %d feitiços,"
+L.SWITCH_GOLD = "cerca de %s."
+L.SWITCH_SPELLS_NONE = "Instrutor: não falta nenhum feitiço."
+L.SWITCH_CONFIRM = "Mudar para \"%s\"?\n\n%s"
+L.TALENT_WORD_OFF = "Diferente"
+L.TALENT_STATUS_OFF = "Diferente do guia"
+L.TALENT_TIP_OFF = "%d pontos aqui; até o nível %d o guia tem %d aqui."
+
 -- Core: import errors (Core/Format.lua, Core/Json.lua)
 L.IMPORT_ERR_empty = "O campo está vazio."
 L.IMPORT_ERR_header = "A marca !MENTOR1! está ausente. Copie o texto inteiro."
@@ -385,6 +412,7 @@ L.IMPORT_ERR_do = "%s: \"do\" deve ser learn, skip, optional ou info, não \"%s\
 L.IMPORT_ERR_needsSpells = "%s: aprender ou pular exige IDs de feitiço. Caso contrário, use \"do\": \"info\" com um texto."  -- terms: LEARN, RENOWN_LEVEL_UP_SKIP_BUTTON, SPELLS
 L.IMPORT_ERR_spellId = "%s: \"%s\" não é um ID de feitiço."  -- terms: SPELLS
 L.IMPORT_ERR_noSuchSpell = "%s: o ID de feitiço %s não existe no jogo."  -- terms: SPELLS
+L.IMPORT_ERR_noSuchItem = "%s: o ID de item %s não existe no jogo."
 L.IMPORT_ERR_token = "%s: o marcador {%s} é inválido. Só {spell:ID} é permitido."
 L.IMPORT_ERR_replaces = "%s: substitui uma macro que não existe (\"%s\")."  -- terms: MACRO, REPLACE
 L.IMPORT_ERR_icon = "%s: ícone inválido (ignorado)."

@@ -33,6 +33,7 @@ Core\Format.lua
 Core\Media.lua
 Core\Guides.lua
 Core\Tasks.lua
+Core\Switch.lua
 Core\Game.lua
 Core\Data.lua
 Core\Waypoint.lua

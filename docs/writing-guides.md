@@ -117,6 +117,13 @@ At most 18. Mentor creates them in the game.
 - [ ] Notes cover at least: play style in short, rotation, stat priority, gear hints.
 - [ ] Notes cover what is special about the class, e.g. pets, forms, stances, totems, poisons.
 
+### Key items
+
+`keyItems` (optional): `{"item": item ID, "level": 1–60, "why": {…}}`, at most 20, optional `races`. Items the guide does not work without from that level on, e.g. a quest reward the build relies on. Mentor checks bags and gear and lists missing ones as tasks.
+
+- [ ] Every item ID from a Forever source, none guessed; the import rejects IDs the game does not know.
+- [ ] Only what the guide really needs, not a wish list.
+
 ### Languages
 
 Codes: `de`, `en`, `fr`, `es`, `pt`, `ru` (`es` covers esES and esMX, `pt` covers ptBR). Every text needs at least one language. If a language is missing, Mentor shows English, or German in a German client.
@@ -287,6 +294,13 @@ Höchstens 18. Mentor legt sie im Spiel an.
 - [ ] Ein Tipp ist ein bis drei Sätze und sagt, was jetzt zu tun ist.
 - [ ] Notizen decken mindestens ab: Spielweise in Kurzform, Rotation, Werte-Priorität, Ausrüstungshinweise.
 - [ ] Notizen nennen, was die Klasse besonders macht, z. B. Begleiter, Formen, Haltungen, Totems, Gifte.
+
+### Schlüssel-Gegenstände
+
+`keyItems` (optional): `{"item": Gegenstand-ID, "level": 1–60, "why": {…}}`, höchstens 20, optional `races`. Gegenstände, ohne die der Guide ab dieser Stufe nicht funktioniert, z. B. eine Questbelohnung, auf die der Build baut. Mentor prüft Taschen und Ausrüstung und führt fehlende als Aufgabe.
+
+- [ ] Jede Gegenstand-ID aus einer Forever-Quelle, keine geraten; der Import lehnt IDs ab, die das Spiel nicht kennt.
+- [ ] Nur, was der Guide wirklich braucht, keine Wunschliste.
 
 ### Sprachen
 

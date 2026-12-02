@@ -311,13 +311,14 @@ function Guides.ForRace(g, race)
   local function scan(list)
     for _, e in ipairs(list or {}) do if type(e) == "table" and e.races then any = true end end
   end
-  scan(g.macros); scan(g.tips); scan(g.notes)
+  scan(g.macros); scan(g.tips); scan(g.notes); scan(g.keyItems)
   for _, lv in ipairs(g.trainer or {}) do scan(lv.items) end
   for _, lv in ipairs(g.petAbilities or {}) do scan(lv.items) end
   if not any then return g end
   local v = {}
   for k, val in pairs(g) do v[k] = val end
   v.macros, v.tips, v.notes = filtered(g.macros, race), filtered(g.tips, race), filtered(g.notes, race)
+  if g.keyItems then v.keyItems = filtered(g.keyItems, race) end
   for _, name in ipairs({ "trainer", "petAbilities" }) do
     if g[name] then
       v[name] = {}

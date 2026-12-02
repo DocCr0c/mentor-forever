@@ -339,6 +339,33 @@ L.SETTINGS_OLD_EDITION = "alte Fassung"
 L.IMPORT_KEEPS_EDITION = "Neue Fassung. Deine bisherige Fassung %d bleibt als alte Fassung erhalten."
 L.IMPORT_OLDER_EDITION = "Das ist eine ältere Fassung (%d). Sie wird als alte Fassung abgelegt, die aktuelle Fassung %d bleibt."
 
+-- Core: switch preview, trainer gold, key items (Core/Switch.lua)
+L.TRAINER_GOLD_ABOUT = "Etwa %s (Preise von deinen Lehrerbesuchen), du hast %s."
+L.TRAINER_GOLD_SOME_UNKNOWN = "%d Preise noch unbekannt."
+L.SWITCH_PRICES_UNKNOWN = "Preise noch unbekannt: Mentor merkt sie sich bei deinem nächsten Lehrerbesuch."
+L.TRAINER_NEXT_VISIT = "Nächster Lehrerbesuch auf Stufe %d"
+L.TASK_ITEM = "Besorgen: %s"
+L.SWITCH_ITEM_ID = "Gegenstand %d"
+L.SWITCH_ITEM_MISSING = "Fehlt: %s"
+L.SWITCH_TALENTS_OFF = "%d Talentpunkte liegen anders als im Guide"
+L.SWITCH_RESET = "Zurücksetzen: %s"
+L.SWITCH_GUIDE_WANTS = "Laut Guide: %s"
+L.SWITCH_RANK_CHANGE = "%s %d → %d"
+L.SWITCH_MORE = "+ %d weitere"
+L.SWITCH_TALENTS_UNKNOWN = "%d Talente des Guides findet Mentor im Spiel nicht."
+L.SWITCH_TALENTS_NO_DATA = "Talente: Das Spiel gibt gerade keine Auskunft."
+L.SWITCH_TALENTS = "Talente: %d Punkte zurücksetzen, %d Punkte neu verteilen."
+L.SWITCH_RESPEC = "Umskillen kostet: %s"
+L.SWITCH_RESPEC_UNKNOWN = "unbekannt (zu prüfen)"
+L.SWITCH_TALENTS_SAME = "Talente: passen schon zum Guide."
+L.SWITCH_SPELLS = "Lehrer: %d Zauber fehlen,"
+L.SWITCH_GOLD = "etwa %s."
+L.SWITCH_SPELLS_NONE = "Lehrer: Es fehlt kein Zauber."
+L.SWITCH_CONFIRM = "Zu „%s“ wechseln?\n\n%s"
+L.TALENT_WORD_OFF = "Anders"
+L.TALENT_STATUS_OFF = "Anders als der Guide"
+L.TALENT_TIP_OFF = "%d Punkte hier, der Guide hat bis Stufe %d hier %d."
+
 -- Core: import errors (Core/Format.lua, Core/Json.lua)
 L.IMPORT_ERR_empty = "Das Feld ist leer."
 L.IMPORT_ERR_header = "Die Kennung !MENTOR1! fehlt. Kopiere den ganzen Text."
@@ -385,6 +412,7 @@ L.IMPORT_ERR_do = "%s: „do“ muss learn, skip, optional oder info sein, nicht
 L.IMPORT_ERR_needsSpells = "%s: Zum Lernen oder Überspringen braucht es Zauber-IDs. Sonst „do“: \"info\" mit Text."  -- terms: LEARN, RENOWN_LEVEL_UP_SKIP_BUTTON, SPELLS
 L.IMPORT_ERR_spellId = "%s: „%s“ ist keine Zauber-ID."  -- terms: SPELLS
 L.IMPORT_ERR_noSuchSpell = "%s: Zauber-ID %s gibt es im Spiel nicht."  -- terms: SPELLS
+L.IMPORT_ERR_noSuchItem = "%s: Gegenstand-ID %s gibt es im Spiel nicht."
 L.IMPORT_ERR_token = "%s: Platzhalter {%s} ist ungültig. Erlaubt ist nur {spell:ID}."
 L.IMPORT_ERR_replaces = "%s: ersetzt ein Makro, das es nicht gibt („%s“)."  -- terms: MACRO, REPLACE
 L.IMPORT_ERR_icon = "%s: Symbol ungültig (wird ignoriert)."
