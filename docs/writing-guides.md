@@ -6,7 +6,7 @@
 
 ## English
 
-A guide is complete when it covers all 51 talent points, every trainer level from 1 to 60, macros, tips and notes, and imports without errors. This checklist works for every class. The built-in hunter guide (`addon/MentorForever_Hunter/Guide.lua`) is the reference: 30 trainer levels, 108 trainer entries, 51 talent points, 9 macros.
+A guide is complete when it covers all 51 talent points, every trainer level from 1 to 60, macros, tips and notes, and imports without errors. This checklist works for every class. The built-in hunter guide (`addon/MentorForever_Hunter/Guide.lua`) is the reference: 30 trainer levels, 127 trainer entries, 51 talent points, 9 macros.
 
 You can write a guide by hand or with an AI. The ready-made AI prompt is in the addon settings. The rules below are the ones the import checks (`addon/MentorForever/Core/Format.lua`).
 
@@ -214,7 +214,7 @@ Allowed: `HUMAN`, `DWARF`, `NIGHTELF`, `GNOME`, `ORC`, `UNDEAD`, `TAUREN`, `TROL
 
 ## Deutsch
 
-Ein Guide ist vollständig, wenn er alle 51 Talentpunkte, jede Lehrerstufe von 1 bis 60, Makros, Tipps und Notizen abdeckt und ohne Fehler importiert. Diese Checkliste gilt für jede Klasse. Maßstab ist der eingebaute Jäger-Guide (`addon/MentorForever_Hunter/Guide.lua`): 30 Lehrerstufen, 108 Lehrer-Einträge, 51 Talentpunkte, 9 Makros.
+Ein Guide ist vollständig, wenn er alle 51 Talentpunkte, jede Lehrerstufe von 1 bis 60, Makros, Tipps und Notizen abdeckt und ohne Fehler importiert. Diese Checkliste gilt für jede Klasse. Maßstab ist der eingebaute Jäger-Guide (`addon/MentorForever_Hunter/Guide.lua`): 30 Lehrerstufen, 127 Lehrer-Einträge, 51 Talentpunkte, 9 Makros.
 
 Du kannst einen Guide von Hand oder mit einer KI schreiben. Den fertigen KI-Prompt findest du in den Einstellungen des Addons. Die Regeln unten sind die, die der Import prüft (`addon/MentorForever/Core/Format.lua`).
 

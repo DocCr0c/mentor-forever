@@ -31,6 +31,36 @@ nach „Semantic Versioning“. Die Versionen 0.1.0 bis 0.3.2 waren Testversione
 
 Nothing yet. / Noch nichts.
 
+## [1.10.4] - 2026-12-03
+
+The hunter guide is now built like the guides of the other classes.
+
+### Added
+
+- Hunter guide: an endgame part like the other classes: raids and dungeons, spec and raid talents, respeccing, preparation (hit chance up to 8%) and your role in the group. Statements that are not settled before the raids open are marked "to verify".
+- Hunter guide: a note for every hunter race on its racial abilities, e.g. which ones to use together with Bestial Wrath and Rapid Fire.
+- Hunter guide: tip at level 58 on the Onyxia attunement; the level 60 tip points to the endgame notes and the pre-raid gear.
+
+### Changed
+
+- Hunter guide: new edition 3. Edition 2 stays selectable in the guide list, so you can keep playing it.
+- Hunter guide: now generated from the game data like all other class guides; trainer levels, ranks and names are checked automatically.
+
+### Deutsch
+
+Der Jäger-Guide ist jetzt so aufgebaut wie die Guides der anderen Klassen.
+
+#### Neu
+
+- Jäger-Guide: ein Endgame-Teil wie bei den anderen Klassen: Schlachtzüge und Dungeons, Spezialisierung und Raid-Talente, Umskillen, Vorbereitung (Trefferchance bis 8 %) und deine Aufgabe in der Gruppe. Was vor dem Start der Schlachtzüge noch nicht feststeht, ist mit „zu prüfen“ markiert.
+- Jäger-Guide: zu jedem Jäger-Volk eine Notiz zu seinen Volksfähigkeiten, z. B. welche du zusammen mit Zorn des Wildtiers und Schnellfeuer einsetzt.
+- Jäger-Guide: Tipp auf Stufe 58 zur Onyxia-Zugangsquest; der Tipp auf Stufe 60 verweist auf die Endgame-Notizen und die Ausrüstung vor dem Schlachtzug.
+
+#### Geändert
+
+- Jäger-Guide: neue Fassung 3. Fassung 2 bleibt in der Guide-Liste wählbar, damit du sie weiterspielen kannst.
+- Jäger-Guide: wird jetzt wie alle anderen Klassen-Guides aus den Spieldaten erzeugt; Lernstufen, Ränge und Namen werden automatisch geprüft.
+
 ## [1.10.3] - 2026-12-02
 
 Fixes from a play test of 1.10.2 with a level 13 hunter.

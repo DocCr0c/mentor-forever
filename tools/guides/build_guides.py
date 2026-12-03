@@ -40,7 +40,7 @@ DECISIONS = ("learn", "optional", "skip")
 SOURCES = ("quest", "tome", "portal")  # rule decisions for ranks the class trainer does not sell
 MODULE = {"WARRIOR": "Warrior", "PALADIN": "Paladin", "HUNTER": "Hunter", "ROGUE": "Rogue", "PRIEST": "Priest",
           "SHAMAN": "Shaman", "MAGE": "Mage", "WARLOCK": "Warlock", "DRUID": "Druid"}
-VERSION = "1.10.3"
+VERSION = "1.10.4"
 
 
 class GuideError(Exception):
@@ -280,22 +280,29 @@ def build(src, game):
     # Trainer
     tr = g.get("trainer", {})
     rules = tr.get("spells", {})  # English name or (name, rank) -> (do, note) | do
-    for name in rules:
+    # Spells the class trainer does not teach the player, e.g. the hunter's pet abilities (they are in the
+    # game data of the class but belong to the guide's petAbilities).
+    exclude = set(tr.get("exclude", []))
+    for name in list(rules) + sorted(exclude):
         en = name[0] if isinstance(name, tuple) else name
         if en not in cd.spell_by_en:
             raise GuideError("Trainer rule for unknown spell %s" % en)
     levels = {}
     for s in cd.spells:
-        if s.get("book") is False:
+        if s.get("book") is False or s["en"] in exclude:
             continue
+        level = s["level"]
         if s["en"] in cd.talent_spells:
             if s["en"] not in talent_level or s.get("nt") == 3:
                 continue  # talent spell: rank 1 comes with the talent, higher ranks only with the talent
+            if tr.get("ranks_after_talent"):
+                # list a higher rank at the talent's level when the game data has it earlier (it can only be
+                # bought once the talent is there); without the flag the source explains it in a note (mage)
+                level = max(level, talent_level[s["en"]])
         rule = rules.get((s["en"], s["rank"]), rules.get(s["en"], "learn"))
         if isinstance(rule, str):
             rule = (rule, None)
         do, note = rule
-        level = s["level"]
         if do in SOURCES or s.get("nt") in (1, 2, 4) or s.get("ns") == "quest":
             # not sold by the class trainer: becomes a note with the spell name. The rule "quest"/"tome"/"portal"
             # sets the source when the game data does not know it (evidence goes into the note).
@@ -332,6 +339,8 @@ def build(src, game):
         if len(items) > 30:
             raise GuideError("Level %d: %d trainer entries (at most 30)" % (level, len(items)))
         out["trainer"].append({"level": level, "items": items})
+    if g.get("petAbilities"):
+        out["petAbilities"] = build_pet_abilities(g["petAbilities"], cd)
 
     # when is a spell available? trainer (learn) or talent
     known_at = {}
@@ -405,6 +414,31 @@ def build(src, game):
     return out, cd
 
 
+def build_pet_abilities(levels, cd):
+    """Hunter: what to teach the pet per level, in the guide format ({"level", "items": [{"do", "spells", "note"}]}).
+    Spell IDs must be ranks of the class's game data; notes get the usual {Name} replacement."""
+    ids = {s["id"] for s in cd.spells}
+    out, last = [], 0
+    for lv in levels:
+        if not (1 <= lv["level"] <= 60) or lv["level"] <= last:
+            raise GuideError("petAbilities: level %s out of order (1-60, ascending)" % lv["level"])
+        last = lv["level"]
+        items = []
+        for it in lv["items"]:
+            where = "petAbilities %d" % lv["level"]
+            if it["do"] not in DECISIONS:
+                raise GuideError("%s: unknown decision %s" % (where, it["do"]))
+            bad = [sid for sid in it["spells"] if sid not in ids]
+            if bad or not it["spells"]:
+                raise GuideError("%s: spell IDs not in the game data: %s" % (where, bad or "none"))
+            item = {"do": it["do"], "spells": list(it["spells"])}
+            if it.get("note"):
+                item["note"] = fill(it["note"], cd, where)
+            items.append(item)
+        out.append({"level": lv["level"], "items": items})
+    return out
+
+
 # Playstyle tab (1.7.0): the keys must match Core/Format.lua (PLAYSTYLE_STATS, GEAR_SLOTS, GEAR_HOW).
 STAT_KEYS = ("STR", "AGI", "STA", "INT", "SPI", "AP", "RAP", "SP", "SPELLDMG", "HEAL", "HIT", "SPELLHIT", "CRIT",
              "SPELLCRIT", "HASTE", "MP5", "DEF", "DODGE", "PARRY", "BLOCK", "ARMOR", "WEAPONDPS", "WEAPONSKILL",
@@ -436,13 +470,14 @@ def build_playstyle(ps, cd):
     out = {"about": fill(ps["about"], cd, "playstyle.about")}
     phases, last = [], 0
     for entry in ps.get("phases", []):
-        level, title, text = entry
+        level, title, text = entry[:3]
         if not (1 <= level <= 60) or level < last:
             raise GuideError("playstyle.phases: level %s out of order (1-60, ascending)" % level)
         last = level
         where = "phase %d" % level
         item = {"level": level, "title": fill(title, cd, where), "text": fill(text, cd, where)}
-        ids = spell_ids_in(text, cd)
+        # icons: from the {Name} placeholders in the English text, or listed as a 4th element (English names)
+        ids = [cd.first_id(en) for en in entry[3]] if len(entry) > 3 else spell_ids_in(text, cd)
         if ids:
             item["spells"] = ids
         phases.append(item)
@@ -562,6 +597,8 @@ def write_module(g, cd, src):
               "-- Talents and trainer spells: talentsforever.com (CC BY 4.0); names from the WoW Forever client.\n"
               % (g["title"]["de"], os.path.basename(src.__file__)[:-3]))
     write_lua(os.path.join(path, "Guide.lua"), header, g)
+    if getattr(src, "KEEP_TOC", False):
+        return folder  # the module has more files than the guide and keeps its own TOC and license
     names = cd.c["name"]
     toc = ["## Interface: 16001",
            "## Title: Mentor Forever – %s" % names["en"]]
