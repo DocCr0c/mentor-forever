@@ -6,7 +6,7 @@
 
 Mentor Forever knows your class and level and tells you what to do next: which talent point to spend, what to learn at the trainer, and which macros to set up. Anything you missed on earlier levels shows up in a catch-up list. Guides are plain text, so you can import your own or write one together with an AI.
 
-> Version 1.10.3. Get it on [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) or from the [releases](https://github.com/DocCr0c/mentor-forever/releases). Feedback and bug reports are very welcome; what changed is in the [changelog](addon/MentorForever/CHANGELOG.md).
+> Version 1.10.4. Get it on [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) or from the [releases](https://github.com/DocCr0c/mentor-forever/releases). Feedback and bug reports are very welcome; what changed is in the [changelog](addon/MentorForever/CHANGELOG.md).
 
 ## Screenshots
 
@@ -27,7 +27,7 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 - **Mentor tools on your action bar.** In the Macros tab, under *Mentor tools*, you can drag the guide window, Find trainer and (hunters) Find pet trainer, the Taming tab and Find stable master onto your action bar as macros.
 - **Import and export.** Guides are text starting with `!MENTOR1!`. The import checks everything and points to the exact line if something is wrong, including spells that don't exist in the game.
 - **Write your own guide with an AI.** The settings contain step-by-step instructions and a ready-made prompt. Paste it into an AI chat, answer its questions, and import the result. Writing one by hand or checking one before you share it: see the [guide checklist](docs/writing-guides.md).
-- **Class guides, level 1 to 60:** Hunter (Beast Mastery), Warrior (Arms), Paladin (Retribution), Priest (Shadow), Rogue (Combat), Mage (Frost), Warlock (Affliction), Shaman (Enhancement) and Druid (Feral). All guides except the hunter guide also have an endgame part (raids, talents, stats, preparation). Each class is a separate module that only loads for that class. The standard guides cover every race of the class: race-specific notes and spells only show for your race.
+- **Class guides, level 1 to 60:** Hunter (Beast Mastery), Warrior (Arms), Paladin (Retribution), Priest (Shadow), Rogue (Combat), Mage (Frost), Warlock (Affliction), Shaman (Enhancement) and Druid (Feral). All guides also have an endgame part (raids, talents, stats, preparation). Each class is a separate module that only loads for that class. The standard guides cover every race of the class: race-specific notes and spells only show for your race.
 - **Seven languages:** German, English, French, Spanish (EU and Latin America), Brazilian Portuguese and Russian. Game terms follow the official client wording.
 - **Minimap button** with a counter of open tasks.
 - **Find trainer.** One click marks the nearest class trainer (hunters: also pet trainer) for your faction, with a TomTom arrow if installed, otherwise a map pin. If the trainer is across the sea, the chat lists the boat, zeppelin, portal or tram to take, and the waypoint moves on after each ride. Trainers in zones far above your level are avoided. Trainers you visit are remembered.
@@ -130,7 +130,7 @@ World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertai
 
 Mentor Forever kennt deine Klasse und Stufe und sagt dir, was als Nächstes dran ist: welcher Talentpunkt, was beim Lehrer zu lernen ist und welche Makros du anlegen solltest. Was du auf früheren Stufen verpasst hast, steht in einer Nachhol-Liste. Guides sind reiner Text, du kannst eigene importieren oder dir mit einer KI einen schreiben lassen.
 
-> Version 1.10.3. Erhältlich auf [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) oder bei den [Releases](https://github.com/DocCr0c/mentor-forever/releases). Rückmeldungen und Fehlermeldungen sind sehr willkommen; was sich geändert hat, steht im [Changelog](addon/MentorForever/CHANGELOG.md).
+> Version 1.10.4. Erhältlich auf [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) oder bei den [Releases](https://github.com/DocCr0c/mentor-forever/releases). Rückmeldungen und Fehlermeldungen sind sehr willkommen; was sich geändert hat, steht im [Changelog](addon/MentorForever/CHANGELOG.md).
 
 Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 
@@ -147,7 +147,7 @@ Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 - **Mentor-Werkzeuge in der Aktionsleiste.** Im Reiter Makros, Abschnitt *Mentor-Werkzeuge*, ziehst du das Guide-Fenster, Lehrer finden und (Jäger) Tierausbilder finden, den Reiter Zähmen und Stallmeister finden als Makro in deine Aktionsleiste.
 - **Import und Export.** Guides sind Text, der mit `!MENTOR1!` beginnt. Der Import prüft alles und nennt bei Fehlern die genaue Zeile, auch wenn es einen Zauber im Spiel nicht gibt.
 - **Eigenen Guide mit einer KI schreiben.** In den Einstellungen stehen eine Anleitung und ein fertiger Prompt. Einfach in einen KI-Chat einfügen, die Fragen beantworten und das Ergebnis importieren. Wer einen Guide von Hand schreibt oder vor dem Weitergeben prüfen will: [Checkliste für Guides](docs/writing-guides.md#deutsch).
-- **Klassen-Guides, Stufe 1 bis 60:** Jäger (Tierherrschaft), Krieger (Waffen), Paladin (Vergeltung), Priester (Schatten), Schurke (Kampf), Magier (Frost), Hexenmeister (Gebrechen), Schamane (Verstärkung) und Druide (Wilder Kampf). Alle Guides außer dem Jäger-Guide haben zusätzlich einen Endgame-Teil (Schlachtzüge, Talente, Werte, Vorbereitung). Jede Klasse ist ein eigenes Modul, das nur für diese Klasse geladen wird. Die Standard-Guides decken alle Völker der Klasse ab: Hinweise und Zauber nur für ein Volk siehst du nur mit diesem Volk.
+- **Klassen-Guides, Stufe 1 bis 60:** Jäger (Tierherrschaft), Krieger (Waffen), Paladin (Vergeltung), Priester (Schatten), Schurke (Kampf), Magier (Frost), Hexenmeister (Gebrechen), Schamane (Verstärkung) und Druide (Wilder Kampf). Alle Guides haben zusätzlich einen Endgame-Teil (Schlachtzüge, Talente, Werte, Vorbereitung). Jede Klasse ist ein eigenes Modul, das nur für diese Klasse geladen wird. Die Standard-Guides decken alle Völker der Klasse ab: Hinweise und Zauber nur für ein Volk siehst du nur mit diesem Volk.
 - **Sieben Sprachen:** Deutsch, Englisch, Französisch, Spanisch (EU und Lateinamerika), brasilianisches Portugiesisch und Russisch. Die Spielbegriffe folgen dem offiziellen Client.
 - **Knopf an der Minikarte** mit Zähler für offene Aufgaben.
 - **Lehrer finden.** Ein Klick markiert den nächsten Klassenlehrer deiner Fraktion (Jäger: auch den Tierausbilder), mit TomTom-Pfeil, falls installiert, sonst mit einer Kartenmarkierung. Liegt der Lehrer jenseits des Meeres, nennt der Chat Schiff, Zeppelin, Portal oder Tiefenbahn, und die Markierung rückt nach jeder Fahrt weiter. Lehrer in Zonen weit über deiner Stufe meidet Mentor. Besuchte Lehrer merkt sich Mentor.
