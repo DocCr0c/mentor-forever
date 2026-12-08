@@ -97,7 +97,7 @@ local function talentScan()
       lines[#lines + 1] = table.concat({ t.key, n and n.nodeID or "-", Util.Text(t.name) }, ";")
     end
   end
-  ns.Widgets.ShowCopy(L.TALENTS_SCAN_TITLE, table.concat(lines, "\n"))
+  ns.Widgets.ShowCopy(L.TALENTS_SCAN_TITLE, table.concat(lines, "\n"), nil, talentScan)
 end
 
 local function debugInfo()
@@ -142,7 +142,7 @@ local function debugInfo()
     end
     lines[#lines + 1] = "Macros: " .. (#macros > 0 and table.concat(macros, " ") or "-")
   end
-  ns.Widgets.ShowCopy(L.DEBUG_TITLE, table.concat(lines, "\n"))
+  ns.Widgets.ShowCopy(L.DEBUG_TITLE, table.concat(lines, "\n"), nil, debugInfo)
 end
 
 -- Commands
@@ -196,6 +196,8 @@ events:SetScript("OnEvent", function(self, event, arg1)
       ns.OnLanguageChanged(function()
         if ns.Window then ns.Window.Refresh(true) end
         if ns.Settings then ns.Settings.Refresh() end
+        if ns.Import then ns.Import.Refresh() end
+        if ns.Widgets then ns.Widgets.RefreshCopy() end
       end)
     end
   elseif event == "PLAYER_LOGIN" then
@@ -216,6 +218,7 @@ events:SetScript("OnEvent", function(self, event, arg1)
   elseif event == "TRAINER_SHOW" then
     pcall(rememberTrainer)
   elseif event == "ACTIONBAR_SLOT_CHANGED" or event == "UPDATE_MACROS" then
+    if event == "UPDATE_MACROS" then Game.ForgetMissingMacros() end
     Game.InvalidateActionBars()
     refreshSoon()
   elseif event == "ZONE_CHANGED_NEW_AREA" or event == "ZONE_CHANGED" or event == "ZONE_CHANGED_INDOORS" then

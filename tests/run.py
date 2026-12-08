@@ -1078,6 +1078,22 @@ def smoke():
         -- Created by Mentor and later changed by the player: stays Mentor's macro
         MOCK.macros[own].body = MOCK.macros[own].body .. '\n/say hallo'
         assert(not NS.Game.MacroTaken(m, g), 'changed Mentor macro counts as foreign')
+        -- Mentor macro deleted, then an own macro of the same name: Mentor forgets the name on UPDATE_MACROS and
+        -- leaves the new macro alone (open since 1.10.0)
+        assert(MentorForeverCharDB.guideMacros[m.key] == name, 'macro not remembered before the delete')
+        table.remove(MOCK.macros, own)
+        NS.Game.ForgetMissingMacros()
+        assert(MentorForeverCharDB.guideMacros[m.key] == nil, 'deleted Mentor macro still remembered')
+        table.insert(MOCK.macros, own, { name = name, icon = 1, body = '/say mine' })
+        local again, whyAgain = NS.Game.EnsureMacro(m, g)
+        assert(not again and whyAgain == 'taken' and MOCK.macros[own].body == '/say mine',
+          'own macro after deleting the Mentor macro overwritten: ' .. tostring(whyAgain))
+        -- No macros at all (not loaded yet at login): nothing is forgotten
+        local allMacros, savedOwned = MOCK.macros, MentorForeverCharDB.guideMacros
+        MOCK.macros, MentorForeverCharDB.guideMacros = {}, { X = 'Gone' }
+        NS.Game.ForgetMissingMacros()
+        assert(MentorForeverCharDB.guideMacros.X == 'Gone', 'macros forgotten before the game loaded them')
+        MOCK.macros, MentorForeverCharDB.guideMacros = allMacros, savedOwned
         table.remove(MOCK.macros, own)
       end)
       step('Pet abilities per pet', function()
@@ -2524,6 +2540,23 @@ def smoke():
         assert(MentorForeverDB.exportAllLanguages == nil, 'choice not reset')
         NS.Widgets.ShowCopy('x', 'y')
         assert(not opt._shown, 'option shown on a plain copy window')
+      end)
+      step('Open import and copy windows follow a language change', function()
+        local g = NS.activeGuide
+        NS.Settings.Export(g)
+        NS.Import.Open('kein Guide')
+        MentorForeverImportFrame.check:Click()
+        local copyHint, importTitle = MentorForeverCopyFrame.hint:GetText(), MentorForeverImportFrame.title:GetText()
+        local result = MentorForeverImportFrame.result:GetText()
+        NS.SetLanguage('enUS')
+        assert(MentorForeverCopyFrame.box:GetText() == NS.Format.Export(g, 'en'),
+          'open export stays in the old language')
+        assert(MentorForeverCopyFrame.hint:GetText() ~= copyHint, 'copy window hint stays in the old language')
+        assert(MentorForeverImportFrame.title:GetText() ~= importTitle, 'import window title stays in the old language')
+        assert(MentorForeverImportFrame.result:GetText() ~= result, 'check result stays in the old language')
+        NS.SetLanguage('auto')
+        assert(MentorForeverImportFrame.title:GetText() == importTitle, 'import window not back in German')
+        MentorForeverCopyFrame:Hide(); MentorForeverImportFrame:Hide()
       end)
       step('AddOn menu at the minimap and square minimaps', function()
         local c = MOCK.compartment

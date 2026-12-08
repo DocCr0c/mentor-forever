@@ -140,7 +140,8 @@ end
 -- Window for copying a text (export, talent readout, debugging)
 local copy
 -- option (optional): a checkbox below the text, { label = text, on = bool, toggle = function(on) -> new text }.
-function W.ShowCopy(title, text, option)
+-- rebuild (optional): function that opens the window again with fresh texts, used after a language change.
+function W.ShowCopy(title, text, option, rebuild)
   if not copy then
     copy = CreateFrame("Frame", "MentorForeverCopyFrame", UIParent, "BasicFrameTemplateWithInset")
     copy:SetSize(560, 420)
@@ -179,6 +180,7 @@ function W.ShowCopy(title, text, option)
     tinsert(UISpecialFrames, "MentorForeverCopyFrame")
   end
   copy.current = option
+  copy.rebuild = rebuild
   copy.option:SetShown(option ~= nil)
   if option then
     copy.option.label:SetText(option.label)
@@ -190,6 +192,14 @@ function W.ShowCopy(title, text, option)
   copy.box:SetText(text or "")
   copy:Show()
   copy.box:SelectAll()
+end
+
+-- After a language change: an open copy window shows its texts in the new language.
+function W.RefreshCopy()
+  if not (copy and copy:IsShown()) then return end
+  if copy.rebuild then return copy.rebuild() end
+  copy.hint:SetText(ns.L.COPY_HINT)
+  copy.close:SetText(ns.L.CLOSE)
 end
 
 -- Tooltip helpers

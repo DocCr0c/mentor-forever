@@ -309,6 +309,20 @@ local function ownedMacros()
   return MentorForeverCharDB.guideMacros
 end
 
+-- Forgets remembered Mentor macros that no longer exist (deleted or renamed by the player). Otherwise a macro the
+-- player later creates under the same name would count as Mentor's and could be overwritten. Called on UPDATE_MACROS.
+-- With no macros at all (also before the game has loaded them at login) nothing is forgotten.
+function Game.ForgetMissingMacros()
+  local owned = ownedMacros()
+  if not (owned and GetMacroIndexByName and GetNumMacros) then return end
+  local numAcc, numChar = GetNumMacros()
+  if (numAcc or 0) + (numChar or 0) == 0 then return end
+  for key, name in pairs(owned) do
+    local idx = GetMacroIndexByName(name)
+    if not idx or idx == 0 then owned[key] = nil end
+  end
+end
+
 -- Macro text in a comparable form: the game hands back a stored macro with its own line endings and may add a
 -- line break at the end, so line endings, spaces at line ends and empty lines at the start and end do not count.
 function Game.NormalizeMacroBody(body)
