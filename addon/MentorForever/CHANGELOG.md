@@ -31,6 +31,58 @@ nach „Semantic Versioning“. Die Versionen 0.1.0 bis 0.3.2 waren Testversione
 
 Nothing yet. / Noch nichts.
 
+## [1.10.5] - 2026-12-08
+
+Open guide points researched again, missing trainers added, two small fixes.
+
+### Added
+
+- Find trainer: 19 more trainers with position, among them the three Alliance shaman trainers (Ingrid Dunwald in Kharanos, Eldrun Stormbreaker in Ironforge, Farseer Maret Firetend in The Hinterlands) and the trainers on Zephras Isle. Before, Mentor only learned them on your first visit.
+
+### Changed
+
+- All nine class guides: new editions after a second research round. 72 of 144 points marked "to verify" are now backed by game data or at least two Forever guides, or corrected; the rest stays marked. Raid notes stay as they are until the raids open. The previous editions stay selectable in the guide list.
+- Mage: Tier 0.5 head, wrists and gloves with their Forever item numbers; the vendor of the Tarnished Undermine Real is named (port town in southern Stranglethorn Vale).
+- Warlock: demons know their first rank when summoned; Imp, Voidwalker and Felhunter chains confirmed for all races; hit cap 17% against bosses (Suppression covers 5%); Wand of Biting Cold comes from Alterac Valley quests.
+- Paladin: boss names in the gear notes from the game; the level 40 warhorse comes from a class quest, not the trainer; the Alliance epic charger chain ends in Scholomance (350 gold in total); the Undead weapon quest starts at 18.
+- Priest: Tier 0.5 parts 1 to 4 as quests; random-stat items with the Shadow damage to look for; the level 50 class quest gives one of three items.
+- Shaman: the totems of rank 1 come from the element quests for every race; the totem items are required to place totems (game data); the Horde gets the level 30 weapon chain too; the Ironforge Greathammer is Alliance only.
+- Druid: Growl, Maul and Teleport: Moonglade come with class quests; Shred is bought at the trainer; the level 50 Sunken Temple quest is for both factions.
+- Rogue: corrected class quests at 10, 16, 20, 24 and 50 and the "C" letter chain; Sap is optional for the poison quest; hit for poisons 17%.
+- Warrior: chest quest and reputation of the gloves confirmed; consumables both guides name.
+- Hunter: Aimed Shot and Multi-Shot share their cooldown; Bloodseeker comes from Alterac Valley quests.
+
+### Fixed
+
+- Macros: if you delete a Mentor macro, Mentor forgets it. A macro you later create under the same name is no longer treated as Mentor's and is never overwritten.
+- Language change: an open import or copy window (export, talent readout) switches to the new language at once instead of after reopening.
+
+### Deutsch
+
+Offene Guide-Stellen nachrecherchiert, fehlende Lehrer ergänzt, zwei kleine Fehler behoben.
+
+#### Neu
+
+- Lehrer finden: 19 weitere Lehrer mit Ort, darunter die drei Allianz-Schamanenlehrer (Ingrid Dunwald in Kharanos, Eldrun Stormbreaker in Ironforge, Farseer Maret Firetend im Hinterland) und die Lehrer auf Zephras Isle. Bisher lernte Mentor sie erst beim ersten Besuch.
+
+#### Geändert
+
+- Alle neun Klassen-Guides: neue Fassungen nach einer zweiten Recherche. 72 der 144 Stellen „zu prüfen“ sind jetzt mit Spieldaten oder mindestens zwei Forever-Guides belegt oder korrigiert; der Rest bleibt markiert. Hinweise zu den Schlachtzügen bleiben bis zu deren Start unverändert. Die bisherigen Fassungen bleiben in der Guide-Liste wählbar.
+- Magier: Tier-0,5-Kopf, -Armschienen und -Handschuhe mit ihren Forever-Nummern; der Händler für den Angelaufenen Real aus Undermine ist benannt (Hafenstadt im Süden des Schlingendorntals).
+- Hexenmeister: Dämonen kennen ihren ersten Rang schon beim Beschwören; Wichtel-, Leerwandler- und Teufelsjäger-Kette für alle Völker bestätigt; Trefferwert 17 % gegen Bosse (Unterdrückung deckt 5 %); der Zauberstab der beißenden Kälte kommt aus Quests im Alteractal.
+- Paladin: Bossnamen in den Ausrüstungshinweisen aus dem Spiel; das Schlachtross mit 40 kommt aus einer Klassenquest, nicht vom Lehrer; die Streitross-Kette der Allianz endet in Scholomance (insgesamt 350 Gold); die Waffenquest der Untoten beginnt mit 18.
+- Priester: Tier 0,5 Teil 1 bis 4 als Quests; Gegenstände mit Zufallswerten mit dem Schattenschaden, auf den du achten solltest; die Klassenquest mit 50 gibt einen von drei Gegenständen.
+- Schamane: die Totems im ersten Rang kommen für alle Völker aus den Elementquests; die Totem-Gegenstände braucht man zum Setzen der Totems (Spieldaten); die Horde hat die Waffen-Kette mit 30 ebenfalls; der „Ironforge Greathammer“ aus der Dungeon-Quest ist nur für die Allianz.
+- Druide: Knurren, Zermalmen und Teleportieren: Moonglade kommen mit Klassenquests; Schreddern kaufst du beim Lehrer; die Quest im Versunkenen Tempel mit 50 gibt es für beide Fraktionen.
+- Schurke: Klassenquests mit 10, 16, 20, 24 und 50 sowie die Kette mit dem Brief von „C“ korrigiert; Kopfnuss ist bei der Gift-Quest nur hilfreich; Trefferwert für Gifte 17 %.
+- Krieger: Brust-Quest und Ruf für die Handschuhe bestätigt; Verbrauchsgüter, die beide Guides nennen.
+- Jäger: Gezielter Schuss und Mehrfachschuss teilen sich die Abklingzeit; Blutsucher kommt aus Quests im Alteractal.
+
+#### Behoben
+
+- Makros: Löschst du ein Mentor-Makro, vergisst Mentor es. Ein Makro, das du danach mit demselben Namen anlegst, gilt nicht mehr als Mentors und wird nie überschrieben.
+- Sprachwechsel: Ein offenes Import- oder Kopierfenster (Export, Talent-Auslesen) wechselt sofort in die neue Sprache, nicht erst nach dem erneuten Öffnen.
+
 ## [1.10.4] - 2026-12-03
 
 The hunter guide is now built like the guides of the other classes.

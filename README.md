@@ -6,7 +6,7 @@
 
 Mentor Forever knows your class and level and tells you what to do next: which talent point to spend, what to learn at the trainer, and which macros to set up. Anything you missed on earlier levels shows up in a catch-up list. Guides are plain text, so you can import your own or write one together with an AI.
 
-> Version 1.10.4. Get it on [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) or from the [releases](https://github.com/DocCr0c/mentor-forever/releases). Feedback and bug reports are very welcome; what changed is in the [changelog](addon/MentorForever/CHANGELOG.md).
+> Version 1.10.5. Get it on [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) or from the [releases](https://github.com/DocCr0c/mentor-forever/releases). Feedback and bug reports are very welcome; what changed is in the [changelog](addon/MentorForever/CHANGELOG.md).
 
 ## Screenshots
 
@@ -130,7 +130,7 @@ World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertai
 
 Mentor Forever kennt deine Klasse und Stufe und sagt dir, was als Nächstes dran ist: welcher Talentpunkt, was beim Lehrer zu lernen ist und welche Makros du anlegen solltest. Was du auf früheren Stufen verpasst hast, steht in einer Nachhol-Liste. Guides sind reiner Text, du kannst eigene importieren oder dir mit einer KI einen schreiben lassen.
 
-> Version 1.10.4. Erhältlich auf [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) oder bei den [Releases](https://github.com/DocCr0c/mentor-forever/releases). Rückmeldungen und Fehlermeldungen sind sehr willkommen; was sich geändert hat, steht im [Changelog](addon/MentorForever/CHANGELOG.md).
+> Version 1.10.5. Erhältlich auf [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) oder bei den [Releases](https://github.com/DocCr0c/mentor-forever/releases). Rückmeldungen und Fehlermeldungen sind sehr willkommen; was sich geändert hat, steht im [Changelog](addon/MentorForever/CHANGELOG.md).
 
 Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 

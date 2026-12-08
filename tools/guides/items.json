@@ -81,6 +81,14 @@
    "pt": "Bornal Médio para Projéteis",
    "ru": "Средний патронташ"
   },
+  "12404": {
+   "de": "Verdichteter Wetzstein",
+   "en": "Dense Sharpening Stone",
+   "es": "Piedra de afilar densa",
+   "fr": "Pierre à aiguiser dense",
+   "pt": "Pedra de Afiar Densa",
+   "ru": "Массивное точило"
+  },
   "12633": {
    "de": "Helm der weißen Seele",
    "en": "Whitesoul Helm",
@@ -96,6 +104,22 @@
    "fr": "Heaume Coeur-de-lion",
    "pt": "Elmo Coração de Leão",
    "ru": "Шлем Львиного Сердца"
+  },
+  "12643": {
+   "de": "Verdichteter Gewichtsstein",
+   "en": "Dense Weightstone",
+   "es": "Piedrafuerte densa",
+   "fr": "Caillou dense",
+   "pt": "Contrapeso Denso",
+   "ru": "Массивное грузило"
+  },
+  "13442": {
+   "de": "Mächtiger Wuttrank",
+   "en": "Mighty Rage Potion",
+   "es": "Poción de ira poderosa",
+   "fr": "Potion de rage puissante",
+   "pt": "Poção Potente de Raiva",
+   "ru": "Мощное зелье ярости"
   },
   "13454": {
    "de": "Großes Arkanelixier",
@@ -2046,8 +2070,11 @@
   226867,
   226870,
   226881,
+  226929,
+  226930,
   226931,
   226933,
+  226935,
   226936,
   226945,
   226946,
