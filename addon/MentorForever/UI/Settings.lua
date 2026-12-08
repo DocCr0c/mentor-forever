@@ -306,7 +306,7 @@ function Settings_.Export(g)
   W.ShowCopy(Util.Text(g.title), text(one), { label = L.EXPORT_ONE_LANGUAGE, on = one, toggle = function(on)
     if MentorForeverDB then MentorForeverDB.exportAllLanguages = not on or nil end
     return text(on)
-  end })
+  end }, function() Settings_.Export(g) end)
 end
 
 -- Preview before a guide change (point 3): talent points to reset, trainer spells still missing with their

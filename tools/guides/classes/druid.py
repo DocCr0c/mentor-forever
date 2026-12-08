@@ -37,13 +37,15 @@ CAT_QUEST = ("quest", T(
     es="Según los datos de misión y las guías, la última entrega de la misión de la forma felina en el nivel 20 enseña {Cat Form} junto con {Claw}, {Prowl} y {Rip}. Los datos del juego aún muestran este rango en el instructor: si te lo ofrece tras la misión, cómpralo allí.",
     pt="Segundo os dados de missão e os guias, a última entrega da missão da forma de felino no nível 20 ensina {Cat Form} junto com {Claw}, {Prowl} e {Rip}. Os dados do jogo ainda listam este grau no instrutor: se ele oferecer após a missão, compre lá.",
     ru="По данным заданий и гайдам, последняя сдача задания на облик кошки на 20-м уровне обучает «{Cat Form}» вместе с «{Claw}», «{Prowl}» и «{Rip}». Игровые данные все еще числят этот ранг у учителя: если он предлагает его после задания, купите там."))
-BEAR_EXTRA = ("learn", T(
-    de="Laut einem Guide bekommst du das schon mit der Bärengestalt-Quest; steht es danach noch beim Lehrer, hier kaufen (zu prüfen).",
-    en="According to one guide you already get this with the Bear Form quest; if the trainer still offers it afterwards, buy it here (to verify).",
-    fr="Selon un guide, vous l’obtenez déjà avec la quête de la forme d’ours ; si le maître le propose encore ensuite, achetez-le ici (à vérifier).",
-    es="Según una guía, ya lo obtienes con la misión de la forma de oso; si el instructor aún lo ofrece después, cómpralo aquí (por comprobar).",
-    pt="Segundo um guia, você já o recebe com a missão da forma de urso; se o instrutor ainda o oferecer depois, compre aqui (a verificar).",
-    ru="По одному гайду это вы получаете уже за задание на облик медведя; если учитель потом все еще предлагает, купите здесь (требует проверки)."))
+# Growl and Maul rank 1 come with Bear Form: the client's learn spells 5488 and 19179 teach Bear Form, Growl and
+# Maul together (wago.tools SpellEffect, build 1.60.1.71309), and Warcraft Tavern lists both under the Bear Form quest.
+BEAR_EXTRA = ("quest", T(
+    de="Laut Spieldaten kommt es zusammen mit {Bear Form} aus der Bärengestalt-Quest auf Stufe 10.",
+    en="According to the game data it comes together with {Bear Form} from the Bear Form quest at level 10.",
+    fr="Selon les données du jeu, il s’obtient avec {Bear Form} par la quête de la forme d’ours au niveau 10.",
+    es="Según los datos del juego, llega junto con {Bear Form} con la misión de la forma de oso en el nivel 10.",
+    pt="Segundo os dados do jogo, vem junto com {Bear Form} da missão da forma de urso no nível 10.",
+    ru="По игровым данным он дается вместе с «{Bear Form}» за задание на облик медведя на 10-м уровне."))
 
 ONE = T(de="Nur ein Guide nennt das (zu prüfen).", en="Only one guide names this (to verify).",
         fr="Un seul guide le cite (à vérifier).", es="Solo una guía lo cita (por comprobar).",
@@ -163,12 +165,12 @@ PLAYSTYLE = {
                            pt="Conjunto da masmorra; as alternativas são as outras peças. Com o conjunto completo sua forma de felino vira serpente.",
                            ru="Комплект из подземелья; альтернативы — остальные части. С полным комплектом ваш облик кошки становится змеей."))},
             {"slot": "RELIC", "item": 263411, "alt": [16608], "how": "quest",
-             "note": one(T(de="Belohnung der Wassergestalt-Quest (Stufe 16): senkt die Manakosten der Gestaltwandlung um 40. Die Alternative ist der Gürtel aus derselben Quest.",
+             "note": T(de="Belohnung der Wassergestalt-Quest (Stufe 16): senkt die Manakosten der Gestaltwandlung um 40. Die Alternative ist der Gürtel aus derselben Quest.",
                            en="Reward of the Aquatic Form quest (level 16): lowers the Mana cost of shapeshifting by 40. The alternative is the belt from the same quest.",
                            fr="Récompense de la quête de la forme aquatique (niveau 16) : réduit de 40 le coût en mana des changements de forme. L’alternative est la ceinture de la même quête.",
                            es="Recompensa de la misión de la forma acuática (nivel 16): reduce en 40 el coste de maná de los cambios de forma. La alternativa es el cinturón de la misma misión.",
                            pt="Recompensa da missão da forma aquática (nível 16): reduz em 40 o custo de mana das transformações. A alternativa é o cinto da mesma missão.",
-                           ru="Награда за задание на водный облик (16-й уровень): снижает стоимость смены облика на 40 маны. Альтернатива — пояс из того же задания."))},
+                           ru="Награда за задание на водный облик (16-й уровень): снижает стоимость смены облика на 40 маны. Альтернатива — пояс из того же задания.")},
         ]},
         {"title": T(de="Leveln ab Stufe 18", en="Levelling from level 18", fr="Montée de niveau dès le niveau 18", es="Subida desde el nivel 18", pt="Subida a partir do nível 18", ru="Прокачка с 18-го уровня"),
          "level": 18, "items": [
@@ -180,12 +182,12 @@ PLAYSTYLE = {
         {"title": T(de="Leveln ab Stufe 24", en="Levelling from level 24", fr="Montée de niveau dès le niveau 24", es="Subida desde el nivel 24", pt="Subida a partir do nível 24", ru="Прокачка с 24-го уровня"),
          "level": 24, "items": [
             {"slot": "TWOHAND", "item": 279841, "place": "City of Dalaran", "how": "quest",
-             "note": T(de="Questbelohnung, ab Stufe 24, nur Allianz; die Horde wählt in ihrer Fassung einen Stab (zu prüfen).",
-                       en="Quest reward, from level 24, Alliance only; the Horde picks a staff in its version (to verify).",
-                       fr="Récompense de quête, dès le niveau 24, Alliance uniquement ; la Horde choisit un bâton dans sa version (à vérifier).",
-                       es="Recompensa de misión, desde el nivel 24, solo Alianza; la Horda elige un bastón en su versión (por comprobar).",
-                       pt="Recompensa de missão, a partir do nível 24, só Aliança; a Horda escolhe um cajado na versão dela (a verificar).",
-                       ru="Награда за задание, с 24-го уровня, только Альянс; Орда в своей версии берет посох (требует проверки).")},
+             "note": T(de="Questbelohnung, ab Stufe 24, nur Allianz; die Horde wählt in ihrer Fassung derselben Quest einen Stab.",
+                       en="Quest reward, from level 24, Alliance only; the Horde picks a staff in its version of the same quest.",
+                       fr="Récompense de quête, dès le niveau 24, Alliance uniquement ; la Horde choisit un bâton dans sa version de la même quête.",
+                       es="Recompensa de misión, desde el nivel 24, solo Alianza; la Horda elige un bastón en su versión de la misma misión.",
+                       pt="Recompensa de missão, a partir do nível 24, só Aliança; a Horda escolhe um cajado na versão dela da mesma missão.",
+                       ru="Награда за задание, с 24-го уровня, только Альянс; Орда в своей версии того же задания берет посох.")},
         ]},
         {"title": T(de="Leveln ab Stufe 29", en="Levelling from level 29", fr="Montée de niveau dès le niveau 29", es="Subida desde el nivel 29", pt="Subida a partir do nível 29", ru="Прокачка с 29-го уровня"),
          "level": 29, "items": [
@@ -200,22 +202,22 @@ PLAYSTYLE = {
         {"title": T(de="Leveln ab Stufe 40", en="Levelling from level 40", fr="Montée de niveau dès le niveau 40", es="Subida desde el nivel 40", pt="Subida a partir do nível 40", ru="Прокачка с 40-го уровня"),
          "level": 40, "items": [
             {"slot": "HEAD", "item": 8345, "how": "craft",
-             "note": one(T(de="Lederverarbeitung (200), ab Stufe 40. In Forever: +5 Wut bei {Enrage} und +5 Energie bei {Shifting Power}.",
+             "note": T(de="Lederverarbeitung (200), ab Stufe 40. In Forever: +5 Wut bei {Enrage} und +5 Energie bei {Shifting Power}.",
                            en="Leatherworking (200), from level 40. In Forever: +5 Rage with {Enrage} and +5 Energy with {Shifting Power}.",
                            fr="Travail du cuir (200), dès le niveau 40. Dans Forever : +5 de rage avec {Enrage} et +5 d’énergie avec {Shifting Power}.",
                            es="Peletería (200), desde el nivel 40. En Forever: +5 de ira con {Enrage} y +5 de energía con {Shifting Power}.",
                            pt="Couraria (200), a partir do nível 40. No Forever: +5 de fúria com {Enrage} e +5 de energia com {Shifting Power}.",
-                           ru="Кожевничество (200), с 40-го уровня. В Forever: +5 ярости при «{Enrage}» и +5 энергии при «{Shifting Power}»."))},
+                           ru="Кожевничество (200), с 40-го уровня. В Forever: +5 ярости при «{Enrage}» и +5 энергии при «{Shifting Power}».")},
         ]},
         {"title": T(de="Leveln ab Stufe 50", en="Levelling from level 50", fr="Montée de niveau dès le niveau 50", es="Subida desde el nivel 50", pt="Subida a partir do nível 50", ru="Прокачка с 50-го уровня"),
          "level": 50, "items": [
             {"slot": "CHEST", "item": 22274, "place": "Sunken Temple", "how": "quest",
-             "note": one(T(de="Belohnung der Klassenquest mit dem Dungeon (Queststufe 52, ab 50); Stärke und Beweglichkeit.",
+             "note": T(de="Belohnung der Klassenquest mit dem Dungeon (Queststufe 52, ab 50); Stärke und Beweglichkeit.",
                            en="Reward of the class quest with the dungeon (quest level 52, from 50); Strength and Agility.",
                            fr="Récompense de la quête de classe avec le donjon (niveau de quête 52, dès 50) ; Force et Agilité.",
                            es="Recompensa de la misión de clase con la mazmorra (nivel de misión 52, desde el 50); Fuerza y Agilidad.",
                            pt="Recompensa da missão de classe com a masmorra (nível de missão 52, a partir do 50); Força e Agilidade.",
-                           ru="Награда за классовое задание с подземельем (уровень задания 52, с 50-го); сила и ловкость."))},
+                           ru="Награда за классовое задание с подземельем (уровень задания 52, с 50-го); сила и ловкость.")},
         ]},
     ],
 
@@ -226,8 +228,8 @@ PLAYSTYLE = {
 GUIDE = {
     "id": "druid-feral-standard",
     "class": "DRUID",
-    "updated": "2026-12-02",
-    "edition": 1,
+    "updated": "2026-12-08",
+    "edition": 2,
     "title": T(de="Druide: Wilder Kampf 1–60", en="Druid: Feral Combat 1–60", fr="Druide : Combat farouche 1–60",
                es="Druida: Combate feral 1–60", pt="Druida: Combate Feral 1–60", ru="Друид: Сила зверя 1–60"),
 
@@ -390,13 +392,13 @@ GUIDE = {
                 ru="Ночные эльфы и таурены: цепочка через столицу, «{place:Moonglade}» и бой в «{place:Darkshore}» или в «{place:The Barrens}»; небеснорожденные: свое, более короткое задание на стартовом острове. Выполняйте сразу на 10-м: облик медведя — самый большой скачок в начале прокачки.")),
             "Growl": BEAR_EXTRA,
             ("Maul", 1): BEAR_EXTRA,
-            "Teleport: Moonglade": ("learn", T(
-                de="Himmelsgeborene lernen den Teleport laut einem Guide beim Annehmen ihrer Quest zur {place:Moonglade} in {place:Stormwind City} oder {place:Thunder Bluff}; alle anderen kaufen ihn hier (zu prüfen).",
-                en="According to one guide Skyborne learn the teleport when they accept their quest to {place:Moonglade} in {place:Stormwind City} or {place:Thunder Bluff}; everyone else buys it here (to verify).",
-                fr="Selon un guide, les Éolides apprennent la téléportation en acceptant leur quête pour {place:Moonglade} à {place:Stormwind City} ou {place:Thunder Bluff} ; tous les autres l’achètent ici (à vérifier).",
-                es="Según una guía, los Cielonatos aprenden el teletransporte al aceptar su misión a {place:Moonglade} en {place:Stormwind City} o {place:Thunder Bluff}; los demás lo compran aquí (por comprobar).",
-                pt="Segundo um guia, os Celonatos aprendem o teleporte ao aceitar a missão para {place:Moonglade} em {place:Stormwind City} ou {place:Thunder Bluff}; os demais compram aqui (a verificar).",
-                ru="По одному гайду небеснорожденные изучают телепорт, когда берут задание в «{place:Moonglade}» в «{place:Stormwind City}» или «{place:Thunder Bluff}»; остальные покупают его здесь (требует проверки).")),
+            "Teleport: Moonglade": ("quest", T(
+                de="Du lernst den Teleport auf Stufe 10 beim Annehmen der Quest zur {place:Moonglade}: Nachtelfen und Tauren in der Bärengestalt-Reihe, Himmelsgeborene in {place:Stormwind City} oder {place:Thunder Bluff}.",
+                en="You learn the teleport at level 10 when you accept the quest to {place:Moonglade}: Night Elves and Tauren in the Bear Form chain, Skyborne in {place:Stormwind City} or {place:Thunder Bluff}.",
+                fr="Vous apprenez la téléportation au niveau 10 en acceptant la quête pour {place:Moonglade} : Elfes de la nuit et Taurens dans la suite de la forme d’ours, Éolides à {place:Stormwind City} ou {place:Thunder Bluff}.",
+                es="Aprendes el teletransporte en el nivel 10 al aceptar la misión a {place:Moonglade}: elfos de la noche y taurens en la cadena de la forma de oso, Cielonatos en {place:Stormwind City} o {place:Thunder Bluff}.",
+                pt="Você aprende o teleporte no nível 10 ao aceitar a missão para {place:Moonglade}: elfos noturnos e taurens na série da forma de urso, Celonatos em {place:Stormwind City} ou {place:Thunder Bluff}.",
+                ru="Телепорт изучается на 10-м уровне, когда вы берете задание в «{place:Moonglade}»: ночные эльфы и таурены в цепочке облика медведя, небеснорожденные в «{place:Stormwind City}» или «{place:Thunder Bluff}».")),
             "Cure Poison": ("quest", T(
                 de="Ab 14: vom Lehrer in {place:Darnassus} oder {place:Thunder Bluff} zur {place:Moonglade}, dann Probe, Zutaten und Salbe in {place:Darkshore} (Allianz) bzw. im {place:The Barrens} (Horde).",
                 en="From 14: from the trainer in {place:Darnassus} or {place:Thunder Bluff} to {place:Moonglade}, then a sample, ingredients and a salve in {place:Darkshore} (Alliance) or {place:The Barrens} (Horde).",
@@ -416,12 +418,12 @@ GUIDE = {
             ("Prowl", 1): CAT_QUEST,
             ("Rip", 1): CAT_QUEST,
             ("Shred", 1): ("learn", T(
-                de="Ein Guide zählt {Shred} ebenfalls zur Katzengestalt-Quest; steht es danach noch beim Lehrer, hier kaufen (zu prüfen).",
-                en="One guide also counts {Shred} as part of the Cat Form quest; if the trainer still offers it afterwards, buy it here (to verify).",
-                fr="Un guide compte aussi {Shred} dans la quête de la forme de félin ; si le maître le propose encore ensuite, achetez-le ici (à vérifier).",
-                es="Una guía cuenta también {Shred} en la misión de la forma felina; si el instructor aún lo ofrece después, cómpralo aquí (por comprobar).",
-                pt="Um guia conta também {Shred} na missão da forma de felino; se o instrutor ainda oferecer depois, compre aqui (a verificar).",
-                ru="Один гайд относит «{Shred}» тоже к заданию на облик кошки; если учитель потом все еще предлагает, купите здесь (требует проверки).")),
+                de="Anders als {Claw}, {Prowl} und {Rip} kommt {Shred} nicht aus der Katzengestalt-Quest: Du kaufst es hier.",
+                en="Unlike {Claw}, {Prowl} and {Rip}, {Shred} does not come from the Cat Form quest: you buy it here.",
+                fr="Contrairement à {Claw}, {Prowl} et {Rip}, {Shred} ne vient pas de la quête de la forme de félin : vous l’achetez ici.",
+                es="A diferencia de {Claw}, {Prowl} y {Rip}, {Shred} no viene de la misión de la forma felina: lo compras aquí.",
+                pt="Ao contrário de {Claw}, {Prowl} e {Rip}, {Shred} não vem da missão da forma de felino: você compra aqui.",
+                ru="В отличие от «{Claw}», «{Prowl}» и «{Rip}», «{Shred}» не дается за задание на облик кошки: его покупают здесь.")),
             # Balance spells the Feral rotations of the guides do not use
             ("Wrath", 4): OPT_WRATH, ("Wrath", 5): OPT_WRATH, ("Wrath", 6): OPT_WRATH, ("Wrath", 7): OPT_WRATH,
             ("Wrath", 8): OPT_WRATH,
@@ -495,12 +497,12 @@ GUIDE = {
                    es="Desde el 40: segunda especialización por 50 de oro con cualquier instructor de druidas. Así tienes, por ejemplo, una de oso para tanquear mazmorras o Restauración para sanar.",
                    pt="A partir do 40: segunda especialização por 50 de ouro com qualquer instrutor de druidas. Assim você tem, por exemplo, uma de urso para tanquear masmorras ou Restauração para curar.",
                    ru="С 40-го: вторая специализация за 50 золотых у любого учителя друидов. Так у вас будет, например, медвежья для танкования в подземельях или лечебная.")),
-            (50, T(de="Klassenquest (Queststufe 52): Ein Druidenlehrer schickt dich zu einem Druiden im {place:Un'Goro Crater}. Nach einer Sammelaufgabe und einem Test an einem großen Saurier holst du im {place:Sunken Temple} eine Ranke vom Wächter ganz unten. Belohnung zur Wahl: Brust für Wilder Kampf, Gegenstand für Wiederherstellung oder Stab für Gleichgewicht. Laut Questdaten vergeben sie Druidenlehrer in {place:Thunder Bluff}; wer sie bei der Allianz vergibt, ist offen (zu prüfen).",
-                   en="Class quest (quest level 52): a druid trainer sends you to a druid in {place:Un'Goro Crater}. After a gathering task and a test on a large saurian you fetch a vine from the guardian at the very bottom of {place:Sunken Temple}. Reward of your choice: a Feral chest, a Restoration item or a Balance staff. According to quest data druid trainers in {place:Thunder Bluff} give it; who gives it to the Alliance is open (to verify).",
-                   fr="Quête de classe (niveau de quête 52) : un maître druide vous envoie voir un druide au {place:Un'Goro Crater}. Après une collecte et un test sur un grand saurien, vous récupérez une liane sur le gardien tout au fond du {place:Sunken Temple}. Récompense au choix : torse farouche, objet de Restauration ou bâton d’Équilibre. Selon les données de quête, des maîtres druides des {place:Thunder Bluff} la donnent ; qui la donne à l’Alliance reste ouvert (à vérifier).",
-                   es="Misión de clase (nivel de misión 52): un instructor de druidas te envía a un druida en el {place:Un'Goro Crater}. Tras una recolección y una prueba con un gran saurio, sacas una enredadera al guardián del fondo del {place:Sunken Temple}. Recompensa a elegir: pecho feral, objeto de Restauración o bastón de Equilibrio. Según los datos de misión la dan instructores de druidas de {place:Thunder Bluff}; quién la da a la Alianza está por ver (por comprobar).",
-                   pt="Missão de classe (nível de missão 52): um instrutor de druidas manda você a um druida na {place:Un'Goro Crater}. Depois de uma coleta e de um teste num grande sáurio, você pega uma vinha do guardião bem no fundo do {place:Sunken Temple}. Recompensa à escolha: peitoral feral, item de Restauração ou cajado de Equilíbrio. Segundo os dados de missão, instrutores de druidas em {place:Thunder Bluff} a dão; quem a dá à Aliança está em aberto (a verificar).",
-                   ru="Классовое задание (уровень задания 52): учитель друидов отправляет вас к друиду в «{place:Un'Goro Crater}». После сбора и проверки на крупном ящере вы забираете лозу у стража на самом дне «{place:Sunken Temple}». Награда на выбор: доспех для груди для «Силы зверя», предмет для «Исцеления» или посох для баланса. По данным заданий его выдают учителя друидов в «{place:Thunder Bluff}»; кто выдает его Альянсу, неясно (требует проверки).")),
+            (50, T(de="Klassenquest (Queststufe 52): Ein Druidenlehrer schickt dich zu einem Druiden im {place:Un'Goro Crater}. Nach einer Sammelaufgabe und einem Test an einem großen Saurier holst du im {place:Sunken Temple} eine Ranke vom Wächter ganz unten. Belohnung zur Wahl: Brust für Wilder Kampf, Gegenstand für Wiederherstellung oder Stab für Gleichgewicht. Laut Questdaten vergeben sie Druidenlehrer in {place:Thunder Bluff}, {place:Darnassus}, {place:Stormwind City}, {place:Feralas}, {place:Felwood} und an der {place:Moonglade}, also für beide Fraktionen.",
+                   en="Class quest (quest level 52): a druid trainer sends you to a druid in {place:Un'Goro Crater}. After a gathering task and a test on a large saurian you fetch a vine from the guardian at the very bottom of {place:Sunken Temple}. Reward of your choice: a Feral chest, a Restoration item or a Balance staff. According to quest data druid trainers in {place:Thunder Bluff}, {place:Darnassus}, {place:Stormwind City}, {place:Feralas}, {place:Felwood} and {place:Moonglade} give it, so for both factions.",
+                   fr="Quête de classe (niveau de quête 52) : un maître druide vous envoie voir un druide au {place:Un'Goro Crater}. Après une collecte et un test sur un grand saurien, vous récupérez une liane sur le gardien tout au fond du {place:Sunken Temple}. Récompense au choix : torse farouche, objet de Restauration ou bâton d’Équilibre. Selon les données de quête, des maîtres druides des {place:Thunder Bluff}, de {place:Darnassus}, de {place:Stormwind City}, de {place:Feralas}, de {place:Felwood} et de {place:Moonglade} la donnent, donc pour les deux factions.",
+                   es="Misión de clase (nivel de misión 52): un instructor de druidas te envía a un druida en el {place:Un'Goro Crater}. Tras una recolección y una prueba con un gran saurio, sacas una enredadera al guardián del fondo del {place:Sunken Temple}. Recompensa a elegir: pecho feral, objeto de Restauración o bastón de Equilibrio. Según los datos de misión la dan instructores de druidas de {place:Thunder Bluff}, {place:Darnassus}, {place:Stormwind City}, {place:Feralas}, {place:Felwood} y {place:Moonglade}, es decir, para ambas facciones.",
+                   pt="Missão de classe (nível de missão 52): um instrutor de druidas manda você a um druida na {place:Un'Goro Crater}. Depois de uma coleta e de um teste num grande sáurio, você pega uma vinha do guardião bem no fundo do {place:Sunken Temple}. Recompensa à escolha: peitoral feral, item de Restauração ou cajado de Equilíbrio. Segundo os dados de missão, instrutores de druidas em {place:Thunder Bluff}, {place:Darnassus}, {place:Stormwind City}, {place:Feralas}, {place:Felwood} e {place:Moonglade} a dão, ou seja, para as duas facções.",
+                   ru="Классовое задание (уровень задания 52): учитель друидов отправляет вас к друиду в «{place:Un'Goro Crater}». После сбора и проверки на крупном ящере вы забираете лозу у стража на самом дне «{place:Sunken Temple}». Награда на выбор: доспех для груди для «Силы зверя», предмет для «Исцеления» или посох для баланса. По данным заданий его выдают учителя друидов в «{place:Thunder Bluff}», «{place:Darnassus}», «{place:Stormwind City}», «{place:Feralas}», «{place:Felwood}» и «{place:Moonglade}», то есть для обеих фракций.")),
         ],
     },
 

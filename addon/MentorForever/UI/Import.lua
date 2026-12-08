@@ -186,13 +186,25 @@ local function create()
   frame.apply:Disable()
 end
 
-function Import.Open(text)
-  if not frame then create() end
+local function labels()
   frame.title:SetText(L.IMPORT_TITLE)
   frame.hint:SetText(L.IMPORT_HINT .. " " .. L.IMPORT_HINT_LINK)
   frame.check:SetText(L.IMPORT_CHECK)
   frame.clear:SetText(L.IMPORT_CLEAR)
   frame.apply:SetText(L.IMPORT_APPLY)
+end
+
+-- After a language change: an open import window shows labels and the check result in the new language.
+function Import.Refresh()
+  if not (frame and frame:IsShown()) then return end
+  labels()
+  local shown = frame.result:GetText()
+  if shown and shown ~= "" then check() end
+end
+
+function Import.Open(text)
+  if not frame then create() end
+  labels()
   if text then frame.box:SetText(text) end
   frame:Show()
   frame.box.edit:SetFocus()

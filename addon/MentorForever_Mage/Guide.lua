@@ -8,8 +8,9 @@ MentorForever.RegisterGuide({
   class = "MAGE",
   title = { de = "Magier: Frost 1–60", en = "Mage: Frost 1–60", fr = "Mage : Givre 1–60", es = "Mago: Escarcha 1–60", pt = "Mago: Gelo 1–60", ru = "Маг: лед 1–60" },
   author = "Mentor Forever",
-  updated = "2026-12-02",
+  updated = "2026-12-08",
   game = "1.60.1.71139", -- rule W2: game version this guide is based on
+  edition = 2,
   talents = {
     {
       key = "ifb",
@@ -836,7 +837,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "info",
-          note = { de = "Laut einem Guide in Forever überarbeitet: Federn, Harz und Papyrus aus Hinterland, Feralas und Zul'Farrak, Belohnung ein persönliches Zauberbuch (zu prüfen).", en = "According to one guide reworked in Forever: quill, resin and papyrus from The Hinterlands, Feralas and Zul'Farrak, reward a personal spellbook (to verify).", fr = "Selon un guide, remaniée dans Forever : plume, résine et papyrus des Les Hinterlands, de Feralas et de Zul'Farrak, récompense un grimoire personnel (à vérifier).", es = "Según una guía, rehecha en Forever: pluma, resina y papiro de Tierras del Interior, Feralas y Zul'Farrak; recompensa un libro de hechizos personal (por comprobar).", pt = "Segundo um guia, refeita no Forever: pena, resina e papiro de Terras Agrestes, Feralas e Zul'Farrak; recompensa um grimório pessoal (a verificar).", ru = "По данным одного гайда, переработано в Forever: перо, смола и папирус из «Внутренние земли», «Фералас» и «Зул'Фаррак», награда — личная книга заклинаний (требует проверки)." }
+          note = { de = "Laut einem Guide in Forever überarbeitet: Federn, Harz und Papyrus aus Hinterland, Feralas und Zul'Farrak, Belohnung ein persönliches Zauberbuch. Diese Gegenstände stehen im Client; Start und Ablauf nennt nur ein Guide (zu prüfen).", en = "According to one guide reworked in Forever: quill, resin and papyrus from The Hinterlands, Feralas and Zul'Farrak, reward a personal spellbook. These items are in the client; only one guide names the start and the steps (to verify).", fr = "Selon un guide, remaniée dans Forever : plume, résine et papyrus des Les Hinterlands, de Feralas et de Zul'Farrak, récompense un grimoire personnel. Ces objets figurent dans le client ; un seul guide en cite le départ et les étapes (à vérifier).", es = "Según una guía, rehecha en Forever: pluma, resina y papiro de Tierras del Interior, Feralas y Zul'Farrak; recompensa un libro de hechizos personal. Estos objetos están en el cliente; solo una guía cita el inicio y los pasos (por comprobar).", pt = "Segundo um guia, refeita no Forever: pena, resina e papiro de Terras Agrestes, Feralas e Zul'Farrak; recompensa um grimório pessoal. Esses itens estão no cliente; só um guia cita o início e as etapas (a verificar).", ru = "По данным одного гайда, переработано в Forever: перо, смола и папирус из «Внутренние земли», «Фералас» и «Зул'Фаррак», награда — личная книга заклинаний. Эти предметы есть в клиенте; начало и этапы называет лишь один гайд (требует проверки)." }
         }
       }
     },
@@ -1653,10 +1654,10 @@ MentorForever.RegisterGuide({
         items = {
           {
             slot = "HEAD",
-            item = 22065,
-            alt = { 22267 },
+            item = 226935,
+            alt = { 22065, 22267 },
             how = "quest",
-            note = { de = "Tier-0,5-Questreihe; die Nummer des Teils ist zu prüfen. Alternative: Bossbeute in Blackrockspitze.", en = "Tier 0.5 quest line; the item number is to verify. Alternative: boss loot in Blackrock Spire.", fr = "Suite de quêtes Tier 0.5 ; le numéro de l’objet est à vérifier. Alternative : butin de boss à Pic Rochenoire.", es = "Cadena Tier 0.5; el número del objeto está por comprobar. Alternativa: botín de jefe en Cumbre de Roca Negra.", pt = "Série Tier 0.5; o número do item está a verificar. Alternativa: saque de chefe em Pico da Rocha Negra.", ru = "Цепочка Tier 0.5; номер предмета требует проверки. Альтернатива: добыча с босса в «Вершина Черной горы»." }
+            note = { de = "Tier-0,5-Questreihe; die erste Alternative ist eine ältere Nummer desselben Teils, die zweite Bossbeute in Blackrockspitze.", en = "Tier 0.5 quest line; the first alternative is an older number of the same item, the second is boss loot in Blackrock Spire.", fr = "Suite de quêtes Tier 0.5 ; la première alternative est un ancien numéro du même objet, la seconde un butin de boss à Pic Rochenoire.", es = "Cadena Tier 0.5; la primera alternativa es un número antiguo del mismo objeto, la segunda botín de jefe en Cumbre de Roca Negra.", pt = "Série Tier 0.5; a primeira alternativa é um número antigo do mesmo item, a segunda é saque de chefe em Pico da Rocha Negra.", ru = "Цепочка Tier 0.5; первая альтернатива — старый номер того же предмета, вторая — добыча с босса в «Вершина Черной горы»." }
           },
           {
             slot = "NECK",
@@ -1675,7 +1676,7 @@ MentorForever.RegisterGuide({
             slot = "BACK",
             item = 272411,
             how = "vendor",
-            note = { de = "Händler, für 75 Angelaufener Real aus Undermine; Ort des Händlers zu prüfen.", en = "Vendor, for 75 Tarnished Undermine Real; vendor location to verify.", fr = "Marchand, contre 75 Réal de Terremine terni ; emplacement du marchand à vérifier.", es = "Vendedor, a cambio de 75 Real deslustrado de Minahonda; ubicación del vendedor por comprobar.", pt = "Vendedor, por 75 Real da Inframina Desgastado; local do vendedor a verificar.", ru = "Торговец, за 75 шт. «Потускневший реал Нижней шахты»; где он стоит, требует проверки." }
+            note = { de = "Händler in der Hafenstadt im südlichen Schlingendorntal, für 75 Angelaufener Real aus Undermine.", en = "Vendor in the port town in southern Stranglethorn Vale, for 75 Tarnished Undermine Real.", fr = "Marchand de la ville portuaire au sud de Vallée de Strangleronce, contre 75 Réal de Terremine terni.", es = "Vendedor del puerto del sur de Vega de Tuercespina, a cambio de 75 Real deslustrado de Minahonda.", pt = "Vendedor da cidade portuária no sul de Selva do Espinhaço, por 75 Real da Inframina Desgastado.", ru = "Торговец в портовом городе на юге локации «Тернистая долина», за 75 шт. «Потускневший реал Нижней шахты»." }
           },
           {
             slot = "CHEST",
@@ -1686,17 +1687,17 @@ MentorForever.RegisterGuide({
           },
           {
             slot = "WRIST",
-            item = 22063,
-            alt = { 16683 },
+            item = 226929,
+            alt = { 22063, 16683 },
             how = "quest",
-            note = { de = "Tier-0,5-Questreihe; die Nummer des Teils ist zu prüfen.", en = "Tier 0.5 quest line; the item number is to verify.", fr = "Suite de quêtes Tier 0.5 ; le numéro de l’objet est à vérifier.", es = "Cadena Tier 0.5; el número del objeto está por comprobar.", pt = "Série Tier 0.5; o número do item está a verificar.", ru = "Цепочка Tier 0.5; номер предмета требует проверки." }
+            note = { de = "Aus der Tier-0,5-Questreihe.", en = "From the Tier 0.5 quest line.", fr = "De la suite de quêtes Tier 0.5.", es = "De la cadena de misiones Tier 0.5.", pt = "Da série de missões Tier 0.5.", ru = "Из цепочки заданий Tier 0.5." }
           },
           {
             slot = "HANDS",
-            item = 13253,
-            place = { de = "Blackrockspitze", en = "Blackrock Spire", fr = "Pic Rochenoire", es = "Cumbre de Roca Negra", pt = "Pico da Rocha Negra", ru = "Вершина Черной горы" },
-            how = "drop",
-            note = { de = "Der Guide nennt als Bestes Handschuhe der Tier-0,5-Reihe, deren Nummer im Client nicht zu finden ist; bis dahin diese Alternative.", en = "The guide names Tier 0.5 gloves as best, but their number is not in the client; until then this alternative.", fr = "Le guide cite comme meilleurs des gants Tier 0.5, mais leur numéro est introuvable dans le client ; d’ici là, cette alternative.", es = "La guía cita como mejores unos guantes Tier 0.5 cuyo número no está en el cliente; hasta entonces, esta alternativa.", pt = "O guia cita como melhores luvas Tier 0.5 cujo número não está no cliente; até lá, esta alternativa.", ru = "Гайд называет лучшими перчатки Tier 0.5, но их номера нет в клиенте; до тех пор — эта альтернатива." }
+            item = 226930,
+            alt = { 13253 },
+            how = "quest",
+            note = { de = "Aus der Tier-0,5-Questreihe.", en = "From the Tier 0.5 quest line.", fr = "De la suite de quêtes Tier 0.5.", es = "De la cadena de misiones Tier 0.5.", pt = "Da série de missões Tier 0.5.", ru = "Из цепочки заданий Tier 0.5." }
           },
           {
             slot = "WAIST",
@@ -1723,7 +1724,7 @@ MentorForever.RegisterGuide({
             slot = "FINGER",
             item = 272406,
             how = "vendor",
-            note = { de = "Händler, für 75 Angelaufener Real aus Undermine; Ort des Händlers zu prüfen.", en = "Vendor, for 75 Tarnished Undermine Real; vendor location to verify.", fr = "Marchand, contre 75 Réal de Terremine terni ; emplacement du marchand à vérifier.", es = "Vendedor, a cambio de 75 Real deslustrado de Minahonda; ubicación del vendedor por comprobar.", pt = "Vendedor, por 75 Real da Inframina Desgastado; local do vendedor a verificar.", ru = "Торговец, за 75 шт. «Потускневший реал Нижней шахты»; где он стоит, требует проверки." }
+            note = { de = "Händler in der Hafenstadt im südlichen Schlingendorntal, für 75 Angelaufener Real aus Undermine.", en = "Vendor in the port town in southern Stranglethorn Vale, for 75 Tarnished Undermine Real.", fr = "Marchand de la ville portuaire au sud de Vallée de Strangleronce, contre 75 Réal de Terremine terni.", es = "Vendedor del puerto del sur de Vega de Tuercespina, a cambio de 75 Real deslustrado de Minahonda.", pt = "Vendedor da cidade portuária no sul de Selva do Espinhaço, por 75 Real da Inframina Desgastado.", ru = "Торговец в портовом городе на юге локации «Тернистая долина», за 75 шт. «Потускневший реал Нижней шахты»." }
           },
           {
             slot = "FINGER",
@@ -1736,7 +1737,7 @@ MentorForever.RegisterGuide({
             slot = "TRINKET",
             item = 272438,
             how = "vendor",
-            note = { de = "Händler, für 125 Angelaufener Real aus Undermine; Ort des Händlers zu prüfen.", en = "Vendor, for 125 Tarnished Undermine Real; vendor location to verify.", fr = "Marchand, contre 125 Réal de Terremine terni ; emplacement du marchand à vérifier.", es = "Vendedor, a cambio de 125 Real deslustrado de Minahonda; ubicación del vendedor por comprobar.", pt = "Vendedor, por 125 Real da Inframina Desgastado; local do vendedor a verificar.", ru = "Торговец, за 125 шт. «Потускневший реал Нижней шахты»; где он стоит, требует проверки." }
+            note = { de = "Händler in der Hafenstadt im südlichen Schlingendorntal, für 125 Angelaufener Real aus Undermine.", en = "Vendor in the port town in southern Stranglethorn Vale, for 125 Tarnished Undermine Real.", fr = "Marchand de la ville portuaire au sud de Vallée de Strangleronce, contre 125 Réal de Terremine terni.", es = "Vendedor del puerto del sur de Vega de Tuercespina, a cambio de 125 Real deslustrado de Minahonda.", pt = "Vendedor da cidade portuária no sul de Selva do Espinhaço, por 125 Real da Inframina Desgastado.", ru = "Торговец в портовом городе на юге локации «Тернистая долина», за 125 шт. «Потускневший реал Нижней шахты»." }
           },
           {
             slot = "TRINKET",

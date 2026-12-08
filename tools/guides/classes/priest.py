@@ -48,26 +48,48 @@ OPT_HOLYFIRE = ("optional", T(
     ru="Не входит в ротацию Тьмы; разве что для начала боя издалека (3,5 сек. применения)."))
 
 TOME = T(
-    de="Laut Forever-Guides ein Buch; wo es in Forever fällt, ist offen (zu prüfen).",
-    en="According to Forever guides a book; where it drops in Forever is still open (to verify).",
-    fr="Selon les guides Forever, un livre ; où il tombe dans Forever reste ouvert (à vérifier).",
-    es="Según las guías de Forever, un libro; dónde cae en Forever sigue sin saberse (por comprobar).",
-    pt="Segundo os guias do Forever, um livro; onde cai no Forever ainda está em aberto (a verificar).",
-    ru="По данным гайдов Forever — книга; где она выпадает в Forever, пока неясно (требует проверки).")
+    de="Ein Buch, das es im Forever-Client gibt (ab Stufe 60); wo es fällt, ist noch offen (zu prüfen).",
+    en="A book that exists in the Forever client (level 60); where it drops is still open (to verify).",
+    fr="Un livre présent dans le client Forever (niveau 60) ; où il tombe reste ouvert (à vérifier).",
+    es="Un libro que existe en el cliente de Forever (nivel 60); dónde cae sigue sin saberse (por comprobar).",
+    pt="Um livro que existe no cliente do Forever (nível 60); onde cai ainda está em aberto (a verificar).",
+    ru="Книга есть в клиенте Forever (60-й уровень); где она выпадает, пока неясно (требует проверки).")
 
 # Playstyle tab (1.7.0): rotation per level range, stat priority, gear. Every entry is backed by the guide sites
 # in "sources" (as of 2026-12-02) or marked derived (own derivation from game data).
 
 
-T05 = T(de="Aus der Tier-0,5-Reihe; Quest oder Händler (zu prüfen).", en="From the Tier 0.5 line; quest or vendor (to verify).",
-        fr="De la série Tier 0.5 ; quête ou marchand (à vérifier).", es="De la serie Tier 0.5; misión o vendedor (por comprobar).",
-        pt="Da linha Tier 0.5; missão ou vendedor (a verificar).", ru="Из линейки Tier 0.5; задание или торговец (требует проверки).")
+_T05_PIECES = {
+    1: dict(de="die Armschienen", en="the bracers", fr="les brassards", es="los brazales", pt="as braçadeiras", ru="наручи"),
+    2: dict(de="Gürtel und Handschuhe", en="the belt and gloves", fr="la ceinture et les gants", es="el cinturón y los guantes",
+            pt="o cinto e as luvas", ru="пояс и перчатки"),
+    3: dict(de="Schultern, Rock und Sandalen", en="the mantle, skirt and sandals", fr="le mantelet, la jupe et les sandales",
+            es="el manto, la falda y las sandalias", pt="o manto, a saia e as sandálias", ru="мантию, юбку и сандалии"),
+    4: dict(de="Kopfteil und Robe", en="the crown and robe", fr="la couronne et la robe", es="la corona y la toga",
+            pt="a coroa e o manto longo", ru="венец и одеяние"),
+}
+
+
+def T05(part):
+    """Tier 0.5 set quest chain (priest versions of the four quests; Forever quest data on foreverchanges.pro)."""
+    p = _T05_PIECES[part]
+    return T(de="Teil %d der Tier-0,5-Questreihe: wertet %s des Dungeon-Sets 1 auf (Teile aus Dungeons ab Stufe 55)." % (part, p["de"]),
+             en="Part %d of the Tier 0.5 quest chain: upgrades %s of dungeon set 1 (pieces from level 55+ dungeons)." % (part, p["en"]),
+             fr="Partie %d de la suite de quêtes Tier 0.5 : améliore %s de l’ensemble de donjon 1 (pièces des donjons de niveau 55+)." % (part, p["fr"]),
+             es="Parte %d de la cadena Tier 0.5: mejora %s del conjunto de mazmorra 1 (piezas de mazmorras de nivel 55+)." % (part, p["es"]),
+             pt="Parte %d da série de missões Tier 0.5: melhora %s do conjunto de masmorra 1 (peças de masmorras de nível 55+)." % (part, p["pt"]),
+             ru="Часть %d цепочки Tier 0.5: улучшает %s подземельного комплекта 1 (вещи из подземелий от 55-го уровня)." % (part, p["ru"]))
 T0P = T(de="Ein Guide nennt dafür die Kappe der Tier-0,5-Reihe (Alternative).", en="One guide names the Tier 0.5 cap instead (alternative).",
         fr="Un guide cite à la place la coiffe de la série Tier 0.5 (alternative).", es="Una guía cita en su lugar la pieza de cabeza de la serie Tier 0.5 (alternativa).",
         pt="Um guia cita em vez disso a peça de cabeça da linha Tier 0.5 (alternativa).", ru="Один гайд называет вместо этого головной убор линейки Tier 0.5 (альтернатива).")
-SUFFIX = T(de="Mit Zufallswerten: auf Schattenschaden achten (Variante zu prüfen).", en="Random stats: look for Shadow damage (variant to verify).",
-           fr="Caractéristiques aléatoires : visez les dégâts d’Ombre (variante à vérifier).", es="Atributos aleatorios: busca daño de Sombras (variante por comprobar).",
-           pt="Atributos aleatórios: procure dano de Sombra (variante a verificar).", ru="Случайные характеристики: ищите урон от тьмы (вариант требует проверки).")
+def SUFFIX(n):
+    """Random-suffix item; the Shadow damage variant and its value per item from the Forever item data (foreverchanges.pro)."""
+    return T(de="Mit Zufallswerten: nimm die Variante mit bis zu +%d Schattenschaden." % n,
+             en="Random stats: take the variant with up to +%d Shadow damage." % n,
+             fr="Caractéristiques aléatoires : prenez la variante avec jusqu’à +%d aux dégâts d’Ombre." % n,
+             es="Atributos aleatorios: elige la variante con hasta +%d de daño de Sombras." % n,
+             pt="Atributos aleatórios: escolha a variante com até +%d de dano de Sombra." % n,
+             ru="Случайные характеристики: берите вариант с уроном от тьмы до +%d." % n)
 
 
 def REALS(n):
@@ -217,17 +239,17 @@ PLAYSTYLE = {
          "level": 60, "items": [
             {"slot": "HEAD", "item": 22267, "alt": [226957], "place": "Blackrock Spire", "how": "drop", "note": T0P},
             {"slot": "NECK", "item": 22403, "alt": [19426], "place": "Stratholme", "how": "drop"},
-            {"slot": "SHOULDER", "item": 226955, "alt": [19050], "how": "quest", "note": T05},
+            {"slot": "SHOULDER", "item": 226955, "alt": [19050], "how": "quest", "note": T05(3)},
             {"slot": "BACK", "item": 272411, "alt": [10249], "place": "Stranglethorn Vale", "how": "vendor", "note": REALS(75)},
             {"slot": "CHEST", "item": 14136, "alt": [280057], "how": "craft",
              "note": T(de="Schneiderei. Alternative aus {place:Blackmaw Hold}.", en="Tailoring. Alternative from {place:Blackmaw Hold}.",
                        fr="Couture. Alternative : {place:Blackmaw Hold}.", es="Sastrería. Alternativa de {place:Blackmaw Hold}.",
                        pt="Alfaiataria. Alternativa de {place:Blackmaw Hold}.", ru="Портняжное дело. Альтернатива из «{place:Blackmaw Hold}».")},
-            {"slot": "WRIST", "item": 13409, "alt": [226953, 19596], "place": "Stratholme", "how": "drop", "note": SUFFIX},
+            {"slot": "WRIST", "item": 13409, "alt": [226953, 19596], "place": "Stratholme", "how": "drop", "note": SUFFIX(22)},
             {"slot": "HANDS", "item": 14146, "alt": [226958, 18407], "how": "craft"},
             {"slot": "WAIST", "item": 18405, "how": "craft"},
-            {"slot": "LEGS", "item": 10252, "alt": [226956, 22342], "how": "world", "note": SUFFIX},
-            {"slot": "FEET", "item": 10247, "alt": [226959], "how": "world", "note": SUFFIX},
+            {"slot": "LEGS", "item": 10252, "alt": [226956, 22342], "how": "world", "note": SUFFIX(40)},
+            {"slot": "FEET", "item": 10247, "alt": [226959], "how": "world", "note": SUFFIX(30)},
             {"slot": "FINGER", "item": 12543, "alt": [12545], "place": "Blackrock Depths", "how": "quest",
              "note": T(de="Allianz-Quest; die Horde bekommt die Alternative.", en="Alliance quest; the Horde gets the alternative.",
                        fr="Quête de l’Alliance ; la Horde obtient l’alternative.", es="Misión de la Alianza; la Horda obtiene la alternativa.",
@@ -252,12 +274,15 @@ PLAYSTYLE = {
         {"title": T(de="Vor dem Schlachtzug: Heilig (Stufe 60)", en="Pre-raid: Holy (level 60)", fr="Avant le raid : Sacré (niveau 60)",
                     es="Antes de la banda: Sagrado (nivel 60)", pt="Antes da raide: Sagrado (nível 60)", ru="До рейда: Свет (уровень 60)"),
          "level": 60, "items": [
-            {"slot": "HEAD", "item": 226947, "alt": [260212, 14140], "how": "quest", "note": T05},
+            {"slot": "HEAD", "item": 226947, "alt": [260212, 14140], "how": "quest", "note": T05(4)},
             {"slot": "NECK", "item": 1443, "alt": [18723], "how": "drop",
-             "note": T(de="Fundort zu prüfen. Alternative aus {place:Stratholme}.", en="Source to verify. Alternative from {place:Stratholme}.",
-                       fr="Provenance à vérifier. Alternative : {place:Stratholme}.", es="Origen por comprobar. Alternativa de {place:Stratholme}.",
-                       pt="Origem a verificar. Alternativa de {place:Stratholme}.", ru="Источник требует проверки. Альтернатива из «{place:Stratholme}».")},
-            {"slot": "SHOULDER", "item": 226951, "alt": [14139], "how": "quest", "note": T05},
+             "note": T(de="Bindet beim Anlegen, ist also handelbar; wo es fällt, ist offen (zu prüfen). Alternative aus {place:Stratholme}.",
+                       en="Binds when equipped, so it can be traded; where it drops is still open (to verify). Alternative from {place:Stratholme}.",
+                       fr="Lié quand équipé, donc échangeable ; sa provenance reste ouverte (à vérifier). Alternative : {place:Stratholme}.",
+                       es="Se liga al equiparlo, así que se puede comerciar; dónde cae sigue sin saberse (por comprobar). Alternativa de {place:Stratholme}.",
+                       pt="Vincula ao equipar, então pode ser negociado; onde cai ainda está em aberto (a verificar). Alternativa de {place:Stratholme}.",
+                       ru="Становится персональным при надевании, поэтому его можно передавать; где выпадает, пока неясно (требует проверки). Альтернатива из «{place:Stratholme}».")},
+            {"slot": "SHOULDER", "item": 226951, "alt": [14139], "how": "quest", "note": T05(3)},
             {"slot": "BACK", "item": 18510, "alt": [272413], "how": "craft",
              "note": T(de="Lederverarbeitung. Alternative für 75 {item:226404} im {place:Stranglethorn Vale}.",
                        en="Leatherworking. Alternative for 75 {item:226404} in {place:Stranglethorn Vale}.",
@@ -266,11 +291,11 @@ PLAYSTYLE = {
                        pt="Couraria. Alternativa por 75 {item:226404} em {place:Stranglethorn Vale}.",
                        ru="Кожевничество. Альтернатива за 75 шт. «{item:226404}» в «{place:Stranglethorn Vale}».")},
             {"slot": "CHEST", "item": 14154, "alt": [13346, 226945], "how": "craft"},
-            {"slot": "WRIST", "item": 226949, "alt": [22313], "how": "quest", "note": T05},
-            {"slot": "HANDS", "item": 226950, "alt": [12554], "how": "quest", "note": T05},
+            {"slot": "WRIST", "item": 226949, "alt": [22313], "how": "quest", "note": T05(1)},
+            {"slot": "HANDS", "item": 226950, "alt": [12554], "how": "quest", "note": T05(2)},
             {"slot": "WAIST", "item": 272394, "alt": [19047], "place": "Stranglethorn Vale", "how": "vendor", "note": REALS(100)},
-            {"slot": "LEGS", "item": 226946, "alt": [18386], "how": "quest", "note": T05},
-            {"slot": "FEET", "item": 226952, "alt": [13282], "how": "quest", "note": T05},
+            {"slot": "LEGS", "item": 226946, "alt": [18386], "how": "quest", "note": T05(3)},
+            {"slot": "FEET", "item": 226952, "alt": [13282], "how": "quest", "note": T05(3)},
             {"slot": "FINGER", "item": 16058, "place": "Western Plaguelands", "how": "quest"},
             {"slot": "FINGER", "item": 272407, "place": "Stranglethorn Vale", "how": "vendor", "note": REALS(75)},
             {"slot": "TRINKET", "item": 272439, "place": "Stranglethorn Vale", "how": "vendor", "note": REALS(125)},
@@ -292,8 +317,8 @@ PLAYSTYLE = {
 GUIDE = {
     "id": "priest-shadow-standard",
     "class": "PRIEST",
-    "updated": "2026-12-02",
-    "edition": 2,
+    "updated": "2026-12-08",
+    "edition": 3,
     "title": T(de="Priester: Schatten 1–60", en="Priest: Shadow 1–60", fr="Prêtre : Ombre 1–60",
                es="Sacerdote: Sombra 1–60", pt="Sacerdote: Sombra 1–60", ru="Жрец: Тьма 1–60"),
 
@@ -510,7 +535,7 @@ GUIDE = {
             ("Hex of Weakness", 1): ("quest", RQ(10, "Orgrimmar")),
             ("Shadowguard", 1): ("quest", RQ(20, "Orgrimmar")),
             ("Touch of Weakness", 1): ("quest", RQ(10, "Undercity")),
-            ("Dark Sacrifice", 1): ("quest", RQ(20, "Undercity", check=True)),
+            ("Dark Sacrifice", 1): ("quest", RQ(20, "Undercity")),
         },
         "info": [
             (5, T(de="Klassenquest: Der Priesterlehrer im Dorf deines Startgebiets (nicht der im Startlager) bittet dich, einen verletzten Wächter mit {Lesser Heal} Rang 2 zu heilen und mit {Power Word: Fortitude} zu stärken. Belohnung ist eine Robe.",
@@ -531,12 +556,12 @@ GUIDE = {
                    es="Desde el 40 el instructor de clase ofrece una segunda especialización de talentos por 50 de oro. Cambias libremente fuera de combate, p. ej. Sombra para misiones y Sagrado o Disciplina para mazmorras.",
                    pt="A partir do 40 o instrutor de classe oferece uma segunda especialização de talentos por 50 de ouro. Você alterna livremente fora de combate, p. ex. Sombra para missões e Sagrado ou Disciplina para masmorras.",
                    ru="С 40-го учитель класса предлагает вторую специализацию талантов за 50 золотых. Вне боя между ними можно свободно переключаться, например Тьма для заданий и Свет или Послушание для подземелий.")),
-            (50, T(de="Klassenquest ab Stufe 50: Ein Priesterlehrer in der Hauptstadt schickt dich nach {place:Azshara}; dort brauchst du Beute von Tieren der Gegend und einen Gegenstand von hochstufigen Untoten, danach Blut vom Drachenboss im {place:Sunken Temple}. Abgabe in {place:Felwood}, Belohnung ein Gegenstand zur Wahl (zu prüfen).",
-                   en="Class quest from level 50: a priest trainer in the capital sends you to {place:Azshara}; there you need loot from local beasts and an item from high-level undead, then blood from the dragon boss in {place:Sunken Temple}. Hand-in in {place:Felwood}, reward an item of your choice (to verify).",
-                   fr="Quête de classe dès le niveau 50 : un maître prêtre de la capitale vous envoie en {place:Azshara} ; il faut du butin des bêtes locales et un objet de morts-vivants de haut niveau, puis le sang du boss dragon du {place:Sunken Temple}. À rendre en {place:Felwood}, récompense un objet au choix (à vérifier).",
-                   es="Misión de clase desde el nivel 50: un instructor de sacerdotes de la capital te envía a {place:Azshara}; allí necesitas botín de bestias de la zona y un objeto de no-muertos de alto nivel, luego la sangre del jefe dragón del {place:Sunken Temple}. Entrega en {place:Felwood}, recompensa un objeto a elegir (por comprobar).",
-                   pt="Missão de classe a partir do nível 50: um instrutor de sacerdote da capital envia você a {place:Azshara}; lá você precisa de saque de feras locais e de um item de mortos-vivos de nível alto, depois o sangue do chefe dragão do {place:Sunken Temple}. Entrega em {place:Felwood}, recompensa um item à escolha (a verificar).",
-                   ru="Классовое задание с 50-го уровня: учитель жрецов в столице отправляет вас в {place:Azshara}; там нужна добыча с местных зверей и предмет с нежити высокого уровня, затем кровь босса-дракона в {place:Sunken Temple}. Сдача в {place:Felwood}, награда — предмет на выбор (требует проверки).")),
+            (50, T(de="Klassenquest ab Stufe 50: Ein Priesterlehrer in der Hauptstadt schickt dich nach {place:Azshara}; dort brauchst du Beute von Tieren der Gegend und einen Gegenstand von hochstufigen Untoten, danach Blut vom Drachenboss im {place:Sunken Temple}. Abgabe in {place:Felwood}, Belohnung: einer von drei Gegenständen zur Wahl.",
+                   en="Class quest from level 50: a priest trainer in the capital sends you to {place:Azshara}; there you need loot from local beasts and an item from high-level undead, then blood from the dragon boss in {place:Sunken Temple}. Hand-in in {place:Felwood}, reward: one of three items of your choice.",
+                   fr="Quête de classe dès le niveau 50 : un maître prêtre de la capitale vous envoie en {place:Azshara} ; il faut du butin des bêtes locales et un objet de morts-vivants de haut niveau, puis le sang du boss dragon du {place:Sunken Temple}. À rendre en {place:Felwood}, récompense : un objet au choix parmi trois.",
+                   es="Misión de clase desde el nivel 50: un instructor de sacerdotes de la capital te envía a {place:Azshara}; allí necesitas botín de bestias de la zona y un objeto de no-muertos de alto nivel, luego la sangre del jefe dragón del {place:Sunken Temple}. Entrega en {place:Felwood}, recompensa: uno de tres objetos a elegir.",
+                   pt="Missão de classe a partir do nível 50: um instrutor de sacerdote da capital envia você a {place:Azshara}; lá você precisa de saque de feras locais e de um item de mortos-vivos de nível alto, depois o sangue do chefe dragão do {place:Sunken Temple}. Entrega em {place:Felwood}, recompensa: um de três itens à escolha.",
+                   ru="Классовое задание с 50-го уровня: учитель жрецов в столице отправляет вас в {place:Azshara}; там нужна добыча с местных зверей и предмет с нежити высокого уровня, затем кровь босса-дракона в {place:Sunken Temple}. Сдача в {place:Felwood}, награда — один из трех предметов на выбор.")),
         ],
     },
 
