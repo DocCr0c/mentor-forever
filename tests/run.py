@@ -1710,13 +1710,24 @@ def smoke():
         assert(text:find('Zauber24579 (Rang 1)', 1, true) and not text:find('{spell:', 1, true),
           'placeholder not replaced: ' .. text)
         assert(text:find('Selten', 1, true), 'tag missing: ' .. text)
-        -- The same pet on the map: tooltip with the tag, no duplicate pin
+        -- The same pet on the map: tooltip with the tag, one pin per spawn point and no duplicate pin
+        -- (Taming has one point, the special entry all of them)
+        local H = NS.Modules.Get('hunter')
+        local spots = #H.MapPins.Spots(zaricotl.preview)
+        assert(spots >= 3, 'Zaricotl without all spawn points: ' .. spots)
         WorldMapFrame:Show(); MOCK.mapID = 1418; WorldMapFrame:RefreshAll()
         local n = 0
         for _, pin in ipairs(MOCK.pins['MentorForeverTamingPinTemplate'] or {}) do
-          if pin.spot.entry.npc == 2931 then n = n + 1; pin:OnMouseEnter() end
+          if pin.spot.entry.npc == 2931 then
+            n = n + 1; pin:OnMouseEnter()
+            assert(pin.spot.entry.special, 'Zaricotl pin without the special entry')
+          end
         end
-        assert(n == 1, 'Zaricotl not exactly once on the map: ' .. n)
+        assert(n == spots, 'Zaricotl not once per spawn point on the map: ' .. n .. ' of ' .. spots)
+        -- "Learn abilities" uses all spawn points too (Venomhide Ravasaur: Taming has 3)
+        local rava = H.MapPins.BestTamer(1265069)
+        assert(rava and rava.npc == 6508 and rava.special and #H.MapPins.Spots(rava) > 3,
+          'best tamer without all spawn points')
         local tip = table.concat(MOCK.tooltip, '\n')
         assert(tip:find('Selten', 1, true) and tip:find('Zauber24579', 1, true), 'map tooltip without the tag: ' .. tip)
         WorldMapFrame:Hide(); MOCK.mapID = 1429

@@ -109,7 +109,7 @@ MentorForever_Data = {
 - `src` is the key from `Sources`: for trainers the source of the NPC ID, for tameable beasts the source of the rank they teach. `loc` is the key of the source for the coordinates if it differs from `src`.
 - `starter = true` marks trainers in starting areas who only teach up to about level 6. "Find nearest trainer" skips them from level 7.
 - Entries in `Sources` also have `note` (a short note on the source).
-- `TamingSpecial` (file `TamingSpecial.lua`): special tameable beasts for the "Taming" tab in the window and the paws on the map. If the beast is already in `Taming`, `npc`, `tags`, `note` (and sources) are enough; the other fields then come from there. Otherwise the same required fields as in `Taming`.
+- `TamingSpecial` (file `TamingSpecial.lua`): special tameable beasts for the "Taming" tab in the window and the paws on the map. If the beast is already in `Taming`, `npc`, `tags`, `note` (and sources) are enough; the other fields then come from there. `map` and `spots` here replace those in `Taming` (complete spawn list); the "Learn abilities" view uses the same merged entry. Otherwise the same required fields as in `Taming`.
   ```lua
   { npc = 2850, tags = { "rare", "ability" }, family = "Cat", minLevel = 37, maxLevel = 37, map = 1418, x = 0.6, y = 0.33,
     abilities = { { spell = 1234 } }, name = { enUS = "..." },
@@ -348,7 +348,7 @@ MentorForever_Data = {
 - `src` ist das Kürzel aus `Sources`: bei Lehrern die Quelle der NPC-ID, bei Zähm-Tieren die Quelle des gelehrten Rangs. `loc` ist das Kürzel der Quelle für die Koordinaten, wenn es nicht dieselbe wie `src` ist.
 - `starter = true` markiert Lehrer im Startgebiet, die nur bis etwa Stufe 6 lehren. „Nächsten Lehrer finden“ überspringt sie ab Stufe 7.
 - Einträge in `Sources` haben zusätzlich `note` (kurzer Hinweis zur Quelle).
-- `TamingSpecial` (Datei `TamingSpecial.lua`): besondere Zähm-Tiere für den Reiter „Zähmen“ im Fenster und die Pfoten auf der Karte. Steht das Tier schon in `Taming`, reichen `npc`, `tags`, `note` (und Quellen); die übrigen Felder kommen dann von dort. Sonst dieselben Pflichtfelder wie in `Taming`.
+- `TamingSpecial` (Datei `TamingSpecial.lua`): besondere Zähm-Tiere für den Reiter „Zähmen“ im Fenster und die Pfoten auf der Karte. Steht das Tier schon in `Taming`, reichen `npc`, `tags`, `note` (und Quellen); die übrigen Felder kommen dann von dort. `map` und `spots` hier ersetzen die in `Taming` (vollständige Liste der Fundorte); die Ansicht „Fähigkeiten lernen“ nutzt denselben zusammengeführten Eintrag. Sonst dieselben Pflichtfelder wie in `Taming`.
   ```lua
   { npc = 2850, tags = { "rare", "ability" }, family = "Cat", minLevel = 37, maxLevel = 37, map = 1418, x = 0.6, y = 0.33,
     abilities = { { spell = 1234 } }, name = { enUS = "..." },
