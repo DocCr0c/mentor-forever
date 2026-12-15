@@ -19,7 +19,7 @@ Mentor Forever knows your class and level and tells you what to do next: which t
 ## Features
 
 - **Guide window** that detects your class and level automatically. Tabs: *Now*, *Levels*, *Playstyle*, *Macros*, *Tips*, *Quests*. Movable and resizable.
-- **Playstyle, rotation, stats and gear.** The *Playstyle* tab explains how the guide's class plays, the rotation for your level range, the stat priority and the recommended gear per level range and before the raid, with the guide sites it is based on. Each piece shows whether you wear it, wear an alternative, carry it or still miss it; small marks on the character frame and a line in item tooltips show the same, and Mentor tells you in chat when a recommended item lands in your bags (can be turned off).
+- **Playstyle, rotation, stats and gear.** The *Playstyle* tab explains how the guide's class plays, the rotation for your level range, the stat priority and the recommended gear per level range, before the raid and, where guide sites list it, from the raids, with the guide sites it is based on. Each piece shows whether you wear it, wear an alternative, carry it or still miss it; small marks on the character frame and a line in item tooltips show the same, and Mentor tells you in chat when a recommended item lands in your bags (can be turned off).
 - **Class quests by level.** The *Quests* tab lists the quest lines of your class step by step: what to do next, where, and a button for a waypoint. Progress comes from your quest log. Included for hunters (taming quests of every hunter race, Ogtinc's quests, the epic bow line), mages, warlocks, shamans (totem quests) and druids (form quests). Quest, NPC and item names come from your game.
 - **Catch-up list.** Everything open up to your level, oldest first: talent points, trainer visits, macros. Tick off by hand what the game cannot check; the tick is saved per character and can be taken back.
 - **Done tasks disappear on their own.** Mentor reads the game: talents you spent, spells you learned and macros you created drop off the list.
@@ -118,7 +118,7 @@ Third-party content:
 
 - Talent trees, spell IDs and trainer levels, and spell IDs, training levels and families of pet abilities: [talentsforever.com](https://talentsforever.com), CC BY 4.0.
 - The talent, spell, class and race names inside the class guides come from the WoW Forever client tables and belong to Blizzard Entertainment.
-- Spawn points and patrol paths of rare beasts (Classic 1.12 world data): [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db), GPL v3.
+- Spawn points and patrol paths of rare beasts and the places of stable masters (Classic 1.12 world data): [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db), GPL v3.
 - Icons based on [game-icons.net](https://game-icons.net) by Lorc and Delapouite, CC BY 3.0.
 
 World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertainment, Inc. This is a fan project without any affiliation with Blizzard Entertainment. Names of spells, talents and items are read from the game at runtime and are not part of this repository's license.
@@ -140,7 +140,7 @@ Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 **Schon da**
 
 - **Guide-Fenster**, das Klasse und Stufe selbst erkennt. Reiter: *Jetzt*, *Stufen*, *Spielweise*, *Makros*, *Tipps*, *Quests*. Verschiebbar und in der Größe änderbar. Rahmen in den Guide-Farben (Grün jetzt, Orange nachholen, Grau noch nicht verfügbar, Gold erlernt), der nächste Schritt pulsiert.
-- **Spielweise, Rotation, Werte und Ausrüstung.** Der Reiter *Spielweise* erklärt, wie die Klasse des Guides spielt, die Rotation für deinen Stufenabschnitt, die Werte-Priorität und die empfohlene Ausrüstung je Stufenabschnitt und vor dem Schlachtzug, mit den Guide-Seiten, auf denen sie beruht. Jedes Teil zeigt, ob du es trägst, eine Alternative trägst, es dabeihast oder es noch fehlt; kleine Marken im Charakterfenster und eine Zeile im Gegenstands-Tooltip zeigen dasselbe, und Mentor meldet im Chat, wenn ein empfohlenes Teil in deiner Tasche landet (abschaltbar).
+- **Spielweise, Rotation, Werte und Ausrüstung.** Der Reiter *Spielweise* erklärt, wie die Klasse des Guides spielt, die Rotation für deinen Stufenabschnitt, die Werte-Priorität und die empfohlene Ausrüstung je Stufenabschnitt, vor dem Schlachtzug und, wo Guide-Seiten sie nennen, aus den Schlachtzügen, mit den Guide-Seiten, auf denen sie beruht. Jedes Teil zeigt, ob du es trägst, eine Alternative trägst, es dabeihast oder es noch fehlt; kleine Marken im Charakterfenster und eine Zeile im Gegenstands-Tooltip zeigen dasselbe, und Mentor meldet im Chat, wenn ein empfohlenes Teil in deiner Tasche landet (abschaltbar).
 - **Klassenquests nach Stufe.** Der Reiter *Quests* zeigt die Questreihen deiner Klasse Schritt für Schritt: was als Nächstes zu tun ist, wo, und eine Schaltfläche für ein Ziel auf der Karte. Den Fortschritt liest Mentor aus deinem Questlog. Enthalten für Jäger (Zähm-Quests aller Jäger-Völker, Ogtincs Aufträge, die epische Bogen-Questreihe), Magier, Hexenmeister, Schamanen (Totem-Quests) und Druiden (Gestalt-Quests). Namen von Quests, NPCs und Gegenständen kommen aus deinem Spiel.
 - **Nachhol-Liste.** Alles Offene bis zu deiner Stufe, das Älteste zuerst: Talentpunkte, Lehrerbesuche, Makros. Was das Spiel nicht prüfen kann, hakst du selbst ab; das Häkchen wird pro Charakter gespeichert und lässt sich zurücknehmen.
 - **Erledigtes verschwindet von selbst.** Mentor liest aus dem Spiel, welche Talente verteilt, welche Zauber gelernt und welche Makros angelegt sind, und nimmt sie aus der Liste.
@@ -239,7 +239,7 @@ Fremde Inhalte:
 
 - Talentbäume, Zauber-IDs und Lernstufen beim Lehrer sowie IDs, Lernstufen und Familien der Begleiter-Fähigkeiten: [talentsforever.com](https://talentsforever.com), CC BY 4.0.
 - Die Namen von Talenten, Zaubern, Klassen und Völkern in den Klassen-Guides stammen aus den Client-Tabellen von WoW Forever und gehören Blizzard Entertainment.
-- Fundorte und Laufwege seltener Tiere (Classic-Weltdaten 1.12): [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db), GPL v3.
+- Fundorte und Laufwege seltener Tiere und die Orte der Stallmeister (Classic-Weltdaten 1.12): [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db), GPL v3.
 - Symbole auf Grundlage von [game-icons.net](https://game-icons.net) von Lorc und Delapouite, CC BY 3.0.
 
 World of Warcraft und Blizzard Entertainment sind Marken von Blizzard Entertainment, Inc. Dies ist ein Fanprojekt ohne Verbindung zu Blizzard Entertainment. Namen von Zaubern, Talenten und Gegenständen werden zur Laufzeit aus dem Spiel gelesen und fallen nicht unter die Lizenz dieses Repositorys.

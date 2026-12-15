@@ -27,10 +27,10 @@ Third-party parts / Fremde Bestandteile (own licenses, attribution required / ei
   (https://creativecommons.org/licenses/by/3.0/); attribution in MentorForever/Media/README.md.
   Teile der Symbole nach Vorlagen von game-icons.net (Lorc, Delapouite), CC BY 3.0; Zuordnung in
   MentorForever/Media/README.md.
-- Spawn points and patrol paths of rare beasts (Classic 1.12 world data): CMaNGOS Classic-DB
-  (https://github.com/cmangos/classic-db), GPL v3. Only positions were taken.
-  Fundorte und Laufwege seltener Tiere (Classic-Weltdaten 1.12): CMaNGOS Classic-DB, GPL v3. Übernommen
-  sind nur Positionen.
+- Spawn points and patrol paths of rare beasts and the places of stable masters (Classic 1.12 world data):
+  CMaNGOS Classic-DB (https://github.com/cmangos/classic-db), GPL v3. Only positions and names were taken.
+  Fundorte und Laufwege seltener Tiere und die Orte der Stallmeister (Classic-Weltdaten 1.12): CMaNGOS
+  Classic-DB, GPL v3. Übernommen sind nur Positionen und Namen.
 - Names and icons of spells, talents and items are read from the game at runtime; they belong to
   Blizzard Entertainment and are not part of this package.
   Namen und Symbole von Zaubern, Talenten und Gegenständen liest das Addon zur Laufzeit aus dem Spiel;
