@@ -31,6 +31,42 @@ nach „Semantic Versioning“. Die Versionen 0.1.0 bis 0.3.2 waren Testversione
 
 Nothing yet. / Noch nichts.
 
+## [1.10.7] - 2026-12-15
+
+All nine guides without "to verify" notes, raid gear for four classes, and stable masters on the map from the start.
+
+### Added
+
+- New guide editions for all nine classes (game version 1.60.1.71427). The previous editions stay selectable under Settings.
+- Raid gear: the Priest (Shadow), Mage (Frost), Warlock (Affliction) and Druid (Feral) guides list the best pieces from Hyjal Summit, The Barrow Deeps and Onyxia's Lair at level 60, as Wowhead lists them, with the boss that drops them. For the tier pieces the guide names the boss whose token you trade at Loren Ravenlock on Mount Hyjal. For Hunter, Warrior, Rogue, Paladin and Shaman no well-known guide site lists raid gear as of 15 December, so their guides list none.
+- Hunters: Mentor knows 44 stable masters in the cities and towns from the start (map, "find nearest" and the pets tab), not only the ones you have visited.
+- Pets tab: a pet ability that your current pet's family cannot learn is shown in red with the note "Your pet (family) cannot learn this".
+- Settings: an imported guide that is older than the built-in guide with the same ID now says "older than the built-in guide, not used" instead of only greying out its button.
+
+### Changed
+
+- The guides no longer contain "to verify" notes. Each of the 72 remaining places was checked against the game data and well-known guide sites: confirmed and kept, attributed to the one source that names it, or taken out.
+- Corrections found on the way, for example: Paladin coins drop from dungeon bosses from level 55, not 50; the Shaman's Voodoo Feathers come from the Sunken Temple, not Zul'Farrak; the Warrior raid talents follow Icy Veins (Fury for raids); the raids opened on 9 December and now appear with their names from the game.
+- Places and merchants from data sources now say where they come from ("Location from data sources, not from the game") instead of "to verify". This also covers the spawn points of rare beasts from the Classic data.
+
+### Deutsch
+
+Alle neun Guides ohne „zu prüfen“, Raid-Ausrüstung für vier Klassen und Stallmeister von Anfang an auf der Karte.
+
+#### Neu
+
+- Neue Guide-Fassungen für alle neun Klassen (Spielstand 1.60.1.71427). Die bisherigen Fassungen bleiben in den Einstellungen wählbar.
+- Raid-Ausrüstung: Die Guides für Priester (Schatten), Magier (Frost), Hexenmeister (Gebrechen) und Druide (Wilder Kampf) nennen die besten Teile aus Hyjalgipfel, Die Tiefengrabhügel und Onyxias Hort auf Stufe 60, wie Wowhead sie führt, mit dem Boss, der sie fallen lässt. Bei den Set-Teilen nennt der Guide den Boss, dessen Marke du bei Loren Ravenlock am Hyjal eintauschst. Für Jäger, Krieger, Schurke, Paladin und Schamane führt Stand 15. Dezember keine bekannte Guide-Seite Raid-Ausrüstung, daher nennen ihre Guides keine.
+- Jäger: Mentor kennt von Anfang an 44 Stallmeister in Städten und Orten (Karte, „Nächsten finden“ und Reiter „Begleiter“), nicht nur die besuchten.
+- Reiter „Begleiter“: Eine Tierfähigkeit, die die Familie deines aktuellen Begleiters nicht lernen kann, erscheint rot mit dem Hinweis „Dein Begleiter (Familie) kann das nicht lernen“.
+- Einstellungen: Ein importierter Guide, der älter ist als der eingebaute mit derselben Kennung, sagt jetzt „älter als der eingebaute Guide, wird nicht verwendet“, statt nur den Knopf auszugrauen.
+
+#### Geändert
+
+- Die Guides enthalten keine „zu prüfen“-Vermerke mehr. Jede der 72 übrigen Stellen wurde mit den Spieldaten und bekannten Guide-Seiten abgeglichen: bestätigt und behalten, der einen Quelle zugeschrieben, die sie nennt, oder herausgenommen.
+- Dabei gefundene Korrekturen, zum Beispiel: Paladin-Münzen fallen ab Stufe 55 bei Dungeon-Bossen, nicht ab 50; die Voodoo-Federn des Schamanen kommen aus dem Versunkenen Tempel, nicht aus Zul'Farrak; die Raid-Talente des Kriegers folgen Icy Veins (Furor für Schlachtzüge); die Schlachtzüge sind seit 9. Dezember offen und stehen jetzt mit ihren Namen aus dem Spiel im Guide.
+- Orte und Händler aus Datenquellen sagen jetzt, woher sie stammen („Ort laut Datenquellen, nicht aus dem Spiel“), statt „zu prüfen“. Das gilt auch für die Fundorte seltener Tiere aus den Classic-Daten.
+
 ## [1.10.6] - 2026-12-15
 
 Rare and special beasts show all their known spawn points on the map.

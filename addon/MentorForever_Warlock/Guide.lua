@@ -8,9 +8,9 @@ MentorForever.RegisterGuide({
   class = "WARLOCK",
   title = { de = "Hexenmeister: Gebrechen 1–60", en = "Warlock: Affliction 1–60", fr = "Démoniste : Affliction 1–60", es = "Brujo: Aflicción 1–60", pt = "Bruxo: Suplício 1–60", ru = "Чернокнижник: Колдовство 1–60" },
   author = "Mentor Forever",
-  updated = "2026-12-08",
-  game = "1.60.1.71139", -- rule W2: game version this guide is based on
-  edition = 2,
+  updated = "2026-12-15",
+  game = "1.60.1.71427", -- rule W2: game version this guide is based on
+  edition = 3,
   talents = {
     {
       key = "ic",
@@ -414,7 +414,7 @@ MentorForever.RegisterGuide({
         },
         {
           ["do"] = "info",
-          note = { de = "Inkubus beschwören lernst du über eine Klassenquest, nicht beim Lehrer. Ab Stufe 20. Eigene Kette statt des Sukkubus: Allianz und Orcs/Trolle holen einen Gegenstand in Ashenvale, Untote zwei Herzen im Silberwald und im Brachland. Ob du Sukkubus und Inkubus beide bekommen kannst oder dich entscheiden musst, ist noch zu prüfen.", en = "Summon Incubus is learned from a class quest, not from the trainer. From level 20. A chain of its own instead of the Succubus: Alliance and orcs/trolls fetch an item in Ashenvale, undead two hearts in Silverpine Forest and The Barrens. Whether you can get both Succubus and Incubus or must choose is still to verify.", fr = "Invocation d’incube s’apprend par une quête de classe, pas auprès du maître. Dès le niveau 20. Une chaîne à part à la place de la Succube : l’Alliance et les orcs/trolls rapportent un objet de Orneval, les morts-vivants deux cœurs de Forêt des Pins argentés (Silverpine Forest) et de Les Tarides. Reste à vérifier si l’on peut avoir la Succube et l’Incube ou s’il faut choisir.", es = "Invocar íncubo se aprende con una misión de clase, no con el instructor. Desde el nivel 20. Una cadena propia en lugar del súcubo: la Alianza y los orcos/trols buscan un objeto en Vallefresno, los no-muertos dos corazones en Bosque de Argénteos y Los Baldíos. Está por comprobar si puedes tener súcubo e íncubo o debes elegir.", pt = "Evocar Íncubo é aprendido em uma missão de classe, não com o instrutor. A partir do nível 20. Uma cadeia própria no lugar do súcubo: Aliança e orcs/trolls buscam um item em Vale Gris, mortos-vivos dois corações em Floresta de Pinhaprata e Sertões. Ainda falta verificar se dá para ter súcubo e íncubo ou se é preciso escolher.", ru = "Призыв инкуба изучается в классовом задании, а не у учителя. С 20-го уровня. Отдельная цепочка вместо суккуба: Альянс, орки и тролли добывают предмет в «Ясеневый лес», нежить — два сердца в «Серебряный бор» и «Степи». Можно ли получить и суккуба, и инкуба, или нужно выбрать, требует проверки." }
+          note = { de = "Inkubus beschwören lernst du über eine Klassenquest, nicht beim Lehrer. Ab Stufe 20. Eine eigene Kette, getrennt von der des Sukkubus: Allianz und Orcs/Trolle holen einen Gegenstand in Ashenvale, Untote zwei Herzen im Silberwald und im Brachland.", en = "Summon Incubus is learned from a class quest, not from the trainer. From level 20. A chain of its own, separate from the Succubus chain: Alliance and orcs/trolls fetch an item in Ashenvale, undead two hearts in Silverpine Forest and The Barrens.", fr = "Invocation d’incube s’apprend par une quête de classe, pas auprès du maître. Dès le niveau 20. Une chaîne à part, distincte de celle de la Succube : l’Alliance et les orcs/trolls rapportent un objet de Orneval, les morts-vivants deux cœurs de Forêt des Pins argentés (Silverpine Forest) et de Les Tarides.", es = "Invocar íncubo se aprende con una misión de clase, no con el instructor. Desde el nivel 20. Una cadena propia, distinta de la del súcubo: la Alianza y los orcos/trols buscan un objeto en Vallefresno, los no-muertos dos corazones en Bosque de Argénteos y Los Baldíos.", pt = "Evocar Íncubo é aprendido em uma missão de classe, não com o instrutor. A partir do nível 20. Uma cadeia própria, separada da do súcubo: Aliança e orcs/trolls buscam um item em Vale Gris, mortos-vivos dois corações em Floresta de Pinhaprata e Sertões.", ru = "Призыв инкуба изучается в классовом задании, а не у учителя. С 20-го уровня. Отдельная цепочка, не та, что для суккуба: Альянс, орки и тролли добывают предмет в «Ясеневый лес», нежить — два сердца в «Серебряный бор» и «Степи»." }
         },
         {
           ["do"] = "info",
@@ -618,7 +618,7 @@ MentorForever.RegisterGuide({
       items = {
         {
           ["do"] = "info",
-          note = { de = "Laut Quest-Datenbank beginnt ab 31 bei den Hexenmeisterlehrern der Hauptstädte eine lange Kette für eine Robe, über das Brachland und den Schlingendorntal. Kein Guide erwähnt sie (zu prüfen).", en = "According to the quest database a long chain for a robe starts at the warlock trainers in the capitals from 31, via The Barrens and Stranglethorn Vale. No guide mentions it (to verify).", fr = "Selon la base de quêtes, une longue chaîne pour une robe commence dès 31 chez les maîtres démonistes des capitales, par Les Tarides et Vallée de Strangleronce. Aucun guide ne la mentionne (à vérifier).", es = "Según la base de misiones, desde el 31 empieza con los instructores de brujos de las capitales una larga cadena por una túnica, por Los Baldíos y Vega de Tuercespina. Ninguna guía la menciona (por comprobar).", pt = "Segundo o banco de missões, a partir do 31 começa com os instrutores de bruxo das capitais uma longa cadeia por um manto, por Sertões e Selva do Espinhaço. Nenhum guia a menciona (a verificar).", ru = "По базе заданий с 31-го у учителей чернокнижников в столицах начинается длинная цепочка за одеяние, через «Степи» и «Тернистая долина». Ни один гайд о ней не пишет (требует проверки)." }
+          note = { de = "Ab 31 beginnt bei einer Hexenmeisterin im Turm über der Hafenstadt im Brachland eine lange Kette für die Verzauberte Goldblutrobe, mit Aufgaben im Schlingendorntal, in Desolace und im Arathihochland; manche Gegner sind deutlich stärker als du.", en = "From 31 a long chain for Enchanted Gold Bloodrobe starts with a warlock in the tower above the port town in The Barrens, with tasks in Stranglethorn Vale, Desolace and Arathi Highlands; some enemies are well above your level.", fr = "Dès 31, une longue chaîne pour Robe sanglante dorée enchantée commence auprès d’une démoniste dans la tour qui domine le port de Les Tarides, avec des tâches dans la Vallée de Strangleronce, en Désolace et dans les Hautes-terres Arathies ; certains ennemis sont nettement plus forts que vous.", es = "Desde el 31 empieza con una bruja en la torre sobre el puerto de Los Baldíos una larga cadena por Toga de sangre dorada encantada, con tareas en Vega de Tuercespina, Desolace y Tierras Altas de Arathi; algunos enemigos son bastante más fuertes que tú.", pt = "A partir do 31 começa com uma bruxa na torre acima da cidade portuária de Sertões uma longa cadeia por Robessangre Dourado Encantado, com tarefas em Selva do Espinhaço, Desolação e Planalto Arathi; alguns inimigos são bem mais fortes que você.", ru = "С 31-го у чернокнижницы в башне над портовым городом в «Степи» начинается длинная цепочка за «Зачарованная золотая кроводежда» с заданиями в «Тернистая долина», «Пустоши» и «Нагорье Арати»; некоторые враги заметно сильнее вас." }
         }
       }
     },
@@ -698,7 +698,7 @@ MentorForever.RegisterGuide({
       items = {
         {
           ["do"] = "info",
-          note = { de = "Laut Quest-Datenbank gibt es ab 35 eine Kette um eine Kugel aus den Marschen von Dustwallow und Desolace, mit einer Elite-Prüfung unter Zeitdruck; zur Wahl eine Kugel oder ein Stab. Nur aus der Quest-Datenbank belegt (zu prüfen).", en = "According to the quest database a chain about an orb starts from 35, via Dustwallow Marsh and Desolace, with a timed elite trial; you choose an orb or a staff. Only backed by the quest database (to verify).", fr = "Selon la base de quêtes, une chaîne autour d’un orbe commence dès 35, par Marécage d'Âprefange et Désolace, avec une épreuve élite chronométrée ; au choix un orbe ou un bâton. Seule la base de quêtes l’atteste (à vérifier).", es = "Según la base de misiones, desde el 35 hay una cadena en torno a un orbe, por Marjal Revolcafango y Desolace, con una prueba élite contrarreloj; eliges un orbe o un bastón. Solo la respalda la base de misiones (por comprobar).", pt = "Segundo o banco de missões, a partir do 35 há uma cadeia sobre um orbe, por Pântano Vadeoso e Desolação, com uma prova de elite cronometrada; você escolhe um orbe ou um cajado. Só o banco de missões a confirma (a verificar).", ru = "По базе заданий с 35-го есть цепочка вокруг сферы через «Пылевые топи» и «Пустоши» с элитным испытанием на время; на выбор сфера или посох. Подтверждено только базой заданий (требует проверки)." }
+          note = { de = "Ab 35 beginnt bei derselben Hexenmeisterin eine Kette um eine Kugel: In Desolace fängst du den Geist eines Dämons ein, in den Marschen von Dustwallow musst du in einer Elite-Aufgabe schnell einen Dämon besiegen (Hilfe mitnehmen). Je nach Dämon wählst du am Ende eine Kugel oder einen Stab mit Schatten- oder Feuerschaden.", en = "From 35 the same warlock starts a chain about an orb: in Desolace you capture a demon's spirit, in Dustwallow Marsh you must quickly defeat a demon in an elite quest (bring help). Depending on the demon you finally choose an orb or a staff with Shadow or Fire damage.", fr = "Dès 35, la même démoniste lance une chaîne autour d’un orbe : en Désolace, vous capturez l’esprit d’un démon, puis dans le Marécage d'Âprefange vous devez vaincre vite un démon dans une quête élite (venez accompagné). Selon le démon, vous choisissez à la fin un orbe ou un bâton à dégâts d’Ombre ou de Feu.", es = "Desde el 35 la misma bruja inicia una cadena en torno a un orbe: en Desolace capturas el espíritu de un demonio y en Marjal Revolcafango debes derrotar rápido a un demonio en una misión élite (lleva ayuda). Según el demonio, al final eliges un orbe o un bastón con daño de Sombras o de Fuego.", pt = "A partir do 35 a mesma bruxa inicia uma cadeia sobre um orbe: em Desolação você captura o espírito de um demônio e em Pântano Vadeoso precisa derrotar rápido um demônio numa missão de elite (leve ajuda). Conforme o demônio, no fim você escolhe um orbe ou um cajado com dano de Sombra ou de Fogo.", ru = "С 35-го та же чернокнижница дает цепочку вокруг сферы: в «Пустоши» вы ловите дух демона, а в «Пылевые топи» нужно быстро победить демона в элитном задании (возьмите помощь). В зависимости от демона в конце вы выбираете сферу или посох с уроном от тьмы или огня." }
         }
       }
     },
@@ -1016,7 +1016,7 @@ MentorForever.RegisterGuide({
         {
           ["do"] = "optional",
           spells = { 1122 },
-          note = { de = "Die Spieldaten nennen für Inferno nur Stufe 50, nicht woher. Ein Guide nennt den Klassenlehrer, ein anderer eine Quest; Quest-Datenbanken nennen dafür eine Kette in Teufelswald mit einer Elite-Aufgabe (zu prüfen). Fürs Leveln nicht nötig.", en = "The game data only give level 50 for Inferno, not where it comes from. One guide names the class trainer, another a quest; quest databases name a chain in Felwood with an elite task for it (to verify). Not needed for levelling.", fr = "Les données du jeu ne donnent pour Inferno que le niveau 50, sans dire d’où il vient. Un guide cite le maître de classe, un autre une quête ; les bases de quêtes citent une chaîne en Gangrebois (Felwood) avec une tâche élite (à vérifier). Inutile en montée de niveau.", es = "Los datos del juego solo dan el nivel 50 para Inferno, no de dónde sale. Una guía cita al instructor de clase, otra una misión; las bases de misiones citan una cadena en Frondavil con una tarea élite (por comprobar). No hace falta para subir.", pt = "Os dados do jogo só dão o nível 50 para Inferno, não de onde vem. Um guia cita o instrutor de classe, outro uma missão; bancos de missões citam uma cadeia em Selva Maleva com uma tarefa de elite (a verificar). Não é preciso para subir.", ru = "В данных игры для «Инфернал» указан только 50-й уровень, без источника. Один гайд называет учителя класса, другой — задание; базы заданий называют цепочку в «Оскверненный лес» с элитным заданием (требует проверки). Для прокачки не нужно." }
+          note = { de = "Die Spieldaten nennen für Inferno nur Stufe 50, nicht woher. Icy Veins, Method und warcraft.wiki.gg nennen eine Questreihe im Teufelswald, Warcraft Tavern den Klassenlehrer. Fürs Leveln nicht nötig.", en = "The game data only give level 50 for Inferno, not where it comes from. Icy Veins, Method and warcraft.wiki.gg name a quest chain in Felwood, Warcraft Tavern the class trainer. Not needed for levelling.", fr = "Les données du jeu ne donnent pour Inferno que le niveau 50, sans dire d’où il vient. Icy Veins, Method et warcraft.wiki.gg citent une suite de quêtes en Gangrebois (Felwood), Warcraft Tavern le maître de classe. Inutile en montée de niveau.", es = "Los datos del juego solo dan el nivel 50 para Inferno, no de dónde sale. Icy Veins, Method y warcraft.wiki.gg citan una cadena de misiones en Frondavil; Warcraft Tavern, el instructor de clase. No hace falta para subir.", pt = "Os dados do jogo só dão o nível 50 para Inferno, não de onde vem. Icy Veins, Method e warcraft.wiki.gg citam uma série de missões em Selva Maleva; o Warcraft Tavern, o instrutor de classe. Não é preciso para subir.", ru = "В данных игры для «Инфернал» указан только 50-й уровень, без источника. Icy Veins, Method и warcraft.wiki.gg называют цепочку заданий в «Оскверненный лес», Warcraft Tavern — учителя класса. Для прокачки не нужно." }
         },
         {
           ["do"] = "optional",
@@ -1229,7 +1229,7 @@ MentorForever.RegisterGuide({
         {
           ["do"] = "optional",
           spells = { 18540 },
-          note = { de = "Die Spieldaten nennen für Ritual der Verdammnis nur Stufe 60, nicht woher. Ein Guide nennt den Klassenlehrer, ein anderer eine Quest; Quest-Datenbanken nennen dafür eine Kette im Gebiet Verwüstete Lande mit Aufgaben in Düsterbruch und Winterspring (zu prüfen). Fürs Leveln nicht nötig.", en = "The game data only give level 60 for Ritual of Doom, not where it comes from. One guide names the class trainer, another a quest; quest databases name a chain in Blasted Lands with tasks in Dire Maul and Winterspring for it (to verify). Not needed for levelling.", fr = "Les données du jeu ne donnent pour Rituel de malédiction que le niveau 60, sans dire d’où il vient. Un guide cite le maître de classe, un autre une quête ; les bases de quêtes citent une chaîne dans Terres foudroyées avec des tâches à Hache-tripes et Berceau-de-l’Hiver (à vérifier). Inutile en montée de niveau.", es = "Los datos del juego solo dan el nivel 60 para Ritual de condena, no de dónde sale. Una guía cita al instructor de clase, otra una misión; las bases de misiones citan una cadena en Las Tierras Devastadas con tareas en La Masacre y Cuna del Invierno (por comprobar). No hace falta para subir.", pt = "Os dados do jogo só dão o nível 60 para Ritual de Fatalidade, não de onde vem. Um guia cita o instrutor de classe, outro uma missão; bancos de missões citam uma cadeia em Barreira do Inferno com tarefas em Gládio Cruel e Hibérnia (a verificar). Não é preciso para subir.", ru = "В данных игры для «Ритуал Рока» указан только 60-й уровень, без источника. Один гайд называет учителя класса, другой — задание; базы заданий называют цепочку в «Выжженные земли» с заданиями в «Забытый Город» и «Зимние Ключи» (требует проверки). Для прокачки не нужно." }
+          note = { de = "Die Spieldaten nennen für Ritual der Verdammnis nur Stufe 60, nicht woher. Icy Veins, Method und warcraft.wiki.gg nennen eine Questreihe, die im Gebiet Verwüstete Lande beginnt, Warcraft Tavern den Klassenlehrer. Fürs Leveln nicht nötig.", en = "The game data only give level 60 for Ritual of Doom, not where it comes from. Icy Veins, Method and warcraft.wiki.gg name a quest chain that starts in Blasted Lands, Warcraft Tavern the class trainer. Not needed for levelling.", fr = "Les données du jeu ne donnent pour Rituel de malédiction que le niveau 60, sans dire d’où il vient. Icy Veins, Method et warcraft.wiki.gg citent une suite de quêtes qui commence dans les Terres foudroyées, Warcraft Tavern le maître de classe. Inutile en montée de niveau.", es = "Los datos del juego solo dan el nivel 60 para Ritual de condena, no de dónde sale. Icy Veins, Method y warcraft.wiki.gg citan una cadena de misiones que empieza en Las Tierras Devastadas; Warcraft Tavern, el instructor de clase. No hace falta para subir.", pt = "Os dados do jogo só dão o nível 60 para Ritual de Fatalidade, não de onde vem. Icy Veins, Method e warcraft.wiki.gg citam uma série de missões que começa em Barreira do Inferno; o Warcraft Tavern, o instrutor de classe. Não é preciso para subir.", ru = "В данных игры для «Ритуал Рока» указан только 60-й уровень, без источника. Icy Veins, Method и warcraft.wiki.gg называют цепочку заданий, которая начинается в локации «Выжженные земли», Warcraft Tavern — учителя класса. Для прокачки не нужно." }
         },
         {
           ["do"] = "learn",
@@ -1411,7 +1411,7 @@ MentorForever.RegisterGuide({
     },
     {
       title = { de = "Endgame: Schlachtzüge in Forever", en = "Endgame: raids in Forever", fr = "Endgame : raids dans Forever", es = "Endgame: bandas en Forever", pt = "Endgame: raides no Forever", ru = "Endgame: рейды в Forever" },
-      text = { de = "Ab 9. Dezember öffnen drei Schlachtzüge der Stufe 60, alle mit wöchentlicher Sperre: „Barrow Deeps“ (10 Spieler, 8 Bosse) im Hyjal, „Hyjal Summit“ (20 Spieler, 13 Bosse) und Onyxias Hort (40 Spieler). Für Onyxia brauchst du das Amulett aus einer langen Questreihe und Feuerwiderstand.", en = "From 9 December three level 60 raids open, all with a weekly lockout: “Barrow Deeps” (10 players, 8 bosses) inside Mount Hyjal, “Hyjal Summit” (20 players, 13 bosses) and Onyxia's Lair (40 players). Onyxia needs the amulet from a long quest chain and Fire resistance.", fr = "Dès le 9 décembre, trois raids de niveau 60 ouvrent, tous avec un verrouillage hebdomadaire : « Barrow Deeps » (10 joueurs, 8 boss) dans le Mont Hyjal, « Hyjal Summit » (20 joueurs, 13 boss) et Repaire d'Onyxia (40 joueurs). Pour Onyxia, il faut l’amulette d’une longue chaîne de quêtes et de la résistance au Feu.", es = "Desde el 9 de diciembre abren tres bandas de nivel 60, todas con bloqueo semanal: «Barrow Deeps» (10 jugadores, 8 jefes) en el Monte Hyjal, «Hyjal Summit» (20 jugadores, 13 jefes) y Guarida de Onyxia (40 jugadores). Para Onyxia necesitas el amuleto de una larga cadena de misiones y resistencia al Fuego.", pt = "A partir de 9 de dezembro abrem três raides de nível 60, todas com bloqueio semanal: “Barrow Deeps” (10 jogadores, 8 chefes) no Monte Hyjal, “Hyjal Summit” (20 jogadores, 13 chefes) e Covil de Onyxia (40 jogadores). Para Onyxia você precisa do amuleto de uma longa cadeia de missões e de resistência a Fogo.", ru = "С 9 декабря открываются три рейда 60-го уровня, все с еженедельным сохранением: «Barrow Deeps» (10 игроков, 8 боссов) в «Гора Хиджал», «Hyjal Summit» (20 игроков, 13 боссов) и «Логово Ониксии» (40 игроков). Для Ониксии нужен амулет из длинной цепочки заданий и сопротивление огню." }
+      text = { de = "Seit 9. Dezember sind drei Schlachtzüge der Stufe 60 offen, alle mit wöchentlicher Sperre: Die Tiefengrabhügel (10 Spieler, 8 Bosse; die letzten drei erst mit genug Ruf) und Hyjalgipfel (20 Spieler, 13 Bosse), beide im Hyjal, sowie Onyxias Hort (40 Spieler) in den Marschen von Dustwallow. Für Onyxia brauchst du das Amulett aus einer langen Questreihe und Feuerwiderstand.", en = "Since 9 December three level 60 raids are open, all with a weekly lockout: The Barrow Deeps (10 players, 8 bosses; the last three only with enough reputation) and Hyjal Summit (20 players, 13 bosses), both in Mount Hyjal, plus Onyxia's Lair (40 players) in Dustwallow Marsh. Onyxia needs the amulet from a long quest chain and Fire resistance.", fr = "Depuis le 9 décembre, trois raids de niveau 60 sont ouverts, tous avec un verrouillage hebdomadaire : Les profondeurs des Saisons (10 joueurs, 8 boss ; les trois derniers seulement avec assez de réputation) et Sommet d’Hyjal (20 joueurs, 13 boss), tous deux au Mont Hyjal, ainsi que Repaire d'Onyxia (40 joueurs) dans le Marécage d'Âprefange. Pour Onyxia, il faut l’amulette d’une longue chaîne de quêtes et de la résistance au Feu.", es = "Desde el 9 de diciembre hay tres bandas de nivel 60 abiertas, todas con bloqueo semanal: Cavernas del Túmulo (10 jugadores, 8 jefes; los tres últimos solo con suficiente reputación) y Cima Hyjal (20 jugadores, 13 jefes), ambas en el Monte Hyjal, además de Guarida de Onyxia (40 jugadores) en Marjal Revolcafango. Para Onyxia necesitas el amuleto de una larga cadena de misiones y resistencia al Fuego.", pt = "Desde 9 de dezembro há três raides de nível 60 abertas, todas com bloqueio semanal: Profundezas Tumulares (10 jogadores, 8 chefes; os três últimos só com reputação suficiente) e Pico Hyjal (20 jogadores, 13 chefes), ambas no Monte Hyjal, além de Covil de Onyxia (40 jogadores) em Pântano Vadeoso. Para Onyxia você precisa do amuleto de uma longa cadeia de missões e de resistência a Fogo.", ru = "С 9 декабря открыты три рейда 60-го уровня, все с еженедельным сохранением: «Обитель» (10 игроков, 8 боссов; последние три — только при достаточной репутации) и «Вершина Хиджала» (20 игроков, 13 боссов), оба в локации «Гора Хиджал», а также «Логово Ониксии» (40 игроков) в локации «Пылевые топи». Для Ониксии нужен амулет из длинной цепочки заданий и сопротивление огню." }
     },
     {
       title = { de = "Endgame: Aufgabe des Hexenmeisters", en = "Endgame: the warlock’s job", fr = "Endgame : rôle du démoniste", es = "Endgame: tarea del brujo", pt = "Endgame: papel do bruxo", ru = "Endgame: задача чернокнижника" },
@@ -1725,14 +1725,14 @@ MentorForever.RegisterGuide({
             slot = "CHEST",
             item = 6900,
             how = "quest",
-            note = { de = "Klassenquest ab 31; ob sie in Forever spielbar ist, ist noch zu prüfen.", en = "Class quest from 31; whether it can be done in Forever is still to verify.", fr = "Quête de classe dès 31 ; reste à vérifier si elle est faisable dans Forever.", es = "Misión de clase desde el 31; está por comprobar si se puede hacer en Forever.", pt = "Missão de classe a partir do 31; ainda falta verificar se dá para fazer no Forever.", ru = "Классовое задание с 31-го; выполнимо ли оно в Forever, требует проверки." }
+            note = { de = "Klassenquest ab 31.", en = "Class quest from 31.", fr = "Quête de classe dès 31.", es = "Misión de clase desde el 31.", pt = "Missão de classe a partir do 31.", ru = "Классовое задание с 31-го." }
           },
           {
             slot = "HOLDABLE",
             item = 15108,
             alt = { 15107 },
             how = "quest",
-            note = { de = "Klassenquest ab 35, am Ende Wahl zwischen Kugel und Stab; ob sie in Forever spielbar ist, ist noch zu prüfen.", en = "Class quest from 35, ending with a choice of orb or staff; whether it can be done in Forever is still to verify.", fr = "Quête de classe dès 35, avec au bout le choix entre orbe et bâton ; reste à vérifier si elle est faisable dans Forever.", es = "Misión de clase desde el 35, al final eliges entre orbe y bastón; está por comprobar si se puede hacer en Forever.", pt = "Missão de classe a partir do 35, no fim você escolhe entre orbe e cajado; ainda falta verificar se dá para fazer no Forever.", ru = "Классовое задание с 35-го, в конце выбор между сферой и посохом; выполнимо ли оно в Forever, требует проверки." }
+            note = { de = "Klassenquest ab 35, am Ende Wahl zwischen Kugel und Stab.", en = "Class quest from 35, ending with a choice of orb or staff.", fr = "Quête de classe dès 35, avec au bout le choix entre orbe et bâton.", es = "Misión de clase desde el 35, al final eliges entre orbe y bastón.", pt = "Missão de classe a partir do 35, no fim você escolhe entre orbe e cajado.", ru = "Классовое задание с 35-го, в конце выбор между сферой и посохом." }
           }
         }
       },
@@ -1900,8 +1900,91 @@ MentorForever.RegisterGuide({
             note = { de = "Alternative: Scholomance.", en = "Alternative from Scholomance.", fr = "Alternative : Scholomance.", es = "Alternativa de Scholomance.", pt = "Alternativa de Scolomântia.", ru = "Альтернатива из «Некроситет»." }
           }
         }
+      },
+      {
+        level = 60,
+        title = { de = "Schlachtzug (Stufe 60, laut Wowhead)", en = "Raid (level 60, per Wowhead)", fr = "Raid (niveau 60, selon Wowhead)", es = "Banda (nivel 60, según Wowhead)", pt = "Raide (nível 60, segundo o Wowhead)", ru = "Рейд (60-й уровень, по данным Wowhead)" },
+        items = {
+          {
+            slot = "HEAD",
+            item = 279484,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von Ancient of Decay.", en = "Dropped by Ancient of Decay.", fr = "Butin de Ancient of Decay.", es = "Botín de Ancient of Decay.", pt = "Saque de Ancient of Decay.", ru = "Добыча: Ancient of Decay." }
+          },
+          {
+            slot = "SHOULDER",
+            item = 280882,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Teil des Stufe-1-Sets: Die Marke dafür gibt Kathris the Haunted; tausche sie bei Loren Ravenlock am Hyjal ein.", en = "Tier 1 set piece: Kathris the Haunted drops its token; hand it in to Loren Ravenlock on Mount Hyjal.", fr = "Pièce de l’ensemble de palier 1 : Kathris the Haunted donne le jeton ; échangez-le auprès de Loren Ravenlock à Mont Hyjal.", es = "Pieza del conjunto de nivel 1: Kathris the Haunted suelta la ficha; cámbiala con Loren Ravenlock en Monte Hyjal.", pt = "Peça do conjunto de nível 1: Kathris the Haunted solta a ficha; troque-a com Loren Ravenlock em Monte Hyjal.", ru = "Часть комплекта 1-го уровня: жетон дает Kathris the Haunted; обменяйте его у Loren Ravenlock на «Гора Хиджал»." }
+          },
+          {
+            slot = "BACK",
+            item = 278539,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von Time-Lost Battalion.", en = "Dropped by Time-Lost Battalion.", fr = "Butin de Time-Lost Battalion.", es = "Botín de Time-Lost Battalion.", pt = "Saque de Time-Lost Battalion.", ru = "Добыча: Time-Lost Battalion." }
+          },
+          {
+            slot = "LEGS",
+            item = 279495,
+            place = { de = "Die Tiefengrabhügel", en = "The Barrow Deeps", fr = "Les profondeurs des Saisons", es = "Cavernas del Túmulo", pt = "Profundezas Tumulares", ru = "Обитель" },
+            how = "drop",
+            note = { de = "Beute von Well of Sorrow.", en = "Dropped by Well of Sorrow.", fr = "Butin de Well of Sorrow.", es = "Botín de Well of Sorrow.", pt = "Saque de Well of Sorrow.", ru = "Добыча: Well of Sorrow." }
+          },
+          {
+            slot = "FEET",
+            item = 278463,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von Kathris the Haunted.", en = "Dropped by Kathris the Haunted.", fr = "Butin de Kathris the Haunted.", es = "Botín de Kathris the Haunted.", pt = "Saque de Kathris the Haunted.", ru = "Добыча: Kathris the Haunted." }
+          },
+          {
+            slot = "FINGER",
+            item = 278395,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von Nythus the Dreambound.", en = "Dropped by Nythus the Dreambound.", fr = "Butin de Nythus the Dreambound.", es = "Botín de Nythus the Dreambound.", pt = "Saque de Nythus the Dreambound.", ru = "Добыча: Nythus the Dreambound." }
+          },
+          {
+            slot = "TRINKET",
+            item = 278304,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von Anara Chillwind.", en = "Dropped by Anara Chillwind.", fr = "Butin de Anara Chillwind.", es = "Botín de Anara Chillwind.", pt = "Saque de Anara Chillwind.", ru = "Добыча: Anara Chillwind." }
+          },
+          {
+            slot = "TRINKET",
+            item = 278419,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von Old Gloomlurker.", en = "Dropped by Old Gloomlurker.", fr = "Butin de Old Gloomlurker.", es = "Botín de Old Gloomlurker.", pt = "Saque de Old Gloomlurker.", ru = "Добыча: Old Gloomlurker." }
+          },
+          {
+            slot = "MAINHAND",
+            item = 278221,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von Anara Chillwind.", en = "Dropped by Anara Chillwind.", fr = "Butin de Anara Chillwind.", es = "Botín de Anara Chillwind.", pt = "Saque de Anara Chillwind.", ru = "Добыча: Anara Chillwind." }
+          },
+          {
+            slot = "OFFHAND",
+            item = 17067,
+            place = { de = "Onyxias Hort", en = "Onyxia's Lair", fr = "Repaire d'Onyxia", es = "Guarida de Onyxia", pt = "Covil de Onyxia", ru = "Логово Ониксии" },
+            how = "drop",
+            note = { de = "Beute von Onyxia.", en = "Dropped by Onyxia.", fr = "Butin de Onyxia.", es = "Botín de Onyxia.", pt = "Saque de Onyxia.", ru = "Добыча: Onyxia." }
+          },
+          {
+            slot = "RANGED",
+            item = 278226,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von Old Gloomlurker.", en = "Dropped by Old Gloomlurker.", fr = "Butin de Old Gloomlurker.", es = "Botín de Old Gloomlurker.", pt = "Saque de Old Gloomlurker.", ru = "Добыча: Old Gloomlurker." }
+          }
+        }
       }
     },
-    sources = { "Warcraft Tavern", "Method", "Icy Veins", "ForeverChanges", "Blizzard" }
+    sources = { "Warcraft Tavern", "Method", "Icy Veins", "ForeverChanges", "Blizzard", "Wowhead" }
   }
 })

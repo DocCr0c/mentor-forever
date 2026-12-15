@@ -17,7 +17,7 @@ Format.RACES = { HUMAN = true, DWARF = true, NIGHTELF = true, GNOME = true, ORC 
 
 local LIMITS = { talents = 120, order = 51, trainerLevels = 60, items = 30, spells = 8, macros = 18,
   tips = 120, notes = 40, text = 2000, body = 1000, title = 120, keyItems = 20, phases = 16, stats = 8,
-  gearGroups = 8, gear = 24, alt = 6, sources = 8 }
+  gearGroups = 10, gear = 24, alt = 6, sources = 8 }
 Format.LIMITS = LIMITS
 
 local KNOWN = {

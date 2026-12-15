@@ -4,7 +4,7 @@
 # Values in the talent notes: talentsforever.com (CC BY 4.0), tooltips as of WoW Forever with the server hotfixes
 # up to 25 Nov 2026 and Blizzard's notes of 2 Nov 2026. The three Balance talents that exist only through a server
 # hotfix (Starlight Wrath, Moon and Stars, Dreamstate) are not in this path.
-# Every statement is backed by sources; anything unverified carries "(zu prüfen)" / "(to verify)".
+# Every statement is backed by sources; anything unverified is left out or attributed to its source.
 from build_guides import RACE_TITLE, T
 
 # Trainer decisions ---------------------------------------------------------------------------------------------
@@ -46,16 +46,6 @@ BEAR_EXTRA = ("quest", T(
     es="Según los datos del juego, llega junto con {Bear Form} con la misión de la forma de oso en el nivel 10.",
     pt="Segundo os dados do jogo, vem junto com {Bear Form} da missão da forma de urso no nível 10.",
     ru="По игровым данным он дается вместе с «{Bear Form}» за задание на облик медведя на 10-м уровне."))
-
-ONE = T(de="Nur ein Guide nennt das (zu prüfen).", en="Only one guide names this (to verify).",
-        fr="Un seul guide le cite (à vérifier).", es="Solo una guía lo cita (por comprobar).",
-        pt="Só um guia cita isso (a verificar).", ru="Это называет лишь один гайд (требует проверки).")
-
-
-def one(t):
-    """Gear note plus the hint that only one guide names the item."""
-    return {k: t[k] + " " + ONE[k] for k in t}
-
 
 # Playstyle tab: rotation per level range, stat priority, gear (sources as of 2026-12-02).
 PLAYSTYLE = {
@@ -158,12 +148,13 @@ PLAYSTYLE = {
         {"title": T(de="Leveln ab Stufe 14", en="Levelling from level 14", fr="Montée de niveau dès le niveau 14", es="Subida desde el nivel 14", pt="Subida a partir do nível 14", ru="Прокачка с 14-го уровня"),
          "level": 14, "items": [
             {"slot": "CHEST", "item": 6473, "alt": [10411, 10410, 10412, 10413], "place": "Wailing Caverns", "how": "drop",
-             "note": one(T(de="Set aus dem Dungeon; die Alternativen sind die übrigen Teile. Mit dem ganzen Set wird deine Katzengestalt zur Schlange.",
-                           en="Set from the dungeon; the alternatives are the other pieces. With the full set your Cat Form becomes a serpent.",
-                           fr="Ensemble du donjon ; les alternatives sont les autres pièces. Avec l’ensemble complet, votre forme de félin devient un serpent.",
-                           es="Conjunto de la mazmorra; las alternativas son las demás piezas. Con el conjunto completo tu forma felina se vuelve serpiente.",
-                           pt="Conjunto da masmorra; as alternativas são as outras peças. Com o conjunto completo sua forma de felino vira serpente.",
-                           ru="Комплект из подземелья; альтернативы — остальные части. С полным комплектом ваш облик кошки становится змеей."))},
+             # set: client table ItemSet 162 (6473 and the four alternatives); recommendation and serpent: Warcraft Tavern
+             "note": T(de="Laut Warcraft Tavern ein starkes Set aus dem Dungeon; mit allen Teilen wird deine Katzengestalt zur Schlange. Die Alternativen sind die übrigen Teile des Sets.",
+                       en="According to Warcraft Tavern a strong set from the dungeon; with all pieces your Cat Form becomes a serpent. The alternatives are the other pieces of the set.",
+                       fr="Selon Warcraft Tavern, un ensemble solide du donjon ; avec toutes les pièces, votre forme de félin devient un serpent. Les alternatives sont les autres pièces de l’ensemble.",
+                       es="Según Warcraft Tavern, un conjunto fuerte de la mazmorra; con todas las piezas tu forma felina se vuelve serpiente. Las alternativas son las demás piezas del conjunto.",
+                       pt="Segundo o Warcraft Tavern, um conjunto forte da masmorra; com todas as peças sua forma de felino vira serpente. As alternativas são as outras peças do conjunto.",
+                       ru="По данным Warcraft Tavern, сильный комплект из подземелья; со всеми частями ваш облик кошки становится змеей. Альтернативы — остальные части комплекта.")},
             {"slot": "RELIC", "item": 263411, "alt": [16608], "how": "quest",
              "note": T(de="Belohnung der Wassergestalt-Quest (Stufe 16): senkt die Manakosten der Gestaltwandlung um 40. Die Alternative ist der Gürtel aus derselben Quest.",
                            en="Reward of the Aquatic Form quest (level 16): lowers the Mana cost of shapeshifting by 40. The alternative is the belt from the same quest.",
@@ -219,17 +210,32 @@ PLAYSTYLE = {
                            pt="Recompensa da missão de classe com a masmorra (nível de missão 52, a partir do 50); Força e Agilidade.",
                            ru="Награда за классовое задание с подземельем (уровень задания 52, с 50-го); сила и ловкость.")},
         ]},
+        {"title": T(de='Schlachtzug: Wilder Kampf (Stufe 60, laut Wowhead)', en='Raid: Feral (level 60, per Wowhead)', fr='Raid : Combat farouche (niveau 60, selon Wowhead)', es='Banda: Combate feral (nivel 60, según Wowhead)', pt='Raide: Combate Feral (nível 60, segundo o Wowhead)', ru='Рейд: Сила зверя (60-й уровень, по данным Wowhead)'),
+         "level": 60, "items": [
+            {"slot": "HEAD", "item": 278488, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von The Wild King.', en='Dropped by The Wild King.', fr='Butin de The Wild King.', es='Botín de The Wild King.', pt='Saque de The Wild King.', ru='Добыча: The Wild King.')},
+            {"slot": "BACK", "item": 278412, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von Tracker Stillwind.', en='Dropped by Tracker Stillwind.', fr='Butin de Tracker Stillwind.', es='Botín de Tracker Stillwind.', pt='Saque de Tracker Stillwind.', ru='Добыча: Tracker Stillwind.')},
+            {"slot": "WRIST", "item": 278435, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von Gharalis the Abyssal.', en='Dropped by Gharalis the Abyssal.', fr='Butin de Gharalis the Abyssal.', es='Botín de Gharalis the Abyssal.', pt='Saque de Gharalis the Abyssal.', ru='Добыча: Gharalis the Abyssal.')},
+            {"slot": "FEET", "item": 278930, "place": 'The Barrow Deeps', "how": "drop",
+             "note": T(de='Beute von Well of Sorrow.', en='Dropped by Well of Sorrow.', fr='Butin de Well of Sorrow.', es='Botín de Well of Sorrow.', pt='Saque de Well of Sorrow.', ru='Добыча: Well of Sorrow.')},
+            {"slot": "FINGER", "item": 278426, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von Old Gloomlurker.', en='Dropped by Old Gloomlurker.', fr='Butin de Old Gloomlurker.', es='Botín de Old Gloomlurker.', pt='Saque de Old Gloomlurker.', ru='Добыча: Old Gloomlurker.')},
+            {"slot": "TWOHAND", "item": 278477, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von The Wild King.', en='Dropped by The Wild King.', fr='Butin de The Wild King.', es='Botín de The Wild King.', pt='Saque de The Wild King.', ru='Добыча: The Wild King.')},
+        ]},
     ],
 
-    "sources": ["Warcraft Tavern", "Method", "Icy Veins", "Blizzard", "talentsforever.com", "ForeverChanges"],
+    "sources": ["Warcraft Tavern", "Method", "Icy Veins", "Blizzard", "talentsforever.com", "ForeverChanges", "Wowhead"],
 }
 
 
 GUIDE = {
     "id": "druid-feral-standard",
     "class": "DRUID",
-    "updated": "2026-12-08",
-    "edition": 2,
+    "updated": "2026-12-15",
+    "edition": 3,
     "title": T(de="Druide: Wilder Kampf 1–60", en="Druid: Feral Combat 1–60", fr="Druide : Combat farouche 1–60",
                es="Druida: Combate feral 1–60", pt="Druida: Combate Feral 1–60", ru="Друид: Сила зверя 1–60"),
 
@@ -701,12 +707,12 @@ GUIDE = {
             ru="Небеснорожденные — единственная раса друидов на обеих сторонах, у них свои модели обликов и свои задания на медведя и кошку. «{Wind Blessed}» навсегда дает +2% к скорости, «{Elemental Insight}» +5% урона по элементалям, «{Walk on Air}» позволяет планировать. Альянс: «{Read Leyline}» на 15 сек. повышает восполнение здоровья и маны на 50% (не во время «{Innervate}»); Орда: «{Skysight}» +15% к скорости на 15 сек. (2 мин.). Один гайд советует их для кошки и баланса."), ["SKYBORNE"]),
         # Endgame
         (T(de="Endgame: Schlachtzüge in Forever", en="Endgame: raids in Forever", fr="Endgame : raids dans Forever", es="Endgame: bandas en Forever", pt="Endgame: raides no Forever", ru="Endgame: рейды в Forever"),
-         T(de="Ab 9. Dezember öffnen drei Schlachtzüge der Stufe 60 mit wöchentlicher Sperre: „Barrow Deeps“ (10 Spieler, 8 Bosse) im {place:Mount Hyjal}, „Hyjal Summit“ (20 Spieler, 13 Bosse) und {place:Onyxia's Lair} (40 Spieler) in den {place:Dustwallow Marsh}; die beiden neuen Namen stehen noch nicht im Client (zu prüfen). Für Onyxia braucht jedes Mitglied {item:16309} im Inventar. {place:Molten Core} ist zum Start nicht dabei.",
-            en="From 9 December three level 60 raids open with a weekly lockout: “Barrow Deeps” (10 players, 8 bosses) inside {place:Mount Hyjal}, “Hyjal Summit” (20 players, 13 bosses) and {place:Onyxia's Lair} (40 players) in {place:Dustwallow Marsh}; the two new names are not in the client yet (to verify). For Onyxia every member needs {item:16309} in their bags. {place:Molten Core} is not part of the start.",
-            fr="Dès le 9 décembre, trois raids de niveau 60 ouvrent avec un verrouillage hebdomadaire : « Barrow Deeps » (10 joueurs, 8 boss) dans {place:Mount Hyjal}, « Hyjal Summit » (20 joueurs, 13 boss) et {place:Onyxia's Lair} (40 joueurs) dans {place:Dustwallow Marsh} ; les deux nouveaux noms ne figurent pas encore dans le client (à vérifier). Pour Onyxia, chaque membre doit avoir {item:16309} dans ses sacs. {place:Molten Core} ne fait pas partie du lancement.",
-            es="Desde el 9 de diciembre abren tres bandas de nivel 60 con bloqueo semanal: «Barrow Deeps» (10 jugadores, 8 jefes) en el {place:Mount Hyjal}, «Hyjal Summit» (20 jugadores, 13 jefes) y {place:Onyxia's Lair} (40 jugadores) en {place:Dustwallow Marsh}; los dos nombres nuevos aún no están en el cliente (por comprobar). Para Onyxia cada miembro necesita {item:16309} en las bolsas. {place:Molten Core} no forma parte del inicio.",
-            pt="A partir de 9 de dezembro abrem três raides de nível 60 com bloqueio semanal: “Barrow Deeps” (10 jogadores, 8 chefes) no {place:Mount Hyjal}, “Hyjal Summit” (20 jogadores, 13 chefes) e {place:Onyxia's Lair} (40 jogadores) em {place:Dustwallow Marsh}; os dois nomes novos ainda não estão no cliente (a verificar). Para Onyxia cada membro precisa de {item:16309} nas bolsas. {place:Molten Core} não faz parte do início.",
-            ru="С 9 декабря открываются три рейда 60-го уровня с еженедельным сохранением: «Barrow Deeps» (10 игроков, 8 боссов) в «{place:Mount Hyjal}», «Hyjal Summit» (20 игроков, 13 боссов) и «{place:Onyxia's Lair}» (40 игроков) в «{place:Dustwallow Marsh}»; двух новых названий пока нет в клиенте (требует проверки). Для Ониксии каждому участнику нужен «{item:16309}» в сумке. «{place:Molten Core}» на старте нет.")),
+         T(de="Seit 9. Dezember sind drei Schlachtzüge der Stufe 60 offen, alle mit wöchentlicher Sperre: {place:The Barrow Deeps} (10 Spieler, 8 Bosse; die letzten drei erst mit genug Ruf) und {place:Hyjal Summit} (20 Spieler, 13 Bosse), beide im {place:Mount Hyjal}, sowie {place:Onyxia's Lair} (40 Spieler) in den {place:Dustwallow Marsh}. Für Onyxia braucht jedes Mitglied {item:16309} im Inventar. {place:Molten Core} ist zum Start nicht dabei.",
+            en="Since 9 December three level 60 raids are open, all with a weekly lockout: {place:The Barrow Deeps} (10 players, 8 bosses; the last three only with enough reputation) and {place:Hyjal Summit} (20 players, 13 bosses), both in {place:Mount Hyjal}, plus {place:Onyxia's Lair} (40 players) in {place:Dustwallow Marsh}. For Onyxia every member needs {item:16309} in their bags. {place:Molten Core} is not part of the start.",
+            fr="Depuis le 9 décembre, trois raids de niveau 60 sont ouverts, tous avec un verrouillage hebdomadaire : {place:The Barrow Deeps} (10 joueurs, 8 boss ; les trois derniers seulement avec assez de réputation) et {place:Hyjal Summit} (20 joueurs, 13 boss), tous deux au {place:Mount Hyjal}, ainsi que {place:Onyxia's Lair} (40 joueurs) dans le {place:Dustwallow Marsh}. Pour Onyxia, chaque membre doit avoir {item:16309} dans ses sacs. {place:Molten Core} ne fait pas partie du lancement.",
+            es="Desde el 9 de diciembre hay tres bandas de nivel 60 abiertas, todas con bloqueo semanal: {place:The Barrow Deeps} (10 jugadores, 8 jefes; los tres últimos solo con suficiente reputación) y {place:Hyjal Summit} (20 jugadores, 13 jefes), ambas en el {place:Mount Hyjal}, además de {place:Onyxia's Lair} (40 jugadores) en {place:Dustwallow Marsh}. Para Onyxia cada miembro necesita {item:16309} en las bolsas. {place:Molten Core} no forma parte del inicio.",
+            pt="Desde 9 de dezembro há três raides de nível 60 abertas, todas com bloqueio semanal: {place:The Barrow Deeps} (10 jogadores, 8 chefes; os três últimos só com reputação suficiente) e {place:Hyjal Summit} (20 jogadores, 13 chefes), ambas no {place:Mount Hyjal}, além de {place:Onyxia's Lair} (40 jogadores) em {place:Dustwallow Marsh}. Para Onyxia cada membro precisa de {item:16309} nas bolsas. {place:Molten Core} não faz parte do início.",
+            ru="С 9 декабря открыты три рейда 60-го уровня, все с еженедельным сохранением: «{place:The Barrow Deeps}» (10 игроков, 8 боссов; последние три — только при достаточной репутации) и «{place:Hyjal Summit}» (20 игроков, 13 боссов), оба в локации «{place:Mount Hyjal}», а также «{place:Onyxia's Lair}» (40 игроков) в локации «{place:Dustwallow Marsh}». Для Ониксии каждому участнику нужен «{item:16309}» в сумке. «{place:Molten Core}» на старте нет.")),
         (T(de="Endgame: Aufgabe des Druiden in Wilder Kampf", en="Endgame: the Feral druid’s job", fr="Endgame : rôle du druide farouche", es="Endgame: tarea del druida feral", pt="Endgame: papel do druida feral", ru="Endgame: задача друида «Силы зверя»"),
          T(de="Im Schlachtzug machst du als Katze Nahkampfschaden oder tankst als Bär, oft als zweiter Tank. Du bringst {Mark of the Wild} bzw. {Gift of the Wild}, {Thorns}, {Faerie Fire}, {Demoralizing Roar} und {Leader of the Pack} (+3 % kritische Trefferchance, nur von Wilder Kampf, nicht mit {Moonkin Form}). Dazu {Rebirth}, {Innervate} und {Remove Curse}.",
             en="In raids you deal melee damage as a cat or tank as a bear, often as the second tank. You bring {Mark of the Wild} or {Gift of the Wild}, {Thorns}, {Faerie Fire}, {Demoralizing Roar} and {Leader of the Pack} (+3% critical strike chance, only from Feral, not together with {Moonkin Form}). Plus {Rebirth}, {Innervate} and {Remove Curse}.",

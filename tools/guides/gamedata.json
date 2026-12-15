@@ -1,5 +1,5 @@
 {
- "build": "1.60.1.71139",
+ "build": "1.60.1.71427",
  "classes": {
   "DRUID": {
    "name": {
@@ -3213,12 +3213,19 @@
     {
      "col": 2,
      "en": "Starlight Wrath",
+     "icon": 136006,
      "max": 5,
      "name": {
-      "en": "Starlight Wrath"
+      "de": "Zorn des Sternenlichts",
+      "en": "Starlight Wrath",
+      "es": "Cólera de luz estelar",
+      "fr": "Colère stellaire",
+      "pt": "Ira da Luz Estelar",
+      "ru": "Звездный гнев"
      },
      "req": null,
      "row": 1,
+     "spell": 16814,
      "tree": 1
     },
     {
@@ -3261,12 +3268,19 @@
     {
      "col": 2,
      "en": "Moon and Stars",
+     "icon": 136096,
      "max": 2,
      "name": {
-      "en": "Moon and Stars"
+      "de": "Mond und Sterne",
+      "en": "Moon and Stars",
+      "es": "Luna y estrellas",
+      "fr": "Lune et étoiles",
+      "pt": "Lua e Estrelas",
+      "ru": "Луна и звезды"
      },
      "req": null,
      "row": 2,
+     "spell": 16821,
      "tree": 1
     },
     {
@@ -3456,12 +3470,19 @@
     {
      "col": 2,
      "en": "Dreamstate",
+     "icon": 132123,
      "max": 5,
      "name": {
-      "en": "Dreamstate"
+      "de": "Traumzustand",
+      "en": "Dreamstate",
+      "es": "Estado onírico",
+      "fr": "État de rêve",
+      "pt": "Estado Onírico",
+      "ru": "Состояние сна"
      },
      "req": null,
      "row": 6,
+     "spell": 408258,
      "tree": 1
     },
     {
@@ -35444,6 +35465,18 @@
    },
    "type": "zone"
   },
+  "Archimonde's Fall": {
+   "id": 3049,
+   "name": {
+    "de": "Archimondes Ende",
+    "en": "Archimonde's Fall",
+    "es": "Caída de Archimonde",
+    "fr": "Chute d’Archimonde",
+    "pt": "Queda de Arquimonde",
+    "ru": "Гибель Архимонда"
+   },
+   "type": "dungeon"
+  },
   "Ashenvale": {
    "id": 331,
    "name": {
@@ -35887,6 +35920,18 @@
     "ru": "Предгорья Хилсбрада"
    },
    "type": "zone"
+  },
+  "Hyjal Summit": {
+   "id": 2981,
+   "name": {
+    "de": "Hyjalgipfel",
+    "en": "Hyjal Summit",
+    "es": "Cima Hyjal",
+    "fr": "Sommet d’Hyjal",
+    "pt": "Pico Hyjal",
+    "ru": "Вершина Хиджала"
+   },
+   "type": "raid"
   },
   "Ironforge": {
    "id": 1537,
@@ -36475,6 +36520,18 @@
     "ru": "Степи"
    },
    "type": "zone"
+  },
+  "The Barrow Deeps": {
+   "id": 3052,
+   "name": {
+    "de": "Die Tiefengrabhügel",
+    "en": "The Barrow Deeps",
+    "es": "Cavernas del Túmulo",
+    "fr": "Les profondeurs des Saisons",
+    "pt": "Profundezas Tumulares",
+    "ru": "Обитель"
+   },
+   "type": "raid"
   },
   "The Crystal Vale": {
    "id": 2804,
@@ -37462,5 +37519,5 @@
    }
   }
  },
- "source": "talentsforever.com data.json (CC BY 4.0, 2026-11-27) and client tables WoW Forever (wowf) 1.60.1.71139 via wago.tools"
+ "source": "talentsforever.com data.json (CC BY 4.0, 2026-12-12) and client tables WoW Forever (wowf) 1.60.1.71427 via wago.tools"
 }

@@ -448,9 +448,9 @@ T("TRAINER_SAVED",
   note="%s = NPC name from the game. Mentor remembers visited trainers.")
 
 T("TRAINER_UNVERIFIED",
-  de="Ort noch nicht im Spiel bestätigt", en="Location not yet confirmed in game",
-  fr="Emplacement pas encore confirmé en jeu", es="Ubicación aún no confirmada en el juego",
-  pt="Local ainda não confirmado no jogo", ru="Место еще не подтверждено в игре")
+  de="Ort laut Datenquellen, nicht aus dem Spiel", en="Location from data sources, not from the game",
+  fr="Emplacement d’après les sources de données, pas relevé en jeu", es="Ubicación según fuentes de datos, no tomada del juego",
+  pt="Local segundo fontes de dados, não registrado no jogo", ru="Место по данным источников, не из игры")
 
 T("TRAINER_FIND_LEFT",
   de="Linksklick: nächsten Klassenlehrer auf der Karte markieren",
@@ -1293,9 +1293,9 @@ T("AMMO_BAG_LATER",
   uses=["MERCHANT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"])
 
 T("AMMO_BAG_CHECK",
-  de="Händler in Forever noch nicht belegt", en="Merchant not yet confirmed for Forever",
-  fr="Marchand pas encore confirmé pour Forever", es="Mercader aún no confirmado en Forever",
-  pt="Mercador ainda não confirmado no Forever", ru="Торговец в Forever пока не подтвержден",
+  de="Händler laut Classic-Quellen", en="Merchant per Classic sources",
+  fr="Marchand d’après les sources Classic", es="Mercader según fuentes de Classic",
+  pt="Mercador segundo fontes do Classic", ru="Торговец по данным Classic",
   uses=["MERCHANT"], check=["frFR", "esES", "esMX", "ptBR", "ruRU"],
   note="Quiver or pouch whose merchant only one source names (or none, only crafting).")
 
@@ -1715,10 +1715,16 @@ T("PET_NOT_FAMILIES",
   pt="Todas exceto: %s", ru="Все, кроме: %s",
   note="%s = pet families, names from the game.")
 
+T("PET_FAMILY_CANNOT",
+  de="Dein Begleiter (%s) kann das nicht lernen", en="Your pet (%s) cannot learn this",
+  fr="Votre familier (%s) ne peut pas l’apprendre", es="Tu mascota (%s) no puede aprenderlo",
+  pt="Seu ajudante (%s) não pode aprender isso", ru="Ваш питомец (%s) не может этому научиться",
+  note="%s = family of the summoned pet, name from the game.")
+
 T("PET_CHECK",
-  de="Stufe zu prüfen: die Quellen weichen ab", en="Level to be checked: the sources differ",
-  fr="Niveau à vérifier : les sources divergent", es="Nivel por comprobar: las fuentes no coinciden",
-  pt="Nível a verificar: as fontes divergem", ru="Уровень нужно проверить: источники расходятся")
+  de="Die Quellen nennen unterschiedliche Stufen", en="The sources give different levels",
+  fr="Les sources donnent des niveaux différents", es="Las fuentes dan niveles distintos",
+  pt="As fontes dão níveis diferentes", ru="Источники называют разные уровни")
 
 T("TASK_MACRO",
   de="Makro anlegen: %s", en="Create macro: %s", fr="Créer la macro : %s",
@@ -1969,6 +1975,14 @@ T("SETTINGS_BUILTIN",
 T("SETTINGS_IMPORTED",
   de="importiert", en="imported", fr="importé", es="importada", pt="importado",
   ru="импортировано")
+
+T("SETTINGS_SHADOWED",
+  de="älter als der eingebaute Guide, wird nicht verwendet",
+  en="older than the built-in guide, not used",
+  fr="plus ancien que le guide intégré, non utilisé",
+  es="más antigua que la guía incorporada, no se usa",
+  pt="mais antigo que o guia embutido, não é usado",
+  ru="старше встроенного руководства, не используется")
 
 T("SETTINGS_USE",
   de="Verwenden", en="Use", fr="Utiliser", es="Usar", pt="Usar", ru="Использовать")
@@ -2310,8 +2324,8 @@ T("SWITCH_RESPEC",
   note="%s = coins (last price the game asked for) or SWITCH_RESPEC_UNKNOWN.")
 
 T("SWITCH_RESPEC_UNKNOWN",
-  de="unbekannt (zu prüfen)", en="unknown (to verify)", fr="inconnu (à vérifier)",
-  es="desconocido (por comprobar)", pt="desconhecido (a verificar)", ru="неизвестно (требует проверки)")
+  de="unbekannt", en="unknown", fr="inconnu",
+  es="desconocido", pt="desconhecido", ru="неизвестно")
 
 T("SWITCH_TALENTS_SAME",
   de="Talente: passen schon zum Guide.", en="Talents: already match the guide.",

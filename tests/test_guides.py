@@ -50,6 +50,10 @@ def runtime():
     return lua, loader
 
 
+CHECK_MARKS = ("zu prüfen", "to verify", "to be checked", "à vérifier", "por comprobar", "a verificar",
+               "требует проверки")
+
+
 def class_modules():
     out = []
     for p in sorted(ADDON.glob("MentorForever_*")):
@@ -66,8 +70,12 @@ def main_part(check):
     tokens = {v: k for k, v in build_guides.MODULE.items()}
     for folder in class_modules():
         cls = tokens.get(folder.name[len("MentorForever_"):])
+        text = (folder / "Guide.lua").read_text(encoding="utf-8")
+        # Since 1.10.7 a built-in guide carries no "to verify" marks: attributed to its source or left out.
+        marks = [m for m in CHECK_MARKS if m in text]
+        check(not marks, "%s: check marks in the guide text: %s" % (folder.name, ", ".join(marks)))
         lua, loader = runtime()
-        err = loader((folder / "Guide.lua").read_text(encoding="utf-8"), "Guide.lua", folder.name)
+        err = loader(text, "Guide.lua", folder.name)
         check(err is None, "%s loads: %s" % (folder.name, err))
         n = lua.eval("function() return NS.Guides and #NS.Guides.builtin or 0 end")()
         check(n == 1, "%s: exactly one guide registered (%d)" % (folder.name, n))
