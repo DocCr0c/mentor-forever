@@ -31,6 +31,32 @@ nach „Semantic Versioning“. Die Versionen 0.1.0 bis 0.3.2 waren Testversione
 
 Nothing yet. / Noch nichts.
 
+## [1.10.6] - 2026-12-15
+
+Rare and special beasts show all their known spawn points on the map.
+
+### Fixed
+
+- World map: rare and special beasts show all their known spawn points instead of only one to three. There are now 150 paw markers for them instead of 74, for example 4 for Broken Tooth in the Badlands and 14 along the north of Duskwood for Lupos. The markers cover spawn places and patrol paths.
+- Taming tab: "Set waypoint" and the recommended beast under "Learn abilities" lead to the nearest of all spawn points.
+
+### Changed
+
+- Spawn points of Classic beasts come from the open CMaNGOS Classic-DB (world data of 1.12) and are still marked as not yet confirmed for Forever. Gargantuan Plaguebat has all five places Petopia names, Tainted Hyjal Bear the edges of both areas.
+
+### Deutsch
+
+Seltene und besondere Tiere zeigen alle bekannten Fundorte auf der Karte.
+
+#### Behoben
+
+- Weltkarte: Seltene und besondere Tiere zeigen alle bekannten Fundorte statt nur einen bis drei. Für sie gibt es jetzt 150 Pfoten-Markierungen statt 74, zum Beispiel 4 für Broken Tooth im Ödland und 14 im Norden von Dämmerwald für Lupos. Die Markierungen zeigen Fundorte und Laufwege.
+- Reiter „Zähmen“: „Ziel setzen“ und das empfohlene Tier unter „Fähigkeiten lernen“ führen zum nächsten aller Fundorte.
+
+#### Geändert
+
+- Die Fundorte der Classic-Tiere stammen aus der offenen CMaNGOS Classic-DB (Weltdaten von 1.12) und sind weiter als für Forever noch nicht bestätigt markiert. Gargantuan Plaguebat hat alle fünf Orte, die Petopia nennt, Tainted Hyjal Bear die Ränder beider Gebiete.
+
 ## [1.10.5] - 2026-12-08
 
 Open guide points researched again, missing trainers added, two small fixes.

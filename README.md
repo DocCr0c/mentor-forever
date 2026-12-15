@@ -6,7 +6,7 @@
 
 Mentor Forever knows your class and level and tells you what to do next: which talent point to spend, what to learn at the trainer, and which macros to set up. Anything you missed on earlier levels shows up in a catch-up list. Guides are plain text, so you can import your own or write one together with an AI.
 
-> Version 1.10.5. Get it on [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) or from the [releases](https://github.com/DocCr0c/mentor-forever/releases). Feedback and bug reports are very welcome; what changed is in the [changelog](addon/MentorForever/CHANGELOG.md).
+> Version 1.10.6. Get it on [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) or from the [releases](https://github.com/DocCr0c/mentor-forever/releases). Feedback and bug reports are very welcome; what changed is in the [changelog](addon/MentorForever/CHANGELOG.md).
 
 ## Screenshots
 
@@ -118,6 +118,7 @@ Third-party content:
 
 - Talent trees, spell IDs and trainer levels, and spell IDs, training levels and families of pet abilities: [talentsforever.com](https://talentsforever.com), CC BY 4.0.
 - The talent, spell, class and race names inside the class guides come from the WoW Forever client tables and belong to Blizzard Entertainment.
+- Spawn points and patrol paths of rare beasts (Classic 1.12 world data): [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db), GPL v3.
 - Icons based on [game-icons.net](https://game-icons.net) by Lorc and Delapouite, CC BY 3.0.
 
 World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertainment, Inc. This is a fan project without any affiliation with Blizzard Entertainment. Names of spells, talents and items are read from the game at runtime and are not part of this repository's license.
@@ -130,7 +131,7 @@ World of Warcraft and Blizzard Entertainment are trademarks of Blizzard Entertai
 
 Mentor Forever kennt deine Klasse und Stufe und sagt dir, was als Nächstes dran ist: welcher Talentpunkt, was beim Lehrer zu lernen ist und welche Makros du anlegen solltest. Was du auf früheren Stufen verpasst hast, steht in einer Nachhol-Liste. Guides sind reiner Text, du kannst eigene importieren oder dir mit einer KI einen schreiben lassen.
 
-> Version 1.10.5. Erhältlich auf [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) oder bei den [Releases](https://github.com/DocCr0c/mentor-forever/releases). Rückmeldungen und Fehlermeldungen sind sehr willkommen; was sich geändert hat, steht im [Changelog](addon/MentorForever/CHANGELOG.md).
+> Version 1.10.6. Erhältlich auf [CurseForge](https://www.curseforge.com/wow/addons/mentor-forever-guide) oder bei den [Releases](https://github.com/DocCr0c/mentor-forever/releases). Rückmeldungen und Fehlermeldungen sind sehr willkommen; was sich geändert hat, steht im [Changelog](addon/MentorForever/CHANGELOG.md).
 
 Bilder: siehe [Screenshots](#screenshots) oben (englischer Client).
 
@@ -238,6 +239,7 @@ Fremde Inhalte:
 
 - Talentbäume, Zauber-IDs und Lernstufen beim Lehrer sowie IDs, Lernstufen und Familien der Begleiter-Fähigkeiten: [talentsforever.com](https://talentsforever.com), CC BY 4.0.
 - Die Namen von Talenten, Zaubern, Klassen und Völkern in den Klassen-Guides stammen aus den Client-Tabellen von WoW Forever und gehören Blizzard Entertainment.
+- Fundorte und Laufwege seltener Tiere (Classic-Weltdaten 1.12): [CMaNGOS Classic-DB](https://github.com/cmangos/classic-db), GPL v3.
 - Symbole auf Grundlage von [game-icons.net](https://game-icons.net) von Lorc und Delapouite, CC BY 3.0.
 
 World of Warcraft und Blizzard Entertainment sind Marken von Blizzard Entertainment, Inc. Dies ist ein Fanprojekt ohne Verbindung zu Blizzard Entertainment. Namen von Zaubern, Talenten und Gegenständen werden zur Laufzeit aus dem Spiel gelesen und fallen nicht unter die Lizenz dieses Repositorys.

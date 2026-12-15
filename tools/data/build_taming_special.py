@@ -8,7 +8,8 @@ in six text languages). The script
 - converts Classic coordinates in zones with changed map bounds (Mulgore, Eastern Plaguelands,
   Redridge Mountains, Stormwind) to the Forever map via world coordinates
   (client table UiMapAssignment of Classic Era and Forever, via wago.tools),
-- writes only npc, tags and note for beasts that are already in Taming.lua or TamingRanks.lua.
+- writes only npc, tags and note for beasts that are already in Taming.lua or TamingRanks.lua, plus all spawn
+  points if they come from classic_spawns.py (loc "cmangos"); those replace the shorter list there.
 
 Usage (same on Mac and Windows, Python 3.10+, needs internet):
     python3 tools/data/build_taming_special.py
@@ -33,12 +34,25 @@ URL = "https://wago.tools/db2/UiMapAssignment/csv?build={build}"
 CODES = ["de", "en", "fr", "es", "pt", "ru"]
 
 
+def fetch(url, timeout=60):
+    req = urllib.request.Request(url, headers={"User-Agent": "mentor-forever-tools"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def ui_map_assignment(build):
+    """Rows of the client table UiMapAssignment (OrderIndex 0) of one build, by UiMapID."""
+    rows = csv.DictReader(io.StringIO(fetch(URL.format(build=build)).decode("utf-8")))
+    return {int(x["UiMapID"]): x for x in rows if x["OrderIndex"] == "0"}
+
+
+def region(row):
+    """World bounds (min x, min y, max x, max y) of one UiMapAssignment row."""
+    return tuple(float(row[k]) for k in ("Region_0", "Region_1", "Region_3", "Region_4"))
+
+
 def bounds(build):
-    req = urllib.request.Request(URL.format(build=build), headers={"User-Agent": "mentor-forever-tools"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        rows = csv.DictReader(io.StringIO(r.read().decode("utf-8")))
-        return {int(x["UiMapID"]): tuple(float(x[k]) for k in ("Region_0", "Region_1", "Region_3", "Region_4"))
-                for x in rows if x["OrderIndex"] == "0"}
+    return {m: region(x) for m, x in ui_map_assignment(build).items()}
 
 
 def era_to_forever(era, forever, m, x, y):
@@ -96,7 +110,8 @@ def main():
         "-- tools/data/taming_special.json (source URLs per beast are there), do not edit by hand.",
         "-- Facts with a source only (src/loc from MentorForever_Data.Sources); note is our own sentence,"
         " no copied texts.",
-        "-- If a beast is already in Taming, only npc, tags and note are here. Format: docs/mentor/schnittstellen.md.",
+        "-- If a beast is already in Taming, only npc, tags, note and (with complete Classic spawn data) spots"
+        " are here. Format: docs/mentor/schnittstellen.md.",
         "-- check = true: not yet confirmed in the game.",
         "",
         "MentorForever_Data = MentorForever_Data or {}",
@@ -117,13 +132,19 @@ def main():
             note[c] = re.sub(r"\{ab:([^}]+)\}", lambda m, where=where: "{spell:%d}" % spell_of(m.group(1), where),
                              e["note"][c])
         fields = ["npc = %d" % e["npc"], "tags = { %s }" % ", ".join(lua_str(t) for t in e["tags"])]
-        if e["npc"] not in known:
-            pts = []
-            for x, y in e["coords"]:
-                x, y = x / 100, y / 100
-                if e["coords_game"] == "classic":
-                    x, y = era_to_forever(era, forever, e["map"], x, y)
-                pts.append((x, y))
+        pts = []
+        for x, y in e["coords"]:
+            x, y = x / 100, y / 100
+            if e["coords_game"] == "classic":
+                x, y = era_to_forever(era, forever, e["map"], x, y)
+            pts.append((x, y))
+        spots = "spots = { %s }" % ", ".join("{ map = %d, x = %s, y = %s }" % (e["map"], num(x), num(y))
+                                             for x, y in pts)
+        if e["npc"] in known:
+            # The complete Classic spawn list (classic_spawns.py) replaces the shorter one in Taming.
+            if e.get("loc") == "cmangos":
+                fields += ["map = %d" % e["map"], spots]
+        else:
             fields += ["family = %s" % lua_str(e["family"]), "minLevel = %d" % e["minLevel"],
                        "maxLevel = %d" % e["maxLevel"]]
             if e.get("faction"):
@@ -132,8 +153,7 @@ def main():
             if len(pts) == 1:
                 fields += ["x = %s" % num(pts[0][0]), "y = %s" % num(pts[0][1])]
             else:
-                fields.append("spots = { %s }" % ", ".join(
-                    "{ map = %d, x = %s, y = %s }" % (e["map"], num(x), num(y)) for x, y in pts))
+                fields.append(spots)
             if e["abilities"]:
                 fields.append("abilities = { %s }" % ", ".join(
                     "{ spell = %d }" % spell_of(a, where) for a in e["abilities"]))
@@ -143,7 +163,8 @@ def main():
             if e.get("check"):
                 fields.append("check = true")
         fields.append("note = { %s }" % ", ".join("%s = %s" % (c, lua_str(note[c])) for c in CODES))
-        comment = " -- " + e["name"] + (" (position from Taming)" if e["npc"] in known else "")
+        taken = "rest" if e.get("loc") == "cmangos" else "position"
+        comment = " -- " + e["name"] + (" (from Taming: %s)" % taken if e["npc"] in known else "")
         lines.append("  { %s },%s" % (", ".join(fields), comment))
     lines.append("}")
     with open(OUT, "w", encoding="utf-8", newline="\n") as f:

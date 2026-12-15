@@ -250,6 +250,17 @@ def check_travel(t, sources):
     return len(links)
 
 
+def check_classic_spawns(w, e):
+    """Classic spawn points (tools/data/classic_spawns.py): may differ in Forever, merged to 2 map percent."""
+    if e.get("loc") != "cmangos":
+        return
+    if not e.get("check"):
+        fail(f"{w}: Classic spawn points without check")
+    pts = [(p["x"], p["y"]) for p in e.get("spots") or []]
+    if any((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 < 0.0199 ** 2 for k, a in enumerate(pts) for b in pts[:k]):
+        fail(f"{w}: spawn points closer than 2 map percent")
+
+
 def main():
     d = load()
     print("Data module: version", d.get("version"))
@@ -333,6 +344,7 @@ def main():
         e.update(s)
         e.pop("tags", None), e.pop("note", None)
         check_common(w, e, sources, TAMING_KEYS)
+        check_classic_spawns(w, e)
         if e.get("family") not in FAMILIES:
             fail(f"{w}: family {e.get('family')}")
         lo, hi = e.get("minLevel"), e.get("maxLevel")

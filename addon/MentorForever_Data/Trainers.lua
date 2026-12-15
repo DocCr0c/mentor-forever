@@ -10,6 +10,7 @@ D.version = "2026-12-08"
 D.Sources = {
   wiki = { name = "warcraft.wiki.gg", url = "https://warcraft.wiki.gg/", date = "2026-12-01", note = "Trainer NPC IDs, Forever positions" },
   cdb = { name = "classicdb.ch", url = "https://classicdb.ch/", date = "2026-12-01", note = "Classic 1.12 positions for comparison" },
+  cmangos = { name = "CMaNGOS Classic-DB (GPL v3)", url = "https://github.com/cmangos/classic-db", date = "2026-12-15", note = "All Classic 1.12 spawn points and patrol paths of rare beasts; may differ in Forever" },
   tavern = { name = "Warcraft Tavern: Class Trainer Locations (Forever)", url = "https://www.warcrafttavern.com/forever/guides/class-trainers/", date = "2026-12-01", note = "Forever positions for comparison" },
   petopia = { name = "Petopia (Forever)", url = "https://www.wow-petopia.com/forever/abilities.php", date = "2026-12-01", note = "which beast teaches which rank (selection); pet level, training points and origin of the pet abilities" },
   client = { name = "WoW-Forever-Client 1.60.1.71139 (UiMap, UiMapAssignment)", url = "https://wago.tools/db2/UiMapAssignment?build=1.60.1.71139", date = "2026-12-01", note = "Map IDs and map bounds" },

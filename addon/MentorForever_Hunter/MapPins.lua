@@ -107,12 +107,13 @@ function MapPins.BuildIndex(data, specials)
 end
 
 -- Loads the data module and builds the index. Returns the index, or nil and a reason.
-local specialList
+local specialList, specialByNpc
 local function ensureIndex()
   if index then return index end
   local data, why = core.Data.Load()
   if not data then return nil, why end
-  specialList = MapPins.Specials(data)
+  specialList, specialByNpc = MapPins.Specials(data), {}
+  for _, e in ipairs(specialList) do specialByNpc[e.npc] = e end
   index = MapPins.BuildIndex(data, specialList)
   MapPins.families = data.Families or {}
   return index
@@ -158,11 +159,14 @@ end
 
 -- The best beast that teaches a pet ability rank (spell ID) when tamed: first beasts the player can already
 -- tame at their level, of those the nearest on the player's continent, otherwise the lowest-level one.
--- Based on core.Data.PetAbilityTamers (player's faction, lowest level first). Returns the entry or nil.
+-- Based on core.Data.PetAbilityTamers (player's faction, lowest level first). Returns the entry or nil; for a
+-- special beast the merged entry with all its spawn points.
 function MapPins.BestTamer(spell)
   local tamers = core.Data.PetAbilityTamers and core.Data.PetAbilityTamers(spell) or {}
+  ensureIndex()
   local best, bestKey
   for i, e in ipairs(tamers) do
+    e = specialByNpc and specialByNpc[e.npc] or e -- a special beast has all its spawn points
     if #MapPins.Spots(e) > 0 then
       local _, _, _, dist = MapPins.BestSpot(e)
       -- Order: tameable before too high, same continent before another, then distance, then level
