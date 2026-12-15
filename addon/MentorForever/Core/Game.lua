@@ -414,7 +414,8 @@ function Game.MacroOnBar(m)
   return name ~= nil and onBarCache.name[name] == true
 end
 
--- Macro slots per character and per account. Forever's macro UI reads Constants.MacroConsts (30 and 120); the old
+-- Macro slots per character and per account. Forever's macro UI reads Constants.MacroConsts (30 and 120, checked in the
+-- 1.60.1.71427 UI source, Blizzard_MacroUI and MacroConstantsDocumentation); the old
 -- globals are only a fallback.
 function Game.MacroLimits()
   local c = Constants and Constants.MacroConsts

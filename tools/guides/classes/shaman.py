@@ -3,8 +3,8 @@
 # (spell, talent, race, racial ability, written in English), {spell:Name} in a macro = spell ID.
 # Values in the talent notes: talentsforever.com (CC BY 4.0), tooltips as of WoW Forever with the server hotfixes
 # of 3 and 10 Nov 2026 and Blizzard's notes of 2 Nov 2026; later hotfixes (12 Nov to 1 Dec) change no talent values.
-# Every statement is backed by sources (dossier guides-recherche/schamane.md); anything unverified carries
-# "(zu prüfen)" / "(to verify)". Quest names are left out of the texts: the class quest tab shows them from the game.
+# Every statement is backed by sources (dossier guides-recherche/schamane.md); anything unverified is left out
+# or attributed to its source. Quest names are left out of the texts: the class quest tab shows them from the game.
 from build_guides import RACE_TITLE, T
 
 ALLIANCE = ["DWARF"]
@@ -60,16 +60,14 @@ OPT_RES = ("optional", T(
     ru="Нужно только против врагов с этим типом урона. В Forever тотемы сопротивления действуют на весь рейд."))
 
 # Playstyle tab (1.7.0): rotation per level range, stat priority, gear. Every entry is backed by the guide sites
-# in "sources" (as of 2026-12-02); gear with only one guide behind it says so.
+# in "sources" (as of 2026-12-02); gear with only one guide behind it names that guide.
 
-ONE = T(de="Nur ein Guide nennt das (zu prüfen).", en="Only one guide names this (to verify).",
-        fr="Un seul guide le cite (à vérifier).", es="Solo una guía lo cita (por comprobar).",
-        pt="Só um guia cita isso (a verificar).", ru="Это называет лишь один гайд (требует проверки).")
-
-
-def one(t):
-    """Gear note plus the hint that only one guide names the item."""
-    return {k: t[k] + " " + ONE[k] for k in t}
+def by_method(t):
+    """Gear note plus the source: only Method's levelling guide names the item."""
+    src = {"de": "Das nennt der Leveling-Guide von Method.", "en": "Named in Method’s levelling guide.",
+           "fr": "Cité par le guide de montée de niveau de Method.", "es": "Lo cita la guía de subida de nivel de Method.",
+           "pt": "Citado no guia de subida de nível da Method.", "ru": "Это называет гайд по прокачке от Method."}
+    return {k: t[k] + " " + src[k] for k in t}
 
 
 def DROP(level, place_de, place_en, place_fr, place_es, place_pt, place_ru):
@@ -163,9 +161,9 @@ PLAYSTYLE = {
                        pt="Recompensa da missão de classe do fogo a partir do nível 10, para todas as raças. Reduz o custo de mana de {Flame Shock} e {Lightning Bolt}.",
                        ru="Награда классового задания огня с 10-го уровня, для всех рас. Снижает затраты маны на «{Flame Shock}» и «{Lightning Bolt}».")},
             {"slot": "FEET", "item": 252425, "how": "craft",
-             "note": one(T(de="Lederverarbeitung oder Auktionshaus, ab Stufe 10.", en="Leatherworking or the auction house, from level 10.",
-                           fr="Travail du cuir ou hôtel des ventes, dès le niveau 10.", es="Peletería o casa de subastas, desde el nivel 10.",
-                           pt="Couraria ou casa de leilões, a partir do nível 10.", ru="Кожевничество или аукцион, с 10-го уровня."))},
+             "note": by_method(T(de="Lederverarbeitung, ab Stufe 10; bindet beim Aufheben.", en="Leatherworking, from level 10; binds when picked up.",
+                                 fr="Travail du cuir, dès le niveau 10 ; lié quand ramassé.", es="Peletería, desde el nivel 10; se liga al recogerlo.",
+                                 pt="Couraria, a partir do nível 10; vincula ao ser pego.", ru="Кожевничество, с 10-го уровня; становится персональным при поднятии."))},
         ]},
         {"title": T(de="Leveln ab Stufe 16", en="Levelling from level 16", fr="Montée de niveau dès le niveau 16", es="Subida desde el nivel 16", pt="Subida a partir do nível 16", ru="Прокачка с 16-го уровня"),
          "level": 16, "items": [
@@ -180,13 +178,13 @@ PLAYSTYLE = {
              "note": T(de="Beute eines Bosses, ab Stufe 18.", en="Boss loot, from level 18.", fr="Butin d’un boss, dès le niveau 18.",
                        es="Botín de un jefe, desde el nivel 18.", pt="Saque de um chefe, a partir do nível 18.", ru="Добыча с босса, с 18-го уровня.")},
             {"slot": "TWOHAND", "item": 872, "place": "Deadmines", "how": "drop",
-             "note": one(T(de="Ersatz, wenn der Hammer nicht fällt; Beute eines Bosses, ab Stufe 16.", en="Fallback if the hammer does not drop; boss loot, from level 16.",
+             "note": by_method(T(de="Ersatz, wenn der Hammer nicht fällt; Beute eines Bosses, ab Stufe 16.", en="Fallback if the hammer does not drop; boss loot, from level 16.",
                            fr="Solution de repli si le marteau ne tombe pas ; butin d’un boss, dès le niveau 16.", es="Alternativa si no cae el martillo; botín de un jefe, desde el nivel 16.",
                            pt="Alternativa se o martelo não cair; saque de um chefe, a partir do nível 16.", ru="Замена, если молот не выпал; добыча с босса, с 16-го уровня."))},
             {"slot": "HEAD", "item": 252504, "how": "craft",
-             "note": one(T(de="Lederverarbeitung oder Auktionshaus, ab Stufe 20.", en="Leatherworking or the auction house, from level 20.",
-                           fr="Travail du cuir ou hôtel des ventes, dès le niveau 20.", es="Peletería o casa de subastas, desde el nivel 20.",
-                           pt="Couraria ou casa de leilões, a partir do nível 20.", ru="Кожевничество или аукцион, с 20-го уровня."))},
+             "note": by_method(T(de="Lederverarbeitung, ab Stufe 20; bindet beim Aufheben.", en="Leatherworking, from level 20; binds when picked up.",
+                                 fr="Travail du cuir, dès le niveau 20 ; lié quand ramassé.", es="Peletería, desde el nivel 20; se liga al recogerlo.",
+                                 pt="Couraria, a partir do nível 20; vincula ao ser pego.", ru="Кожевничество, с 20-го уровня; становится персональным при поднятии."))},
         ]},
         {"title": T(de="Leveln ab Stufe 29", en="Levelling from level 29", fr="Montée de niveau dès le niveau 29", es="Subida desde el nivel 29", pt="Subida a partir do nível 29", ru="Прокачка с 29-го уровня"),
          "level": 29, "items": [
@@ -204,23 +202,23 @@ PLAYSTYLE = {
         {"title": T(de="Leveln ab Stufe 37", en="Levelling from level 37", fr="Montée de niveau dès le niveau 37", es="Subida desde el nivel 37", pt="Subida a partir do nível 37", ru="Прокачка с 37-го уровня"),
          "level": 37, "items": [
             {"slot": "TWOHAND", "item": 7717, "place": "Scarlet Monastery", "how": "drop",
-             "note": one(DROP(37, "der Waffenkammer", "the Armory", "l’Armurerie", "la Armería", "o Arsenal", "Оружейная"))},
+             "note": by_method(DROP(37, "der Waffenkammer", "the Armory", "l’Armurerie", "la Armería", "o Arsenal", "Оружейная"))},
             {"slot": "TWOHAND", "item": 9413, "place": "Uldaman", "how": "drop",
-             "note": one(T(de="Beute des Endbosses, ab Stufe 44.", en="Loot of the last boss, from level 44.", fr="Butin du dernier boss, dès le niveau 44.",
+             "note": by_method(T(de="Beute des Endbosses, ab Stufe 44.", en="Loot of the last boss, from level 44.", fr="Butin du dernier boss, dès le niveau 44.",
                            es="Botín del último jefe, desde el nivel 44.", pt="Saque do último chefe, a partir do nível 44.", ru="Добыча с последнего босса, с 44-го уровня."))},
             {"slot": "TWOHAND", "item": 9477, "place": "Zul'Farrak", "how": "drop",
-             "note": one(T(de="Beute eines Bosses, ab Stufe 45.", en="Boss loot, from level 45.", fr="Butin d’un boss, dès le niveau 45.",
+             "note": by_method(T(de="Beute eines Bosses, ab Stufe 45.", en="Boss loot, from level 45.", fr="Butin d’un boss, dès le niveau 45.",
                            es="Botín de un jefe, desde el nivel 45.", pt="Saque de um chefe, a partir do nível 45.", ru="Добыча с босса, с 45-го уровня."))},
         ]},
         {"title": T(de="Klassenquests der Horde ab Stufe 50", en="Horde class quests from level 50", fr="Quêtes de classe de la Horde dès le niveau 50", es="Misiones de clase de la Horda desde el nivel 50", pt="Missões de classe da Horda a partir do nível 50", ru="Классовые задания Орды с 50-го уровня"),
          "level": 50, "items": [
-            {"slot": "HANDS", "item": 20369, "alt": [20503, 20556], "place": "Zul'Farrak", "how": "quest",
-             "note": T(de="Ende einer Klassenquest-Reihe ab Stufe 50 mit Federn aus dem Dungeon; die Alternativen sind ein Schmuckstück und ein Stab. Die Questdaten kennen nur die Fassung der Horde; ob es eine für die Allianz gibt, ist offen (zu prüfen).",
-                       en="End of a class quest chain from level 50 with feathers from the dungeon; the alternatives are a trinket and a staff. The quest data knows only the Horde version; whether an Alliance one exists is open (to verify).",
-                       fr="Fin d’une suite de quêtes de classe dès le niveau 50 avec des plumes du donjon ; les alternatives sont un bijou et un bâton. Les données de quête ne connaissent que la version de la Horde ; on ignore s’il en existe une pour l’Alliance (à vérifier).",
-                       es="Final de una cadena de misiones de clase desde el nivel 50 con plumas de la mazmorra; las alternativas son un abalorio y un bastón. Los datos de misiones solo conocen la versión de la Horda; no se sabe si hay una de la Alianza (por comprobar).",
-                       pt="Fim de uma série de missões de classe a partir do nível 50 com penas da masmorra; as alternativas são um berloque e um cajado. Os dados de missões só conhecem a versão da Horda; não se sabe se há uma da Aliança (a verificar).",
-                       ru="Финал цепочки классовых заданий с 50-го уровня с перьями из подземелья; альтернативы — аксессуар и посох. В данных заданий есть только версия Орды; есть ли версия для Альянса, неясно (требует проверки).")},
+            {"slot": "HANDS", "item": 20369, "alt": [20503, 20556], "place": "Sunken Temple", "how": "quest",
+             "note": T(de="Ende einer Klassenquest-Reihe ab Stufe 50 mit Federn aus dem Dungeon; die Alternativen sind ein Schmuckstück und ein Stab. Die Questdaten führen die Reihe nur für die Horde, Icy Veins nennt auch eine Fassung für die Allianz.",
+                       en="End of a class quest chain from level 50 with feathers from the dungeon; the alternatives are a trinket and a staff. The quest data lists the chain for the Horde only; Icy Veins also names an Alliance version.",
+                       fr="Fin d’une suite de quêtes de classe dès le niveau 50 avec des plumes du donjon ; les alternatives sont un bijou et un bâton. Les données de quête ne listent la suite que pour la Horde ; Icy Veins cite aussi une version pour l’Alliance.",
+                       es="Final de una cadena de misiones de clase desde el nivel 50 con plumas de la mazmorra; las alternativas son un abalorio y un bastón. Los datos de misiones solo recogen la cadena para la Horda; Icy Veins cita también una versión de la Alianza.",
+                       pt="Fim de uma série de missões de classe a partir do nível 50 com penas da masmorra; as alternativas são um berloque e um cajado. Os dados de missões só trazem a série para a Horda; a Icy Veins cita também uma versão da Aliança.",
+                       ru="Финал цепочки классовых заданий с 50-го уровня с перьями из подземелья; альтернативы — аксессуар и посох. В данных заданий цепочка есть только у Орды; Icy Veins называет и версию для Альянса.")},
             {"slot": "HEAD", "item": 18807, "alt": [20134], "place": "Scholomance", "how": "quest",
              "note": T(de="Klassenquest ab Stufe 58: Zwei Edelsteine abgeben, dann im Dungeon einen Todesritter besiegen. Die Alternative gibt eine zweite Fassung derselben Quest.",
                        en="Class quest from level 58: hand in two gems, then defeat a death knight in the dungeon. The alternative comes from a second version of the same quest.",
@@ -238,8 +236,8 @@ PLAYSTYLE = {
 GUIDE = {
     "id": "shaman-enhancement-standard",
     "class": "SHAMAN",
-    "updated": "2026-12-08",
-    "edition": 2,
+    "updated": "2026-12-15",
+    "edition": 3,
     "title": T(de="Schamane: Verstärkung 1–60", en="Shaman: Enhancement 1–60", fr="Chaman : Amélioration 1–60",
                es="Chamán: Mejora 1–60", pt="Xamã: Aperfeiçoamento 1–60", ru="Шаман: Совершенствование 1–60"),
 
@@ -453,12 +451,12 @@ GUIDE = {
                    ru="Классовое задание огня на стартовом острове: вы возвращаетесь на небесном корабле с плато в «{place:Mulgore}». Победите падшего небесного жреца и духа, которого ранит только огонь, затем на время донесите факел до жаровни. Награда: «{item:5176}» и «{item:263412}»."),
              ["SKYBORNE"]),
             # Water: level 20
-            (20, T(de="Klassenquest des Wassers: Ein Lehrer schickt dich ins {place:The Barrens}. Du füllst drei Wasserschläuche: im {place:The Barrens}, im {place:Hillsbrad Foothills} und in {place:Ashenvale}. Mit der Wasser-Sapta reinigst du im {place:Silverpine Forest} eine verderbte Manifestation des Wassers. Belohnung: {item:5177}. Himmelsgeborene laufen laut Icy Veins dieselbe Reihe; eine eigene Fassung für sie kennen die Questdaten nicht (zu prüfen).",
-                   en="Water class quest: a trainer sends you to {place:The Barrens}. You fill three waterskins: in {place:The Barrens}, in {place:Hillsbrad Foothills} and in {place:Ashenvale}. With the Water Sapta you cleanse a corrupted manifestation of water in {place:Silverpine Forest}. Reward: {item:5177}. According to Icy Veins Skyborne run the same chain; the quest data knows no version of their own (to verify).",
-                   fr="Quête de classe de l’eau : un maître vous envoie dans la zone « {place:The Barrens} ». Vous remplissez trois outres : dans cette zone, dans « {place:Hillsbrad Foothills} » et en {place:Ashenvale}. Avec la sapta d’eau, vous purifiez une manifestation d’eau corrompue dans la zone « {place:Silverpine Forest} ». Récompense : {item:5177}. Selon Icy Veins, les Éolides suivent la même suite ; les données de quête ne connaissent pas de version propre à eux (à vérifier).",
-                   es="Misión de clase de agua: un instructor te envía a {place:The Barrens}. Llenas tres odres: en {place:The Barrens}, en {place:Hillsbrad Foothills} y en {place:Ashenvale}. Con la sapta de agua purificas una manifestación de agua corrupta en {place:Silverpine Forest}. Recompensa: {item:5177}. Según Icy Veins, los cielonatos hacen la misma cadena; los datos de misiones no conocen una versión propia para ellos (por comprobar).",
-                   pt="Missão de classe da água: um instrutor manda você para {place:The Barrens}. Você enche três odres: em {place:The Barrens}, em {place:Hillsbrad Foothills} e em {place:Ashenvale}. Com a sapta da água você purifica uma manifestação da água corrompida em {place:Silverpine Forest}. Recompensa: {item:5177}. Segundo a Icy Veins, os celonatos fazem a mesma série; os dados de missões não conhecem uma versão própria para eles (a verificar).",
-                   ru="Классовое задание воды: учитель посылает вас в «{place:The Barrens}». Наполните три бурдюка: в «{place:The Barrens}», в «{place:Hillsbrad Foothills}» и в «{place:Ashenvale}». С саптой воды очистите оскверненное проявление воды в «{place:Silverpine Forest}». Награда: «{item:5177}». По Icy Veins небеснорожденные проходят ту же цепочку; своей версии для них в данных заданий нет (требует проверки)."),
+            (20, T(de="Klassenquest des Wassers: Ein Lehrer schickt dich ins {place:The Barrens}. Du füllst drei Wasserschläuche: im {place:The Barrens}, im {place:Hillsbrad Foothills} und in {place:Ashenvale}. Mit der Wasser-Sapta reinigst du im {place:Silverpine Forest} eine verderbte Manifestation des Wassers. Belohnung: {item:5177}. Himmelsgeborene laufen laut Icy Veins dieselbe Reihe.",
+                   en="Water class quest: a trainer sends you to {place:The Barrens}. You fill three waterskins: in {place:The Barrens}, in {place:Hillsbrad Foothills} and in {place:Ashenvale}. With the Water Sapta you cleanse a corrupted manifestation of water in {place:Silverpine Forest}. Reward: {item:5177}. According to Icy Veins Skyborne run the same chain.",
+                   fr="Quête de classe de l’eau : un maître vous envoie dans la zone « {place:The Barrens} ». Vous remplissez trois outres : dans cette zone, dans « {place:Hillsbrad Foothills} » et en {place:Ashenvale}. Avec la sapta d’eau, vous purifiez une manifestation d’eau corrompue dans la zone « {place:Silverpine Forest} ». Récompense : {item:5177}. Selon Icy Veins, les Éolides suivent la même suite.",
+                   es="Misión de clase de agua: un instructor te envía a {place:The Barrens}. Llenas tres odres: en {place:The Barrens}, en {place:Hillsbrad Foothills} y en {place:Ashenvale}. Con la sapta de agua purificas una manifestación de agua corrupta en {place:Silverpine Forest}. Recompensa: {item:5177}. Según Icy Veins, los cielonatos hacen la misma cadena.",
+                   pt="Missão de classe da água: um instrutor manda você para {place:The Barrens}. Você enche três odres: em {place:The Barrens}, em {place:Hillsbrad Foothills} e em {place:Ashenvale}. Com a sapta da água você purifica uma manifestação da água corrompida em {place:Silverpine Forest}. Recompensa: {item:5177}. Segundo a Icy Veins, os celonatos fazem a mesma série.",
+                   ru="Классовое задание воды: учитель посылает вас в «{place:The Barrens}». Наполните три бурдюка: в «{place:The Barrens}», в «{place:Hillsbrad Foothills}» и в «{place:Ashenvale}». С саптой воды очистите оскверненное проявление воды в «{place:Silverpine Forest}». Награда: «{item:5177}». По Icy Veins небеснорожденные проходят ту же цепочку."),
              HORDE),
             (20, T(de="Klassenquest des Wassers: Ein Lehrer in {place:Ironforge} schickt dich nach {place:Loch Modan} und ins {place:Wetlands}. Du füllst drei Wasserschläuche: im {place:Wetlands}, an den Fällen im {place:Redridge Mountains} und in {place:Ashenvale}. Mit der Wasser-Sapta reinigst du in {place:Westfall} eine Manifestation des Wassers. Belohnung: {item:5177}.",
                    en="Water class quest: a trainer in {place:Ironforge} sends you to {place:Loch Modan} and the {place:Wetlands}. You fill three waterskins: in the {place:Wetlands}, at the falls in the {place:Redridge Mountains} and in {place:Ashenvale}. With the Water Sapta you cleanse a manifestation of water in {place:Westfall}. Reward: {item:5177}.",
@@ -488,12 +486,12 @@ GUIDE = {
                    es="Misión de clase para ambas facciones en {place:Tanaris}: un tótem extraño inicia una carrera contrarreloj hasta el segundo tótem al final de un esqueleto enorme. Según los datos de la misión, la recompensa es solo experiencia y dinero.",
                    pt="Missão de classe para as duas facções em {place:Tanaris}: um totem estranho inicia uma corrida contra o tempo até o segundo totem no fim de um esqueleto enorme. Segundo os dados da missão, a recompensa é só experiência e dinheiro.",
                    ru="Классовое задание для обеих фракций в «{place:Tanaris}»: странный тотем запускает забег на время до второго тотема в конце огромного скелета. По данным задания награда — только опыт и деньги.")),
-            (50, T(de="Klassenquest-Reihe der Horde: Ein Lehrer schickt dich zu einem Schamanen im {place:Alterac Mountains}. Du sammelst die vier Elemente, Teile für ein Geistertotem und Voodoofedern im Dungeon {place:Zul'Farrak}. Belohnung zur Wahl: Handschuhe, Schmuckstück oder Stab.",
-                   en="Horde class quest chain: a trainer sends you to a shaman in the {place:Alterac Mountains}. You gather the four elements, parts for a spirit totem and voodoo feathers in the dungeon {place:Zul'Farrak}. Reward of your choice: gloves, trinket or staff.",
-                   fr="Suite de quêtes de classe de la Horde : un maître vous envoie voir un chaman dans les {place:Alterac Mountains}. Vous rassemblez les quatre éléments, des pièces pour un totem spirituel et des plumes vaudou dans le donjon {place:Zul'Farrak}. Récompense au choix : gants, bijou ou bâton.",
-                   es="Cadena de misiones de clase de la Horda: un instructor te envía a un chamán de {place:Alterac Mountains}. Reúnes los cuatro elementos, piezas para un tótem espiritual y plumas vudú en la mazmorra {place:Zul'Farrak}. Recompensa a elegir: guantes, abalorio o bastón.",
-                   pt="Série de missões de classe da Horda: um instrutor manda você a um xamã em {place:Alterac Mountains}. Você junta os quatro elementos, peças para um totem espiritual e penas de vodu na masmorra {place:Zul'Farrak}. Recompensa à escolha: luvas, berloque ou cajado.",
-                   ru="Цепочка классовых заданий Орды: учитель посылает вас к шаману в «{place:Alterac Mountains}». Соберите четыре стихии, части для тотема духа и перья вуду в подземелье «{place:Zul'Farrak}». Награда на выбор: перчатки, аксессуар или посох."),
+            (50, T(de="Klassenquest-Reihe der Horde: Ein Lehrer schickt dich zu einem Schamanen im {place:Alterac Mountains}. Du sammelst die vier Elemente, Teile für ein Geistertotem und Voodoofedern im Dungeon {place:Sunken Temple}. Belohnung zur Wahl: Handschuhe, Schmuckstück oder Stab.",
+                   en="Horde class quest chain: a trainer sends you to a shaman in the {place:Alterac Mountains}. You gather the four elements, parts for a spirit totem and voodoo feathers in the dungeon {place:Sunken Temple}. Reward of your choice: gloves, trinket or staff.",
+                   fr="Suite de quêtes de classe de la Horde : un maître vous envoie voir un chaman dans les {place:Alterac Mountains}. Vous rassemblez les quatre éléments, des pièces pour un totem spirituel et des plumes vaudou dans le donjon {place:Sunken Temple}. Récompense au choix : gants, bijou ou bâton.",
+                   es="Cadena de misiones de clase de la Horda: un instructor te envía a un chamán de {place:Alterac Mountains}. Reúnes los cuatro elementos, piezas para un tótem espiritual y plumas vudú en la mazmorra {place:Sunken Temple}. Recompensa a elegir: guantes, abalorio o bastón.",
+                   pt="Série de missões de classe da Horda: um instrutor manda você a um xamã em {place:Alterac Mountains}. Você junta os quatro elementos, peças para um totem espiritual e penas de vodu na masmorra {place:Sunken Temple}. Recompensa à escolha: luvas, berloque ou cajado.",
+                   ru="Цепочка классовых заданий Орды: учитель посылает вас к шаману в «{place:Alterac Mountains}». Соберите четыре стихии, части для тотема духа и перья вуду в подземелье «{place:Sunken Temple}». Награда на выбор: перчатки, аксессуар или посох."),
              HORDE),
             (58, T(de="Klassenquest der Horde: Ein Lehrer in {place:Orgrimmar} will zwei seltene Diamanten; dann besiegst du im Dungeon {place:Scholomance} einen Todesritter. Belohnung: ein Helm.",
                    en="Horde class quest: a trainer in {place:Orgrimmar} wants an Azerothian Diamond and a Pristine Black Diamond; then you defeat a death knight in the dungeon {place:Scholomance}. Reward: a helmet.",
@@ -502,12 +500,12 @@ GUIDE = {
                    pt="Missão de classe da Horda: um instrutor em {place:Orgrimmar} quer dois diamantes raros; depois você derrota um cavaleiro da morte na masmorra {place:Scholomance}. Recompensa: um elmo.",
                    ru="Классовое задание Орды: учитель в «{place:Orgrimmar}» просит два редких алмаза; затем победите рыцаря смерти в подземелье «{place:Scholomance}». Награда: шлем."),
              HORDE),
-            (58, T(de="Klassenquest der Allianz: Ein Lehrer in {place:Ironforge} will dieselben zwei Diamanten. Laut Questtext braucht er sie für ein Gerät gegen die Dunkelheit tief in der {place:Scholomance}; die Folgequest ist noch nicht belegt (zu prüfen).",
-                   en="Alliance class quest: a trainer in {place:Ironforge} wants the same two diamonds. According to the quest text he needs them for a device against the darkness deep in {place:Scholomance}; the follow-up quest is not confirmed yet (to verify).",
-                   fr="Quête de classe de l’Alliance : un maître de {place:Ironforge} veut les deux mêmes diamants. Selon le texte de la quête, il en a besoin pour un appareil contre les ténèbres au fond de {place:Scholomance} ; la quête suivante n’est pas encore confirmée (à vérifier).",
-                   es="Misión de clase de la Alianza: un instructor de {place:Ironforge} quiere los mismos dos diamantes. Según el texto de la misión, los necesita para un artefacto contra la oscuridad en lo más hondo de {place:Scholomance}; la misión siguiente aún no está confirmada (por comprobar).",
-                   pt="Missão de classe da Aliança: um instrutor em {place:Ironforge} quer os mesmos dois diamantes. Segundo o texto da missão, ele precisa deles para um aparelho contra a escuridão no fundo de {place:Scholomance}; a missão seguinte ainda não foi confirmada (a verificar).",
-                   ru="Классовое задание Альянса: учитель в «{place:Ironforge}» просит те же два алмаза. По тексту задания они нужны ему для устройства против тьмы в глубинах «{place:Scholomance}»; следующее задание пока не подтверждено (требует проверки)."),
+            (58, T(de="Klassenquest der Allianz: Ein Lehrer in {place:Ironforge} will dieselben zwei Diamanten. Laut Questtext braucht er sie für ein Gerät gegen die Dunkelheit tief in der {place:Scholomance}. Laut Icy Veins besiegst du danach in der {place:Scholomance} den Todesritter Darkreaver und bringst seinen Kopf nach {place:Ironforge}; Lohn ist ein Helm oder Handschuhe zur Wahl.",
+                   en="Alliance class quest: a trainer in {place:Ironforge} wants the same two diamonds. According to the quest text he needs them for a device against the darkness deep in {place:Scholomance}. According to Icy Veins you then defeat the death knight Darkreaver in {place:Scholomance} and bring his head to {place:Ironforge}; the reward is a helm or gauntlets of your choice.",
+                   fr="Quête de classe de l’Alliance : un maître de {place:Ironforge} veut les deux mêmes diamants. Selon le texte de la quête, il en a besoin pour un appareil contre les ténèbres au fond de {place:Scholomance}. Selon Icy Veins, vous vainquez ensuite le chevalier de la mort Darkreaver à {place:Scholomance} et rapportez sa tête à {place:Ironforge} ; la récompense est un casque ou des gantelets au choix.",
+                   es="Misión de clase de la Alianza: un instructor de {place:Ironforge} quiere los mismos dos diamantes. Según el texto de la misión, los necesita para un artefacto contra la oscuridad en lo más hondo de {place:Scholomance}. Según Icy Veins, después derrotas al caballero de la muerte Darkreaver en {place:Scholomance} y llevas su cabeza a {place:Ironforge}; la recompensa es un yelmo o unos guanteletes a elegir.",
+                   pt="Missão de classe da Aliança: um instrutor em {place:Ironforge} quer os mesmos dois diamantes. Segundo o texto da missão, ele precisa deles para um aparelho contra a escuridão no fundo de {place:Scholomance}. Segundo a Icy Veins, depois você derrota o cavaleiro da morte Darkreaver em {place:Scholomance} e leva a cabeça dele a {place:Ironforge}; a recompensa é um elmo ou manoplas à escolha.",
+                   ru="Классовое задание Альянса: учитель в «{place:Ironforge}» просит те же два алмаза. По тексту задания они нужны ему для устройства против тьмы в глубинах «{place:Scholomance}». По данным Icy Veins, затем вы побеждаете рыцаря смерти Darkreaver в «{place:Scholomance}» и приносите его голову в «{place:Ironforge}»; награда — шлем или рукавицы на выбор."),
              ["DWARF"]),
         ],
     },
@@ -650,12 +648,12 @@ GUIDE = {
                es="{Grace of Air Totem} da Agilidad y desde octubre afecta a toda la banda, igual que {Strength of Earth Totem}, {Windfury Totem} y {Flametongue Totem}. Solo puede haber un tótem por elemento.",
                pt="{Grace of Air Totem} dá Agilidade e desde outubro afeta a raide inteira, assim como {Strength of Earth Totem}, {Windfury Totem} e {Flametongue Totem}. Só pode haver um totem por elemento.",
                ru="«{Grace of Air Totem}» дает ловкость и с октября действует на весь рейд, как и «{Strength of Earth Totem}», «{Windfury Totem}» и «{Flametongue Totem}». На каждую стихию — только один тотем.")),
-        (50, T(de="Die Klassenquest-Reihe im {place:Alterac Mountains} führt dich bis {place:Zul'Farrak}; sammle die Elemente schon beim Leveln.",
-               en="The class quest chain in the {place:Alterac Mountains} takes you all the way to {place:Zul'Farrak}; gather the elements while you level.",
-               fr="La suite de quêtes de classe des {place:Alterac Mountains} vous mène jusqu’à {place:Zul'Farrak} ; ramassez les éléments en montant de niveau.",
-               es="La cadena de misiones de clase de {place:Alterac Mountains} te lleva hasta {place:Zul'Farrak}; reúne los elementos mientras subes.",
-               pt="A série de missões de classe em {place:Alterac Mountains} leva você até {place:Zul'Farrak}; junte os elementos enquanto sobe.",
-               ru="Цепочка классовых заданий в «{place:Alterac Mountains}» ведет вас до «{place:Zul'Farrak}»; собирайте стихии по ходу прокачки."),
+        (50, T(de="Die Klassenquest-Reihe im {place:Alterac Mountains} führt dich bis {place:Sunken Temple}; sammle die Elemente schon beim Leveln.",
+               en="The class quest chain in the {place:Alterac Mountains} takes you all the way to {place:Sunken Temple}; gather the elements while you level.",
+               fr="La suite de quêtes de classe des {place:Alterac Mountains} vous mène jusqu’à {place:Sunken Temple} ; ramassez les éléments en montant de niveau.",
+               es="La cadena de misiones de clase de {place:Alterac Mountains} te lleva hasta {place:Sunken Temple}; reúne los elementos mientras subes.",
+               pt="A série de missões de classe em {place:Alterac Mountains} leva você até {place:Sunken Temple}; junte os elementos enquanto sobe.",
+               ru="Цепочка классовых заданий в «{place:Alterac Mountains}» ведет вас до «{place:Sunken Temple}»; собирайте стихии по ходу прокачки."),
          HORDE),
         (58, T(de="Für den Schlachtzug brauchst du mindestens 8 % Trefferchance; sammle schon jetzt Ausrüstung mit Treffer. {Artisan's Precision} gibt Zwergen 1 %.",
                en="For raids you need at least 8% hit chance; start collecting gear with hit now. {Artisan's Precision} gives Dwarves 1%.",
@@ -748,12 +746,12 @@ GUIDE = {
             ru="Шаманами могут быть только небеснорожденные из Ваятелей ветра (Орда). «{Wind Blessed}» дает +2% скорости, «{Elemental Insight}» +5% урона по элементалям, «{Skysight}» +15% скорости бега на 15 сек. (30% у стихийной конвергенции), «{Walk on Air}» позволяет планировать. Один гайд советует их для PvE, особенно для долгих боев. Дальнейшее обучение приведет вас в «{place:Orgrimmar}»."),
          ["SKYBORNE"]),
         (T(de="Endgame: Schlachtzüge in Forever", en="Endgame: raids in Forever", fr="Endgame : raids dans Forever", es="Endgame: bandas en Forever", pt="Endgame: raides no Forever", ru="Endgame: рейды в Forever"),
-         T(de="Ab 9. Dezember öffnen drei Schlachtzüge der Stufe 60 mit wöchentlicher Sperre: „Barrow Deeps“ (10 Spieler, 8 Bosse) im {place:Mount Hyjal}, „Hyjal Summit“ (20 Spieler, 13 Bosse) und {place:Onyxia's Lair} (40 Spieler) in den {place:Dustwallow Marsh}; die beiden neuen Namen stehen noch nicht im Client (zu prüfen). Für Onyxia braucht jedes Mitglied {item:16309} im Inventar, und Feuerwiderstand hilft. {place:Molten Core} ist zum Start nicht dabei.",
-            en="From 9 December three level 60 raids open with a weekly lockout: “Barrow Deeps” (10 players, 8 bosses) inside {place:Mount Hyjal}, “Hyjal Summit” (20 players, 13 bosses) and {place:Onyxia's Lair} (40 players) in {place:Dustwallow Marsh}; the two new names are not in the client yet (to verify). For Onyxia every member needs {item:16309} in their bags, and Fire resistance helps. {place:Molten Core} is not part of the start.",
-            fr="Dès le 9 décembre, trois raids de niveau 60 ouvrent avec un verrouillage hebdomadaire : « Barrow Deeps » (10 joueurs, 8 boss) dans {place:Mount Hyjal}, « Hyjal Summit » (20 joueurs, 13 boss) et {place:Onyxia's Lair} (40 joueurs) dans le {place:Dustwallow Marsh} ; les deux nouveaux noms ne sont pas encore dans le client (à vérifier). Pour Onyxia, chaque membre doit avoir {item:16309} dans ses sacs, et la résistance au Feu aide. {place:Molten Core} ne fait pas partie du lancement.",
-            es="Desde el 9 de diciembre abren tres bandas de nivel 60 con bloqueo semanal: «Barrow Deeps» (10 jugadores, 8 jefes) en {place:Mount Hyjal}, «Hyjal Summit» (20 jugadores, 13 jefes) y {place:Onyxia's Lair} (40 jugadores) en {place:Dustwallow Marsh}; los dos nombres nuevos aún no están en el cliente (por comprobar). Para Onyxia cada miembro necesita {item:16309} en las bolsas, y la resistencia al Fuego ayuda. {place:Molten Core} no forma parte del inicio.",
-            pt="A partir de 9 de dezembro abrem três raides de nível 60 com bloqueio semanal: “Barrow Deeps” (10 jogadores, 8 chefes) em {place:Mount Hyjal}, “Hyjal Summit” (20 jogadores, 13 chefes) e {place:Onyxia's Lair} (40 jogadores) em {place:Dustwallow Marsh}; os dois nomes novos ainda não estão no cliente (a verificar). Para Onyxia cada membro precisa de {item:16309} na bolsa, e resistência a Fogo ajuda. {place:Molten Core} não faz parte do início.",
-            ru="С 9 декабря открываются три рейда 60-го уровня с еженедельным сохранением: «Barrow Deeps» (10 игроков, 8 боссов) внутри «{place:Mount Hyjal}», «Hyjal Summit» (20 игроков, 13 боссов) и «{place:Onyxia's Lair}» (40 игроков) в «{place:Dustwallow Marsh}»; двух новых названий еще нет в клиенте (требует проверки). Для Ониксии каждому участнику нужен «{item:16309}» в сумке, помогает сопротивление огню. «{place:Molten Core}» к старту не входит.")),
+         T(de="Seit 9. Dezember sind drei Schlachtzüge der Stufe 60 mit wöchentlicher Sperre offen: {place:The Barrow Deeps} (10 Spieler, 8 Bosse) und {place:Hyjal Summit} (20 Spieler, 13 Bosse) im {place:Mount Hyjal} sowie {place:Onyxia's Lair} (40 Spieler) in den {place:Dustwallow Marsh}. Für Onyxia braucht jedes Mitglied {item:16309} im Inventar, und Feuerwiderstand hilft. {place:Molten Core} gehört nicht dazu.",
+            en="Since 9 December three level 60 raids with a weekly lockout are open: {place:The Barrow Deeps} (10 players, 8 bosses) and {place:Hyjal Summit} (20 players, 13 bosses) on {place:Mount Hyjal}, and {place:Onyxia's Lair} (40 players) in {place:Dustwallow Marsh}. For Onyxia every member needs {item:16309} in their bags, and Fire resistance helps. {place:Molten Core} is not among them.",
+            fr="Depuis le 9 décembre, trois raids de niveau 60 avec verrouillage hebdomadaire sont ouverts : {place:The Barrow Deeps} (10 joueurs, 8 boss) et {place:Hyjal Summit} (20 joueurs, 13 boss) dans {place:Mount Hyjal}, ainsi que {place:Onyxia's Lair} (40 joueurs) dans le {place:Dustwallow Marsh}. Pour Onyxia, chaque membre doit avoir {item:16309} dans ses sacs, et la résistance au Feu aide. {place:Molten Core} n’en fait pas partie.",
+            es="Desde el 9 de diciembre hay tres bandas de nivel 60 con bloqueo semanal abiertas: {place:The Barrow Deeps} (10 jugadores, 8 jefes) y {place:Hyjal Summit} (20 jugadores, 13 jefes) en {place:Mount Hyjal}, y {place:Onyxia's Lair} (40 jugadores) en {place:Dustwallow Marsh}. Para Onyxia cada miembro necesita {item:16309} en las bolsas, y la resistencia al Fuego ayuda. {place:Molten Core} no está entre ellas.",
+            pt="Desde 9 de dezembro estão abertas três raides de nível 60 com bloqueio semanal: {place:The Barrow Deeps} (10 jogadores, 8 chefes) e {place:Hyjal Summit} (20 jogadores, 13 chefes) em {place:Mount Hyjal}, e {place:Onyxia's Lair} (40 jogadores) em {place:Dustwallow Marsh}. Para Onyxia cada membro precisa de {item:16309} na bolsa, e resistência a Fogo ajuda. {place:Molten Core} não está entre elas.",
+            ru="С 9 декабря открыты три рейда 60-го уровня с еженедельным сохранением: «{place:The Barrow Deeps}» (10 игроков, 8 боссов) и «{place:Hyjal Summit}» (20 игроков, 13 боссов) в «{place:Mount Hyjal}», а также «{place:Onyxia's Lair}» (40 игроков) в «{place:Dustwallow Marsh}». Для Ониксии каждому участнику нужен «{item:16309}» в сумке, помогает сопротивление огню. «{place:Molten Core}» в их число не входит.")),
         (T(de="Endgame: Aufgabe des Verstärkungsschamanen", en="Endgame: the Enhancement shaman’s job", fr="Endgame : rôle du chaman Amélioration", es="Endgame: tarea del chamán de Mejora", pt="Endgame: papel do xamã Aperfeiçoamento", ru="Endgame: задача шамана «Совершенствования»"),
          T(de="Im Schlachtzug machst du Nahkampfschaden und stärkst mit deinen Totems den ganzen Schlachtzug: {Strength of Earth Totem}, {Grace of Air Totem}, {Windfury Totem}, {Flametongue Totem} und Widerstandstotems wirken in Forever auf alle. Dazu kommen {Earth Shock} als Unterbrechung und {Purge}. {Spirit Weapons} senkt deine Bedrohung um 30 %, solange {Rockbiter Weapon} nicht aktiv ist.",
             en="In raids you deal melee damage and strengthen the whole raid with your totems: in Forever {Strength of Earth Totem}, {Grace of Air Totem}, {Windfury Totem}, {Flametongue Totem} and resistance totems affect everyone. On top come {Earth Shock} as an interrupt and {Purge}. {Spirit Weapons} lowers your threat by 30% as long as {Rockbiter Weapon} is not active.",

@@ -3,22 +3,20 @@
 # (spell, talent, race, racial ability, written in English), {spell:Name} in a macro = spell ID.
 # Values in the talent notes: talentsforever.com (CC BY 4.0), tooltips as of WoW Forever with the hotfixes
 # of 17–18 Nov 2026.
-# Every statement is backed by sources; anything unverified carries "(zu prüfen)" / "(to verify)".
+# Every statement is backed by sources; anything unverified is left out or attributed to its source.
 from build_guides import RACE_TITLE, T
 
 
-def RQ(level, place, check=False):
+def RQ(level, place):
     """Note on a racial spell whose first rank comes from a quest (evidence [20], [22], [27])."""
-    c = {"de": " (zu prüfen)", "en": " (to verify)", "fr": " (à vérifier)", "es": " (por comprobar)",
-         "pt": " (a verificar)", "ru": " (требует проверки)"} if check else {k: "" for k in ("de", "en", "fr", "es", "pt", "ru")}
     p = "{place:%s}" % place
     return T(
-        de="Ab Stufe %d schickt dich dein Priesterlehrer mit einer Volksquest nach %s; bei der Abgabe dort lernst du den Zauber sofort%s. Höhere Ränge kaufst du danach beim Lehrer." % (level, p, c["de"]),
-        en="From level %d your priest trainer sends you to %s on a racial quest; you learn the spell as soon as you hand it in there%s. Later ranks are bought from the trainer." % (level, p, c["en"]),
-        fr="Dès le niveau %d, votre maître prêtre vous envoie à %s pour une quête raciale ; vous apprenez le sort en la rendant là-bas%s. Les rangs suivants s’achètent ensuite au maître." % (level, p, c["fr"]),
-        es="Desde el nivel %d tu instructor de sacerdotes te envía a %s con una misión racial; aprendes el hechizo al entregarla allí%s. Los rangos superiores se compran luego al instructor." % (level, p, c["es"]),
-        pt="A partir do nível %d seu instrutor de sacerdote envia você a %s numa missão racial; você aprende o feitiço ao entregá-la lá%s. Os graus seguintes se compram depois com o instrutor." % (level, p, c["pt"]),
-        ru="С %d-го уровня учитель жрецов отправляет вас в %s с расовым заданием; заклинание изучается сразу при сдаче%s. Следующие ранги покупаются у учителя." % (level, p, c["ru"]))
+        de="Ab Stufe %d schickt dich dein Priesterlehrer mit einer Volksquest nach %s; bei der Abgabe dort lernst du den Zauber sofort. Höhere Ränge kaufst du danach beim Lehrer." % (level, p),
+        en="From level %d your priest trainer sends you to %s on a racial quest; you learn the spell as soon as you hand it in there. Later ranks are bought from the trainer." % (level, p),
+        fr="Dès le niveau %d, votre maître prêtre vous envoie à %s pour une quête raciale ; vous apprenez le sort en la rendant là-bas. Les rangs suivants s’achètent ensuite au maître." % (level, p),
+        es="Desde el nivel %d tu instructor de sacerdotes te envía a %s con una misión racial; aprendes el hechizo al entregarla allí. Los rangos superiores se compran luego al instructor." % (level, p),
+        pt="A partir do nível %d seu instrutor de sacerdote envia você a %s numa missão racial; você aprende o feitiço ao entregá-la lá. Os graus seguintes se compram depois com o instrutor." % (level, p),
+        ru="С %d-го уровня учитель жрецов отправляет вас в %s с расовым заданием; заклинание изучается сразу при сдаче. Следующие ранги покупаются у учителя." % (level, p))
 
 
 def OPT_HEAL(spell):
@@ -48,12 +46,20 @@ OPT_HOLYFIRE = ("optional", T(
     ru="Не входит в ротацию Тьмы; разве что для начала боя издалека (3,5 сек. применения)."))
 
 TOME = T(
-    de="Ein Buch, das es im Forever-Client gibt (ab Stufe 60); wo es fällt, ist noch offen (zu prüfen).",
-    en="A book that exists in the Forever client (level 60); where it drops is still open (to verify).",
-    fr="Un livre présent dans le client Forever (niveau 60) ; où il tombe reste ouvert (à vérifier).",
-    es="Un libro que existe en el cliente de Forever (nivel 60); dónde cae sigue sin saberse (por comprobar).",
-    pt="Um livro que existe no cliente do Forever (nível 60); onde cai ainda está em aberto (a verificar).",
-    ru="Книга есть в клиенте Forever (60-й уровень); где она выпадает, пока неясно (требует проверки).")
+    de="Ein Buch, das es im Forever-Client gibt (ab Stufe 60).",
+    en="A book that exists in the Forever client (level 60).",
+    fr="Un livre présent dans le client Forever (niveau 60).",
+    es="Un libro que existe en el cliente de Forever (nivel 60).",
+    pt="Um livro que existe no cliente do Forever (nível 60).",
+    ru="Книга есть в клиенте Forever (60-й уровень).")
+
+TOME_PSP = T(
+    de="Ein Buch (ab Stufe 60). Laut Method fällt es von Trash-Gegnern im Schlachtzug {place:The Barrow Deeps}; ForeverChanges verzeichnet es auch bei Gegnern in den Dungeons {place:Scholomance}, {place:Blackrock Depths} und {place:Blackmaw Hold}.",
+    en="A book (level 60). According to Method it drops from trash in {place:The Barrow Deeps}; ForeverChanges also records it from enemies in {place:Scholomance}, {place:Blackrock Depths} and {place:Blackmaw Hold}.",
+    fr="Un livre (niveau 60). Selon Method, il tombe sur les monstres du raid {place:The Barrow Deeps} ; ForeverChanges le relève aussi sur des ennemis des donjons {place:Scholomance}, {place:Blackrock Depths} et {place:Blackmaw Hold}.",
+    es="Un libro (nivel 60). Según Method cae de los enemigos menores de la banda {place:The Barrow Deeps}; ForeverChanges también lo registra de enemigos en las mazmorras {place:Scholomance}, {place:Blackrock Depths} y {place:Blackmaw Hold}.",
+    pt="Um livro (nível 60). Segundo a Method, cai dos inimigos comuns da raide {place:The Barrow Deeps}; o ForeverChanges também o registra de inimigos nas masmorras {place:Scholomance}, {place:Blackrock Depths} e {place:Blackmaw Hold}.",
+    ru="Книга (60-й уровень). По данным Method, выпадает с обычных противников в «{place:The Barrow Deeps}»; ForeverChanges отмечает ее и у противников в «{place:Scholomance}», «{place:Blackrock Depths}» и «{place:Blackmaw Hold}».")
 
 # Playstyle tab (1.7.0): rotation per level range, stat priority, gear. Every entry is backed by the guide sites
 # in "sources" (as of 2026-12-02) or marked derived (own derivation from game data).
@@ -276,12 +282,12 @@ PLAYSTYLE = {
          "level": 60, "items": [
             {"slot": "HEAD", "item": 226947, "alt": [260212, 14140], "how": "quest", "note": T05(4)},
             {"slot": "NECK", "item": 1443, "alt": [18723], "how": "drop",
-             "note": T(de="Bindet beim Anlegen, ist also handelbar; wo es fällt, ist offen (zu prüfen). Alternative aus {place:Stratholme}.",
-                       en="Binds when equipped, so it can be traded; where it drops is still open (to verify). Alternative from {place:Stratholme}.",
-                       fr="Lié quand équipé, donc échangeable ; sa provenance reste ouverte (à vérifier). Alternative : {place:Stratholme}.",
-                       es="Se liga al equiparlo, así que se puede comerciar; dónde cae sigue sin saberse (por comprobar). Alternativa de {place:Stratholme}.",
-                       pt="Vincula ao equipar, então pode ser negociado; onde cai ainda está em aberto (a verificar). Alternativa de {place:Stratholme}.",
-                       ru="Становится персональным при надевании, поэтому его можно передавать; где выпадает, пока неясно (требует проверки). Альтернатива из «{place:Stratholme}».")},
+             "note": T(de="Bindet beim Anlegen, ist also handelbar. ForeverChanges verzeichnet es als Beute von Gegnern, u. a. in {place:Scholomance}. Alternative aus {place:Stratholme}.",
+                       en="Binds when equipped, so it can be traded. ForeverChanges records it as loot from enemies, among others in {place:Scholomance}. Alternative from {place:Stratholme}.",
+                       fr="Lié quand équipé, donc échangeable. ForeverChanges le relève comme butin d’ennemis, entre autres à {place:Scholomance}. Alternative : {place:Stratholme}.",
+                       es="Se liga al equiparlo, así que se puede comerciar. ForeverChanges lo registra como botín de enemigos, entre otros en {place:Scholomance}. Alternativa de {place:Stratholme}.",
+                       pt="Vincula ao equipar, então pode ser negociado. O ForeverChanges o registra como saque de inimigos, entre outros em {place:Scholomance}. Alternativa de {place:Stratholme}.",
+                       ru="Становится персональным при надевании, поэтому его можно передавать. ForeverChanges отмечает его как добычу с противников, в том числе в «{place:Scholomance}». Альтернатива из «{place:Stratholme}».")},
             {"slot": "SHOULDER", "item": 226951, "alt": [14139], "how": "quest", "note": T05(3)},
             {"slot": "BACK", "item": 18510, "alt": [272413], "how": "craft",
              "note": T(de="Lederverarbeitung. Alternative für 75 {item:226404} im {place:Stranglethorn Vale}.",
@@ -308,6 +314,25 @@ PLAYSTYLE = {
                        es="En lugar de arma y mano izquierda.", pt="No lugar de arma e mão secundária.", ru="Вместо оружия и левой руки.")},
             {"slot": "RANGED", "item": 22254, "alt": [13938], "place": "Blackrock Depths", "how": "drop"},
         ]},
+        {"title": T(de='Schlachtzug: Schatten (Stufe 60, laut Wowhead)', en='Raid: Shadow (level 60, per Wowhead)', fr='Raid : Ombre (niveau 60, selon Wowhead)', es='Banda: Sombra (nivel 60, según Wowhead)', pt='Raide: Sombra (nível 60, segundo o Wowhead)', ru='Рейд: Тьма (60-й уровень, по данным Wowhead)'),
+         "level": 60, "items": [
+            {"slot": "HEAD", "item": 280924, "place": "Onyxia's Lair", "how": "drop",
+             "note": T(de='Teil des Stufe-1-Sets: Die Marke dafür gibt Onyxia; tausche sie bei Loren Ravenlock am {place:Mount Hyjal} ein.', en='Tier 1 set piece: Onyxia drops its token; hand it in to Loren Ravenlock on {place:Mount Hyjal}.', fr='Pièce de l’ensemble de palier 1 : Onyxia donne le jeton ; échangez-le auprès de Loren Ravenlock à {place:Mount Hyjal}.', es='Pieza del conjunto de nivel 1: Onyxia suelta la ficha; cámbiala con Loren Ravenlock en {place:Mount Hyjal}.', pt='Peça do conjunto de nível 1: Onyxia solta a ficha; troque-a com Loren Ravenlock em {place:Mount Hyjal}.', ru='Часть комплекта 1-го уровня: жетон дает Onyxia; обменяйте его у Loren Ravenlock на «{place:Mount Hyjal}».')},
+            {"slot": "SHOULDER", "item": 278441, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von Gharalis the Abyssal.', en='Dropped by Gharalis the Abyssal.', fr='Butin de Gharalis the Abyssal.', es='Botín de Gharalis the Abyssal.', pt='Saque de Gharalis the Abyssal.', ru='Добыча: Gharalis the Abyssal.')},
+            {"slot": "BACK", "item": 278539, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von Time-Lost Battalion.', en='Dropped by Time-Lost Battalion.', fr='Butin de Time-Lost Battalion.', es='Botín de Time-Lost Battalion.', pt='Saque de Time-Lost Battalion.', ru='Добыча: Time-Lost Battalion.')},
+            {"slot": "CHEST", "item": 280919, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Teil des Stufe-1-Sets: Die Marke dafür gibt The Wild King; tausche sie bei Loren Ravenlock am {place:Mount Hyjal} ein.', en='Tier 1 set piece: The Wild King drops its token; hand it in to Loren Ravenlock on {place:Mount Hyjal}.', fr='Pièce de l’ensemble de palier 1 : The Wild King donne le jeton ; échangez-le auprès de Loren Ravenlock à {place:Mount Hyjal}.', es='Pieza del conjunto de nivel 1: The Wild King suelta la ficha; cámbiala con Loren Ravenlock en {place:Mount Hyjal}.', pt='Peça do conjunto de nível 1: The Wild King solta a ficha; troque-a com Loren Ravenlock em {place:Mount Hyjal}.', ru='Часть комплекта 1-го уровня: жетон дает The Wild King; обменяйте его у Loren Ravenlock на «{place:Mount Hyjal}».')},
+            {"slot": "LEGS", "item": 279495, "place": 'The Barrow Deeps', "how": "drop",
+             "note": T(de='Beute von Well of Sorrow.', en='Dropped by Well of Sorrow.', fr='Butin de Well of Sorrow.', es='Botín de Well of Sorrow.', pt='Saque de Well of Sorrow.', ru='Добыча: Well of Sorrow.')},
+            {"slot": "FEET", "item": 278463, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von Kathris the Haunted.', en='Dropped by Kathris the Haunted.', fr='Butin de Kathris the Haunted.', es='Botín de Kathris the Haunted.', pt='Saque de Kathris the Haunted.', ru='Добыча: Kathris the Haunted.')},
+            {"slot": "TWOHAND", "item": 228166, "place": "Onyxia's Lair", "how": "drop",
+             "note": T(de='Beute von Onyxia.', en='Dropped by Onyxia.', fr='Butin de Onyxia.', es='Botín de Onyxia.', pt='Saque de Onyxia.', ru='Добыча: Onyxia.')},
+            {"slot": "RANGED", "item": 278226, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von Old Gloomlurker.', en='Dropped by Old Gloomlurker.', fr='Butin de Old Gloomlurker.', es='Botín de Old Gloomlurker.', pt='Saque de Old Gloomlurker.', ru='Добыча: Old Gloomlurker.')},
+        ]},
     ],
 
     "sources": ["Warcraft Tavern", "Wowhead", "Method", "Blizzard"],
@@ -317,8 +342,8 @@ PLAYSTYLE = {
 GUIDE = {
     "id": "priest-shadow-standard",
     "class": "PRIEST",
-    "updated": "2026-12-08",
-    "edition": 3,
+    "updated": "2026-12-15",
+    "edition": 4,
     "title": T(de="Priester: Schatten 1–60", en="Priest: Shadow 1–60", fr="Prêtre : Ombre 1–60",
                es="Sacerdote: Sombra 1–60", pt="Sacerdote: Sombra 1–60", ru="Жрец: Тьма 1–60"),
 
@@ -473,7 +498,7 @@ GUIDE = {
             ("Prayer of Healing", 3): OPT_HEAL("Prayer of Healing"), ("Prayer of Healing", 4): OPT_HEAL("Prayer of Healing"),
             ("Prayer of Healing", 5): ("tome", TOME),
             ("Renew", 10): ("tome", TOME),
-            "Prayer of Shadow Protection": ("tome", TOME),
+            "Prayer of Shadow Protection": ("tome", TOME_PSP),
             "Mana Burn": ("optional", T(
                 de="Verbrennt Mana und macht dabei nur 0,5 Schaden je Punkt. Lohnt nur gegen Zauberer, denen du das Mana nehmen willst.",
                 en="Burns Mana and deals only 0.5 damage per point. Only worth it against casters you want to drain.",
@@ -809,12 +834,12 @@ GUIDE = {
 
         # Endgame
         (T(de="Endgame: Schlachtzüge in Forever", en="Endgame: raids in Forever", fr="Endgame : raids dans Forever", es="Endgame: bandas en Forever", pt="Endgame: raides no Forever", ru="Endgame: рейды в Forever"),
-         T(de="Ab 9. Dezember öffnen drei Schlachtzüge der Stufe 60, alle mit wöchentlicher Sperre: „Barrow Deeps“ (10 Spieler, 8 Bosse) im {place:Mount Hyjal}, „Hyjal Summit“ (20 Spieler, 13 Bosse) auf dem Gipfel und {place:Onyxia's Lair} (40 Spieler) in {place:Dustwallow Marsh}; die beiden neuen Namen stehen noch nicht im Client (zu prüfen). Für Onyxia braucht jeder {item:16309} im Inventar und sollte Feuerwiderstand sammeln. Weitere klassische Schlachtzüge sind zum Start nicht angekündigt.",
-            en="From 9 December three level 60 raids open, all with a weekly lockout: “Barrow Deeps” (10 players, 8 bosses) inside {place:Mount Hyjal}, “Hyjal Summit” (20 players, 13 bosses) on the summit and {place:Onyxia's Lair} (40 players) in {place:Dustwallow Marsh}; the two new names are not in the client yet (to verify). For Onyxia everyone needs {item:16309} in their bags and should build Fire resistance. No other classic raids are announced for the start.",
-            fr="Dès le 9 décembre, trois raids de niveau 60 ouvrent, tous avec verrouillage hebdomadaire : « Barrow Deeps » (10 joueurs, 8 boss) dans {place:Mount Hyjal}, « Hyjal Summit » (20 joueurs, 13 boss) au sommet et {place:Onyxia's Lair} (40 joueurs) dans {place:Dustwallow Marsh} ; les deux nouveaux noms ne sont pas encore dans le client (à vérifier). Pour Onyxia, chacun doit avoir {item:16309} dans ses sacs et accumuler de la résistance au Feu. Aucun autre raid classique n’est annoncé pour le lancement.",
-            es="Desde el 9 de diciembre abren tres bandas de nivel 60, todas con bloqueo semanal: «Barrow Deeps» (10 jugadores, 8 jefes) en {place:Mount Hyjal}, «Hyjal Summit» (20 jugadores, 13 jefes) en la cima y {place:Onyxia's Lair} (40 jugadores) en {place:Dustwallow Marsh}; los dos nombres nuevos aún no están en el cliente (por comprobar). Para Onyxia todos necesitan {item:16309} en las bolsas y conviene reunir resistencia al Fuego. No se anuncian otras bandas clásicas para el inicio.",
-            pt="A partir de 9 de dezembro abrem três raides de nível 60, todas com bloqueio semanal: “Barrow Deeps” (10 jogadores, 8 chefes) em {place:Mount Hyjal}, “Hyjal Summit” (20 jogadores, 13 chefes) no cume e {place:Onyxia's Lair} (40 jogadores) em {place:Dustwallow Marsh}; os dois nomes novos ainda não estão no cliente (a verificar). Para Onyxia todos precisam de {item:16309} na bolsa e devem juntar resistência a Fogo. Nenhuma outra raide clássica foi anunciada para o início.",
-            ru="С 9 декабря открываются три рейда 60-го уровня, все с еженедельным сохранением: «Barrow Deeps» (10 игроков, 8 боссов) внутри {place:Mount Hyjal}, «Hyjal Summit» (20 игроков, 13 боссов) на вершине и {place:Onyxia's Lair} (40 игроков) в {place:Dustwallow Marsh}; двух новых названий еще нет в клиенте (требует проверки). Для Ониксии каждому нужен «{item:16309}» в сумке и сопротивление огню. Других классических рейдов к старту не объявлено.")),
+         T(de="Seit 9. Dezember sind drei Schlachtzüge der Stufe 60 offen, alle mit wöchentlicher Sperre: {place:The Barrow Deeps} (10 Spieler, 8 Bosse) und {place:Hyjal Summit} (20 Spieler, 13 Bosse) im {place:Mount Hyjal} sowie {place:Onyxia's Lair} (40 Spieler) in {place:Dustwallow Marsh}. Für Onyxia braucht jeder {item:16309} im Inventar und sollte Feuerwiderstand sammeln.",
+            en="Since 9 December three level 60 raids are open, all with a weekly lockout: {place:The Barrow Deeps} (10 players, 8 bosses) and {place:Hyjal Summit} (20 players, 13 bosses) on {place:Mount Hyjal}, and {place:Onyxia's Lair} (40 players) in {place:Dustwallow Marsh}. For Onyxia everyone needs {item:16309} in their bags and should build Fire resistance.",
+            fr="Depuis le 9 décembre, trois raids de niveau 60 sont ouverts, tous avec verrouillage hebdomadaire : {place:The Barrow Deeps} (10 joueurs, 8 boss) et {place:Hyjal Summit} (20 joueurs, 13 boss) dans {place:Mount Hyjal}, ainsi que {place:Onyxia's Lair} (40 joueurs) dans {place:Dustwallow Marsh}. Pour Onyxia, chacun doit avoir {item:16309} dans ses sacs et accumuler de la résistance au Feu.",
+            es="Desde el 9 de diciembre hay tres bandas de nivel 60 abiertas, todas con bloqueo semanal: {place:The Barrow Deeps} (10 jugadores, 8 jefes) y {place:Hyjal Summit} (20 jugadores, 13 jefes) en {place:Mount Hyjal}, y {place:Onyxia's Lair} (40 jugadores) en {place:Dustwallow Marsh}. Para Onyxia todos necesitan {item:16309} en las bolsas y conviene reunir resistencia al Fuego.",
+            pt="Desde 9 de dezembro estão abertas três raides de nível 60, todas com bloqueio semanal: {place:The Barrow Deeps} (10 jogadores, 8 chefes) e {place:Hyjal Summit} (20 jogadores, 13 chefes) em {place:Mount Hyjal}, e {place:Onyxia's Lair} (40 jogadores) em {place:Dustwallow Marsh}. Para Onyxia todos precisam de {item:16309} na bolsa e devem juntar resistência a Fogo.",
+            ru="С 9 декабря открыты три рейда 60-го уровня, все с еженедельным сохранением: {place:The Barrow Deeps} (10 игроков, 8 боссов) и {place:Hyjal Summit} (20 игроков, 13 боссов) в {place:Mount Hyjal}, а также {place:Onyxia's Lair} (40 игроков) в {place:Dustwallow Marsh}. Для Ониксии каждому нужен «{item:16309}» в сумке и сопротивление огню.")),
         (T(de="Endgame: Aufgabe des Priesters", en="Endgame: the priest’s job", fr="Endgame : rôle du prêtre", es="Endgame: tarea del sacerdote", pt="Endgame: papel do sacerdote", ru="Endgame: задача жреца"),
          T(de="Priester sind im Schlachtzug vor allem Heiler: Heilung über Zeit, direkte Heilung und Schilde. Dazu kommen Gruppenbuffs ({Prayer of Fortitude}, {Prayer of Spirit}, {Prayer of Shadow Protection}), {Fear Ward} gegen Furcht, {Dispel Magic} und {Abolish Disease}. Disziplin bringt {Power Infusion} für einen Zauberer, Schatten heilt über {Vampiric Embrace} die eigene Gruppe mit.",
             en="In raids priests are mainly healers: heals over time, direct heals and shields. On top come group buffs ({Prayer of Fortitude}, {Prayer of Spirit}, {Prayer of Shadow Protection}), {Fear Ward} against fear, {Dispel Magic} and {Abolish Disease}. Discipline brings {Power Infusion} for a caster, Shadow heals its own party through {Vampiric Embrace}.",
@@ -837,12 +862,12 @@ GUIDE = {
             pt="Disciplina (31/20/0) é um ótimo curador de tanque: talentos-chave {Meditation}, {Soul Warding}, {Penance}, {Renewed Hope}, {Divine Aegis}, {Power Infusion} e {Inspiration} de Sagrado. Sombra (14/3/34) causa dano e cura o próprio grupo com {Vampiric Embrace}: {Mind Flay}, {Improved Mind Flay}, {Vampiric Embrace}, {Shadow Weaving} e {Shadowform} são obrigatórios; {Spirit Tap} rende pouco em raide.",
             ru="Послушание (31/20/0) — сильный лекарь танка: ключевые таланты «{Meditation}», «{Soul Warding}», «{Penance}», «{Renewed Hope}», «{Divine Aegis}», «{Power Infusion}» и «{Inspiration}» из Света. Тьма (14/3/34) наносит урон и лечит свою группу через «{Vampiric Embrace}»: обязательны «{Mind Flay}», «{Improved Mind Flay}», «{Vampiric Embrace}», «{Shadow Weaving}» и «{Shadowform}»; «{Spirit Tap}» в рейде почти бесполезен.")),
         (T(de="Endgame: Vorbereitung", en="Endgame: preparation", fr="Endgame : préparation", es="Endgame: preparación", pt="Endgame: preparação", ru="Endgame: подготовка"),
-         T(de="Farme {place:Blackmaw Hold} und {place:The Shaper's Terrace}, die beiden Dungeons für die Höchststufe. Starte früh die Onyxia-Questreihe ({place:Burning Steppes} für die Allianz, {place:Badlands} für die Horde, Ende in {place:Blackrock Spire}); einige Schritte sind Elitequests. Halte Manatränke bereit (gleiche Abklingzeit wie Heiltränke), Essen und Wasser, für Onyxia Feuerwiderstand. Die höchsten Ränge von {Greater Heal}, {Renew} und {Prayer of Healing} kommen aus Büchern (Fundort zu prüfen). Ausrüstungssets der neuen Schlachtzüge sind noch nicht bekannt.",
-            en="Farm {place:Blackmaw Hold} and {place:The Shaper's Terrace}, the two dungeons for the level cap. Start the Onyxia quest chain early ({place:Burning Steppes} for the Alliance, {place:Badlands} for the Horde, ending in {place:Blackrock Spire}); some steps are elite quests. Keep Mana potions ready (same cooldown as healing potions), food and water, and Fire resistance for Onyxia. The top ranks of {Greater Heal}, {Renew} and {Prayer of Healing} come from books (source to verify). Gear sets of the new raids are not known yet.",
-            fr="Farmez {place:Blackmaw Hold} et {place:The Shaper's Terrace}, les deux donjons du niveau maximum. Commencez tôt la suite de quêtes d’Onyxia ({place:Burning Steppes} pour l’Alliance, {place:Badlands} pour la Horde, fin à {place:Blackrock Spire}) ; certaines étapes sont élites. Prévoyez des potions de mana (même recharge que les potions de soins), nourriture et eau, et de la résistance au Feu pour Onyxia. Les rangs les plus élevés de {Greater Heal}, {Renew} et {Prayer of Healing} viennent de livres (source à vérifier). Les ensembles des nouveaux raids ne sont pas encore connus.",
-            es="Farmea {place:Blackmaw Hold} y {place:The Shaper's Terrace}, las dos mazmorras de nivel máximo. Empieza pronto la cadena de Onyxia ({place:Burning Steppes} para la Alianza, {place:Badlands} para la Horda, final en {place:Blackrock Spire}); algunos pasos son élite. Ten pociones de maná (misma reutilización que las de sanación), comida y agua, y resistencia al Fuego para Onyxia. Los rangos más altos de {Greater Heal}, {Renew} y {Prayer of Healing} vienen de libros (origen por comprobar). Los conjuntos de las bandas nuevas aún no se conocen.",
-            pt="Farme {place:Blackmaw Hold} e {place:The Shaper's Terrace}, as duas masmorras do nível máximo. Comece cedo a série de Onyxia ({place:Burning Steppes} para a Aliança, {place:Badlands} para a Horda, fim em {place:Blackrock Spire}); algumas etapas são de elite. Tenha poções de mana (mesma recarga das de cura), comida e água, e resistência a Fogo para Onyxia. Os graus mais altos de {Greater Heal}, {Renew} e {Prayer of Healing} vêm de livros (origem a verificar). Os conjuntos das raides novas ainda não são conhecidos.",
-            ru="Фармите {place:Blackmaw Hold} и {place:The Shaper's Terrace} — два подземелья максимального уровня. Заранее начните цепочку Ониксии ({place:Burning Steppes} для Альянса, {place:Badlands} для Орды, финал в {place:Blackrock Spire}); часть шагов — элитные задания. Держите зелья маны (общее восстановление с зельями лечения), еду и воду, для Ониксии — сопротивление огню. Высшие ранги «{Greater Heal}», «{Renew}» и «{Prayer of Healing}» дают книги (источник требует проверки). Комплекты новых рейдов пока неизвестны.")),
+         T(de="Farme {place:Blackmaw Hold} und {place:The Shaper's Terrace}, die beiden Dungeons für die Höchststufe. Starte früh die Onyxia-Questreihe ({place:Burning Steppes} für die Allianz, {place:Badlands} für die Horde, Ende in {place:Blackrock Spire}); einige Schritte sind Elitequests. Halte Manatränke bereit (gleiche Abklingzeit wie Heiltränke), Essen und Wasser, für Onyxia Feuerwiderstand. Die höchsten Ränge von {Greater Heal}, {Renew} und {Prayer of Healing} kommen aus Büchern.",
+            en="Farm {place:Blackmaw Hold} and {place:The Shaper's Terrace}, the two dungeons for the level cap. Start the Onyxia quest chain early ({place:Burning Steppes} for the Alliance, {place:Badlands} for the Horde, ending in {place:Blackrock Spire}); some steps are elite quests. Keep Mana potions ready (same cooldown as healing potions), food and water, and Fire resistance for Onyxia. The top ranks of {Greater Heal}, {Renew} and {Prayer of Healing} come from books.",
+            fr="Farmez {place:Blackmaw Hold} et {place:The Shaper's Terrace}, les deux donjons du niveau maximum. Commencez tôt la suite de quêtes d’Onyxia ({place:Burning Steppes} pour l’Alliance, {place:Badlands} pour la Horde, fin à {place:Blackrock Spire}) ; certaines étapes sont élites. Prévoyez des potions de mana (même recharge que les potions de soins), nourriture et eau, et de la résistance au Feu pour Onyxia. Les rangs les plus élevés de {Greater Heal}, {Renew} et {Prayer of Healing} viennent de livres.",
+            es="Farmea {place:Blackmaw Hold} y {place:The Shaper's Terrace}, las dos mazmorras de nivel máximo. Empieza pronto la cadena de Onyxia ({place:Burning Steppes} para la Alianza, {place:Badlands} para la Horda, final en {place:Blackrock Spire}); algunos pasos son élite. Ten pociones de maná (misma reutilización que las de sanación), comida y agua, y resistencia al Fuego para Onyxia. Los rangos más altos de {Greater Heal}, {Renew} y {Prayer of Healing} vienen de libros.",
+            pt="Farme {place:Blackmaw Hold} e {place:The Shaper's Terrace}, as duas masmorras do nível máximo. Comece cedo a série de Onyxia ({place:Burning Steppes} para a Aliança, {place:Badlands} para a Horda, fim em {place:Blackrock Spire}); algumas etapas são de elite. Tenha poções de mana (mesma recarga das de cura), comida e água, e resistência a Fogo para Onyxia. Os graus mais altos de {Greater Heal}, {Renew} e {Prayer of Healing} vêm de livros.",
+            ru="Фармите {place:Blackmaw Hold} и {place:The Shaper's Terrace} — два подземелья максимального уровня. Заранее начните цепочку Ониксии ({place:Burning Steppes} для Альянса, {place:Badlands} для Орды, финал в {place:Blackrock Spire}); часть шагов — элитные задания. Держите зелья маны (общее восстановление с зельями лечения), еду и воду, для Ониксии — сопротивление огню. Высшие ранги «{Greater Heal}», «{Renew}» и «{Prayer of Healing}» дают книги.")),
         (T(de="Endgame: Umskillen", en="Endgame: respeccing", fr="Endgame : changer de talents", es="Endgame: reasignar talentos", pt="Endgame: redistribuir talentos", ru="Endgame: смена талантов"),
          T(de="Talente setzt du beim Klassenlehrer einer Hauptstadt zurück; die Gebühr sinkt mit der Zeit langsam auf 1 Gold. Mit der zweiten Talentverteilung (ab 40, 50 Gold) hast du Heilig für den Schlachtzug und Schatten zum Questen und Farmen und wechselst außerhalb des Kampfes.",
             en="You reset talents at a class trainer in a capital; the fee slowly drops back to 1 gold over time. With the second spec (from 40, 50 gold) you keep Holy for raids and Shadow for questing and farming and switch out of combat.",

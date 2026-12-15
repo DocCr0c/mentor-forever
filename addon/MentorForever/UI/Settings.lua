@@ -267,6 +267,10 @@ function Settings_.Refresh()
     local label = (old and "    " or "") .. Util.Text(g.title) .. "  |cff999999(" .. kind .. ")|r"
     local stamp = ns.Guides.StampText(g)
     if stamp then label = label .. "  |cff999999" .. stamp .. "|r" end
+    -- An imported copy older than the built-in guide with the same ID does not apply (Guides.Get); say so
+    -- instead of only greying out the button.
+    local shadowed = not old and not builtin and ns.Guides.Get(g.id) ~= g
+    if shadowed then label = label .. "  |cffff9020" .. L.SETTINGS_SHADOWED .. "|r" end
     local isActive = active and active.id == g.id and ns.Guides.Edition(active) == ns.Guides.Edition(g)
     -- Marks the active guide with a small texture: the game font has no glyph like "►" (empty box).
     if isActive then
@@ -275,8 +279,6 @@ function Settings_.Refresh()
     end
     r.text:SetText(label)
     r.use:SetText(L.SETTINGS_USE)
-    -- An imported copy older than the built-in guide with the same ID does not apply (Guides.Get).
-    local shadowed = not old and not builtin and ns.Guides.Get(g.id) ~= g
     r.use:SetEnabled(not isActive and not shadowed)
     r.use:SetScript("OnClick", function() Settings_.ConfirmUse(g) end)
     r.export:SetText(L.SETTINGS_EXPORT)

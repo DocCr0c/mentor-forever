@@ -8,9 +8,9 @@ MentorForever.RegisterGuide({
   class = "DRUID",
   title = { de = "Druide: Wilder Kampf 1–60", en = "Druid: Feral Combat 1–60", fr = "Druide : Combat farouche 1–60", es = "Druida: Combate feral 1–60", pt = "Druida: Combate Feral 1–60", ru = "Друид: Сила зверя 1–60" },
   author = "Mentor Forever",
-  updated = "2026-12-08",
-  game = "1.60.1.71139", -- rule W2: game version this guide is based on
-  edition = 2,
+  updated = "2026-12-15",
+  game = "1.60.1.71427", -- rule W2: game version this guide is based on
+  edition = 3,
   talents = {
     {
       key = "fer",
@@ -1361,7 +1361,7 @@ MentorForever.RegisterGuide({
     },
     {
       title = { de = "Endgame: Schlachtzüge in Forever", en = "Endgame: raids in Forever", fr = "Endgame : raids dans Forever", es = "Endgame: bandas en Forever", pt = "Endgame: raides no Forever", ru = "Endgame: рейды в Forever" },
-      text = { de = "Ab 9. Dezember öffnen drei Schlachtzüge der Stufe 60 mit wöchentlicher Sperre: „Barrow Deeps“ (10 Spieler, 8 Bosse) im Hyjal, „Hyjal Summit“ (20 Spieler, 13 Bosse) und Onyxias Hort (40 Spieler) in den Marschen von Dustwallow; die beiden neuen Namen stehen noch nicht im Client (zu prüfen). Für Onyxia braucht jedes Mitglied Drachenfeueramulett im Inventar. Geschmolzener Kern ist zum Start nicht dabei.", en = "From 9 December three level 60 raids open with a weekly lockout: “Barrow Deeps” (10 players, 8 bosses) inside Mount Hyjal, “Hyjal Summit” (20 players, 13 bosses) and Onyxia's Lair (40 players) in Dustwallow Marsh; the two new names are not in the client yet (to verify). For Onyxia every member needs Drakefire Amulet in their bags. Molten Core is not part of the start.", fr = "Dès le 9 décembre, trois raids de niveau 60 ouvrent avec un verrouillage hebdomadaire : « Barrow Deeps » (10 joueurs, 8 boss) dans Mont Hyjal, « Hyjal Summit » (20 joueurs, 13 boss) et Repaire d'Onyxia (40 joueurs) dans Marécage d'Âprefange ; les deux nouveaux noms ne figurent pas encore dans le client (à vérifier). Pour Onyxia, chaque membre doit avoir Amulette drakefeu dans ses sacs. Cœur du Magma ne fait pas partie du lancement.", es = "Desde el 9 de diciembre abren tres bandas de nivel 60 con bloqueo semanal: «Barrow Deeps» (10 jugadores, 8 jefes) en el Monte Hyjal, «Hyjal Summit» (20 jugadores, 13 jefes) y Guarida de Onyxia (40 jugadores) en Marjal Revolcafango; los dos nombres nuevos aún no están en el cliente (por comprobar). Para Onyxia cada miembro necesita Amuleto Pirodraco en las bolsas. Núcleo de Magma no forma parte del inicio.", pt = "A partir de 9 de dezembro abrem três raides de nível 60 com bloqueio semanal: “Barrow Deeps” (10 jogadores, 8 chefes) no Monte Hyjal, “Hyjal Summit” (20 jogadores, 13 chefes) e Covil de Onyxia (40 jogadores) em Pântano Vadeoso; os dois nomes novos ainda não estão no cliente (a verificar). Para Onyxia cada membro precisa de Amuleto da Chama Dracônica nas bolsas. Núcleo Derretido não faz parte do início.", ru = "С 9 декабря открываются три рейда 60-го уровня с еженедельным сохранением: «Barrow Deeps» (10 игроков, 8 боссов) в «Гора Хиджал», «Hyjal Summit» (20 игроков, 13 боссов) и «Логово Ониксии» (40 игроков) в «Пылевые топи»; двух новых названий пока нет в клиенте (требует проверки). Для Ониксии каждому участнику нужен «Амулет Пламени дракона» в сумке. «Огненные Недра» на старте нет." }
+      text = { de = "Seit 9. Dezember sind drei Schlachtzüge der Stufe 60 offen, alle mit wöchentlicher Sperre: Die Tiefengrabhügel (10 Spieler, 8 Bosse; die letzten drei erst mit genug Ruf) und Hyjalgipfel (20 Spieler, 13 Bosse), beide im Hyjal, sowie Onyxias Hort (40 Spieler) in den Marschen von Dustwallow. Für Onyxia braucht jedes Mitglied Drachenfeueramulett im Inventar. Geschmolzener Kern ist zum Start nicht dabei.", en = "Since 9 December three level 60 raids are open, all with a weekly lockout: The Barrow Deeps (10 players, 8 bosses; the last three only with enough reputation) and Hyjal Summit (20 players, 13 bosses), both in Mount Hyjal, plus Onyxia's Lair (40 players) in Dustwallow Marsh. For Onyxia every member needs Drakefire Amulet in their bags. Molten Core is not part of the start.", fr = "Depuis le 9 décembre, trois raids de niveau 60 sont ouverts, tous avec un verrouillage hebdomadaire : Les profondeurs des Saisons (10 joueurs, 8 boss ; les trois derniers seulement avec assez de réputation) et Sommet d’Hyjal (20 joueurs, 13 boss), tous deux au Mont Hyjal, ainsi que Repaire d'Onyxia (40 joueurs) dans le Marécage d'Âprefange. Pour Onyxia, chaque membre doit avoir Amulette drakefeu dans ses sacs. Cœur du Magma ne fait pas partie du lancement.", es = "Desde el 9 de diciembre hay tres bandas de nivel 60 abiertas, todas con bloqueo semanal: Cavernas del Túmulo (10 jugadores, 8 jefes; los tres últimos solo con suficiente reputación) y Cima Hyjal (20 jugadores, 13 jefes), ambas en el Monte Hyjal, además de Guarida de Onyxia (40 jugadores) en Marjal Revolcafango. Para Onyxia cada miembro necesita Amuleto Pirodraco en las bolsas. Núcleo de Magma no forma parte del inicio.", pt = "Desde 9 de dezembro há três raides de nível 60 abertas, todas com bloqueio semanal: Profundezas Tumulares (10 jogadores, 8 chefes; os três últimos só com reputação suficiente) e Pico Hyjal (20 jogadores, 13 chefes), ambas no Monte Hyjal, além de Covil de Onyxia (40 jogadores) em Pântano Vadeoso. Para Onyxia cada membro precisa de Amuleto da Chama Dracônica nas bolsas. Núcleo Derretido não faz parte do início.", ru = "С 9 декабря открыты три рейда 60-го уровня, все с еженедельным сохранением: «Обитель» (10 игроков, 8 боссов; последние три — только при достаточной репутации) и «Вершина Хиджала» (20 игроков, 13 боссов), оба в локации «Гора Хиджал», а также «Логово Ониксии» (40 игроков) в локации «Пылевые топи». Для Ониксии каждому участнику нужен «Амулет Пламени дракона» в сумке. «Огненные Недра» на старте нет." }
     },
     {
       title = { de = "Endgame: Aufgabe des Druiden in Wilder Kampf", en = "Endgame: the Feral druid’s job", fr = "Endgame : rôle du druide farouche", es = "Endgame: tarea del druida feral", pt = "Endgame: papel do druida feral", ru = "Endgame: задача друида «Силы зверя»" },
@@ -1463,7 +1463,7 @@ MentorForever.RegisterGuide({
             alt = { 10411, 10410, 10412, 10413 },
             place = { de = "Höhlen des Wehklagens", en = "Wailing Caverns", fr = "Cavernes des Lamentations", es = "Cuevas de los Lamentos", pt = "Caverna Ululante", ru = "Пещеры Стенаний" },
             how = "drop",
-            note = { de = "Set aus dem Dungeon; die Alternativen sind die übrigen Teile. Mit dem ganzen Set wird deine Katzengestalt zur Schlange. Nur ein Guide nennt das (zu prüfen).", en = "Set from the dungeon; the alternatives are the other pieces. With the full set your Cat Form becomes a serpent. Only one guide names this (to verify).", fr = "Ensemble du donjon ; les alternatives sont les autres pièces. Avec l’ensemble complet, votre forme de félin devient un serpent. Un seul guide le cite (à vérifier).", es = "Conjunto de la mazmorra; las alternativas son las demás piezas. Con el conjunto completo tu forma felina se vuelve serpiente. Solo una guía lo cita (por comprobar).", pt = "Conjunto da masmorra; as alternativas são as outras peças. Com o conjunto completo sua forma de felino vira serpente. Só um guia cita isso (a verificar).", ru = "Комплект из подземелья; альтернативы — остальные части. С полным комплектом ваш облик кошки становится змеей. Это называет лишь один гайд (требует проверки)." }
+            note = { de = "Laut Warcraft Tavern ein starkes Set aus dem Dungeon; mit allen Teilen wird deine Katzengestalt zur Schlange. Die Alternativen sind die übrigen Teile des Sets.", en = "According to Warcraft Tavern a strong set from the dungeon; with all pieces your Cat Form becomes a serpent. The alternatives are the other pieces of the set.", fr = "Selon Warcraft Tavern, un ensemble solide du donjon ; avec toutes les pièces, votre forme de félin devient un serpent. Les alternatives sont les autres pièces de l’ensemble.", es = "Según Warcraft Tavern, un conjunto fuerte de la mazmorra; con todas las piezas tu forma felina se vuelve serpiente. Las alternativas son las demás piezas del conjunto.", pt = "Segundo o Warcraft Tavern, um conjunto forte da masmorra; com todas as peças sua forma de felino vira serpente. As alternativas são as outras peças do conjunto.", ru = "По данным Warcraft Tavern, сильный комплект из подземелья; со всеми частями ваш облик кошки становится змеей. Альтернативы — остальные части комплекта." }
           },
           {
             slot = "RELIC",
@@ -1537,8 +1537,56 @@ MentorForever.RegisterGuide({
             note = { de = "Belohnung der Klassenquest mit dem Dungeon (Queststufe 52, ab 50); Stärke und Beweglichkeit.", en = "Reward of the class quest with the dungeon (quest level 52, from 50); Strength and Agility.", fr = "Récompense de la quête de classe avec le donjon (niveau de quête 52, dès 50) ; Force et Agilité.", es = "Recompensa de la misión de clase con la mazmorra (nivel de misión 52, desde el 50); Fuerza y Agilidad.", pt = "Recompensa da missão de classe com a masmorra (nível de missão 52, a partir do 50); Força e Agilidade.", ru = "Награда за классовое задание с подземельем (уровень задания 52, с 50-го); сила и ловкость." }
           }
         }
+      },
+      {
+        level = 60,
+        title = { de = "Schlachtzug: Wilder Kampf (Stufe 60, laut Wowhead)", en = "Raid: Feral (level 60, per Wowhead)", fr = "Raid : Combat farouche (niveau 60, selon Wowhead)", es = "Banda: Combate feral (nivel 60, según Wowhead)", pt = "Raide: Combate Feral (nível 60, segundo o Wowhead)", ru = "Рейд: Сила зверя (60-й уровень, по данным Wowhead)" },
+        items = {
+          {
+            slot = "HEAD",
+            item = 278488,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von The Wild King.", en = "Dropped by The Wild King.", fr = "Butin de The Wild King.", es = "Botín de The Wild King.", pt = "Saque de The Wild King.", ru = "Добыча: The Wild King." }
+          },
+          {
+            slot = "BACK",
+            item = 278412,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von Tracker Stillwind.", en = "Dropped by Tracker Stillwind.", fr = "Butin de Tracker Stillwind.", es = "Botín de Tracker Stillwind.", pt = "Saque de Tracker Stillwind.", ru = "Добыча: Tracker Stillwind." }
+          },
+          {
+            slot = "WRIST",
+            item = 278435,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von Gharalis the Abyssal.", en = "Dropped by Gharalis the Abyssal.", fr = "Butin de Gharalis the Abyssal.", es = "Botín de Gharalis the Abyssal.", pt = "Saque de Gharalis the Abyssal.", ru = "Добыча: Gharalis the Abyssal." }
+          },
+          {
+            slot = "FEET",
+            item = 278930,
+            place = { de = "Die Tiefengrabhügel", en = "The Barrow Deeps", fr = "Les profondeurs des Saisons", es = "Cavernas del Túmulo", pt = "Profundezas Tumulares", ru = "Обитель" },
+            how = "drop",
+            note = { de = "Beute von Well of Sorrow.", en = "Dropped by Well of Sorrow.", fr = "Butin de Well of Sorrow.", es = "Botín de Well of Sorrow.", pt = "Saque de Well of Sorrow.", ru = "Добыча: Well of Sorrow." }
+          },
+          {
+            slot = "FINGER",
+            item = 278426,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von Old Gloomlurker.", en = "Dropped by Old Gloomlurker.", fr = "Butin de Old Gloomlurker.", es = "Botín de Old Gloomlurker.", pt = "Saque de Old Gloomlurker.", ru = "Добыча: Old Gloomlurker." }
+          },
+          {
+            slot = "TWOHAND",
+            item = 278477,
+            place = { de = "Hyjalgipfel", en = "Hyjal Summit", fr = "Sommet d’Hyjal", es = "Cima Hyjal", pt = "Pico Hyjal", ru = "Вершина Хиджала" },
+            how = "drop",
+            note = { de = "Beute von The Wild King.", en = "Dropped by The Wild King.", fr = "Butin de The Wild King.", es = "Botín de The Wild King.", pt = "Saque de The Wild King.", ru = "Добыча: The Wild King." }
+          }
+        }
       }
     },
-    sources = { "Warcraft Tavern", "Method", "Icy Veins", "Blizzard", "talentsforever.com", "ForeverChanges" }
+    sources = { "Warcraft Tavern", "Method", "Icy Veins", "Blizzard", "talentsforever.com", "ForeverChanges", "Wowhead" }
   }
 })

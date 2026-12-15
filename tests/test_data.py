@@ -273,8 +273,10 @@ def main():
     for i, e in enumerate(trainers, 1):
         w = f"Trainers[{i}] npc={e.get('npc')}"
         check_common(w, e, sources, TRAINER_KEYS)
-        if e.get("kind") not in ("class", "pet"):
+        if e.get("kind") not in ("class", "pet", "stable"):
             fail(f"{w}: kind {e.get('kind')}")
+        if e.get("kind") == "stable" and (e.get("loc") != "cmangos" or not e.get("check") or "class" in e):
+            fail(f"{w}: stable master from Classic data needs loc cmangos, check and no class")
         if e.get("kind") == "class" and e.get("class") not in CLASSES:
             fail(f"{w}: class {e.get('class')}")
         if e.get("kind") == "pet" and "class" in e:
@@ -294,8 +296,9 @@ def main():
             if full == 0:
                 print(f"  NOTE: {c} for {f} only has starting-zone trainers")
     for f in ("Alliance", "Horde"):
-        if not any(e.get("kind") == "pet" and e.get("faction") in (f, "Neutral", None) for e in trainers):
-            fail(f"no pet trainer for {f}")
+        for kind in ("pet", "stable"):
+            if not any(e.get("kind") == kind and e.get("faction") in (f, "Neutral", None) for e in trainers):
+                fail(f"no {kind} entry for {f}")
     taming = d.get("Taming") or []
     seen = set()
     for i, e in enumerate(taming, 1):

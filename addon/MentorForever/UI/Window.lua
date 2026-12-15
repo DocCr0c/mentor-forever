@@ -100,6 +100,23 @@ end
 
 Window.PetSource = petSource
 
+-- Family name of the summoned pet if that family cannot learn the pet ability (spell ID), else nil (1.10.7).
+-- UnitCreatureFamily gives the name in the client language, as Data.FamilyName does for the data keys.
+local function petFamilyCannot(id)
+  local Data = ns.Data
+  local fam = UnitCreatureFamily and UnitCreatureFamily("pet")
+  local info = fam and Data and Data.PetAbility(id)
+  local list = info and (info.families or info.notFamilies)
+  if not list then return nil end
+  local listed = false
+  for _, f in ipairs(list) do
+    if Data.FamilyName(f) == fam then listed = true end
+  end
+  if listed == (info.families == nil) then return fam end
+  return nil
+end
+Window.PetFamilyCannot = petFamilyCannot
+
 local function macroError(why, m)
   if why == "taken" and m then return L.TOOL_ERR_TAKEN:format(Game.MacroName(m)) end
   local key = ({ combat = "MACRO_ERR_COMBAT", loading = "MACRO_ERR_LOADING", toolong = "MACRO_ERR_TOOLONG",
@@ -406,11 +423,14 @@ function build.levels(g, out)
         -- Due by the player's level, but the pet is still too young: grey with a note.
         local petWait = not known and need and state.petLevel and need > state.petLevel
           and (frameSlug == "empfohlen" or frameSlug == "nachholen")
-        if petWait then frameSlug = "gesperrt" end
         local first = it.spells and it.spells[1]
+        -- The summoned pet's family cannot learn it: grey (not available) with a note.
+        local cannot = not known and first and petFamilyCannot(first)
+        if petWait or cannot then frameSlug = "gesperrt" end
         local detail = L.PET_PREFIX .. " · " .. L[DO_TEXT[it["do"]]]
         local src = first and petSource(first) or ""
         if src ~= "" then detail = detail .. "\n" .. src end
+        if cannot then detail = detail .. "\n|cffff9020" .. L.PET_FAMILY_CANNOT:format(cannot) .. "|r" end
         if petWait then detail = detail .. "\n" .. petWaitLine(need, state.petLevel) end
         if it.note then detail = detail .. "\n" .. Util.Text(it.note) end
         out[#out + 1] = { icon = (first and Game.SpellIcon(first)) or ns.Media("icon", "lehrer"), frame = frameSlug,

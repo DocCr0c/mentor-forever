@@ -1,16 +1,16 @@
 -- Mentor Forever – data. Built from the sources in MentorForever_Data.Sources (as of 2026-12-01).
--- Facts only (NPC ID, map, position). check = true: may differ in Forever, still to check.
+-- Facts only (NPC ID, map, position). check = true: position from data sources, not yet seen in the game.
 -- verified = true is set only once the position is confirmed in the game.
 -- starter = true: trainer in a starting zone, teaches only up to about level 6.
 -- src = source of the entry (trainer: NPC ID, taming beast: rank taught), loc = source of the coordinates.
 
 MentorForever_Data = MentorForever_Data or {}
 local D = MentorForever_Data
-D.version = "2026-12-08"
+D.version = "2026-12-15"
 D.Sources = {
   wiki = { name = "warcraft.wiki.gg", url = "https://warcraft.wiki.gg/", date = "2026-12-01", note = "Trainer NPC IDs, Forever positions" },
   cdb = { name = "classicdb.ch", url = "https://classicdb.ch/", date = "2026-12-01", note = "Classic 1.12 positions for comparison" },
-  cmangos = { name = "CMaNGOS Classic-DB (GPL v3)", url = "https://github.com/cmangos/classic-db", date = "2026-12-15", note = "All Classic 1.12 spawn points and patrol paths of rare beasts; may differ in Forever" },
+  cmangos = { name = "CMaNGOS Classic-DB (GPL v3)", url = "https://github.com/cmangos/classic-db", date = "2026-12-15", note = "All Classic 1.12 spawn points and patrol paths of rare beasts, and the stable masters (1.10.7); may differ in Forever" },
   tavern = { name = "Warcraft Tavern: Class Trainer Locations (Forever)", url = "https://www.warcrafttavern.com/forever/guides/class-trainers/", date = "2026-12-01", note = "Forever positions for comparison" },
   petopia = { name = "Petopia (Forever)", url = "https://www.wow-petopia.com/forever/abilities.php", date = "2026-12-01", note = "which beast teaches which rank (selection); pet level, training points and origin of the pet abilities" },
   client = { name = "WoW-Forever-Client 1.60.1.71139 (UiMap, UiMapAssignment)", url = "https://wago.tools/db2/UiMapAssignment?build=1.60.1.71139", date = "2026-12-01", note = "Map IDs and map bounds" },
@@ -271,4 +271,50 @@ D.Trainers = {
   { npc = 10088, kind = "pet", faction = "Horde", map = 1454, x = 0.663, y = 0.148, name = { enUS = "Xao'tsu" }, src = "wiki", loc = "cdb" }, -- Forever position confirmed by Warcraft Tavern
   { npc = 10086, kind = "pet", faction = "Horde", map = 1456, x = 0.541, y = 0.84, name = { enUS = "Hesuwa Thunderhorn" }, src = "wiki", loc = "cdb" }, -- Forever position confirmed by Warcraft Tavern
   { npc = 254411, kind = "pet", faction = "Neutral", map = 2521, x = 0.596, y = 0.725, name = { enUS = "Quel'dora Quickgale" }, src = "whnpc", loc = "tavern" }, -- Forever trainer: ID and Forever position from Wowhead, position confirmed by Warcraft Tavern; Zephras Isle: faction unclear, listed as Neutral
+  -- stable masters (tools/data/stable_masters.py): begin
+  { npc = 6749, kind = "stable", faction = "Alliance", map = 1429, x = 0.429, y = 0.659, name = { enUS = "Erma" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9976, kind = "stable", faction = "Horde", map = 1417, x = 0.739, y = 0.331, name = { enUS = "Tharlidun" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9977, kind = "stable", faction = "Alliance", map = 1453, x = 0.426, y = 0.641, name = { enUS = "Sylista" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9978, kind = "stable", faction = "Alliance", map = 1424, x = 0.504, y = 0.588, name = { enUS = "Wesley" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9979, kind = "stable", faction = "Horde", map = 1421, x = 0.434, y = 0.412, name = { enUS = "Sarah Goode" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9980, kind = "stable", faction = "Alliance", map = 1426, x = 0.47, y = 0.527, name = { enUS = "Shelby Stoneflint" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9981, kind = "stable", faction = "Horde", map = 1413, x = 0.517, y = 0.297, name = { enUS = "Sikwa" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9982, kind = "stable", faction = "Alliance", map = 1433, x = 0.217, y = 0.466, name = { enUS = "Penny" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9983, kind = "stable", faction = "Horde", map = 1413, x = 0.453, y = 0.587, name = { enUS = "Kelsuwa" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9984, kind = "stable", faction = "Alliance", map = 1455, x = 0.693, y = 0.836, name = { enUS = "Ulbrek Firehand" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9985, kind = "stable", faction = "Neutral", map = 1446, x = 0.523, y = 0.28, name = { enUS = "Laziphus" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9986, kind = "stable", faction = "Horde", map = 1444, x = 0.745, y = 0.433, name = { enUS = "Shyrka Wolfrunner" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9987, kind = "stable", faction = "Horde", map = 1411, x = 0.52, y = 0.418, name = { enUS = "Shoja'my" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9988, kind = "stable", faction = "Horde", map = 1454, x = 0.704, y = 0.15, name = { enUS = "Xon'cha" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 9989, kind = "stable", faction = "Alliance", map = 1432, x = 0.346, y = 0.481, name = { enUS = "Lina Hearthstove" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10045, kind = "stable", faction = "Alliance", map = 1436, x = 0.529, y = 0.531, name = { enUS = "Kirk Maxwell" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10046, kind = "stable", faction = "Alliance", map = 1437, x = 0.105, y = 0.597, name = { enUS = "Bethaine Flinthammer" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10047, kind = "stable", faction = "Alliance", map = 1445, x = 0.66, y = 0.455, name = { enUS = "Michael" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10048, kind = "stable", faction = "Horde", map = 1442, x = 0.479, y = 0.614, name = { enUS = "Gereck" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10049, kind = "stable", faction = "Horde", map = 1435, x = 0.456, y = 0.552, name = { enUS = "Hekkru" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10050, kind = "stable", faction = "Horde", map = 1412, x = 0.46, y = 0.635, name = { enUS = "Seikwa" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10051, kind = "stable", faction = "Alliance", map = 1438, x = 0.566, y = 0.596, name = { enUS = "Seriadne" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10052, kind = "stable", faction = "Alliance", map = 1440, x = 0.365, y = 0.504, name = { enUS = "Maluressian" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10053, kind = "stable", faction = "Horde", map = 1458, x = 0.674, y = 0.376, name = { enUS = "Anya Maulray" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10054, kind = "stable", faction = "Horde", map = 1456, x = 0.451, y = 0.602, name = { enUS = "Bulrug" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10055, kind = "stable", faction = "Horde", map = 1420, x = 0.6, y = 0.522, name = { enUS = "Morganus" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10056, kind = "stable", faction = "Alliance", map = 1457, x = 0.393, y = 0.1, name = { enUS = "Alassin" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10057, kind = "stable", faction = "Horde", map = 1424, x = 0.623, y = 0.197, name = { enUS = "Theodore Mont Claire" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10058, kind = "stable", faction = "Horde", map = 1418, x = 0.037, y = 0.476, name = { enUS = "Greth" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10059, kind = "stable", faction = "Alliance", map = 1444, x = 0.315, y = 0.431, name = { enUS = "Antarius" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10060, kind = "stable", faction = "Neutral", map = 1434, x = 0.273, y = 0.772, name = { enUS = "Grimestack" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10061, kind = "stable", faction = "Alliance", map = 1425, x = 0.144, y = 0.452, name = { enUS = "Killium Bouldertoe" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10062, kind = "stable", faction = "Alliance", map = 1431, x = 0.74, y = 0.461, name = { enUS = "Steven Black" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10063, kind = "stable", faction = "Neutral", map = 1413, x = 0.622, y = 0.392, name = { enUS = "Reggifuz" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 10085, kind = "stable", faction = "Alliance", map = 1439, x = 0.374, y = 0.443, name = { enUS = "Jaelysia" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 11069, kind = "stable", faction = "Alliance", map = 1453, x = 0.672, y = 0.377, name = { enUS = "Jenova Stoneshield" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 11104, kind = "stable", faction = "Alliance", map = 1443, x = 0.656, y = 0.078, name = { enUS = "Shelgrayn" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 11105, kind = "stable", faction = "Horde", map = 1443, x = 0.249, y = 0.687, name = { enUS = "Aboda" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 11117, kind = "stable", faction = "Horde", map = 1441, x = 0.458, y = 0.511, name = { enUS = "Awenasa" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 11119, kind = "stable", faction = "Neutral", map = 1452, x = 0.604, y = 0.379, name = { enUS = "Azzleby" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 14741, kind = "stable", faction = "Horde", map = 1425, x = 0.792, y = 0.795, name = { enUS = "Huntsman Markhor" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 15131, kind = "stable", faction = "Horde", map = 1440, x = 0.734, y = 0.61, name = { enUS = "Qeeju" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 15722, kind = "stable", faction = "Neutral", map = 1451, x = 0.493, y = 0.364, name = { enUS = "Squire Leoren Mal'derath" }, src = "cmangos", loc = "cmangos", check = true },
+  { npc = 16094, kind = "stable", faction = "Horde", map = 1434, x = 0.319, y = 0.295, name = { enUS = "Durik" }, src = "cmangos", loc = "cmangos", check = true },
+  -- stable masters: end
 }

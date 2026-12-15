@@ -4,23 +4,32 @@
 ## Notes-deDE: Ältere Fassungen der eingebauten Guides. Wird nur geladen, wenn du eine wählst.
 ## Author: DocCr0c
 ## X-License: GPL-3.0-only
-## Version: 1.10.6
+## Version: 1.10.7
 ## IconTexture: Interface\AddOns\MentorForever\Media\Icons\mentor.tga
 ## Dependencies: MentorForever
 ## LoadOnDemand: 1
 
 druid-feral-standard-e1.lua
+druid-feral-standard-e2.lua
 hunter-bm-standard-e1.lua
 hunter-bm-standard-e2.lua
 hunter-bm-standard-e3.lua
+hunter-bm-standard-e4.lua
 mage-frost-standard-e1.lua
+mage-frost-standard-e2.lua
 paladin-ret-standard-e1.lua
 paladin-ret-standard-e2.lua
+paladin-ret-standard-e3.lua
 priest-shadow-standard-e1.lua
 priest-shadow-standard-e2.lua
+priest-shadow-standard-e3.lua
 rogue-combat-standard-e1.lua
 rogue-combat-standard-e2.lua
+rogue-combat-standard-e3.lua
 shaman-enhancement-standard-e1.lua
+shaman-enhancement-standard-e2.lua
 warlock-affliction-standard-e1.lua
+warlock-affliction-standard-e2.lua
 warrior-arms-standard-e1.lua
 warrior-arms-standard-e2.lua
+warrior-arms-standard-e3.lua

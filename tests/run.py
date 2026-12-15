@@ -1393,7 +1393,15 @@ def smoke():
           'source of Bite 3: ' .. src)
         assert(NS.Window.PetSource(4188):find('Beim Tierausbilder', 1, true), 'source of Great Stamina 2')
         assert(NS.Window.PetSource(3009):find('Nur:', 1, true), 'families missing for Claw 8')
-        assert(NS.Window.PetSource(24507):find('zu prüfen', 1, true), 'to-check note missing')
+        -- Abilities the summoned pet's family cannot learn (1.10.7)
+        local fam = MOCK.petFamily
+        MOCK.petFamily = 'Wolf'
+        assert(NS.Window.PetFamilyCannot(3009) == 'Wolf', 'wolf can learn Claw')
+        MOCK.petFamily = NS.Data.FamilyName('Cat')
+        assert(NS.Window.PetFamilyCannot(3009) == nil, 'cat cannot learn Claw')
+        assert(NS.Window.PetFamilyCannot(4188) == nil, 'family block on an ability for all families')
+        MOCK.petFamily = fam
+        assert(NS.Window.PetSource(24507):find(NS.L.PET_CHECK, 1, true), 'to-check note missing')
         assert(NS.Window.PetSource(75) == '', 'no pet spell, no source')
       end)
       step('Level book with pet abilities', function()
@@ -1597,6 +1605,12 @@ def smoke():
       end)
       step('Taming spots on the map', function()
         local T = 'MentorForeverTamingPinTemplate'
+        -- Paws only: the same template also shows the stable masters from the data module.
+        local function paws()
+          local n = 0
+          for _, p in ipairs(MOCK.pins[T] or {}) do if not p.spot.stable then n = n + 1 end end
+          return n
+        end
         assert(#WorldMapFrame.dataProviders == 1, 'data provider not on the world map')
         MOCK.level, MOCK.mapID = 8, 1438
         WorldMapFrame:Show(); WorldMapFrame:RefreshAll()
@@ -1604,7 +1618,8 @@ def smoke():
         assert(#pins >= 5, 'too few paws on Teldrassil: ' .. #pins)
         local high, low
         for _, p in ipairs(pins) do
-          if p.spot.entry.npc == 276101 then high = p elseif p.spot.entry.npc == 2042 then low = p end
+          local npc = p.spot.entry and p.spot.entry.npc
+          if npc == 276101 then high = p elseif npc == 2042 then low = p end
         end
         assert(high and low, 'Nightscreech or Nightsaber missing')
         assert(high.frameLevelType and high.normalizedX == high.spot.x, 'pin not placed')
@@ -1641,11 +1656,11 @@ def smoke():
         local cb = root.items[1]
         assert(cb and cb.text == 'Zähm-Orte' and cb.isChecked() == true, 'filter menu toggle missing')
         cb.toggle()
-        assert(#MOCK.pins[T] == 0 and cb.isChecked() == false, 'filter menu toggle does not hide')
+        assert(paws() == 0 and cb.isChecked() == false, 'filter menu toggle does not hide')
         cb.toggle()
         assert(#MOCK.pins[T] == #pins, 'filter menu toggle does not show')
         NS.Modules.Get('hunter').MapPins.SetEnabled(false)
-        assert(#MOCK.pins[T] == 0 and MentorForeverDB.modules.hunter.mapTaming == false, 'switching off has no effect')
+        assert(paws() == 0 and MentorForeverDB.modules.hunter.mapTaming == false, 'switching off has no effect')
         NS.Settings.Refresh()
         NS.Modules.Get('hunter').MapPins.SetEnabled(true)
         assert(#MOCK.pins[T] == #pins, 'switching on has no effect')
@@ -1718,7 +1733,7 @@ def smoke():
         WorldMapFrame:Show(); MOCK.mapID = 1418; WorldMapFrame:RefreshAll()
         local n = 0
         for _, pin in ipairs(MOCK.pins['MentorForeverTamingPinTemplate'] or {}) do
-          if pin.spot.entry.npc == 2931 then
+          if pin.spot.entry and pin.spot.entry.npc == 2931 then
             n = n + 1; pin:OnMouseEnter()
             assert(pin.spot.entry.special, 'Zaricotl pin without the special entry')
           end
@@ -1773,7 +1788,8 @@ def smoke():
         assert(text:find(NS.L.PETS_NO_PET, 1, true), 'no hint without a pet: ' .. text)
         assert(text:find(NS.L.PETS_STABLE_UNKNOWN, 1, true), 'no hint without a stable visit')
         assert(text:find(NS.L.AMMO_NO_WEAPON, 1, true), 'no hint without a ranged weapon')
-        assert(text:find(NS.L.STABLE_NONE_KNOWN, 1, true), 'no hint without stable masters')
+        -- The data module brings the stable masters of the player's faction (tools/data/stable_masters.py).
+        assert(text:find(NS.L.STABLE_KNOWN:format(#H.Stables.List()), 1, true), 'stable masters from the data missing')
         MentorForeverFrame.tabs.pets:Click(); MOCK.runTimers()
         assert(NS.Window.tab == 'pets', 'pets tab does not open')
         MOCK.class = 'WARRIOR'; NS.Window.Refresh(true); MOCK.class = 'HUNTER'
@@ -1844,10 +1860,12 @@ def smoke():
         assert(kralle and kralle.detail:find('Kann:', 1, true) and kralle.detail:find('Stallbesuch', 1, true),
           'stabled pet incomplete: ' .. tostring(kralle and kralle.detail))
         -- Find nearest and the map
-        MOCK.playerX, MOCK.playerY = 0.5, 0.4
+        -- Near Goldshire; the mock puts every map at the same world origin, so stay close to Erma.
+        MOCK.playerX, MOCK.playerY = 0.43, 0.66
         MOCK.waypoint = nil
         SlashCmdList.MENTORFOREVER('stable')
-        assert(MOCK.waypoint and MOCK.waypoint.uiMapID == 1429, 'stable master not marked')
+        assert(MOCK.waypoint and MOCK.waypoint.uiMapID == 1429,
+          'stable master not marked: ' .. tostring(MOCK.printed[#MOCK.printed]))
         assert(MOCK.printed[#MOCK.printed - 1]:find('Stallmeister', 1, true), 'found text not about stable masters')
         MOCK.npcGuid = 'Creature-0-0-0-0-6749-0'
         MOCK.fire('PET_STABLE_SHOW')

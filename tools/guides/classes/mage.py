@@ -3,10 +3,20 @@
 # (spell, talent, race, racial ability, written in English), {spell:Name} in a macro = spell ID.
 # Values in the talent notes: talentsforever.com (CC BY 4.0), tooltips as of WoW Forever with the server hotfixes
 # up to 30 Oct 2026 and Blizzard's notes of 2 Nov 2026; later hotfixes (5 Nov to 1 Dec) change no talent values.
-# Every statement is backed by sources; anything unverified carries "(zu prüfen)" / "(to verify)".
+# Every statement is backed by sources; anything unverified is left out or attributed to its source.
 # Names with a colon (Teleport: Stormwind and so on) are left to the generator's own notes: the {Name} placeholder
 # does not take a colon.
-from build_guides import RACE_TITLE, T
+from build_guides import DEFAULT_SOURCE_TEXT, RACE_TITLE, T
+
+# Teleport: Dalaran (game data nt 4): no source names where it is learned, so the generator's text for this case
+# only says that the class trainer does not sell it.
+SOURCE_TEXT = dict(DEFAULT_SOURCE_TEXT, UNKNOWN=T(
+    de="%s gibt es nicht beim Klassenlehrer.",
+    en="%s is not sold by the class trainer.",
+    fr="%s n’est pas vendu par le maître de classe.",
+    es="%s no lo enseña el instructor de clase.",
+    pt="%s não é ensinado pelo instrutor de classe.",
+    ru="%s не продается у учителя класса."))
 
 ALLIANCE = ["GNOME", "HUMAN", "SKYBORNE"]
 HORDE = ["ORC", "TROLL", "UNDEAD"]
@@ -52,25 +62,24 @@ OPT_ARCANEBLAST = ("optional", T(
     es="Este rango solo se compra cuando tienes el talento {Arcane Blast} (nivel 57 en esta ruta). Cómpralo entonces enseguida al instructor.",
     pt="Este grau só pode ser comprado quando você tiver o talento {Arcane Blast} (nível 57 nesta rota). Compre então logo com o instrutor.",
     ru="Этот ранг можно купить только с талантом «{Arcane Blast}» (в этом пути на 57-м уровне). Тогда сразу докупите его у учителя."))
-TOME_OPEN = T(
-    de="Laut Forever-Guides ein Buch; wo es in Forever fällt, ist offen (zu prüfen).",
-    en="According to Forever guides a book; where it drops in Forever is still open (to verify).",
-    fr="Selon les guides Forever, un livre ; où il tombe dans Forever reste ouvert (à vérifier).",
-    es="Según las guías de Forever, un libro; dónde cae en Forever sigue sin saberse (por comprobar).",
-    pt="Segundo os guias do Forever, um livro; onde cai no Forever ainda está em aberto (a verificar).",
-    ru="По данным гайдов Forever — книга; где она выпадает в Forever, пока неясно (требует проверки).")
+TOME = T(
+    de="Laut Spieldaten und Method ein Buch.",
+    en="According to the game data and Method a book.",
+    fr="Selon les données du jeu et Method, un livre.",
+    es="Según los datos del juego y Method, un libro.",
+    pt="Segundo os dados do jogo e o Method, um livro.",
+    ru="По данным игры и Method — книга.")
 
 # Playstyle tab (1.7.0): rotation per level range, stat priority, gear. Every entry is backed by the guide sites
-# in "sources" (as of 2026-12-02); gear with only one guide behind it says so.
+# in "sources" (as of 2026-12-02, checked again 2026-12-15); gear named by only one guide says which one.
 
-ONE = T(de="Nur ein Guide nennt das (zu prüfen).", en="Only one guide names this (to verify).",
-        fr="Un seul guide le cite (à vérifier).", es="Solo una guía lo cita (por comprobar).",
-        pt="Só um guia cita isso (a verificar).", ru="Это называет лишь один гайд (требует проверки).")
+BY_METHOD = T(de="Empfehlung von Method.", en="Recommended by Method.", fr="Recommandé par Method.",
+              es="Recomendado por Method.", pt="Recomendado pelo Method.", ru="Рекомендация Method.")
 
 
-def one(t):
-    """Gear note plus the hint that only one guide names the item."""
-    return {k: t[k] + " " + ONE[k] for k in t}
+def method(t):
+    """Gear note plus the hint that only Method names the item (Icy Veins and Warcraft Tavern do not)."""
+    return {k: t[k] + " " + BY_METHOD[k] for k in t}
 
 
 def REALS(n):
@@ -187,9 +196,9 @@ PLAYSTYLE = {
         {"title": T(de="Leveln ab Stufe 1", en="Levelling from level 1", fr="Montée de niveau dès le niveau 1", es="Subida desde el nivel 1", pt="Subida a partir do nível 1", ru="Прокачка с 1-го уровня"),
          "level": 1, "items": [
             {"slot": "RANGED", "item": 11287, "alt": [247789], "how": "craft",
-             "note": one(T(de="Verzauberkunst oder Auktionshaus, ab Stufe 5; die Alternative ab Stufe 1.", en="Enchanting or the auction house, from level 5; the alternative from level 1.",
+             "note": T(de="Verzauberkunst oder Auktionshaus, ab Stufe 5; die Alternative ab Stufe 1.", en="Enchanting or the auction house, from level 5; the alternative from level 1.",
                            fr="Enchantement ou hôtel des ventes, dès le niveau 5 ; l’alternative dès le niveau 1.", es="Encantamiento o casa de subastas, desde el nivel 5; la alternativa desde el nivel 1.",
-                           pt="Encantamento ou casa de leilões, a partir do nível 5; a alternativa a partir do nível 1.", ru="Наложение чар или аукцион, с 5-го уровня; альтернатива с 1-го."))},
+                           pt="Encantamento ou casa de leilões, a partir do nível 5; a alternativa a partir do nível 1.", ru="Наложение чар или аукцион, с 5-го уровня; альтернатива с 1-го.")},
         ]},
         {"title": T(de="Leveln ab Stufe 10", en="Levelling from level 10", fr="Montée de niveau dès le niveau 10", es="Subida desde el nivel 10", pt="Subida a partir do nível 10", ru="Прокачка с 10-го уровня"),
          "level": 10, "items": [
@@ -221,7 +230,7 @@ PLAYSTYLE = {
              "note": T(de="Beute eines Bosses, ab Stufe 19.", en="Boss loot, from level 19.", fr="Butin d’un boss, dès le niveau 19.",
                        es="Botín de un jefe, desde el nivel 19.", pt="Saque de um chefe, a partir do nível 19.", ru="Добыча с босса, с 19-го уровня.")},
             {"slot": "LEGS", "item": 253939, "how": "craft",
-             "note": one(T(de="Schneiderei, ab Stufe 20.", en="Tailoring, from level 20.", fr="Couture, dès le niveau 20.",
+             "note": method(T(de="Schneiderei, ab Stufe 20.", en="Tailoring, from level 20.", fr="Couture, dès le niveau 20.",
                            es="Sastrería, desde el nivel 20.", pt="Alfaiataria, a partir do nível 20.", ru="Портняжное дело, с 20-го уровня."))},
         ]},
         {"title": T(de="Leveln ab Stufe 24", en="Levelling from level 24", fr="Montée de niveau dès le niveau 24", es="Subida desde el nivel 24", pt="Subida a partir do nível 24", ru="Прокачка с 24-го уровня"),
@@ -230,7 +239,7 @@ PLAYSTYLE = {
              "note": T(de="Questbelohnung, ab Stufe 24.", en="Quest reward, from level 24.", fr="Récompense de quête, dès le niveau 24.",
                        es="Recompensa de misión, desde el nivel 24.", pt="Recompensa de missão, a partir do nível 24.", ru="Награда за задание, с 24-го уровня.")},
             {"slot": "HEAD", "item": 253977, "how": "craft",
-             "note": one(T(de="Schneiderei, ab Stufe 25.", en="Tailoring, from level 25.", fr="Couture, dès le niveau 25.",
+             "note": method(T(de="Schneiderei, ab Stufe 25.", en="Tailoring, from level 25.", fr="Couture, dès le niveau 25.",
                            es="Sastrería, desde el nivel 25.", pt="Alfaiataria, a partir do nível 25.", ru="Портняжное дело, с 25-го уровня."))},
             {"slot": "CHEST", "item": 7511, "alt": [9516, 7512, 9515], "how": "quest",
              "note": T(de="Klassenquest auf Stufe 26: Allianz Robe oder Bluse, Horde Robe oder Tunika (die beiden letzten Alternativen).",
@@ -250,10 +259,10 @@ PLAYSTYLE = {
                        pt="Missão de classe (nível de missão 38–40, com a masmorra {place:Scarlet Monastery}); Gelo escolhe a primeira varinha.",
                        ru="Классовое задание (уровень задания 38–40, с подземельем «{place:Scarlet Monastery}»); лед берет первый жезл.")},
             {"slot": "HOLDABLE", "item": 7685, "place": "Scarlet Monastery", "how": "drop",
-             "note": one(T(de="Bossbeute, ab Stufe 32.", en="Boss loot, from level 32.", fr="Butin de boss, dès le niveau 32.",
+             "note": method(T(de="Bossbeute, ab Stufe 32.", en="Boss loot, from level 32.", fr="Butin de boss, dès le niveau 32.",
                            es="Botín de jefe, desde el nivel 32.", pt="Saque de chefe, a partir do nível 32.", ru="Добыча с босса, с 32-го уровня."))},
             {"slot": "MAINHAND", "item": 7714, "place": "Scarlet Monastery", "how": "drop",
-             "note": one(T(de="Bossbeute, ab Stufe 34.", en="Boss loot, from level 34.", fr="Butin de boss, dès le niveau 34.",
+             "note": method(T(de="Bossbeute, ab Stufe 34.", en="Boss loot, from level 34.", fr="Butin de boss, dès le niveau 34.",
                            es="Botín de jefe, desde el nivel 34.", pt="Saque de chefe, a partir do nível 34.", ru="Добыча с босса, с 34-го уровня."))},
         ]},
         {"title": T(de="Leveln ab Stufe 40", en="Levelling from level 40", fr="Montée de niveau dès le niveau 40", es="Subida desde el nivel 40", pt="Subida a partir do nível 40", ru="Прокачка с 40-го уровня"),
@@ -269,7 +278,7 @@ PLAYSTYLE = {
         {"title": T(de="Leveln ab Stufe 49", en="Levelling from level 49", fr="Montée de niveau dès le niveau 49", es="Subida desde el nivel 49", pt="Subida a partir do nível 49", ru="Прокачка с 49-го уровня"),
          "level": 49, "items": [
             {"slot": "WAIST", "item": 11662, "place": "Blackrock Depths", "how": "drop",
-             "note": one(T(de="Bossbeute, ab Stufe 49.", en="Boss loot, from level 49.", fr="Butin de boss, dès le niveau 49.",
+             "note": method(T(de="Bossbeute, ab Stufe 49.", en="Boss loot, from level 49.", fr="Butin de boss, dès le niveau 49.",
                            es="Botín de jefe, desde el nivel 49.", pt="Saque de chefe, a partir do nível 49.", ru="Добыча с босса, с 49-го уровня."))},
             {"slot": "MAINHAND", "item": 20035, "place": "Azshara", "how": "quest",
              "note": T(de="Klassenquest (Queststufe 52, mit dem Dungeon {place:Sunken Temple}); eine von drei Belohnungen.",
@@ -285,28 +294,28 @@ PLAYSTYLE = {
              "note": T(de="Andere Wahl derselben Quest.", en="Another choice from the same quest.", fr="Autre choix de la même quête.",
                        es="Otra opción de la misma misión.", pt="Outra escolha da mesma missão.", ru="Другой вариант награды того же задания.")},
             {"slot": "CHEST", "item": 14136, "how": "craft",
-             "note": one(T(de="Schneiderei, ab Stufe 52.", en="Tailoring, from level 52.", fr="Couture, dès le niveau 52.",
+             "note": method(T(de="Schneiderei, ab Stufe 52.", en="Tailoring, from level 52.", fr="Couture, dès le niveau 52.",
                            es="Sastrería, desde el nivel 52.", pt="Alfaiataria, a partir do nível 52.", ru="Портняжное дело, с 52-го уровня."))},
             {"slot": "WRIST", "item": 16683, "place": "Blackrock Spire", "how": "drop",
-             "note": one(T(de="Beute im unteren Teil, ab Stufe 52.", en="Loot in the lower part, from level 52.", fr="Butin de la partie inférieure, dès le niveau 52.",
+             "note": method(T(de="Beute im unteren Teil, ab Stufe 52.", en="Loot in the lower part, from level 52.", fr="Butin de la partie inférieure, dès le niveau 52.",
                            es="Botín de la parte inferior, desde el nivel 52.", pt="Saque da parte inferior, a partir do nível 52.", ru="Добыча в нижней части, с 52-го уровня."))},
             {"slot": "FEET", "item": 16682, "place": "Stratholme", "how": "drop",
-             "note": one(T(de="Bossbeute, ab Stufe 54.", en="Boss loot, from level 54.", fr="Butin de boss, dès le niveau 54.",
+             "note": method(T(de="Bossbeute, ab Stufe 54.", en="Boss loot, from level 54.", fr="Butin de boss, dès le niveau 54.",
                            es="Botín de jefe, desde el nivel 54.", pt="Saque de chefe, a partir do nível 54.", ru="Добыча с босса, с 54-го уровня."))},
             {"slot": "HANDS", "item": 13253, "place": "Blackrock Spire", "how": "drop",
-             "note": one(T(de="Bossbeute, ab Stufe 55.", en="Boss loot, from level 55.", fr="Butin de boss, dès le niveau 55.",
+             "note": method(T(de="Bossbeute, ab Stufe 55.", en="Boss loot, from level 55.", fr="Butin de boss, dès le niveau 55.",
                            es="Botín de jefe, desde el nivel 55.", pt="Saque de chefe, a partir do nível 55.", ru="Добыча с босса, с 55-го уровня."))},
             {"slot": "LEGS", "item": 16687, "place": "Stratholme", "how": "drop",
-             "note": one(T(de="Bossbeute, ab Stufe 56.", en="Boss loot, from level 56.", fr="Butin de boss, dès le niveau 56.",
+             "note": method(T(de="Bossbeute, ab Stufe 56.", en="Boss loot, from level 56.", fr="Butin de boss, dès le niveau 56.",
                            es="Botín de jefe, desde el nivel 56.", pt="Saque de chefe, a partir do nível 56.", ru="Добыча с босса, с 56-го уровня."))},
             {"slot": "TWOHAND", "item": 944, "how": "world",
-             "note": one(T(de="Weltbeute, ab Stufe 56; statt Waffe und Nebenhand.", en="World drop, from level 56; instead of weapon and off-hand.",
+             "note": T(de="Weltbeute, ab Stufe 56; statt Waffe und Nebenhand.", en="World drop, from level 56; instead of weapon and off-hand.",
                            fr="Butin aléatoire, dès le niveau 56 ; à la place de l’arme et de la main gauche.", es="Botín del mundo, desde el nivel 56; en lugar de arma y mano izquierda.",
-                           pt="Saque do mundo, a partir do nível 56; no lugar de arma e mão secundária.", ru="Случайная добыча, с 56-го уровня; вместо оружия и левой руки."))},
+                           pt="Saque do mundo, a partir do nível 56; no lugar de arma e mão secundária.", ru="Случайная добыча, с 56-го уровня; вместо оружия и левой руки.")},
         ]},
-        {"title": T(de="Vor dem Schlachtzug: Frost (Stufe 60, ein Guide, zu prüfen)", en="Pre-raid: Frost (level 60, one guide, to verify)",
-                    fr="Avant le raid : Givre (niveau 60, un guide, à vérifier)", es="Antes de la banda: Escarcha (nivel 60, una guía, por comprobar)",
-                    pt="Antes da raide: Gelo (nível 60, um guia, a verificar)", ru="До рейда: лед (уровень 60, один гайд, требует проверки)"),
+        {"title": T(de="Vor dem Schlachtzug: Frost (Stufe 60)", en="Pre-raid: Frost (level 60)",
+                    fr="Avant le raid : Givre (niveau 60)", es="Antes de la banda: Escarcha (nivel 60)",
+                    pt="Antes da raide: Gelo (nível 60)", ru="До рейда: лед (уровень 60)"),
          "level": 60, "items": [
             {"slot": "HEAD", "item": 226935, "alt": [22065, 22267], "how": "quest",
              "note": T(de="Tier-0,5-Questreihe; die erste Alternative ist eine ältere Nummer desselben Teils, die zweite Bossbeute in {place:Blackrock Spire}.",
@@ -356,17 +365,36 @@ PLAYSTYLE = {
              "note": T(de="Questbelohnung im Alteractal.", en="Quest reward in Alterac Valley.", fr="Récompense de quête dans la Vallée d’Alterac.",
                        es="Recompensa de misión en el Valle de Alterac.", pt="Recompensa de missão no Vale Alterac.", ru="Награда за задание в Альтеракской долине.")},
         ]},
+        {"title": T(de='Schlachtzug: Frost (Stufe 60, laut Wowhead)', en='Raid: Frost (level 60, per Wowhead)', fr='Raid : Givre (niveau 60, selon Wowhead)', es='Banda: Escarcha (nivel 60, según Wowhead)', pt='Raide: Gelo (nível 60, segundo o Wowhead)', ru='Рейд: Лед (60-й уровень, по данным Wowhead)'),
+         "level": 60, "items": [
+            {"slot": "HEAD", "item": 280455, "place": "Onyxia's Lair", "how": "drop",
+             "note": T(de='Teil des Stufe-1-Sets: Die Marke dafür gibt Onyxia; tausche sie bei Loren Ravenlock am {place:Mount Hyjal} ein.', en='Tier 1 set piece: Onyxia drops its token; hand it in to Loren Ravenlock on {place:Mount Hyjal}.', fr='Pièce de l’ensemble de palier 1 : Onyxia donne le jeton ; échangez-le auprès de Loren Ravenlock à {place:Mount Hyjal}.', es='Pieza del conjunto de nivel 1: Onyxia suelta la ficha; cámbiala con Loren Ravenlock en {place:Mount Hyjal}.', pt='Peça do conjunto de nível 1: Onyxia solta a ficha; troque-a com Loren Ravenlock em {place:Mount Hyjal}.', ru='Часть комплекта 1-го уровня: жетон дает Onyxia; обменяйте его у Loren Ravenlock на «{place:Mount Hyjal}».')},
+            {"slot": "SHOULDER", "item": 280454, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Teil des Stufe-1-Sets: Die Marke dafür gibt Kathris the Haunted; tausche sie bei Loren Ravenlock am {place:Mount Hyjal} ein.', en='Tier 1 set piece: Kathris the Haunted drops its token; hand it in to Loren Ravenlock on {place:Mount Hyjal}.', fr='Pièce de l’ensemble de palier 1 : Kathris the Haunted donne le jeton ; échangez-le auprès de Loren Ravenlock à {place:Mount Hyjal}.', es='Pieza del conjunto de nivel 1: Kathris the Haunted suelta la ficha; cámbiala con Loren Ravenlock en {place:Mount Hyjal}.', pt='Peça do conjunto de nível 1: Kathris the Haunted solta a ficha; troque-a com Loren Ravenlock em {place:Mount Hyjal}.', ru='Часть комплекта 1-го уровня: жетон дает Kathris the Haunted; обменяйте его у Loren Ravenlock на «{place:Mount Hyjal}».')},
+            {"slot": "BACK", "item": 278539, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von Time-Lost Battalion.', en='Dropped by Time-Lost Battalion.', fr='Butin de Time-Lost Battalion.', es='Botín de Time-Lost Battalion.', pt='Saque de Time-Lost Battalion.', ru='Добыча: Time-Lost Battalion.')},
+            {"slot": "WAIST", "item": 278659, "place": 'The Barrow Deeps', "how": "drop",
+             "note": T(de='Beute von Khalith the Dreadspinner.', en='Dropped by Khalith the Dreadspinner.', fr='Butin de Khalith the Dreadspinner.', es='Botín de Khalith the Dreadspinner.', pt='Saque de Khalith the Dreadspinner.', ru='Добыча: Khalith the Dreadspinner.')},
+            {"slot": "FEET", "item": 280452, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Teil des Stufe-1-Sets: Die Marke dafür gibt Tracker Stillwind; tausche sie bei Loren Ravenlock am {place:Mount Hyjal} ein.', en='Tier 1 set piece: Tracker Stillwind drops its token; hand it in to Loren Ravenlock on {place:Mount Hyjal}.', fr='Pièce de l’ensemble de palier 1 : Tracker Stillwind donne le jeton ; échangez-le auprès de Loren Ravenlock à {place:Mount Hyjal}.', es='Pieza del conjunto de nivel 1: Tracker Stillwind suelta la ficha; cámbiala con Loren Ravenlock en {place:Mount Hyjal}.', pt='Peça do conjunto de nível 1: Tracker Stillwind solta a ficha; troque-a com Loren Ravenlock em {place:Mount Hyjal}.', ru='Часть комплекта 1-го уровня: жетон дает Tracker Stillwind; обменяйте его у Loren Ravenlock на «{place:Mount Hyjal}».')},
+            {"slot": "FINGER", "item": 278395, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von Nythus the Dreambound.', en='Dropped by Nythus the Dreambound.', fr='Butin de Nythus the Dreambound.', es='Botín de Nythus the Dreambound.', pt='Saque de Nythus the Dreambound.', ru='Добыча: Nythus the Dreambound.')},
+            {"slot": "TRINKET", "item": 278304, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von Anara Chillwind.', en='Dropped by Anara Chillwind.', fr='Butin de Anara Chillwind.', es='Botín de Anara Chillwind.', pt='Saque de Anara Chillwind.', ru='Добыча: Anara Chillwind.')},
+            {"slot": "RANGED", "item": 278226, "place": 'Hyjal Summit', "how": "drop",
+             "note": T(de='Beute von Old Gloomlurker.', en='Dropped by Old Gloomlurker.', fr='Butin de Old Gloomlurker.', es='Botín de Old Gloomlurker.', pt='Saque de Old Gloomlurker.', ru='Добыча: Old Gloomlurker.')},
+        ]},
     ],
 
-    "sources": ["Method", "Warcraft Tavern", "Icy Veins", "Blizzard", "talentsforever.com", "ForeverChanges"],
+    "sources": ["Method", "Warcraft Tavern", "Icy Veins", "Blizzard", "talentsforever.com", "ForeverChanges", "Wowhead"],
 }
 
 
 GUIDE = {
     "id": "mage-frost-standard",
     "class": "MAGE",
-    "updated": "2026-12-08",
-    "edition": 2,
+    "updated": "2026-12-15",
+    "edition": 3,
     "title": T(de="Magier: Frost 1–60", en="Mage: Frost 1–60", fr="Mage : Givre 1–60",
                es="Mago: Escarcha 1–60", pt="Mago: Gelo 1–60", ru="Маг: лед 1–60"),
 
@@ -508,11 +536,11 @@ GUIDE = {
             ("Fireball", 5): OPT_FIREBALL, ("Fireball", 6): OPT_FIREBALL, ("Fireball", 7): OPT_FIREBALL,
             ("Fireball", 8): OPT_FIREBALL, ("Fireball", 9): OPT_FIREBALL, ("Fireball", 10): OPT_FIREBALL,
             ("Fireball", 11): OPT_FIREBALL,
-            ("Fireball", 12): ("tome", TOME_OPEN),
+            ("Fireball", 12): ("tome", TOME),
             ("Arcane Missiles", 2): OPT_MISSILES, ("Arcane Missiles", 3): OPT_MISSILES,
             ("Arcane Missiles", 4): OPT_MISSILES, ("Arcane Missiles", 5): OPT_MISSILES,
-            ("Arcane Missiles", 8): ("tome", TOME_OPEN),
-            ("Frostbolt", 11): ("tome", TOME_OPEN),
+            ("Arcane Missiles", 8): ("tome", TOME),
+            ("Frostbolt", 11): ("tome", TOME),
             ("Arcane Blast", 2): OPT_ARCANEBLAST, ("Arcane Blast", 3): OPT_ARCANEBLAST, ("Arcane Blast", 4): OPT_ARCANEBLAST,
             "Scorch": ("skip", T(
                 de="Für Frost ohne Nutzen; keine Frost-Rotation verwendet {Scorch}.",
@@ -550,7 +578,7 @@ GUIDE = {
                 de="Situativ gegen Gegner mit viel Frostschaden.", en="Situational against enemies with heavy Frost damage.",
                 fr="Selon la situation, contre des ennemis à gros dégâts de Givre.", es="Situacional contra enemigos con mucho daño de Escarcha.",
                 pt="Situacional contra inimigos com muito dano de Gelo.", ru="По ситуации против врагов с сильным уроном от магии льда.")),
-            ("Frost Ward", 5): ("tome", TOME_OPEN),
+            ("Frost Ward", 5): ("tome", TOME),
             "Slow Fall": ("optional", T(
                 de="Verbraucht {item:17056}. Praktisch zur Flucht von Klippen, aber nicht nötig.",
                 en="Uses up {item:17056}. Handy for escaping off cliffs, but not needed.",
@@ -578,7 +606,7 @@ GUIDE = {
             "Portal: Orgrimmar": ("portal", PORTAL(False, "Orgrimmar")),
             "Portal: Undercity": ("portal", PORTAL(False, "Undercity")),
             "Portal: Thunder Bluff": ("portal", PORTAL(False, "Thunder Bluff")),
-            # nt 4: the generator writes "where to learn it is still to be checked"; the reason adds the faction
+            # nt 4: the generator writes "not sold by the class trainer" (SOURCE_TEXT above); the reason adds the faction
             "Teleport: Dalaran": ("learn", T(
                 de="Laut Spieldaten nur für Gnome, Menschen und Himmelsgeborene der Allianz.",
                 en="According to the game data only for Gnomes, Humans and Alliance Skyborne.",
@@ -587,19 +615,13 @@ GUIDE = {
                 pt="Segundo os dados do jogo, só para Gnomos, Humanos e Celonatos da Aliança.",
                 ru="По данным игры — только для гномов, людей и небеснорожденных Альянса.")),
             "Arcane Brilliance": ("tome", T(
-                de="Laut einer Datenbank als Beute gesehen, u. a. in {place:Scholomance} und bei Gegnern in {place:Azshara} (zu prüfen).",
-                en="According to one database seen as loot, among others in {place:Scholomance} and from enemies in {place:Azshara} (to verify).",
-                fr="Selon une base de données, vu comme butin, entre autres à {place:Scholomance} et sur des ennemis en {place:Azshara} (à vérifier).",
-                es="Según una base de datos, visto como botín, entre otros en {place:Scholomance} y de enemigos en {place:Azshara} (por comprobar).",
-                pt="Segundo um banco de dados, visto como saque, entre outros em {place:Scholomance} e de inimigos em {place:Azshara} (a verificar).",
-                ru="По данным одной базы, встречается как добыча, в том числе в «{place:Scholomance}» и с врагов в «{place:Azshara}» (требует проверки).")),
-            ("Conjure Food", 7): ("tome", T(
-                de="Ein Buch; bekannt ist nur der Fundort aus Classic in {place:Stratholme}, für Forever zu prüfen.",
-                en="A book; only the Classic source in {place:Stratholme} is known, to verify for Forever.",
-                fr="Un livre ; seule la provenance de Classic à {place:Stratholme} est connue, à vérifier pour Forever.",
-                es="Un libro; solo se conoce el origen de Classic en {place:Stratholme}, por comprobar en Forever.",
-                pt="Um livro; só se conhece a origem do Classic em {place:Stratholme}, a verificar no Forever.",
-                ru="Книга; известен лишь источник из Classic в «{place:Stratholme}», для Forever требует проверки.")),
+                de="Laut Spieldaten und Method ein Buch. ForeverChanges hat es als seltene Beute gesehen, u. a. in {place:Scholomance} und bei Gegnern in {place:Azshara}.",
+                en="According to the game data and Method a book. ForeverChanges has seen it as a rare drop, among others in {place:Scholomance} and from enemies in {place:Azshara}.",
+                fr="Selon les données du jeu et Method, un livre. ForeverChanges l’a vu comme butin rare, entre autres à {place:Scholomance} et sur des ennemis en {place:Azshara}.",
+                es="Según los datos del juego y Method, un libro. ForeverChanges lo ha visto como botín raro, entre otros en {place:Scholomance} y de enemigos en {place:Azshara}.",
+                pt="Segundo os dados do jogo e o Method, um livro. O ForeverChanges já o viu como saque raro, entre outros em {place:Scholomance} e de inimigos em {place:Azshara}.",
+                ru="По данным игры и Method — книга. ForeverChanges видел ее как редкую добычу, в том числе в «{place:Scholomance}» и с врагов в «{place:Azshara}».")),
+            ("Conjure Food", 7): ("tome", TOME),
             ("Conjure Water", 7): ("quest", T(
                 de="Die Quest dafür gibt es im Dungeon {place:Dire Maul}: Dort besiegst du einen Wasserelementar.",
                 en="The quest for it is in the dungeon {place:Dire Maul}: you defeat a water elemental there.",
@@ -689,12 +711,12 @@ GUIDE = {
                    es="Misión de clase para ambas facciones (nivel de misión 40): un orbe de invocadores en {place:Desolace}, un demonio élite, una fuente de poder de la mazmorra {place:Uldaman} y, al final, doce oleadas de maná en 10 min. Recompensa: orbe o bastón.",
                    pt="Missão de classe para as duas facções (nível de missão 40): um orbe de evocadores em {place:Desolace}, um demônio de elite, uma fonte de energia da masmorra {place:Uldaman} e, por fim, doze surtos de mana em 10 min. Recompensa: orbe ou cajado.",
                    ru="Классовое задание для обеих фракций (уровень задания 40): сфера с призывателей в «{place:Desolace}», элитный демон, источник силы из подземелья «{place:Uldaman}» и в конце двенадцать всплесков маны за 10 мин. Награда: сфера или посох.")),
-            (42, T(de="Laut einem Guide in Forever überarbeitet: Federn, Harz und Papyrus aus {place:The Hinterlands}, {place:Feralas} und {place:Zul'Farrak}, Belohnung ein persönliches Zauberbuch. Diese Gegenstände stehen im Client; Start und Ablauf nennt nur ein Guide (zu prüfen).",
-                   en="According to one guide reworked in Forever: quill, resin and papyrus from {place:The Hinterlands}, {place:Feralas} and {place:Zul'Farrak}, reward a personal spellbook. These items are in the client; only one guide names the start and the steps (to verify).",
-                   fr="Selon un guide, remaniée dans Forever : plume, résine et papyrus des {place:The Hinterlands}, de {place:Feralas} et de {place:Zul'Farrak}, récompense un grimoire personnel. Ces objets figurent dans le client ; un seul guide en cite le départ et les étapes (à vérifier).",
-                   es="Según una guía, rehecha en Forever: pluma, resina y papiro de {place:The Hinterlands}, {place:Feralas} y {place:Zul'Farrak}; recompensa un libro de hechizos personal. Estos objetos están en el cliente; solo una guía cita el inicio y los pasos (por comprobar).",
-                   pt="Segundo um guia, refeita no Forever: pena, resina e papiro de {place:The Hinterlands}, {place:Feralas} e {place:Zul'Farrak}; recompensa um grimório pessoal. Esses itens estão no cliente; só um guia cita o início e as etapas (a verificar).",
-                   ru="По данным одного гайда, переработано в Forever: перо, смола и папирус из «{place:The Hinterlands}», «{place:Feralas}» и «{place:Zul'Farrak}», награда — личная книга заклинаний. Эти предметы есть в клиенте; начало и этапы называет лишь один гайд (требует проверки).")),
+            (42, T(de="Klassenquest für beide Fraktionen bei einem Questgeber in {place:Stormwind City} bzw. {place:Undercity}: Laut Icy Veins sammelst du eine Feder von Eulenbestien im {place:The Hinterlands}, Harz in {place:Feralas} und Papyrus von Zombies im Dungeon {place:Zul'Farrak}; dafür brauchst du eine Gruppe. Belohnung ist ein persönliches Zauberbuch für die Nebenhand. Diese Gegenstände stehen im Client.",
+                   en="Class quest for both factions from a quest giver in {place:Stormwind City} or {place:Undercity}: according to Icy Veins you collect a quill from owlbeasts in {place:The Hinterlands}, resin in {place:Feralas} and papyrus from zombies in the dungeon {place:Zul'Farrak}, so you need a group. The reward is a personal spellbook for the off-hand. These items are in the client.",
+                   fr="Quête de classe pour les deux factions, auprès d’un donneur de quête à {place:Stormwind City} ou à {place:Undercity} : selon Icy Veins, vous récupérez une plume sur des chouettards dans la zone {place:The Hinterlands}, de la résine à {place:Feralas} et du papyrus sur des zombies dans le donjon {place:Zul'Farrak}, il vous faut donc un groupe. La récompense est un grimoire personnel pour la main gauche. Ces objets figurent dans le client.",
+                   es="Misión de clase para ambas facciones, de un personaje en {place:Stormwind City} o {place:Undercity}: según Icy Veins reúnes una pluma de lechúcicos en {place:The Hinterlands}, resina en {place:Feralas} y papiro de zombis en la mazmorra {place:Zul'Farrak}, así que necesitas grupo. La recompensa es un libro de hechizos personal para la mano izquierda. Estos objetos están en el cliente.",
+                   pt="Missão de classe para as duas facções, de um personagem em {place:Stormwind City} ou {place:Undercity}: segundo o Icy Veins, você junta uma pena de corujantes em {place:The Hinterlands}, resina em {place:Feralas} e papiro de zumbis na masmorra {place:Zul'Farrak}, então precisa de grupo. A recompensa é um grimório pessoal para a mão secundária. Esses itens estão no cliente.",
+                   ru="Классовое задание для обеих фракций у персонажа в «{place:Stormwind City}» или «{place:Undercity}»: по данным Icy Veins, вы собираете перо с совухов в локации «{place:The Hinterlands}», смолу в «{place:Feralas}» и папирус с зомби в подземелье «{place:Zul'Farrak}», поэтому нужна группа. Награда — личная книга заклинаний для левой руки. Эти предметы есть в клиенте.")),
             (40, T(de="Ab 40 bietet dir der Klassenlehrer für 50 Gold eine zweite Talentverteilung an. Außerhalb des Kampfes wechselst du frei, z. B. Frost zum Leveln und Feuer oder Arkan für Gruppen.",
                    en="From 40 the class trainer offers a second talent spec for 50 gold. You switch freely out of combat, e.g. Frost for levelling and Fire or Arcane for groups.",
                    fr="Dès 40, le maître de classe propose une seconde spécialisation de talents pour 50 pièces d’or. Vous changez librement hors combat, par ex. Givre pour monter et Feu ou Arcanes en groupe.",
@@ -713,12 +735,12 @@ GUIDE = {
                    es="El talento {Arcane Blast} te da el rango 1; los rangos 2 a 4 los puedes comprar ya al instructor.",
                    pt="O talento {Arcane Blast} dá o grau 1; os graus 2 a 4 você já pode comprar com o instrutor.",
                    ru="Талант «{Arcane Blast}» дает 1-й ранг; ранги со 2-го по 4-й можно сразу купить у учителя.")),
-            (60, T(de="Klassenquest für beide Fraktionen: In {place:Azshara} holst du eine Muschel von einem Naga-Kriegsherrn, verwandelst dann Naga und besiegst 50 ihrer Klone. Belohnung ist eine rein kosmetische Variante von {Polymorph}; welche Tierform, ist noch zu prüfen. Ein Guide nennt einen zweiten Start der Kette (zu prüfen).",
-                   en="Class quest for both factions: in {place:Azshara} you get a shell from a naga warlord, then polymorph naga and defeat 50 of their clones. The reward is a purely cosmetic variant of {Polymorph}; which animal is still to verify. One guide names a second start of the chain (to verify).",
-                   fr="Quête de classe pour les deux factions : en {place:Azshara}, vous récupérez un coquillage sur un seigneur de guerre naga, puis métamorphosez des nagas et vainquez 50 de leurs clones. La récompense est une variante purement esthétique de {Polymorph} ; l’animal reste à vérifier. Un guide cite un second départ de la suite (à vérifier).",
-                   es="Misión de clase para ambas facciones: en {place:Azshara} consigues una concha de un señor de la guerra naga, luego polimorfas nagas y derrotas a 50 de sus clones. La recompensa es una variante puramente estética de {Polymorph}; qué animal es, está por comprobar. Una guía cita un segundo inicio de la cadena (por comprobar).",
-                   pt="Missão de classe para as duas facções: em {place:Azshara} você pega uma concha de um senhor da guerra naga, depois transforma nagas e derrota 50 dos clones deles. A recompensa é uma variante puramente estética de {Polymorph}; qual animal, ainda a verificar. Um guia cita um segundo início da série (a verificar).",
-                   ru="Классовое задание для обеих фракций: в «{place:Azshara}» вы добываете раковину у полководца наг, затем превращаете наг и побеждаете 50 их клонов. Награда — чисто косметический вариант «{Polymorph}»; какое животное, требует проверки. Один гайд называет второе начало цепочки (требует проверки).")),
+            (60, T(de="Klassenquest für beide Fraktionen: In {place:Azshara} holst du eine Muschel von einem Naga-Kriegsherrn, verwandelst dann Naga und besiegst 50 ihrer Klone. Belohnung ist eine Variante von {Polymorph}, die das Ziel in ein Schwein verwandelt; laut Icy Veins wirkt sie wie die normale und ist rein kosmetisch.",
+                   en="Class quest for both factions: in {place:Azshara} you get a shell from a naga warlord, then polymorph naga and defeat 50 of their clones. The reward is a variant of {Polymorph} that turns the target into a pig; according to Icy Veins it works like the normal one and is purely cosmetic.",
+                   fr="Quête de classe pour les deux factions : en {place:Azshara}, vous récupérez un coquillage sur un seigneur de guerre naga, puis métamorphosez des nagas et vainquez 50 de leurs clones. La récompense est une variante de {Polymorph} qui transforme la cible en cochon ; selon Icy Veins, elle agit comme la version normale et est purement esthétique.",
+                   es="Misión de clase para ambas facciones: en {place:Azshara} consigues una concha de un señor de la guerra naga, luego polimorfas nagas y derrotas a 50 de sus clones. La recompensa es una variante de {Polymorph} que convierte al objetivo en cerdo; según Icy Veins funciona como la normal y es puramente estética.",
+                   pt="Missão de classe para as duas facções: em {place:Azshara} você pega uma concha de um senhor da guerra naga, depois transforma nagas e derrota 50 dos clones deles. A recompensa é uma variante de {Polymorph} que transforma o alvo em porco; segundo o Icy Veins, funciona como a normal e é puramente estética.",
+                   ru="Классовое задание для обеих фракций: в «{place:Azshara}» вы добываете раковину у полководца наг, затем превращаете наг и побеждаете 50 их клонов. Награда — вариант «{Polymorph}», превращающий цель в свинью; по данным Icy Veins, он действует так же, как обычный, и нужен лишь для красоты.")),
         ],
     },
 
@@ -926,12 +948,12 @@ GUIDE = {
             pt="Você conjura a própria água e comida ({Conjure Water}, {Conjure Food}), sempre no grau mais alto. Gemas de mana ({Conjure Mana Agate} a partir do 28, depois {Conjure Mana Jade}, {Conjure Mana Citrine} e {Conjure Mana Ruby}) e {Evocation} recarregam sua mana em combate. Em combate use só os graus mais altos dos seus feitiços de dano: um grau baixo de {Frostbolt} quase não ativa {Frostbite} em níveis altos.",
             ru="Воду и еду вы создаете сами («{Conjure Water}», «{Conjure Food}»), всегда высшего ранга. Камни маны («{Conjure Mana Agate}» с 28-го, позже «{Conjure Mana Jade}», «{Conjure Mana Citrine}» и «{Conjure Mana Ruby}») и «{Evocation}» восполняют ману в бою. В бою используйте только высшие ранги боевых заклинаний: низкий ранг «{Frostbolt}» на высоком уровне почти не вызывает «{Frostbite}».")),
         (T(de="Teleports und Portale", en="Teleports and portals", fr="Téléportations et portails", es="Teletransportes y portales", pt="Teleportes e portais", ru="Телепорты и порталы"),
-         T(de="Teleports (ab 20 und 30) und Portale (ab 40 und 50) lehrt nicht der Klassenlehrer, sondern ein Portallehrer; es gibt einen in jeder der sechs Hauptstädte. Jeder lehrt nur die Zauber seiner eigenen Stadt, also musst du alle drei Hauptstädte deiner Fraktion besuchen. Die Allianz reist nach {place:Stormwind City}, {place:Ironforge} und {place:Darnassus}, die Horde nach {place:Orgrimmar}, {place:Undercity} und {place:Thunder Bluff}. Dazu kommt auf Stufe 50 ein Teleport nach Dalaran für die Allianz; wo man ihn lernt, ist noch offen (zu prüfen).",
-            en="Teleports (from 20 and 30) and portals (from 40 and 50) are not taught by the class trainer but by a portal trainer; there is one in each of the six capitals. Each teaches only the spells of his own city, so you must visit all three capitals of your faction. The Alliance travels to {place:Stormwind City}, {place:Ironforge} and {place:Darnassus}, the Horde to {place:Orgrimmar}, {place:Undercity} and {place:Thunder Bluff}. At level 50 the Alliance also gets a teleport to Dalaran; where to learn it is still open (to verify).",
-            fr="Les téléportations (dès 20 et 30) et les portails (dès 40 et 50) ne s’apprennent pas chez le maître de classe mais chez un maître des portails ; il y en a un dans chacune des six capitales. Chacun n’enseigne que les sorts de sa ville : visitez donc les trois capitales de votre faction. L’Alliance se rend à {place:Stormwind City}, {place:Ironforge} et {place:Darnassus}, la Horde à {place:Orgrimmar}, {place:Undercity} et {place:Thunder Bluff}. Au niveau 50, l’Alliance obtient en plus une téléportation vers Dalaran ; où l’apprendre reste ouvert (à vérifier).",
-            es="Los teletransportes (desde el 20 y el 30) y los portales (desde el 40 y el 50) no los enseña el instructor de clase, sino un instructor de portales; hay uno en cada una de las seis capitales. Cada uno enseña solo los hechizos de su ciudad, así que debes visitar las tres capitales de tu facción. La Alianza viaja a {place:Stormwind City}, {place:Ironforge} y {place:Darnassus}; la Horda, a {place:Orgrimmar}, {place:Undercity} y {place:Thunder Bluff}. En el nivel 50 la Alianza recibe además un teletransporte a Dalaran; dónde se aprende sigue abierto (por comprobar).",
-            pt="Teleportes (a partir do 20 e do 30) e portais (a partir do 40 e do 50) não são ensinados pelo instrutor de classe, e sim por um instrutor de portais; há um em cada uma das seis capitais. Cada um ensina só os feitiços da própria cidade, então visite as três capitais da sua facção. A Aliança vai a {place:Stormwind City}, {place:Ironforge} e {place:Darnassus}; a Horda, a {place:Orgrimmar}, {place:Undercity} e {place:Thunder Bluff}. No nível 50 a Aliança ganha ainda um teleporte para Dalaran; onde aprender ainda está em aberto (a verificar).",
-            ru="Телепортам (с 20-го и 30-го) и порталам (с 40-го и 50-го) учит не учитель класса, а учитель порталов; он есть в каждой из шести столиц. Каждый учит лишь заклинаниям своего города, поэтому посетите все три столицы своей фракции. Альянс отправляется в «{place:Stormwind City}», «{place:Ironforge}» и «{place:Darnassus}», Орда — в «{place:Orgrimmar}», «{place:Undercity}» и «{place:Thunder Bluff}». На 50-м уровне Альянс получает еще телепорт в Даларан; где ему учат, пока неясно (требует проверки).")),
+         T(de="Teleports (ab 20 und 30) und Portale (ab 40 und 50) lehrt nicht der Klassenlehrer, sondern ein Portallehrer; es gibt einen in jeder der sechs Hauptstädte. Jeder lehrt nur die Zauber seiner eigenen Stadt, also musst du alle drei Hauptstädte deiner Fraktion besuchen. Die Allianz reist nach {place:Stormwind City}, {place:Ironforge} und {place:Darnassus}, die Horde nach {place:Orgrimmar}, {place:Undercity} und {place:Thunder Bluff}. Dazu kommt auf Stufe 50 ein Teleport nach Dalaran für die Allianz.",
+            en="Teleports (from 20 and 30) and portals (from 40 and 50) are not taught by the class trainer but by a portal trainer; there is one in each of the six capitals. Each teaches only the spells of his own city, so you must visit all three capitals of your faction. The Alliance travels to {place:Stormwind City}, {place:Ironforge} and {place:Darnassus}, the Horde to {place:Orgrimmar}, {place:Undercity} and {place:Thunder Bluff}. At level 50 the Alliance also gets a teleport to Dalaran.",
+            fr="Les téléportations (dès 20 et 30) et les portails (dès 40 et 50) ne s’apprennent pas chez le maître de classe mais chez un maître des portails ; il y en a un dans chacune des six capitales. Chacun n’enseigne que les sorts de sa ville : visitez donc les trois capitales de votre faction. L’Alliance se rend à {place:Stormwind City}, {place:Ironforge} et {place:Darnassus}, la Horde à {place:Orgrimmar}, {place:Undercity} et {place:Thunder Bluff}. Au niveau 50, l’Alliance obtient en plus une téléportation vers Dalaran.",
+            es="Los teletransportes (desde el 20 y el 30) y los portales (desde el 40 y el 50) no los enseña el instructor de clase, sino un instructor de portales; hay uno en cada una de las seis capitales. Cada uno enseña solo los hechizos de su ciudad, así que debes visitar las tres capitales de tu facción. La Alianza viaja a {place:Stormwind City}, {place:Ironforge} y {place:Darnassus}; la Horda, a {place:Orgrimmar}, {place:Undercity} y {place:Thunder Bluff}. En el nivel 50 la Alianza recibe además un teletransporte a Dalaran.",
+            pt="Teleportes (a partir do 20 e do 30) e portais (a partir do 40 e do 50) não são ensinados pelo instrutor de classe, e sim por um instrutor de portais; há um em cada uma das seis capitais. Cada um ensina só os feitiços da própria cidade, então visite as três capitais da sua facção. A Aliança vai a {place:Stormwind City}, {place:Ironforge} e {place:Darnassus}; a Horda, a {place:Orgrimmar}, {place:Undercity} e {place:Thunder Bluff}. No nível 50 a Aliança ganha ainda um teleporte para Dalaran.",
+            ru="Телепортам (с 20-го и 30-го) и порталам (с 40-го и 50-го) учит не учитель класса, а учитель порталов; он есть в каждой из шести столиц. Каждый учит лишь заклинаниям своего города, поэтому посетите все три столицы своей фракции. Альянс отправляется в «{place:Stormwind City}», «{place:Ironforge}» и «{place:Darnassus}», Орда — в «{place:Orgrimmar}», «{place:Undercity}» и «{place:Thunder Bluff}». На 50-м уровне Альянс получает еще телепорт в Даларан.")),
         (T(de="Schriftrollen und Bibliothek", en="Scrolls and the library", fr="Parchemins et bibliothèque", es="Pergaminos y biblioteca", pt="Pergaminhos e biblioteca", ru="Свитки и библиотека"),
          T(de="Neu in Forever: Ab 6 entzifferst du mit einem eigenen Zauber Schriftrollen, die du in der Welt findest; dafür gibt es eine eigene Nebenfertigkeit. Nach der Bibliotheksquest (siehe Lehrer, Stufe 20) holst du dir in der Bibliothek deiner Fraktion einmal pro Stunde für 1 {item:17056} ein Bündel Schriftrollen.",
             en="New in Forever: from 6 you decipher scrolls found in the world with a spell of your own; it has its own secondary skill. After the library quest (see trainer, level 20) you get a bundle of scrolls in your faction’s library once per hour for 1 {item:17056}.",
@@ -984,12 +1006,12 @@ GUIDE = {
 
         # Endgame
         (T(de="Endgame: Schlachtzüge in Forever", en="Endgame: raids in Forever", fr="Endgame : raids dans Forever", es="Endgame: bandas en Forever", pt="Endgame: raides no Forever", ru="Endgame: рейды в Forever"),
-         T(de="Ab 9. Dezember öffnen drei Schlachtzüge der Stufe 60 mit wöchentlicher Sperre: „Barrow Deeps“ (10 Spieler, 8 Bosse) im {place:Mount Hyjal}, „Hyjal Summit“ (20 Spieler, 13 Bosse) und {place:Onyxia's Lair} (40 Spieler) in den {place:Dustwallow Marsh}; die beiden neuen Namen stehen noch nicht im Client (zu prüfen). Für Onyxia braucht jedes Mitglied {item:16309} im Inventar, und Feuerwiderstand hilft. {place:Molten Core} ist zum Start nicht dabei.",
-            en="From 9 December three level 60 raids open with a weekly lockout: “Barrow Deeps” (10 players, 8 bosses) inside {place:Mount Hyjal}, “Hyjal Summit” (20 players, 13 bosses) and {place:Onyxia's Lair} (40 players) in {place:Dustwallow Marsh}; the two new names are not in the client yet (to verify). For Onyxia every member needs {item:16309} in their bags, and Fire resistance helps. {place:Molten Core} is not part of the start.",
-            fr="Dès le 9 décembre, trois raids de niveau 60 ouvrent avec un verrouillage hebdomadaire : « Barrow Deeps » (10 joueurs, 8 boss) dans {place:Mount Hyjal}, « Hyjal Summit » (20 joueurs, 13 boss) et {place:Onyxia's Lair} (40 joueurs) dans le {place:Dustwallow Marsh} ; les deux nouveaux noms ne sont pas encore dans le client (à vérifier). Pour Onyxia, chaque membre doit avoir {item:16309} dans ses sacs, et la résistance au Feu aide. {place:Molten Core} ne fait pas partie du lancement.",
-            es="Desde el 9 de diciembre abren tres bandas de nivel 60 con bloqueo semanal: «Barrow Deeps» (10 jugadores, 8 jefes) en {place:Mount Hyjal}, «Hyjal Summit» (20 jugadores, 13 jefes) y {place:Onyxia's Lair} (40 jugadores) en {place:Dustwallow Marsh}; los dos nombres nuevos aún no están en el cliente (por comprobar). Para Onyxia cada miembro necesita {item:16309} en las bolsas, y la resistencia al Fuego ayuda. {place:Molten Core} no forma parte del inicio.",
-            pt="A partir de 9 de dezembro abrem três raides de nível 60 com bloqueio semanal: “Barrow Deeps” (10 jogadores, 8 chefes) em {place:Mount Hyjal}, “Hyjal Summit” (20 jogadores, 13 chefes) e {place:Onyxia's Lair} (40 jogadores) em {place:Dustwallow Marsh}; os dois nomes novos ainda não estão no cliente (a verificar). Para Onyxia cada membro precisa de {item:16309} na bolsa, e resistência a Fogo ajuda. {place:Molten Core} não faz parte do início.",
-            ru="С 9 декабря открываются три рейда 60-го уровня с еженедельным сохранением: «Barrow Deeps» (10 игроков, 8 боссов) внутри «{place:Mount Hyjal}», «Hyjal Summit» (20 игроков, 13 боссов) и «{place:Onyxia's Lair}» (40 игроков) в «{place:Dustwallow Marsh}»; двух новых названий еще нет в клиенте (требует проверки). Для Ониксии каждому участнику нужен «{item:16309}» в сумке, помогает сопротивление огню. «{place:Molten Core}» к старту не входит.")),
+         T(de="Seit 9. Dezember sind drei Schlachtzüge der Stufe 60 offen, alle mit wöchentlicher Sperre: {place:The Barrow Deeps} (10 Spieler, 8 Bosse; die letzten drei erst mit genug Ruf) und {place:Hyjal Summit} (20 Spieler, 13 Bosse), beide im {place:Mount Hyjal}, sowie {place:Onyxia's Lair} (40 Spieler) in den {place:Dustwallow Marsh}. Für Onyxia braucht jedes Mitglied {item:16309} im Inventar, und Feuerwiderstand hilft. {place:Molten Core} ist zum Start nicht dabei.",
+            en="Since 9 December three level 60 raids are open, all with a weekly lockout: {place:The Barrow Deeps} (10 players, 8 bosses; the last three only with enough reputation) and {place:Hyjal Summit} (20 players, 13 bosses), both in {place:Mount Hyjal}, plus {place:Onyxia's Lair} (40 players) in {place:Dustwallow Marsh}. For Onyxia every member needs {item:16309} in their bags, and Fire resistance helps. {place:Molten Core} is not part of the start.",
+            fr="Depuis le 9 décembre, trois raids de niveau 60 sont ouverts, tous avec un verrouillage hebdomadaire : {place:The Barrow Deeps} (10 joueurs, 8 boss ; les trois derniers seulement avec assez de réputation) et {place:Hyjal Summit} (20 joueurs, 13 boss), tous deux au {place:Mount Hyjal}, ainsi que {place:Onyxia's Lair} (40 joueurs) dans le {place:Dustwallow Marsh}. Pour Onyxia, chaque membre doit avoir {item:16309} dans ses sacs, et la résistance au Feu aide. {place:Molten Core} ne fait pas partie du lancement.",
+            es="Desde el 9 de diciembre hay tres bandas de nivel 60 abiertas, todas con bloqueo semanal: {place:The Barrow Deeps} (10 jugadores, 8 jefes; los tres últimos solo con suficiente reputación) y {place:Hyjal Summit} (20 jugadores, 13 jefes), ambas en el {place:Mount Hyjal}, además de {place:Onyxia's Lair} (40 jugadores) en {place:Dustwallow Marsh}. Para Onyxia cada miembro necesita {item:16309} en las bolsas, y la resistencia al Fuego ayuda. {place:Molten Core} no forma parte del inicio.",
+            pt="Desde 9 de dezembro há três raides de nível 60 abertas, todas com bloqueio semanal: {place:The Barrow Deeps} (10 jogadores, 8 chefes; os três últimos só com reputação suficiente) e {place:Hyjal Summit} (20 jogadores, 13 chefes), ambas no {place:Mount Hyjal}, além de {place:Onyxia's Lair} (40 jogadores) em {place:Dustwallow Marsh}. Para Onyxia cada membro precisa de {item:16309} na bolsa, e resistência a Fogo ajuda. {place:Molten Core} não faz parte do início.",
+            ru="С 9 декабря открыты три рейда 60-го уровня, все с еженедельным сохранением: «{place:The Barrow Deeps}» (10 игроков, 8 боссов; последние три — только при достаточной репутации) и «{place:Hyjal Summit}» (20 игроков, 13 боссов), оба в локации «{place:Mount Hyjal}», а также «{place:Onyxia's Lair}» (40 игроков) в локации «{place:Dustwallow Marsh}». Для Ониксии каждому участнику нужен «{item:16309}» в сумке, помогает сопротивление огню. «{place:Molten Core}» к старту не входит.")),
         (T(de="Endgame: Aufgabe des Magiers", en="Endgame: the mage’s job", fr="Endgame : rôle du mage", es="Endgame: tarea del mago", pt="Endgame: papel do mago", ru="Endgame: задача мага"),
          T(de="Im Schlachtzug machst du Fernkampfschaden. Dazu kommen {Polymorph}, {Counterspell}, {Remove Lesser Curse} (Flüche sofort entfernen), {Arcane Intellect} bzw. {Arcane Brilliance}, {Amplify Magic} und {Dampen Magic} sowie Wasser, Essen und Portale. Achte auf deine Bedrohung: {Frost Channeling}, {Arcane Subtlety} und {Burning Soul} senken sie, {Ice Block} setzt sie zurück.",
             en="In raids you deal ranged damage. On top come {Polymorph}, {Counterspell}, {Remove Lesser Curse} (remove curses at once), {Arcane Intellect} or {Arcane Brilliance}, {Amplify Magic} and {Dampen Magic}, plus water, food and portals. Watch your threat: {Frost Channeling}, {Arcane Subtlety} and {Burning Soul} lower it, {Ice Block} resets it.",
@@ -1012,12 +1034,12 @@ GUIDE = {
             pt="Segundo um guia, Gelo costuma causar menos dano em raides que as outras duas árvores. Fogo joga lá, p. ex., 16/32/3 ou 0/29/22; Arcano, 32/16/3 ou 38/10/3. Arcano aposta em {Arcane Power}, {Pyroblast} com {Heating Up}, acúmulos de {Arcane Blast}, {Arcane Wrath} e {Presence of Mind}. Com a segunda especialização (a partir do 40) você mantém Gelo para farmar.",
             ru="По одному гайду, лед в рейде обычно наносит меньше урона, чем две другие ветки. Огонь играет там, например, 16/32/3 или 0/29/22, тайная магия — 32/16/3 или 38/10/3. Тайная магия опирается на «{Arcane Power}», «{Pyroblast}» с «{Heating Up}», эффекты «{Arcane Blast}», «{Arcane Wrath}» и «{Presence of Mind}». Со второй специализацией (с 40-го) лед остается для фарма.")),
         (T(de="Endgame: Vorbereitung", en="Endgame: preparation", fr="Endgame : préparation", es="Endgame: preparación", pt="Endgame: preparação", ru="Endgame: подготовка"),
-         T(de="Farme {place:Blackmaw Hold} und {place:The Shaper's Terrace}, die beiden neuen Dungeons für die Höchststufe; dazu {place:Stratholme}, {place:Blackrock Spire}, {place:Blackrock Depths}, {place:Scholomance} und das Alteractal für Ausrüstung. Starte früh die Onyxia-Questreihe ({place:Burning Steppes} für die Allianz, {place:Badlands} für die Horde). Halte Manatränke, Zauberöl, Elixiere und Manarubine bereit. Die höchsten Ränge von {Frostbolt}, {Arcane Missiles} und {Frost Ward} kommen aus Büchern (Fundort zu prüfen). Ausrüstung aus den neuen Schlachtzügen ist noch nicht bekannt.",
-            en="Farm {place:Blackmaw Hold} and {place:The Shaper's Terrace}, the two new dungeons for the level cap, plus {place:Stratholme}, {place:Blackrock Spire}, {place:Blackrock Depths}, {place:Scholomance} and Alterac Valley for gear. Start the Onyxia quest chain early ({place:Burning Steppes} for the Alliance, {place:Badlands} for the Horde). Keep Mana potions, wizard oil, elixirs and mana rubies ready. The top ranks of {Frostbolt}, {Arcane Missiles} and {Frost Ward} come from books (source to verify). Gear from the new raids is not known yet.",
-            fr="Farmez {place:Blackmaw Hold} et {place:The Shaper's Terrace}, les deux nouveaux donjons du niveau maximum, ainsi que {place:Stratholme}, {place:Blackrock Spire}, {place:Blackrock Depths}, {place:Scholomance} et la Vallée d’Alterac pour l’équipement. Commencez tôt la suite de quêtes d’Onyxia ({place:Burning Steppes} pour l’Alliance, {place:Badlands} pour la Horde). Prévoyez potions de mana, huile de sorcier, élixirs et rubis de mana. Les rangs les plus élevés de {Frostbolt}, {Arcane Missiles} et {Frost Ward} viennent de livres (provenance à vérifier). L’équipement des nouveaux raids n’est pas encore connu.",
-            es="Farmea {place:Blackmaw Hold} y {place:The Shaper's Terrace}, las dos mazmorras nuevas de nivel máximo, además de {place:Stratholme}, {place:Blackrock Spire}, {place:Blackrock Depths}, {place:Scholomance} y el Valle de Alterac para equipo. Empieza pronto la cadena de Onyxia ({place:Burning Steppes} para la Alianza, {place:Badlands} para la Horda). Ten listas pociones de maná, aceite de zahorí, elixires y rubíes de maná. Los rangos más altos de {Frostbolt}, {Arcane Missiles} y {Frost Ward} vienen de libros (origen por comprobar). El equipo de las bandas nuevas aún no se conoce.",
-            pt="Farme {place:Blackmaw Hold} e {place:The Shaper's Terrace}, as duas masmorras novas do nível máximo, além de {place:Stratholme}, {place:Blackrock Spire}, {place:Blackrock Depths}, {place:Scholomance} e o Vale Alterac para equipamento. Comece cedo a série de Onyxia ({place:Burning Steppes} para a Aliança, {place:Badlands} para a Horda). Tenha poções de mana, óleo de mago, elixires e rubis de mana. Os graus mais altos de {Frostbolt}, {Arcane Missiles} e {Frost Ward} vêm de livros (origem a verificar). O equipamento das raides novas ainda não é conhecido.",
-            ru="Фармите «{place:Blackmaw Hold}» и «{place:The Shaper's Terrace}» — два новых подземелья максимального уровня, а также «{place:Stratholme}», «{place:Blackrock Spire}», «{place:Blackrock Depths}», «{place:Scholomance}» и Альтеракскую долину ради экипировки. Заранее начните цепочку Ониксии («{place:Burning Steppes}» для Альянса, «{place:Badlands}» для Орды). Держите зелья маны, волшебное масло, эликсиры и рубины маны. Высшие ранги «{Frostbolt}», «{Arcane Missiles}» и «{Frost Ward}» дают книги (источник требует проверки). Экипировка новых рейдов пока неизвестна.")),
+         T(de="Farme {place:Blackmaw Hold} und {place:The Shaper's Terrace}, die beiden neuen Dungeons für die Höchststufe; dazu {place:Stratholme}, {place:Blackrock Spire}, {place:Blackrock Depths}, {place:Scholomance} und das Alteractal für Ausrüstung. Starte früh die Onyxia-Questreihe ({place:Burning Steppes} für die Allianz, {place:Badlands} für die Horde). Halte Manatränke, Zauberöl, Elixiere und Manarubine bereit. Die höchsten Ränge von {Frostbolt}, {Arcane Missiles} und {Frost Ward} kommen aus Büchern.",
+            en="Farm {place:Blackmaw Hold} and {place:The Shaper's Terrace}, the two new dungeons for the level cap, plus {place:Stratholme}, {place:Blackrock Spire}, {place:Blackrock Depths}, {place:Scholomance} and Alterac Valley for gear. Start the Onyxia quest chain early ({place:Burning Steppes} for the Alliance, {place:Badlands} for the Horde). Keep Mana potions, wizard oil, elixirs and mana rubies ready. The top ranks of {Frostbolt}, {Arcane Missiles} and {Frost Ward} come from books.",
+            fr="Farmez {place:Blackmaw Hold} et {place:The Shaper's Terrace}, les deux nouveaux donjons du niveau maximum, ainsi que {place:Stratholme}, {place:Blackrock Spire}, {place:Blackrock Depths}, {place:Scholomance} et la Vallée d’Alterac pour l’équipement. Commencez tôt la suite de quêtes d’Onyxia ({place:Burning Steppes} pour l’Alliance, {place:Badlands} pour la Horde). Prévoyez potions de mana, huile de sorcier, élixirs et rubis de mana. Les rangs les plus élevés de {Frostbolt}, {Arcane Missiles} et {Frost Ward} viennent de livres.",
+            es="Farmea {place:Blackmaw Hold} y {place:The Shaper's Terrace}, las dos mazmorras nuevas de nivel máximo, además de {place:Stratholme}, {place:Blackrock Spire}, {place:Blackrock Depths}, {place:Scholomance} y el Valle de Alterac para equipo. Empieza pronto la cadena de Onyxia ({place:Burning Steppes} para la Alianza, {place:Badlands} para la Horda). Ten listas pociones de maná, aceite de zahorí, elixires y rubíes de maná. Los rangos más altos de {Frostbolt}, {Arcane Missiles} y {Frost Ward} vienen de libros.",
+            pt="Farme {place:Blackmaw Hold} e {place:The Shaper's Terrace}, as duas masmorras novas do nível máximo, além de {place:Stratholme}, {place:Blackrock Spire}, {place:Blackrock Depths}, {place:Scholomance} e o Vale Alterac para equipamento. Comece cedo a série de Onyxia ({place:Burning Steppes} para a Aliança, {place:Badlands} para a Horda). Tenha poções de mana, óleo de mago, elixires e rubis de mana. Os graus mais altos de {Frostbolt}, {Arcane Missiles} e {Frost Ward} vêm de livros.",
+            ru="Фармите «{place:Blackmaw Hold}» и «{place:The Shaper's Terrace}» — два новых подземелья максимального уровня, а также «{place:Stratholme}», «{place:Blackrock Spire}», «{place:Blackrock Depths}», «{place:Scholomance}» и Альтеракскую долину ради экипировки. Заранее начните цепочку Ониксии («{place:Burning Steppes}» для Альянса, «{place:Badlands}» для Орды). Держите зелья маны, волшебное масло, эликсиры и рубины маны. Высшие ранги «{Frostbolt}», «{Arcane Missiles}» и «{Frost Ward}» дают книги.")),
         (T(de="Endgame: Umskillen", en="Endgame: respeccing", fr="Endgame : changer de talents", es="Endgame: reasignar talentos", pt="Endgame: redistribuir talentos", ru="Endgame: смена талантов"),
          T(de="Talente setzt du beim Klassenlehrer einer Hauptstadt zurück. Mit der zweiten Talentverteilung (ab 40, 50 Gold) hast du Frost zum Questen und Farmen und eine Schlachtzug-Verteilung, zwischen denen du außerhalb des Kampfes wechselst.",
             en="You reset talents at a class trainer in a capital. With the second spec (from 40, 50 gold) you keep Frost for questing and farming plus a raid spec, and switch between them out of combat.",

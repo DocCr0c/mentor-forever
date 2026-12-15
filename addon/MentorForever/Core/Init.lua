@@ -1,5 +1,5 @@
 -- Mentor Forever: namespace and the only global table (MentorForever). Loads right after the language files.
 local ADDON, ns = ...
 ns.ADDON = ADDON
-ns.VERSION = "1.10.6"
+ns.VERSION = "1.10.7"
 MentorForever = ns
